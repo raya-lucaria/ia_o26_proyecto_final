@@ -7,6 +7,7 @@ import time
 import numpy as np
 
 from mlagents.torch_utils import torch
+from mlagents.trainers.behavior_id_utils import get_global_agent_id
 from mlagents.trainers.policy.torch_policy import TorchPolicy
 from mlagents.trainers.settings import NetworkSettings
 from mlagents.trainers.torch_entities.networks import SimpleActor
@@ -37,6 +38,8 @@ def main():
         cli.error('--output already exists')
     torch.set_num_threads(1)
     weights = torch.load(args.checkpoint, map_location='cpu')['Policy'] if args.checkpoint else None
+    memory_size = int(weights['memory_size_vector'].item()) if weights is not None else 0
+    memory = NetworkSettings.MemorySettings(memory_size=memory_size, sequence_length=1) if memory_size else None
     args.output.parent.mkdir(parents=True, exist_ok=True)
     results=[]
     for rival in args.opponents.split(','):
@@ -53,14 +56,20 @@ def main():
             observation_count = sum(int(np.prod(obs.shape)) for obs in env.behavior_specs[name].observation_specs)
             if weights is not None:
                 validate_policy_input(weights, observation_count, name)
-            policy=TorchPolicy(args.seed, env.behavior_specs[name], NetworkSettings(hidden_units=args.units,num_layers=args.layers),SimpleActor,dict(conditional_sigma=False,tanh_squash=False))
+            settings = NetworkSettings(hidden_units=args.units, num_layers=args.layers, memory=memory)
+            policy=TorchPolicy(args.seed, env.behavior_specs[name], settings, SimpleActor, dict(conditional_sigma=False,tanh_squash=False))
             if weights is not None:
                 policy.load_weights(weights)
             policy.actor.eval()
             outcomes=[]
             decisions=0
+            memory_resets = 0
             while len(outcomes)<args.rounds:
                 active, ended=env.get_steps(name)
+                if memory and len(ended):
+                    agent_ids = [get_global_agent_id(0, int(agent_id)) for agent_id in ended.agent_id]
+                    policy.remove_memories(agent_ids)
+                    memory_resets += len(agent_ids)
                 for reward, interrupted in zip(ended.reward,ended.interrupted):
                     outcomes.append('timeout' if interrupted else 'win' if reward>0 else 'loss' if reward<0 else 'draw')
                 if len(outcomes)>=args.rounds:
@@ -74,6 +83,7 @@ def main():
                 env.step()
             counts=Counter(outcomes[:args.rounds])
             record=dict(policy=str(args.checkpoint) if args.checkpoint else 'uniform random actions', behavior=name, observation_count=observation_count, opponent=rival,rounds=args.rounds,seed=args.seed,arenas=4,sampling='seeded stochastic ML-Agents policy; frozen weights' if weights is not None else 'seeded uniform random discrete actions',outcomes=dict(counts),win_rate=counts['win']/args.rounds,wilson_95=wilson(counts['win'],args.rounds),seconds=time.perf_counter()-started)
+            record.update(memory_size=memory_size, memory_resets=memory_resets)
             results.append(record)
             print(json.dumps(record),flush=True)
         finally:

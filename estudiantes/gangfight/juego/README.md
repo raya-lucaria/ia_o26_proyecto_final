@@ -72,6 +72,8 @@ GF_TORCH_THREADS=1 .venv/bin/python training/benchmarks/train_native.py \
 
 Este perfil usa observaciones del estado, CPU y simulación acelerada. Mantiene la física a 50 Hz y las decisiones a 25 Hz por agente; no necesita imágenes. Para autojuego utiliza `autojuego.yaml` y `--gf-mode selfplay`. Guarda corridas distintas para cada arquitectura y semilla.
 
+Los perfiles `training/config/v1_512x2_control.yaml` y `training/config/v1_512x2_lstm128.yaml` comparan dos capas densas de 512 unidades con y sin memoria. La variante recurrente añade una LSTM de 128 unidades y entrena con secuencias de 32 decisiones. Para evaluar cualquiera, pasa `--units 512 --layers 2` a `training/evaluation/evaluate_policy.py`. El evaluador lee la memoria del checkpoint y la reinicia cuando termina la ronda de cada agente.
+
 Consulta el [procedimiento reproducible](training/benchmarks/PROCEDIMIENTO.md) y el [análisis del primer experimento](training/benchmarks/informe.md). La [prueba de 1000 segundos](training/benchmarks/comparacion_1000s.md) compara las victorias y la supervivencia después de ampliar el entrenamiento. Los checkpoints y modelos quedan en `results/`; las redes del barrido son pruebas de rendimiento, no campeonas listas para jugar.
 
 ## Compilar y entrenar en Docker
