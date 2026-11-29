@@ -9,7 +9,10 @@ namespace GangFight
     internal static class Visuals
     {
         static readonly Color[] Suits = { Hex("E8452C"), Hex("13B5B8"), Hex("F6B93B"), Hex("9B6CF2") };
-        public static readonly bool Enabled = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+        private static readonly bool device = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+        // Tools that rebuild arenas in hidden physics scenes switch the visuals off.
+        internal static bool Suppressed;
+        public static bool Enabled => !Suppressed && device;
         private static Material lit, emissive, transparent, unlit, particleAdditive, particleAlpha;
         private static readonly Dictionary<string, Material> shared = new();
         private static Material ink;
@@ -236,7 +239,8 @@ namespace GangFight
             {
                 Collider collider = part.GetComponent<Collider>();
                 collider.enabled = false;
-                Object.Destroy(collider);
+                if (Application.isPlaying) Object.Destroy(collider);
+                else Object.DestroyImmediate(collider);
                 part.GetComponent<MeshRenderer>().sharedMaterial = paint;
             }
             return part;

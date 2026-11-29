@@ -6,15 +6,24 @@ namespace GangFight
 {
     // Captures every press and release between two 25 Hz decisions so a short tap is never lost, and
     // replays them in order through the same button sequence an agent can emit.
-    internal abstract class CommandQueue : ICommandSource
+    public abstract class CommandQueue : ICommandSource
     {
         protected static readonly FighterButtons[] Buttons =
         {
             FighterButtons.Jump, FighterButtons.LeftGrip, FighterButtons.RightGrip,
             FighterButtons.RaiseArms, FighterButtons.Headbutt, FighterButtons.Kick
         };
+        // Holding spin sweeps the eight move directions clockwise, two decisions each: a full turn every .64 s
+        // at 25 Hz. A held rival swings around and flies off when the hands let go, with the same steering an
+        // agent can emit.
+        private static readonly (int x, int z)[] Circle =
+        {
+            (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)
+        };
         private readonly Queue<bool>[] transitions = new Queue<bool>[Buttons.Length];
         private FighterButtons physical, sampled, rearm;
+        private bool rearmSpin, spinning;
+        private int spinStep, spinStart;
 
         protected CommandQueue()
         {
@@ -29,11 +38,15 @@ namespace GangFight
         protected abstract bool Released(int index);
         protected abstract int AxisX();
         protected abstract int AxisZ();
+        protected abstract bool SpinHeld();
 
         public void Poll()
         {
             if (!Connected)
                 return;
+            // A spin held through a round reset waits until it is let go.
+            if (!SpinHeld())
+                rearmSpin = false;
             for (int i = 0; i < Buttons.Length; i++)
             {
                 FighterButtons button = Buttons[i];
@@ -68,12 +81,31 @@ namespace GangFight
                     FighterButtons button = Buttons[i];
                     sampled = held ? sampled | button : sampled & ~button;
                 }
-            return Connected ? new FighterCommand(AxisX(), AxisZ(), sampled) : default;
+            if (!Connected)
+                return default;
+            int x = AxisX(), z = AxisZ();
+            if (SpinHeld() && !rearmSpin)
+            {
+                // The turn starts from the direction being held, if any.
+                if (!spinning)
+                {
+                    spinStep = 0;
+                    spinStart = System.Math.Max(0, System.Array.IndexOf(Circle, (x, z)));
+                }
+                (x, z) = Circle[(spinStart + spinStep / 2) % Circle.Length];
+                spinStep = (spinStep + 1) % (Circle.Length * 2);
+                spinning = true;
+            }
+            else
+                spinning = false;
+            return new FighterCommand(x, z, sampled);
         }
 
         public void Clear()
         {
             physical = sampled = rearm = 0;
+            spinning = false;
+            rearmSpin = Connected && SpinHeld();
             for (int i = 0; i < Buttons.Length; i++)
             {
                 transitions[i].Clear();
@@ -85,10 +117,10 @@ namespace GangFight
 
     internal enum KeyboardLayout { Full, Left, Right }
 
-    internal sealed class KeyboardCommands : CommandQueue
+    public sealed class KeyboardCommands : CommandQueue
     {
         private readonly KeyCode[][] keys;
-        private readonly KeyCode[] up, down, left, right;
+        private readonly KeyCode[] up, down, left, right, spin;
         private readonly KeyboardLayout layout;
 
         public KeyboardCommands() : this(KeyboardLayout.Full) { }
@@ -108,6 +140,7 @@ namespace GangFight
                     down = new[] { KeyCode.S };
                     left = new[] { KeyCode.A };
                     right = new[] { KeyCode.D };
+                    spin = new[] { KeyCode.X };
                     break;
                 case KeyboardLayout.Right:
                     keys = new[]
@@ -120,6 +153,7 @@ namespace GangFight
                     down = new[] { KeyCode.DownArrow };
                     left = new[] { KeyCode.LeftArrow };
                     right = new[] { KeyCode.RightArrow };
+                    spin = new[] { KeyCode.Period };
                     break;
                 default:
                     keys = new[]
@@ -131,6 +165,7 @@ namespace GangFight
                     down = new[] { KeyCode.S };
                     left = new[] { KeyCode.A };
                     right = new[] { KeyCode.D };
+                    spin = new[] { KeyCode.E };
                     break;
             }
         }
@@ -155,15 +190,16 @@ namespace GangFight
         protected override bool Released(int index) => Any(keys[index], Input.GetKeyUp);
         protected override int AxisX() => (Any(right, Input.GetKey) ? 1 : 0) - (Any(left, Input.GetKey) ? 1 : 0);
         protected override int AxisZ() => (Any(up, Input.GetKey) ? 1 : 0) - (Any(down, Input.GetKey) ? 1 : 0);
+        protected override bool SpinHeld() => Any(spin, Input.GetKey);
     }
 
-    internal sealed class GamepadCommands : CommandQueue
+    public sealed class GamepadCommands : CommandQueue
     {
         private readonly int index;
 
         public GamepadCommands(int index) => this.index = index;
 
-        private Gamepad Pad => index < Gamepad.all.Count ? Gamepad.all[index] : null;
+        private Gamepad Pad => index >= 0 && index < Gamepad.all.Count ? Gamepad.all[index] : null;
         public override bool Connected => Pad != null;
         public override string Label => $"Mando {index + 1}";
         private float rumbleUntil;
@@ -187,6 +223,8 @@ namespace GangFight
             }
         }
 
+        // Xbox layout: A jumps, LT and RT are the hands, Y raises the arms, RB headbutts, X kicks and holding
+        // B spins. Start pauses.
         private bool Button(int button, System.Func<UnityEngine.InputSystem.Controls.ButtonControl, bool> test)
         {
             Gamepad pad = Pad;
@@ -195,17 +233,18 @@ namespace GangFight
             return button switch
             {
                 0 => test(pad.buttonSouth),
-                1 => test(pad.leftTrigger) || test(pad.leftShoulder),
-                2 => test(pad.rightTrigger) || test(pad.rightShoulder),
+                1 => test(pad.leftTrigger),
+                2 => test(pad.rightTrigger),
                 3 => test(pad.buttonNorth),
-                4 => test(pad.buttonWest),
-                _ => test(pad.buttonEast)
+                4 => test(pad.rightShoulder),
+                _ => test(pad.buttonWest)
             };
         }
 
         protected override bool Held(int button) => Button(button, b => b.isPressed);
         protected override bool Pressed(int button) => Button(button, b => b.wasPressedThisFrame);
         protected override bool Released(int button) => Button(button, b => b.wasReleasedThisFrame);
+        protected override bool SpinHeld() => Pad is { } pad && pad.buttonEast.isPressed;
 
         private Vector2 Stick()
         {
@@ -219,11 +258,12 @@ namespace GangFight
 
         protected override int AxisX() => Digital(Stick().x);
         protected override int AxisZ() => Digital(Stick().y);
-        private static int Digital(float value) => value > .42f ? 1 : value < -.42f ? -1 : 0;
+        // The dead zone ignores small stick drift.
+        private static int Digital(float value) => value >= .35f ? 1 : value <= -.35f ? -1 : 0;
     }
 
     // Menu navigation from any keyboard or gamepad.
-    internal static class MenuInput
+    public static class MenuInput
     {
         private static float repeat;
         private static Vector2Int held;

@@ -156,7 +156,7 @@ namespace GangFight
 
         private void BeginFight()
         {
-            if (director.Players < 2)
+            if (director.SetupProblem != null)
                 return;
             director.Confirm();
             director.Transition(director.StartMatch);
@@ -442,31 +442,31 @@ namespace GangFight
             controlsScreen = Stretch("Controles", root).gameObject;
             Transform t = controlsScreen.transform;
             Label(t, new Vector2(.5f, 1), new Vector2(0, -80), new Vector2(1600, 90), "CONTROLES", 66, TextColor, TextAnchor.MiddleCenter, 4);
-            string[] actions = { "Moverse", "Saltar", "Mano izquierda", "Mano derecha", "Alzar brazos · trepar", "Cabezazo", "Patada" };
+            string[] actions = { "Moverse", "Saltar", "Mano izquierda", "Mano derecha", "Alzar brazos · trepar", "Cabezazo", "Patada", "Girar (mantener)" };
             string[][] columns =
             {
-                new[] { "TECLADO", "W A S D", "Espacio", "J", "L", "I", "K", ", (coma)" },
-                new[] { "TECLADO IZQ.", "W A S D", "Espacio", "Q", "E", "R", "F", "C" },
-                new[] { "TECLADO DER.", "Flechas", "Shift der.", "J", "L", "I", "K", ", (coma)" },
-                new[] { "MANDO", "Stick / cruz", "A", "LT · LB", "RT · RB", "Y", "X", "B" }
+                new[] { "TECLADO", "W A S D", "Espacio", "J", "L", "I", "K", ", (coma)", "E" },
+                new[] { "TECLADO IZQ.", "W A S D", "Espacio", "Q", "E", "R", "F", "C", "X" },
+                new[] { "TECLADO DER.", "Flechas", "Shift der.", "J", "L", "I", "K", ", (coma)", ". (punto)" },
+                new[] { "MANDO", "Stick / cruz", "A", "LT", "RT", "Y", "RB", "X", "B" }
             };
             Image table = Box(t, new Vector2(.5f, 1), new Vector2(0, -450), new Vector2(1520, 600), Panel);
             for (int row = 0; row < actions.Length; row++)
-                Label(table.transform, new Vector2(0, 1), new Vector2(230, -130 - row * 66), new Vector2(380, 60), actions[row], 28, TextColor, TextAnchor.MiddleLeft, 1.5f);
+                Label(table.transform, new Vector2(0, 1), new Vector2(230, -130 - row * 60), new Vector2(380, 56), actions[row], 28, TextColor, TextAnchor.MiddleLeft, 1.5f);
             for (int c = 0; c < columns.Length; c++)
             {
                 float x = 560 + c * 270;
                 Label(table.transform, new Vector2(0, 1), new Vector2(x, -55), new Vector2(260, 60), columns[c][0], 24, Visuals.ColorFor(c));
                 for (int row = 1; row < columns[c].Length; row++)
                 {
-                    Image cell = Box(table.transform, new Vector2(0, 1), new Vector2(x, -130 - (row - 1) * 66), new Vector2(230, 50), PanelSoft, pill);
-                    Label(cell.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(230, 50), columns[c][row], 24, TextColor, TextAnchor.MiddleCenter, 1.2f);
+                    Image cell = Box(table.transform, new Vector2(0, 1), new Vector2(x, -130 - (row - 1) * 60), new Vector2(230, 48), PanelSoft, pill);
+                    Label(cell.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(230, 48), columns[c][row], 24, TextColor, TextAnchor.MiddleCenter, 1.2f);
                 }
             }
             string[] tips =
             {
                 "Toca una mano para golpear. Mantenla para agarrar a un rival, un objeto o el escenario.",
-                "Agarra con las dos manos para levantar. Con los brazos arriba, suelta para lanzar lejos.",
+                "Agarra con las dos manos para levantar. Con los brazos arriba o girando, suelta para lanzar lejos.",
                 "Si te avientan, mantén las manos para colgarte del borde: I para trepar o Saltar para impulsarte.",
                 "Los golpes acumulan aturdimiento. Al llenarse quedas KO unos segundos y te pueden sacar."
             };
@@ -644,7 +644,8 @@ namespace GangFight
                 card.Kind.text = seat.Kind switch
                 {
                     MatchDirector.SeatKind.Empty => "VACÍO",
-                    MatchDirector.SeatKind.Cpu when seat.Role != null => seat.Role.StartsWith("model:") ? "IA ENTRENADA" : "BOT " + seat.Role.ToUpperInvariant(),
+                    MatchDirector.SeatKind.Cpu when seat.Role != null => seat.Role.StartsWith("model:") ? "IA ENTRENADA"
+                        : MatchDirector.MiniZeroName(seat.Role) is { } zero ? zero.ToUpperInvariant() : "BOT " + seat.Role.ToUpperInvariant(),
                     MatchDirector.SeatKind.Cpu => seat.Level switch { 1 => "CPU FÁCIL", 3 => "CPU DIFÍCIL", _ => "CPU NORMAL" },
                     MatchDirector.SeatKind.Keyboard => "TECLADO",
                     MatchDirector.SeatKind.KeyboardLeft => "TECLADO IZQ.",
@@ -654,19 +655,19 @@ namespace GangFight
                 card.Kind.color = empty ? Muted : TextColor;
                 card.Hint.text = selected && !empty ? "Enter o A: cambiar luchador" : seat.Kind switch
                 {
-                    MatchDirector.SeatKind.Keyboard => "WASD · J L I K , · Espacio",
-                    MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C · Espacio",
-                    MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , · Shift",
-                    MatchDirector.SeatKind.Gamepad => "Gatillos · A X Y B",
+                    MatchDirector.SeatKind.Keyboard => "WASD · J L I K , E · Espacio",
+                    MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
+                    MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
+                    MatchDirector.SeatKind.Gamepad => "Gatillos · A X Y B RB",
                     MatchDirector.SeatKind.Cpu when seat.Role != null && seat.Role.StartsWith("model:") => "Red neuronal del equipo",
+                    MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
                     MatchDirector.SeatKind.Cpu => "Controlado por la máquina",
                     _ => "Nadie en este lugar"
                 };
             }
             roundsCard.color = setupRow == 5 ? new Color(.2f, .11f, .33f, .92f) : Panel;
             roundsValue.text = director.RoundsToWin.ToString();
-            bool enough = director.Players >= 2;
-            startButton.label.text = enough ? "¡A PELEAR!" : "FALTAN LUCHADORES";
+            startButton.label.text = director.SetupProblem ?? "¡A PELEAR!";
             startButton.back.color = Highlight(setupRow == 6);
         }
 

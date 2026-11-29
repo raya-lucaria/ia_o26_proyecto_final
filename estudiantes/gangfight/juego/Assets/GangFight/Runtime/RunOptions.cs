@@ -15,7 +15,9 @@ namespace GangFight
         // The play session decides when a finished round restarts.
         public bool ManualRounds;
         public string Stage = "plataforma";
+        internal bool ImmediateGripCleanup;
         public int Fighters = 2, Arenas = 1, Seed = 41;
+        public int ZeroSimulations = 32;
         public float HalfSize = DefaultHalfSize, FanStrength, Timeout = 60;
         public float ThrowMultiplier = DefaultThrowMultiplier;
         public string[] Roles = Array.Empty<string>();
@@ -92,7 +94,13 @@ namespace GangFight
                     throw new ArgumentException($"Modo desconocido: {mode}.");
             }
 
+            options.ZeroSimulations = Integer(args, "--gf-zero-simulations", 32, 1, 512);
             options.Fighters = options.Roles.Length;
+            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy");
+            if (zero && options.Fighters != 2)
+                throw new ArgumentException("MiniZero v1 requiere un duelo de dos luchadores.");
+            if (zero && options.Evaluate && options.FanStrength != 0)
+                throw new ArgumentException("El benchmark MiniZero v1 requiere --gf-fan 0.");
             if (options.Fighters is < 2 or > 4 || options.Roles.Any(role => !ValidRole(role)))
                 throw new ArgumentException("La arena acepta dos a cuatro roles válidos.");
             if (options.Roles.Skip(1).Concat(options.OpponentPool)
@@ -112,7 +120,8 @@ namespace GangFight
 
         private static bool ValidRole(string role) => role is
             "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or
-            "brawler:1" or "brawler:2" or "brawler:3" ||
+            "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
+            "minizero-v2-policy" or "minizero-v3-policy" ||
             role.StartsWith("model:", StringComparison.Ordinal) && role.Length > 6;
 
         internal static string Read(string[] args, string key, string fallback = null)

@@ -1,0 +1,36 @@
+{
+    "domain": "physx-v3-mixed",
+    "algorithm": "episodic Monte-Carlo actor-critic; fixed historical opponent, no MCTS targets",
+    "unity_version": "6000.3.18f1",
+    "processor": "Apple M3",
+    "v2_sha256": "bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a",
+    "v3_sha256": "07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975",
+    "seeds": [
+        43,
+        44,
+        45
+    ],
+    "selected_checkpoints": [
+        512,
+        512,
+        768
+    ],
+    "validation_scores": [
+        0.6875,
+        0.53125,
+        0.53125
+    ],
+    "episodes_per_run": 768,
+    "checkpoint_interval": 256,
+    "validation_rounds_per_checkpoint": 32,
+    "final_rounds": 640,
+    "run": 3,
+    "trained": 0,
+    "validation_round": 32,
+    "evaluated": 640,
+    "selected_run": 0,
+    "checkpoint_score": 17.0,
+    "wall_seconds": 252.7653719,
+    "validating": false,
+    "complete": true
+}

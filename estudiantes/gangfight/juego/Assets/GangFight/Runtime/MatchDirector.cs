@@ -30,6 +30,30 @@ namespace GangFight
         // True when a trained V4 policy is bundled as Resources/Policies/V4/Champion.
         internal static bool HasChampion => champion ??= Resources.Load<Unity.InferenceEngine.ModelAsset>(FighterAgent.ModelFolder + "/Champion");
 
+        // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
+        internal static readonly (string Role, string Name)[] MiniZeroRivals =
+        {
+            ("minizero", "MiniZero"), ("minizero-policy", "MiniZero red sola"),
+            ("minizero-v2-policy", "MiniZero v2"), ("minizero-v3-policy", "MiniZero v3")
+        };
+
+        internal static string MiniZeroName(string role) => Array.Find(MiniZeroRivals, rival => rival.Role == role).Name;
+
+        private static bool MiniZeroAvailable(string role) => role switch
+        {
+            "minizero-v2-policy" => MiniZero.MiniZeroBot.AvailableV2,
+            "minizero-v3-policy" => MiniZero.MiniZeroBot.AvailableV3,
+            _ => MiniZero.MiniZeroBot.Available
+        };
+
+        // Why the setup cannot start a match yet, or null when it can.
+        internal string SetupProblem =>
+            Players < 2 ? "FALTAN LUCHADORES"
+            : !Seats.Any(seat => seat.Kind == SeatKind.Cpu && MiniZeroName(seat.Role) != null) ? null
+            : Players != 2 ? "SOLO 1 CONTRA 1"
+            : StageId != "plataforma" ? "SOLO EN PLATAFORMA"
+            : null;
+
         private GangFightGame game;
         private string[] args;
         private RunOptions baseOptions;
@@ -318,7 +342,8 @@ namespace GangFight
                 return "CPU";
             Seat seat = Seats[SeatOfSlot[slot]];
             if (seat.Kind == SeatKind.Cpu && seat.Role != null)
-                return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? "CPU · IA entrenada" : $"CPU · bot {seat.Role}";
+                return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? "CPU · IA entrenada"
+                    : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}" : $"CPU · bot {seat.Role}";
             return seat.Kind switch
             {
                 SeatKind.Cpu => seat.Level switch { 1 => "CPU fácil", 3 => "CPU difícil", _ => "CPU" },
@@ -646,7 +671,7 @@ namespace GangFight
 
         internal void ChangeSeat(int seat, int delta)
         {
-            // Cycle: empty, CPU easy/normal/hard, keyboard, left half, right half, gamepads.
+            // Cycle: empty, CPU easy/normal/hard, trained AI, MiniZero, keyboard, left half, right half, gamepads.
             var options = new List<Seat> { new() { Kind = SeatKind.Empty, Level = 2 } };
             for (int level = 1; level <= 3; level++)
                 options.Add(new Seat { Kind = SeatKind.Cpu, Level = level });
@@ -656,6 +681,10 @@ namespace GangFight
             options.Add(new Seat { Kind = SeatKind.Gamepad });
             if (HasChampion)
                 options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = "model:Champion" });
+            int rivals = options.FindLastIndex(o => o.Kind == SeatKind.Cpu) + 1;
+            foreach (var (role, _) in MiniZeroRivals)
+                if (MiniZeroAvailable(role))
+                    options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             int current = options.FindIndex(o => o.Kind == Seats[seat].Kind && o.Role == Seats[seat].Role &&
                 (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level));
             int next = (Math.Max(0, current) + delta + options.Count) % options.Count;

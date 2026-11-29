@@ -1,0 +1,39 @@
+{
+    "algorithm": "Albatross-inspired two-stage logit proxy / smooth response / online temperature MLE",
+    "physics_profile": "isolated-physx-synchronous-grip-lifetime-v1",
+    "unity_version": "6000.3.18f1",
+    "processor": "Apple M3",
+    "source_sha256": "07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975",
+    "proxy_sha256": "b77cc3a3db0ac0360a28974de84d6e746377c14d535366e5e50a84b516cd72f5",
+    "response_sha256": "4fd1af1885f5342904471270312965dff4e6b19c1cab165e1ca0addc3da9a53e",
+    "status": "measured",
+    "error": "",
+    "regression": 1,
+    "proxy_attempts": 8,
+    "response_attempts": 8,
+    "proxy_accepted": 8,
+    "response_accepted": 8,
+    "evaluated": 36,
+    "progress_tick": 707,
+    "target_rows": 1117,
+    "gate_failures": 0,
+    "solver_failures": 0,
+    "proxy_temperature_counts": [
+        2,
+        2,
+        2,
+        2
+    ],
+    "response_temperature_counts": [
+        2,
+        2,
+        2,
+        2
+    ],
+    "proxy_episodes": 8,
+    "response_episodes": 8,
+    "evaluation_rounds": 36,
+    "wall_seconds": 356.7167763,
+    "max_slice_ms": 106.0207,
+    "complete": true
+}

@@ -1,0 +1,1122 @@
+[
+  {
+    "minizero_decisions": 13,
+    "minizero_total_ms": 2.0976000000000004,
+    "minizero_max_ms": 0.2179,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9001,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 2.56,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 55,
+    "minizero_total_ms": 10.569,
+    "minizero_max_ms": 0.3673,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9001,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 10.84,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 1
+  },
+  {
+    "minizero_decisions": 17,
+    "minizero_total_ms": 2.9757000000000002,
+    "minizero_max_ms": 0.223,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9002,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.26,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 1,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 1
+  },
+  {
+    "minizero_decisions": 16,
+    "minizero_total_ms": 2.746,
+    "minizero_max_ms": 0.2121,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9002,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.04,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 77,
+    "minizero_total_ms": 15.6121,
+    "minizero_max_ms": 0.22440000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9003,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 15.32,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 1
+  },
+  {
+    "minizero_decisions": 17,
+    "minizero_total_ms": 2.8814,
+    "minizero_max_ms": 0.218,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9003,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.36,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 65,
+    "minizero_total_ms": 12.731300000000001,
+    "minizero_max_ms": 0.2205,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9004,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 12.9,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 14,
+    "minizero_total_ms": 2.4277,
+    "minizero_max_ms": 0.216,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9004,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 2.72,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 18,
+    "minizero_total_ms": 3.1749,
+    "minizero_max_ms": 0.2127,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9005,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.46,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 13,
+    "minizero_total_ms": 1.8828,
+    "minizero_max_ms": 0.2185,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9005,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 2.44,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 17,
+    "minizero_total_ms": 2.8864,
+    "minizero_max_ms": 0.2132,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9006,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.38,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 39,
+    "minizero_total_ms": 7.5529,
+    "minizero_max_ms": 0.22130000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9006,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 7.76,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 39,
+    "minizero_total_ms": 7.4946,
+    "minizero_max_ms": 0.2217,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9007,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 7.72,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 31,
+    "minizero_total_ms": 5.6583000000000006,
+    "minizero_max_ms": 0.2376,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9007,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 6.08,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 14,
+    "minizero_total_ms": 2.2455000000000003,
+    "minizero_max_ms": 0.2131,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9008,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 2.66,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 56,
+    "minizero_total_ms": 11.481200000000001,
+    "minizero_max_ms": 0.29660000000000003,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9008,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 11.2,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 104,
+    "minizero_total_ms": 21.078500000000002,
+    "minizero_max_ms": 0.2376,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9009,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 20.74,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 1,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 36,
+    "minizero_total_ms": 6.743200000000001,
+    "minizero_max_ms": 0.2225,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9009,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 7.08,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 38,
+    "minizero_total_ms": 6.7895,
+    "minizero_max_ms": 0.2273,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9010,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 7.48,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 1
+  },
+  {
+    "minizero_decisions": 31,
+    "minizero_total_ms": 5.7559000000000005,
+    "minizero_max_ms": 0.2134,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9010,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 6.08,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 52,
+    "minizero_total_ms": 9.6372,
+    "minizero_max_ms": 0.23070000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9011,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 10.28,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 63,
+    "minizero_total_ms": 12.2749,
+    "minizero_max_ms": 0.23120000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9011,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 12.54,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 1
+  },
+  {
+    "minizero_decisions": 97,
+    "minizero_total_ms": 18.8097,
+    "minizero_max_ms": 0.2248,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9012,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 19.4,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 26,
+    "minizero_total_ms": 4.872,
+    "minizero_max_ms": 0.2149,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9012,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 5.2,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 27,
+    "minizero_total_ms": 5.1315,
+    "minizero_max_ms": 0.21380000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9013,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 5.38,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 28,
+    "minizero_total_ms": 4.9179,
+    "minizero_max_ms": 0.2165,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9013,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 5.5,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 18,
+    "minizero_total_ms": 2.995,
+    "minizero_max_ms": 0.21280000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9014,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.6,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 18,
+    "minizero_total_ms": 2.8604000000000003,
+    "minizero_max_ms": 0.2076,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9014,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.6,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 23,
+    "minizero_total_ms": 4.1160000000000005,
+    "minizero_max_ms": 0.2104,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9015,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 4.56,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 54,
+    "minizero_total_ms": 10.3291,
+    "minizero_max_ms": 0.2151,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9015,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 10.66,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 19,
+    "minizero_total_ms": 2.8129,
+    "minizero_max_ms": 0.2086,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9016,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.74,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 13,
+    "minizero_total_ms": 2.0689,
+    "minizero_max_ms": 0.21100000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9016,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 2.6,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 20,
+    "minizero_total_ms": 3.1231,
+    "minizero_max_ms": 0.21030000000000001,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9017,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.9,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 33,
+    "minizero_total_ms": 6.0761,
+    "minizero_max_ms": 0.2097,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9017,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 6.42,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 15,
+    "minizero_total_ms": 2.0384,
+    "minizero_max_ms": 0.21000000000000002,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9018,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 2.92,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 15,
+    "minizero_total_ms": 2.1909,
+    "minizero_max_ms": 0.2149,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9018,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 2.94,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 23,
+    "minizero_total_ms": 4.4619,
+    "minizero_max_ms": 0.2082,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9019,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 4.6,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 21,
+    "minizero_total_ms": 3.6933000000000002,
+    "minizero_max_ms": 0.2248,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9019,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 4.14,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 16,
+    "minizero_total_ms": 2.2918000000000003,
+    "minizero_max_ms": 0.2079,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9020,
+    "seat_offset": 0,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 3.04,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  },
+  {
+    "minizero_decisions": 41,
+    "minizero_total_ms": 7.5019,
+    "minizero_max_ms": 0.2207,
+    "minizero_budget_overruns": 0,
+    "minizero_model_hashes": [
+      "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+    ],
+    "seed": 9020,
+    "seat_offset": 1,
+    "outcome": "winner",
+    "winner": 0,
+    "seconds": 8.16,
+    "eliminations": [
+      1
+    ],
+    "learner_ejections": 0,
+    "ambiguous_ejections": 0,
+    "learner_self_ejection": false,
+    "learner_grips": 0,
+    "learner_lifts": 0,
+    "learner_punch_hits": 0,
+    "learner_headbutt_hits": 0,
+    "learner_kick_hits": 0,
+    "learner_air_hits": 0,
+    "learner_knockouts": 0,
+    "learner_recoveries": 0
+  }
+]

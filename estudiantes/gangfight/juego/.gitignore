@@ -16,3 +16,10 @@ __pycache__/
 
 .bootstrap/
 /media/
+
+/training/minizero/bin/
+/training/minizero/obj/
+
+# Unity-generated scene recovery copies; kept locally.
+/Assets/_Recovery/
+/Assets/_Recovery.meta

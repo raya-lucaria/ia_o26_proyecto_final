@@ -1,0 +1,82 @@
+{
+  "physical_states": 22,
+  "coverage": {
+    "near": 22,
+    "edge": 6,
+    "rival_grip": 6,
+    "recovery": 8
+  },
+  "horizons": {
+    "20": {
+      "train": {
+        "primary_tau0_tau10": {
+          "states": 14,
+          "changed_actions": 1,
+          "robust_states": 1,
+          "robust_seeds": 1,
+          "mean_target_tv": 0.010390050755519345
+        },
+        "secondary_tau1_tau8": {
+          "states": 14,
+          "changed_actions": 2,
+          "robust_states": 0,
+          "robust_seeds": 0,
+          "mean_target_tv": 0.001447223323626792
+        }
+      },
+      "validation": {
+        "primary_tau0_tau10": {
+          "states": 8,
+          "changed_actions": 0,
+          "robust_states": 0,
+          "robust_seeds": 0,
+          "mean_target_tv": 0.017489275312810536
+        },
+        "secondary_tau1_tau8": {
+          "states": 8,
+          "changed_actions": 0,
+          "robust_states": 0,
+          "robust_seeds": 0,
+          "mean_target_tv": 0.0019196733856012534
+        }
+      }
+    },
+    "60": {
+      "train": {
+        "primary_tau0_tau10": {
+          "states": 14,
+          "changed_actions": 1,
+          "robust_states": 1,
+          "robust_seeds": 1,
+          "mean_target_tv": 0.04032325703261723
+        },
+        "secondary_tau1_tau8": {
+          "states": 14,
+          "changed_actions": 0,
+          "robust_states": 0,
+          "robust_seeds": 0,
+          "mean_target_tv": 0.0034530629515302494
+        }
+      },
+      "validation": {
+        "primary_tau0_tau10": {
+          "states": 8,
+          "changed_actions": 1,
+          "robust_states": 1,
+          "robust_seeds": 1,
+          "mean_target_tv": 0.033102248886007435
+        },
+        "secondary_tau1_tau8": {
+          "states": 8,
+          "changed_actions": 0,
+          "robust_states": 0,
+          "robust_seeds": 0,
+          "mean_target_tv": 0.00367742675716688
+        }
+      }
+    }
+  },
+  "fit": {},
+  "evaluation": [],
+  "paired_candidate_vs_parent": {}
+}

@@ -1,0 +1,22 @@
+{
+    "domain": "physx-v2-warmup",
+    "algorithm": "episodic Monte-Carlo actor-critic; no search targets in this warm-up",
+    "unity_version": "6000.3.18f1",
+    "processor": "Apple M3",
+    "v1_sha256": "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759",
+    "v2_sha256": "bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a",
+    "training_seed": 42,
+    "train_seed_start": 100001,
+    "evaluation_seed": 32001,
+    "training_episodes": 512,
+    "evaluation_rounds": 120,
+    "trained": 512,
+    "evaluated": 120,
+    "training_timeout": 12.0,
+    "evaluation_timeout": 30.0,
+    "gamma": 0.9700000286102295,
+    "rate": 0.004999999888241291,
+    "entropy": 0.019999999552965165,
+    "wall_seconds": 35.2852702,
+    "complete": true
+}
