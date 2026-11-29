@@ -98,6 +98,7 @@ namespace GangFight
                 if (!armed)
                 {
                     armed = true;
+                    arena.Notify("retumbo", -1, -1, CraterTop);
                     // Pick landing spots on the atrium, away from each other.
                     for (int i = 0; i < PerEruption; i++)
                         targets[i] = arena.Center + new Vector3(((float)random.NextDouble() * 2 - 1) * (FloorX - .8f), .05f,
@@ -121,6 +122,7 @@ namespace GangFight
             {
                 armed = false;
                 eruptions++;
+                arena.Notify("impacto", -1, -1, targets[0]);
             }
             for (int i = 0; i < Bombs; i++)
                 heat[i] = Mathf.Max(0, heat[i] - dt / 7);

@@ -13,6 +13,8 @@ namespace GangFight
         private int next;
         private readonly System.Random random = new(3);
         public readonly AudioClip Punch, Kick, Whoosh, Jump, Land, Grab, Knockout, Splash, Fall, Cheer, Beep, Go, Bell, Click, Throw;
+        // Volcano: the rumble before an eruption, burning rocks landing and a fighter falling into lava.
+        public readonly AudioClip Quake, Boom, Sizzle;
 
         public static Sfx Instance { get; private set; }
 
@@ -61,6 +63,11 @@ namespace GangFight
                 .3f * Mathf.Sin(2 * Mathf.PI * 2093 * t)) * Decay(t, 1.8f) * .28f);
             Click = Make("clic", .05f, t => Mathf.Sin(2 * Mathf.PI * 1600 * t) * Decay(t, 80) * .3f);
             Throw = Make("lanzamiento", .45f, t => Noise(t) * Mathf.Sin(Mathf.PI * t / .45f) * .4f * (1 + Mathf.Sin(2 * Mathf.PI * 9 * t)) * .6f);
+            Quake = Make("retumbo", 2.4f, t => (Lowpass(t * .06f) * .8f + Mathf.Sin(2 * Mathf.PI * 38 * t) * .3f + Lowpass(t * .3f) * .2f + Crackle(t) * .8f) *
+                Mathf.Clamp01(t * 2.5f) * (t < .5f ? 1 : Decay(t - .5f, 1.4f)) * .75f);
+            Boom = Make("impacto", .9f, t => Thump(t, 48, 5, .9f) + Lowpass(t * .4f) * Decay(t, 7) * .6f + Noise(t) * Decay(t, 40) * .3f);
+            Sizzle = Make("lava", 1.4f, t => Thump(t, 110, 14, .5f) * .4f + (Noise(t) - Noise(t - 1f / Rate)) * .22f * Decay(t, 2.4f) * Mathf.Clamp01(t * 30) +
+                Bubble(t) * Decay(t, 1.5f));
             music.clip = Music();
             crowd.clip = Make("publico", 4f, t => Lowpass(t * 1.3f) * (.75f + .25f * Mathf.Sin(2 * Mathf.PI * .5f * t)) * .4f *
                 Mathf.Clamp01(Mathf.Min(t, 4 - t) * 3));
@@ -108,6 +115,15 @@ namespace GangFight
                     "templo" => Loop("selva", 8, t => Lowpass(t * .25f) * .25f + Chirp(t, 3700, .9f) * .7f + Chirp(t - .2f, 6100, 2.3f) * .5f +
                         Croak(t, 1.6f) + Croak(t - .8f, 2.9f) * .7f),
                     "coliseo" => null,
+                    // A cave: a soft hum, water dripping with a short echo and swallows far above.
+                    "cenote" => Loop("cueva", 9, t => Lowpass(t * .08f) * .2f + Drip(t, 1.9f, 1500) + Drip(t - .7f, 3.1f, 2100) * .8f +
+                        Drip(t - 2.2f, 4.3f, 1200) * .7f + Chirp(t - 1.1f, 7200, 4.5f) * .35f),
+                    // Lava: a deep, uneven rumble with crackling rock.
+                    "volcan" => Loop("lava", 8, t => Lowpass(t * .05f) * .55f * (.75f + .25f * Mathf.Sin(2 * Mathf.PI * .25f * t)) +
+                        Lowpass(t * .6f) * .07f + Crackle(t) * .5f),
+                    // Canyon wind that swells every few seconds and a hawk crying over the gorge.
+                    "barranca" => Loop("cañon", 10, t => Lowpass(t * .45f) * (.38f + .42f * Mathf.Pow(Mathf.Max(0, Mathf.Sin(2 * Mathf.PI * .1f * t)), 2)) +
+                        Cry(t - 3.2f, 10)),
                     _ => Loop("viento", 8, t => Lowpass(t * .5f) * (.45f + .35f * Mathf.Sin(2 * Mathf.PI * .17f * t) * Mathf.Sin(2 * Mathf.PI * .06f * t)))
                 };
             ambience.Stop();
@@ -131,6 +147,44 @@ namespace GangFight
             float burst = local < .18f ? Mathf.Sin(Mathf.PI * local / .18f) : 0;
             float pulses = Mathf.Clamp01(Mathf.Sin(2 * Mathf.PI * 38 * t) * 3);
             return Mathf.Sin(2 * Mathf.PI * pitch * t) * burst * pulses * .05f;
+        }
+
+        // A water drop: a quick rising plink and a fainter echo off the cave walls.
+        private static float Drip(float t, float every, float pitch)
+        {
+            float local = Mathf.Repeat(t, every);
+            if (local > .3f)
+                return 0;
+            float drop = Mathf.Sin(2 * Mathf.PI * Sweep(local, pitch, pitch * 1.8f, .05f)) * Decay(local, 45) * .1f;
+            float echo = local > .11f ? Mathf.Sin(2 * Mathf.PI * Sweep(local - .11f, pitch, pitch * 1.8f, .05f)) * Decay(local - .11f, 40) * .035f : 0;
+            return drop + echo;
+        }
+
+        // Sparse clicks, like rock splitting in the heat.
+        private static float Crackle(float t)
+        {
+            float k = t * 70;
+            int n = Mathf.FloorToInt(k);
+            return Hash(n + 501) > .86f ? Noise(t) * Decay((k - n) / 70, 260) * .3f : 0;
+        }
+
+        // Bubbles popping on a molten surface.
+        private static float Bubble(float t)
+        {
+            const float every = 1 / 24f;
+            int n = Mathf.FloorToInt(t / every);
+            float local = t - n * every;
+            return Hash(n + 913) > .6f ? Mathf.Sin(2 * Mathf.PI * Sweep(local, 180, 420, every)) * Decay(local, 60) * .25f : 0;
+        }
+
+        // A hawk's cry: a falling whistle with a slight warble.
+        private static float Cry(float t, float every)
+        {
+            float local = Mathf.Repeat(t, every);
+            if (local > .9f)
+                return 0;
+            return Mathf.Sin(2 * Mathf.PI * Sweep(local, 2700, 1600, .9f)) * Mathf.Sin(Mathf.PI * local / .9f) * .045f *
+                (1 + .3f * Mathf.Sin(2 * Mathf.PI * 22 * local));
         }
 
         private static float Croak(float t, float every)

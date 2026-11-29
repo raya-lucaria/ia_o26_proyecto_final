@@ -113,7 +113,7 @@ namespace GangFight
             "trajineras" => "Tres trajineras que se mecen sobre el canal. Salta entre ellas sin caer al agua.",
             "templo" => "Una piedra tallada gira sobre la pirámide y sus pilares te empujan. Trepa desde los escalones.",
             "cenote" => "Un muelle sobre agua turquesa bajo un rayo de sol. Salta a los columpios o a la repisa; si caes al agua, fuera.",
-            "volcan" => "Ruinas de una iglesia en un mar de lava. Cuando el volcán retumba llueven piedras ardientes; agárralas y avientalas.",
+            "volcan" => "Ruinas de una iglesia en un mar de lava. Cuando el volcán retumba llueven piedras ardientes; agárralas y aviéntalas.",
             "barranca" => "Un puente colgante entre dos riscos sobre el cañón. El viento lo mece; avienta a tus rivales por debajo de la cuerda.",
             _ => "La arena donde entrena la IA: plataforma cuadrada, ventilador y bloque de práctica."
         };

@@ -21,7 +21,7 @@ namespace GangFight
         private float edgeDistance = 99;
         private int edgeCheckedAt = -99;
         private bool punchHeld;
-        private int punchSide, stuckAir, stuckGround, detour;
+        private int punchSide, stuckAir, stuckGround, detour, ledgeReach, gapDive;
         private Vector3 detourDirection;
 
         internal string PlanName => plan.ToString();
@@ -281,14 +281,30 @@ namespace GangFight
             direction.y = 0;
             // Wanting to move but going nowhere (snagged, wedged against something): hop and take a detour.
             bool wants = direction.sqrMagnitude > .01f;
-            float planarSpeed = Vector3.ProjectOnPlane(self.Velocity, Vector3.up).magnitude;
+            // Measured against the floor: on a drifting boat the world velocity never drops to zero.
+            float planarSpeed = Vector3.ProjectOnPlane(self.Velocity - self.FloorVelocity, Vector3.up).magnitude;
             stuckGround = wants && self.Grounded && planarSpeed < .3f && !self.Gripping ? stuckGround + 1 : 0;
             if (stuckGround > 40)
             {
                 stuckGround = 0;
                 detour = 12;
                 detourDirection = Quaternion.Euler(0, random.Next(2) == 0 ? 100 : -100, 0) * direction.normalized;
+                // Jump with the hands out: if a ledge blocked the way, they catch it and the Hang plan climbs up.
                 buttons |= FighterButtons.Jump;
+                ledgeReach = 12;
+            }
+            if (ledgeReach > 0)
+            {
+                ledgeReach--;
+                buttons |= FighterButtons.LeftGrip | FighterButtons.RightGrip;
+            }
+            // A jump is straight up: right after a gap jump, reach out in the air so the dive carries the fighter
+            // across (standing at a boat's rail, the hop alone lands back on the same deck).
+            if (gapDive > 0)
+            {
+                gapDive--;
+                if (!self.Grounded && gapDive < 5)
+                    buttons |= FighterButtons.LeftGrip | FighterButtons.RightGrip;
             }
             if (detour > 0)
             {
@@ -302,10 +318,13 @@ namespace GangFight
                 Vector3 position = self.Position;
                 if (!Safe(position, direction))
                 {
-                    // Try a gap jump to solid ground just beyond, otherwise slide along the edge.
-                    if (Ground(position + direction * 2.4f, 2.2f, out float far) && far > arena.Center.y + arena.Stage.KillHeight + 1 &&
-                        Mathf.Abs(far - (position.y - .75f)) < 1.2f && level >= 2)
+                    // Try a gap jump to solid ground just beyond (easy CPUs dare it less often), otherwise slide along
+                    // the edge.
+                    if ((level >= 2 || Roll(.15f)) && GapLanding(position, direction))
+                    {
                         buttons |= FighterButtons.Jump;
+                        gapDive = 6;
+                    }
                     else
                     {
                         Vector3 best = Vector3.zero;
@@ -327,6 +346,19 @@ namespace GangFight
             int z = direction.z > .38f ? 1 : direction.z < -.38f ? -1 : 0;
             return new FighterCommand(x, z, buttons);
         }
+
+        // Solid ground at a jumpable distance and height across a gap (between boats, onto a ledge).
+        private bool GapLanding(Vector3 position, Vector3 direction)
+        {
+            float feet = position.y - .75f;
+            foreach (float distance in GapDistances)
+                if (Ground(position + direction * distance, 2.2f, out float far) && far > arena.Center.y + arena.Stage.KillHeight + 1 &&
+                    Mathf.Abs(far - feet) < 1.2f)
+                    return true;
+            return false;
+        }
+
+        private static readonly float[] GapDistances = { 1.7f, 2.1f, 2.5f, 2.9f };
 
         private bool Safe(Vector3 position, Vector3 direction)
         {

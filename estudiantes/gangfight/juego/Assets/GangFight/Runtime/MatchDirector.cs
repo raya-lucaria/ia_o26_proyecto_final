@@ -73,6 +73,9 @@ namespace GangFight
         private RenderTexture benchTarget, benchResolve;
         private Texture2D benchProbe;
         private readonly List<float> benchFrames = new();
+        private string[] benchOff = Array.Empty<string>();
+        private bool benchApplied;
+        private int benchCount;
         private float pauseAt = -1, pausedRealTime;
         private float baseScale = 1;
         private float quitAfter = -1;
@@ -140,10 +143,15 @@ namespace GangFight
             string bench = RunOptions.Read(args, "--gf-bench");
             if (bench != null)
             {
-                // Renders every frame at 1080p with 4x MSAA and waits for the GPU, to estimate the real frame time.
+                // Renders every frame offscreen (1080p with 4x MSAA unless told otherwise) to measure the sustained frame rate.
                 benchSeconds = float.Parse(bench, System.Globalization.CultureInfo.InvariantCulture);
-                benchTarget = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
-                benchResolve = new RenderTexture(1920, 1080, 0, RenderTextureFormat.ARGB32);
+                // --gf-bench-off ssao,post,msaa,... switches parts of the frame off to find what costs the most.
+                benchOff = RunOptions.Read(args, "--gf-bench-off")?.Split(',') ?? Array.Empty<string>();
+                // --gf-bench-size 2560x1664 measures at a laptop's native resolution instead of 1080p.
+                string[] size = RunOptions.Read(args, "--gf-bench-size", "1920x1080").Split('x');
+                int width = int.Parse(size[0]), height = int.Parse(size[1]);
+                benchTarget = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { antiAliasing = BenchOff("msaa") ? 1 : 4 };
+                benchResolve = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32);
                 benchProbe = new Texture2D(1, 1, TextureFormat.RGBA32, false);
             }
             string pause = RunOptions.Read(args, "--gf-pause-at");
@@ -482,11 +490,28 @@ namespace GangFight
                 case "fell":
                     if (State is Phase.Fight && e.Other >= 0 && e.Other < Ejections.Length)
                         Ejections[e.Other]++;
-                    sound.Play(Arena.Stage is CanalStage ? sound.Splash : sound.Fall, .6f);
+                    sound.Play(Arena.Stage.HasWater ? sound.Splash : Arena.Stage is VolcanoStage ? sound.Sizzle : sound.Fall, .6f);
                     if (State == Phase.Fight && AliveCount() <= 1)
                         SetSlowMotion(true);
                     break;
+                // The volcano rumbles before its burning rocks land.
+                case "retumbo":
+                    sound.Play(sound.Quake, .9f, 1, .05f);
+                    rig.Shake(.45f);
+                    RumbleAll(.55f, .1f, 1.1f);
+                    break;
+                case "impacto":
+                    sound.Play(sound.Boom, .8f);
+                    rig.Shake(.6f);
+                    RumbleAll(.8f, .4f, .25f);
+                    break;
             }
+        }
+
+        private void RumbleAll(float low, float high, float seconds)
+        {
+            for (int slot = 0; humans != null && slot < humans.Length; slot++)
+                Rumble(slot, low, high, seconds);
         }
 
         private int AliveCount()
@@ -854,15 +879,71 @@ namespace GangFight
                 $"fixed={Time.fixedTime:F2} scale={Time.timeScale} locked={Arena.ControlsLocked} p0={first.Position} v0={first.Velocity}");
         }
 
+        private bool BenchOff(string part) => Array.IndexOf(benchOff, part) >= 0;
+
+        // Turns off the parts named in --gf-bench-off once the stage is built.
+        private void ApplyBenchOff()
+        {
+            benchApplied = true;
+            if (BenchOff("ssao"))
+                foreach (var feature in Resources.FindObjectsOfTypeAll<UnityEngine.Rendering.Universal.ScriptableRendererFeature>())
+                    if (feature.GetType().Name.Contains("AmbientOcclusion"))
+                        feature.SetActive(false);
+            if (BenchOff("post"))
+                UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(view).renderPostProcessing = false;
+            if (BenchOff("fog"))
+                RenderSettings.fog = false;
+            foreach (Light light in FindObjectsByType<Light>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                bool sun = light.type == LightType.Directional;
+                if (sun ? BenchOff("sunshadow") : BenchOff("shadows"))
+                    light.shadows = LightShadows.None;
+                if (!sun && BenchOff("lights"))
+                    light.enabled = false;
+            }
+            foreach (Renderer renderer in FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                Material material = renderer.sharedMaterial;
+                string shader = material ? material.shader.name : "";
+                bool transparent = material && material.renderQueue >= 3000;
+                if (BenchOff("particles") && renderer is ParticleSystemRenderer || BenchOff("mist") && shader.Contains("Mist") ||
+                    BenchOff("crowd") && shader.Contains("Crowd") || BenchOff("shafts") && shader.Contains("Shaft") ||
+                    BenchOff("transparent") && transparent || BenchOff("casters") && !transparent)
+                {
+                    if (BenchOff("casters"))
+                        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    else
+                        renderer.enabled = false;
+                }
+            }
+            if (BenchOff("mirror"))
+                foreach (Mirror mirror in FindObjectsByType<Mirror>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    mirror.gameObject.SetActive(false);
+            if (benchOff.Length > 0)
+                Debug.Log($"GANGFIGHT_BENCH_OFF {string.Join(",", benchOff)}");
+        }
+
         private void Bench()
         {
+            if (!benchApplied && Arena != null && Time.realtimeSinceStartup > 4)
+                ApplyBenchOff();
             var request = new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = benchTarget };
             UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(view, request);
-            benchTarget.ResolveAntiAliasedSurface(benchResolve);
-            RenderTexture previous = RenderTexture.active;
-            RenderTexture.active = benchResolve;
-            benchProbe.ReadPixels(new Rect(0, 0, 1, 1), 0, 0, false);
-            RenderTexture.active = previous;
+            RenderTexture source = benchTarget;
+            if (benchTarget.antiAliasing > 1)
+            {
+                benchTarget.ResolveAntiAliasedSurface(benchResolve);
+                source = benchResolve;
+            }
+            // Wait for the GPU only every 30 frames: syncing on every frame leaves it idle between frames, so it
+            // clocks down and the numbers swing by 2x between runs. The average is then the real throughput.
+            if (++benchCount % 30 == 0)
+            {
+                RenderTexture previous = RenderTexture.active;
+                RenderTexture.active = source;
+                benchProbe.ReadPixels(new Rect(0, 0, 1, 1), 0, 0, false);
+                RenderTexture.active = previous;
+            }
             if (Time.realtimeSinceStartup > 6)
                 benchFrames.Add(Time.unscaledDeltaTime * 1000);
             if (Time.realtimeSinceStartup > 6 + benchSeconds)

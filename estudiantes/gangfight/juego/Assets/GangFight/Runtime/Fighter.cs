@@ -78,7 +78,15 @@ namespace GangFight
             public Fighter Rival;
             // Anchored to the scenery: a static collider or a moving platform.
             public bool World;
+            // Brawl body grabs pull the hand on with a capped spring until this tick, then lock (-1: locked).
+            public int SettleUntil = -1;
         }
+
+        // A body grab pulls the hand onto the body with less force than breaks the joint, and locks once it
+        // arrives. Snapping across the reach in one step broke the joint at once and the hand re-grabbed every tick.
+        private static readonly JointDrive GripPull = new() { positionSpring = 4000, positionDamper = 120, maximumForce = 380 };
+        private const int GripSettleTicks = 12;
+        private const float GripLockDistance = .03f;
 
         private sealed class Strike
         {
@@ -180,6 +188,8 @@ namespace GangFight
         public FighterButtons PreviousButtons => input.Previous;
         public Vector3 Position => core.Body.position;
         public Vector3 Velocity => core.Body.linearVelocity;
+        // Velocity of the floor under the fighter (boats, the turning temple disk); zero on still ground.
+        internal Vector3 FloorVelocity { get; private set; }
         public Vector3 Facing => Quaternion.Euler(0, yaw, 0) * Vector3.forward;
         public float Upright => Vector3.Dot(core.Body.rotation * Vector3.up, Vector3.up);
         private bool Ready => !Eliminated && KoTime <= 0 && recovery <= 0;
@@ -446,6 +456,7 @@ namespace GangFight
             if (support && hit.rigidbody && hit.rigidbody.TryGetComponent(out MovingPlatform platform))
                 floorVelocity = platform.PointVelocity(hit.point);
             Vector3 relative = Velocity - floorVelocity;
+            FloorVelocity = floorVelocity;
             float clearance = support ? hit.distance - .24f : 0;
             Grounded = support && clearance <= StanceHeight + .07f && relative.y < 2.1f && jumpTimer < .13f;
             if (Grounded)
@@ -880,6 +891,8 @@ namespace GangFight
                 return;
             if (grip.Joint)
             {
+                if (grip.SettleUntil >= 0)
+                    Settle(grip, arms[side]);
                 grip.Rival?.Touch(this);
                 return;
             }
@@ -940,6 +953,12 @@ namespace GangFight
             joint.breakForce = world ? WorldGripBreakForce : 520;
             joint.breakTorque = world ? WorldGripBreakForce * .6f : 310;
             joint.enableCollision = false;
+            if (arena.Brawl && !world)
+            {
+                joint.xMotion = joint.yMotion = joint.zMotion = ConfigurableJointMotion.Free;
+                joint.xDrive = joint.yDrive = joint.zDrive = GripPull;
+                grip.SettleUntil = arena.Tick + GripSettleTicks;
+            }
             grip.Joint = joint;
             grip.Body = target;
             grip.Rival = rival;
@@ -954,6 +973,23 @@ namespace GangFight
             }
             rival?.Touch(this);
             arena.Record(side == 0 ? "grab_left" : "grab_right", Slot, rival?.Slot ?? -1);
+        }
+
+        // Locks a settling grab where the hand is once it reaches the body (or time runs out), so the switch
+        // from the spring to the rigid hold adds no impulse.
+        private void Settle(Grip grip, Limb arm)
+        {
+            ConfigurableJoint joint = grip.Joint;
+            Transform held = joint.connectedBody ? joint.connectedBody.transform : null;
+            Vector3 hand = arm.Body.transform.TransformPoint(joint.anchor);
+            if (held && arena.Tick < grip.SettleUntil &&
+                (hand - held.TransformPoint(joint.connectedAnchor)).sqrMagnitude > GripLockDistance * GripLockDistance)
+                return;
+            if (held)
+                joint.connectedAnchor = held.InverseTransformPoint(hand);
+            joint.xMotion = joint.yMotion = joint.zMotion = ConfigurableJointMotion.Locked;
+            joint.xDrive = joint.yDrive = joint.zDrive = default;
+            grip.SettleUntil = -1;
         }
 
         private static Fighter OwnerOf(Rigidbody body) =>
@@ -980,8 +1016,10 @@ namespace GangFight
             Grip grip = grips[side];
             if (grip.Joint)
             {
-                // Free the constraint now. Unity destroys the component at the end of the frame.
+                // Free the constraint now. Unity destroys the component at the end of the frame, so a settling
+                // grab's spring must go too: without a body it would pull the hand toward a point in world space.
                 grip.Joint.xMotion = grip.Joint.yMotion = grip.Joint.zMotion = ConfigurableJointMotion.Free;
+                grip.Joint.xDrive = grip.Joint.yDrive = grip.Joint.zDrive = default;
                 grip.Joint.enableCollision = true;
                 grip.Joint.connectedBody = null;
                 UnityEngine.Object.Destroy(grip.Joint);
@@ -994,6 +1032,7 @@ namespace GangFight
             grip.Body = null;
             grip.Rival = null;
             grip.World = false;
+            grip.SettleUntil = -1;
         }
 
         private void AddThrowImpulse(Grip released, Grip otherHand)
