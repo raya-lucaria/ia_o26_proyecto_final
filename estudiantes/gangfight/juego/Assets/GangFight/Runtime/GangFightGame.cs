@@ -89,7 +89,7 @@ namespace GangFight
                     var cameraHost = new GameObject("Cámara");
                     cameraHost.transform.SetParent(transform, false);
                     ConfigureView(cameraHost.AddComponent<Camera>(), arenas[0]);
-                    gameObject.AddComponent<PlayHud>().Connect(arenas[0]);
+                    gameObject.AddComponent<PlayHud>().Connect(arenas[0], keyboard);
                 }
                 else if (!options.Learning)
                     Time.timeScale = options.Smoke ? 6 : 20;
@@ -132,10 +132,7 @@ namespace GangFight
                 arena.Reset();
         }
 
-        private void Update()
-        {
-            keyboard?.Poll();
-        }
+        private void OnApplicationFocus(bool focused) => keyboard?.SetFocus(focused);
 
         private void FixedUpdate()
         {
@@ -286,6 +283,7 @@ namespace GangFight
                 Physics.simulationMode = previousSimulation;
                 Time.timeScale = 1;
             }
+            keyboard?.Dispose();
             events?.Dispose();
         }
     }

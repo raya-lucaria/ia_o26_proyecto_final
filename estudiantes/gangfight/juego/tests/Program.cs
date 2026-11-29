@@ -63,3 +63,17 @@ try
 }
 catch (ArgumentException) { }
 Console.WriteLine("GANGFIGHT_RULES_OK");
+
+var zero = RunOptions.Parse(new[] { "--gf-mode", "evaluate", "--gf-roles", "minizero,edge", "--gf-events", "zero.jsonl", "--gf-zero-simulations", "16" }, false);
+Check(zero.ZeroSimulations == 16 && zero.Fighters == 2, "MiniZero is a configurable two-player evaluation role.");
+foreach (var invalid in new[] {
+    new[] { "--gf-mode", "evaluate", "--gf-roles", "minizero,edge,random", "--gf-events", "x.jsonl" },
+    new[] { "--gf-mode", "evaluate", "--gf-roles", "minizero,edge", "--gf-events", "x.jsonl", "--gf-fan", "6" },
+    new[] { "--gf-zero-simulations", "0" }
+})
+{
+    bool rejected = false;
+    try { RunOptions.Parse(invalid, true); } catch (ArgumentException) { rejected = true; }
+    Check(rejected, "MiniZero rejects unsupported FFA, fan evaluation and invalid search budgets.");
+}
+Console.WriteLine("GANGFIGHT_MINIZERO_OPTIONS_OK");

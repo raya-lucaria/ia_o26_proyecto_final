@@ -1,0 +1,12 @@
+{
+    "domain": "unity-editor-physx-v1",
+    "unity_version": "6000.3.18f1",
+    "model_sha256": "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759",
+    "processor": "Apple M3",
+    "rounds_per_cell": 40,
+    "seed": 9001,
+    "simulations": 32,
+    "completed_rounds": 480,
+    "wall_seconds": 24.7066013,
+    "complete": true
+}

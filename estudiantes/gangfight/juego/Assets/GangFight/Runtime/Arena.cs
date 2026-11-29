@@ -8,6 +8,7 @@ namespace GangFight
 {
     public sealed class Arena
     {
+        internal bool ImmediateGripCleanup => options.ImmediateGripCleanup;
         public const int FloorLayer = 8;
         public const int DecisionPeriod = 2;
         private static readonly Vector3 BlockSize = new(.66f, 1.04f, .66f);
@@ -32,6 +33,12 @@ namespace GangFight
         private float nextRound, potential;
         private int round, roundStart, learnerDecisions;
         private bool wonPreviousRound;
+        private MiniZero.MiniZeroBot miniZero, miniZeroV2, miniZeroV3;
+        public bool HasMiniZeroV3 => fighters.Length == 2 && MiniZero.MiniZeroBot.AvailableV3;
+        public bool HasMiniZeroV2 => fighters.Length == 2 && MiniZero.MiniZeroBot.AvailableV2;
+        internal int ElapsedTicks => Tick - roundStart;
+        internal float TimeoutSeconds => options.Timeout;
+        public bool HasMiniZero => fighters.Length == 2 && MiniZero.MiniZeroBot.Available;
 
         public GameObject Root { get; }
         public Vector3 Center { get; }
@@ -153,6 +160,21 @@ namespace GangFight
 
         private void LoadRequiredModel(string role)
         {
+            if (role == "minizero-v3-policy")
+            {
+                miniZeroV3 ??= new MiniZero.MiniZeroBot(MiniZero.MiniZeroBot.ResourceV3);
+                return;
+            }
+            if (role == "minizero-v2-policy")
+            {
+                miniZeroV2 ??= new MiniZero.MiniZeroBot(MiniZero.MiniZeroBot.ResourceV2);
+                return;
+            }
+            if (role == "minizero" || role == "minizero-policy" || role == "minizero-random")
+            {
+                miniZero ??= new MiniZero.MiniZeroBot();
+                return;
+            }
             if (!role.StartsWith("model:", StringComparison.Ordinal) || models.ContainsKey(role))
                 return;
             var model = Resources.Load<ModelAsset>($"{FighterAgent.ModelFolder}/{role.Substring(6)}");
@@ -177,6 +199,9 @@ namespace GangFight
         {
             if (keyboard == null)
                 return;
+            if ((role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy") && fighters.Length != 2)
+                throw new InvalidOperationException("MiniZero solo admite duelos 1v1.");
+            LoadRequiredModel(role);
             InterruptOpenAgents();
             AssignRole(1, role);
             Reset();
@@ -243,6 +268,9 @@ namespace GangFight
                 PracticeBlock.angularVelocity = Vector3.zero;
             }
             Physics.SyncTransforms();
+            miniZero?.Reset(unchecked(options.Seed + round * 1087));
+            miniZeroV2?.Reset(unchecked(options.Seed + round * 1087));
+            miniZeroV3?.Reset(unchecked(options.Seed + round * 1087));
             keyboard?.Clear();
             nextRound = 0;
             potential = Potential();
@@ -251,7 +279,7 @@ namespace GangFight
             RecordLayout();
         }
 
-        public void Prepare()
+        public void Prepare(int manualSlot = -1)
         {
             if (Finished || options.Smoke)
                 return;
@@ -260,7 +288,7 @@ namespace GangFight
             ShapeReward(false);
             for (int i = 0; i < fighters.Length; i++)
             {
-                if (fighters[i].Eliminated)
+                if (fighters[i].Eliminated || i == manualSlot)
                     continue;
 
                 if (replay != null)
@@ -358,6 +386,12 @@ namespace GangFight
         private FighterCommand Bot(int slot)
         {
             string role = roles[slot];
+            if (role == "minizero-v3-policy")
+                return miniZeroV3.Read(this, slot, 0);
+            if (role == "minizero-v2-policy")
+                return miniZeroV2.Read(this, slot, 0);
+            if (role == "minizero" || role == "minizero-policy" || role == "minizero-random")
+                return miniZero.Read(this, slot, role == "minizero-random" ? -1 : role == "minizero-policy" ? 0 : options.ZeroSimulations);
             if (role == "passive")
                 return default;
             if (role == "random")
@@ -434,8 +468,10 @@ namespace GangFight
             potential = next;
         }
 
+        internal Action<int, FighterCommand> CommandObserver;
         internal void Command(int slot, FighterCommand command)
         {
+            CommandObserver?.Invoke(slot, command);
             fighters[slot].SetCommand(command);
             if (roles[slot] == "learn")
                 learnerDecisions++;
@@ -447,6 +483,12 @@ namespace GangFight
                     $"\"x\":{command.X},\"z\":{command.Z},\"buttons\":{(int)command.Buttons}," +
                     FormattableString.Invariant($"\"position\":[{position.x:R},{position.y:R},{position.z:R}]}}"));
             }
+        }
+
+        internal void RecordMiniZero(int slot, int action, int simulations, int nodes, double milliseconds, string modelHash)
+        {
+            output?.Invoke(FormattableString.Invariant(
+                $"{{\"type\":\"minizero_decision\",\"round\":{round},\"elapsed_ticks\":{ElapsedTicks},\"slot\":{slot},\"action\":{action},\"simulations\":{simulations},\"expanded_nodes\":{nodes},\"milliseconds\":{milliseconds:R},\"model_sha256\":\"{modelHash}\"}}"));
         }
 
         internal void CancelPlayerInput(int slot)

@@ -1,0 +1,106 @@
+{
+  "experiment": "paired-state full-matrix response distillation",
+  "parent": "training/minizero/albatross-continuation-v2",
+  "physics_profile": "isolated-physx-synchronous-grip-lifetime-v1",
+  "collection": {
+    "episodes": 8,
+    "seeds": [
+      68001,
+      68002,
+      68003,
+      68004
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "actual_opponent_tau_by_seed": {
+      "68001": 1,
+      "68002": 8,
+      "68003": 1,
+      "68004": 8
+    },
+    "timeout_seconds": 5,
+    "root_ticks": [
+      0,
+      80,
+      160
+    ],
+    "train_seeds": [
+      68001,
+      68002,
+      68003
+    ],
+    "validation_seeds": [
+      68004
+    ],
+    "filter": "reject all roots of an episode with a replay or budget failure",
+    "timeout_guard": "collect only when root tick plus 20 rollout ticks is strictly before timeout"
+  },
+  "teacher": {
+    "own_actions": 16,
+    "opponent_actions": 16,
+    "physical_pairs_per_root": 256,
+    "horizon_seconds": 0.4,
+    "root_budget_active_ms": 16000,
+    "temperatures": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      10
+    ],
+    "response_inverse_temperature": 10,
+    "leaf_critic": "frozen parent response, tau5 for every temperature",
+    "rival_probabilities": "entire frozen proxy distribution; no projection or importance correction",
+    "targets": "six policy/value targets at exactly the same physical state; value is expected bootstrapped root utility, not terminal outcome"
+  },
+  "training": {
+    "optimizer": "existing SGD",
+    "updates": 4096,
+    "rate": 0.005,
+    "sampler_seed": 81,
+    "sampling": "uniform training root then uniform temperature",
+    "warm_start": "parent response, 24 prior episodes",
+    "architecture_changed": false,
+    "training_games_counter": "unchanged; offline distillation updates reported separately",
+    "model_selection": "fixed update count; validation not used to select a checkpoint; no automatic promotion"
+  },
+  "evaluation": {
+    "variants": [
+      "parent-fixed",
+      "parent-oracle",
+      "candidate-fixed",
+      "candidate-oracle"
+    ],
+    "opponent_temperatures": [
+      1,
+      8
+    ],
+    "seeds": [
+      69001,
+      69002,
+      69003,
+      69004
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "rounds": 64,
+    "timeout_seconds": 20,
+    "training": false,
+    "search": false,
+    "primary_comparison": "candidate-oracle versus parent-oracle; same frozen proxy and paired seeds"
+  },
+  "limitations": [
+    "tiny dataset; correlated roots within episodes",
+    "one seed for held-out target validation; actual validation trajectories use tau8 but contain targets for all temperatures",
+    "four final evaluation seeds",
+    "fixed critic can misrank physically good actions",
+    "larger root coverage changes compute; no claim of faster search",
+    "no forced policy diversity if utility targets agree across temperatures"
+  ],
+  "correction": "v1 had eight all-zero roots due to timeout at tick240; preserve it and repeat from same parent with new seeds"
+}

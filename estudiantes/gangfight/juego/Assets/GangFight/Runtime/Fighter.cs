@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GangFight
 {
@@ -67,6 +68,7 @@ namespace GangFight
 
         private sealed class Grip
         {
+            public bool Broken;
             public ConfigurableJoint Joint;
             public Rigidbody Body;
             public Fighter Rival;
@@ -155,6 +157,9 @@ namespace GangFight
         public bool CanJump => Grounded && Ready && jumpTimer <= 0;
         public bool CanKick => Ready && !kick.Running(arena.Tick);
         public bool CanHeadbutt => Ready && !headbutt.Running(arena.Tick);
+        internal bool HoldsRival(int slot) =>
+            (grips[0].Joint && grips[0].Rival != null && grips[0].Rival.Slot == slot) ||
+            (grips[1].Joint && grips[1].Rival != null && grips[1].Rival.Slot == slot);
         public bool LeftGrip => grips[0].Joint;
         public bool RightGrip => grips[1].Joint;
         public bool Lifting { get; private set; }
@@ -389,7 +394,7 @@ namespace GangFight
 
             recovery = Mathf.Max(0, recovery - dt);
             float motor = Mathf.Lerp(1, .15f, recovery / RecoveryDuration);
-            bool support = Physics.Raycast(Position + Vector3.up * .24f, Vector3.down,
+            bool support = arena.Root.scene.GetPhysicsScene().Raycast(Position + Vector3.up * .24f, Vector3.down,
                 out RaycastHit hit, 1.52f, 1 << Arena.FloorLayer, QueryTriggerInteraction.Ignore);
             float clearance = support ? hit.distance - .24f : 0;
             Grounded = support && clearance <= StanceHeight + .07f && Velocity.y < 2.1f && jumpTimer < .13f;
@@ -682,9 +687,10 @@ namespace GangFight
 
             Limb arm = arms[side];
             Vector3 palm = arm.Contact.transform.position;
-            int count = Physics.OverlapSphereNonAlloc(palm, GripReach, nearby,
+            int count = arena.Root.scene.GetPhysicsScene().OverlapSphere(palm, GripReach, nearby,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             float distance = GripReach * GripReach;
+            int targetOrder = int.MaxValue;
             Rigidbody target = null;
             Fighter rival = null;
             Vector3 anchor = default;
@@ -699,10 +705,11 @@ namespace GangFight
                     continue;
                 Vector3 point = candidate.ClosestPoint(palm);
                 float squared = (point - palm).sqrMagnitude;
-                if (squared > distance || (squared == distance && target &&
-                    body.GetInstanceID() >= target.GetInstanceID()))
+                int order = GripTargetOrder(owner, body);
+                if (squared > distance || (squared == distance && target && order >= targetOrder))
                     continue;
                 target = body;
+                targetOrder = order;
                 rival = owner;
                 anchor = point;
                 distance = squared;
@@ -720,11 +727,21 @@ namespace GangFight
             joint.breakForce = 520;
             joint.breakTorque = 310;
             joint.enableCollision = false;
-            grip.Joint = joint;
+            grip.Joint = joint; grip.Broken = false;
             grip.Body = target;
             grip.Rival = rival;
             rival?.Touch(this);
             arena.Record(side == 0 ? "grab_left" : "grab_right", Slot, rival?.Slot ?? -1);
+        }
+
+        // Unity instance IDs depend on allocation history. Equal-distance grip targets
+        // use semantic fighter/limb order, including in reconstructed physics scenes.
+        private static int GripTargetOrder(Fighter owner, Rigidbody body)
+        {
+            if (owner == null) return int.MaxValue;
+            for (int i = 0; i < owner.limbs.Count; i++)
+                if (owner.limbs[i].Body == body) return owner.Slot * BodyCount + i;
+            throw new InvalidOperationException("Unknown grip target body.");
         }
 
         private static Fighter OwnerOf(Rigidbody body) =>
@@ -746,22 +763,40 @@ namespace GangFight
                     Release(side);
         }
 
+        internal void MarkBrokenGrip(Rigidbody part)
+        {
+            if (!arena.ImmediateGripCleanup) return;
+            for (int side = 0; side < 2; side++)
+                if (arms[side].Body == part && grips[side].Body)
+                { grips[side].Broken = true; arena.Record("grip_joint_broken", Slot, grips[side].Rival?.Slot ?? -1); }
+        }
+        internal void FlushBrokenGrips()
+        {
+            for (int side = 0; side < 2; side++)
+                if (grips[side].Broken || (!grips[side].Joint && grips[side].Body)) Release(side);
+        }
+
         private void Release(int side, bool deliberate = false)
         {
             Grip grip = grips[side];
-            if (grip.Joint)
+            if (grip.Joint && grip.Broken)
+            {
+                if (arena.ImmediateGripCleanup) UnityEngine.Object.DestroyImmediate(grip.Joint);
+            }
+            else if (grip.Joint)
             {
                 // Free the constraint now. Unity destroys the component at the end of the frame.
                 grip.Joint.xMotion = grip.Joint.yMotion = grip.Joint.zMotion = ConfigurableJointMotion.Free;
                 grip.Joint.enableCollision = true;
                 grip.Joint.connectedBody = null;
-                UnityEngine.Object.Destroy(grip.Joint);
+                if (Application.isPlaying && !arena.ImmediateGripCleanup) UnityEngine.Object.Destroy(grip.Joint);
+                else UnityEngine.Object.DestroyImmediate(grip.Joint);
                 if (deliberate && grip.Body)
                     AddThrowImpulse(grip, grips[1 - side]);
             }
             if (grip.Body)
                 arena.Record(side == 0 ? "release_left" : "release_right", Slot, grip.Rival?.Slot ?? -1);
-            grip.Joint = null;
+            grip.Joint = null; grip.Broken = false;
             grip.Body = null;
             grip.Rival = null;
         }
