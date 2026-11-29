@@ -55,6 +55,10 @@ namespace GangFight
         private const float AirSpeedLimit = 6.4f;
         private const float AirKickImpactMultiplier = 1.4f;
         private const float HeadbuttLungeSpeed = 5.2f;
+        private const float WorldGripBreakForce = 1700f;
+        private const float BrawlImpactCap = 1.45f;
+        private const float VaultSpeed = 5.6f;
+        private const float TossForward = 7f, TossUp = 3.6f;
 
         private sealed class Limb
         {
@@ -70,6 +74,8 @@ namespace GangFight
             public ConfigurableJoint Joint;
             public Rigidbody Body;
             public Fighter Rival;
+            // Anchored to the scenery: a static collider or a moving platform.
+            public bool World;
         }
 
         private sealed class Strike
@@ -145,12 +151,18 @@ namespace GangFight
         private float gait, jumpTimer, stagger, recovery, yaw;
         private int kickSide, knockoutsThisRound;
         private bool airBoostSpent;
+        private bool wasGrounded, climbing;
+        private float fallSpeed, ledgeTop, climbTime, mantleTime;
+        private Vector3 mantleDirection;
+        private int sceneryGripAfter;
 
         public GameObject Root { get; }
         public int Slot { get; }
         public bool Eliminated { get; private set; }
         public float KoTime { get; private set; }
-        internal float KoFraction => KoTime / (InitialKoDuration + Mathf.Max(0, knockoutsThisRound - 1));
+        // Brawls keep knocked-out fighters down longer so they can be carried off; training keeps 2 s.
+        private float KoBase => arena.Brawl ? 3 : InitialKoDuration;
+        internal float KoFraction => KoTime / (KoBase + Mathf.Max(0, knockoutsThisRound - 1));
         public bool Grounded { get; private set; }
         public bool CanJump => Grounded && Ready && jumpTimer <= 0;
         public bool CanKick => Ready && !kick.Running(arena.Tick);
@@ -169,8 +181,36 @@ namespace GangFight
         public Vector3 Facing => Quaternion.Euler(0, yaw, 0) * Vector3.forward;
         public float Upright => Vector3.Dot(core.Body.rotation * Vector3.up, Vector3.up);
         private bool Ready => !Eliminated && KoTime <= 0 && recovery <= 0;
+        internal Arena Arena => arena;
+        internal Rigidbody BodyAt(int index) => limbs[index].Body;
+        internal bool Gripping => LeftGrip || RightGrip;
+        // Holding on to the scenery without standing on anything.
+        public bool Hanging => arena.Brawl && !Grounded && KoTime <= 0 && (Anchored(grips[0]) || Anchored(grips[1]));
+        internal bool Attacking
+        {
+            get
+            {
+                foreach (Strike strike in strikes)
+                    if (strike.Running(arena.Tick))
+                        return true;
+                return false;
+            }
+        }
+        internal bool Reaching(int side) => hands[side].Reaching;
+        internal bool HoldsScenery(int side) => Anchored(grips[side]);
+        internal string GripName(int side)
+        {
+            Grip grip = grips[side];
+            if (!grip.Joint)
+                return "-";
+            if (grip.Rival != null)
+                return $"rival{grip.Rival.Slot}";
+            return grip.World ? (grip.Body ? "plataforma:" + grip.Body.name : "escenario") : grip.Body ? grip.Body.name : "?";
+        }
 
-        public Fighter(Arena arena, int slot, Material suit, Material trim)
+        private static bool Anchored(Grip grip) => grip.Joint && grip.World;
+
+        public Fighter(Arena arena, int slot)
         {
             this.arena = arena;
             Slot = slot;
@@ -178,39 +218,33 @@ namespace GangFight
             Root.transform.SetParent(arena.Root.transform, false);
             strikes = new[] { punches[0], punches[1], headbutt, kick };
             core = MakeLimb("Tronco", UpperBodyPoint(0, 1.04f, 0), 5.2f + 3.2f);
-            MakeShape(core, "Pelvis", PrimitiveType.Capsule, core.Rest, new(.50f, .82f, .44f), suit);
-            MakeShape(core, "Torso", PrimitiveType.Capsule, UpperBodyPoint(0, 1.40f, 0), new(.70f, .96f, .49f), suit);
-            if (Visuals.Enabled)
-                Visuals.Part("Placa", PrimitiveType.Cube, core.Body.transform,
-                new(0, .38f, .248f), new(.27f, .145f, .025f), trim);
+            MakeShape(core, "Pelvis", PrimitiveType.Capsule, core.Rest, new(.50f, .82f, .44f));
+            MakeShape(core, "Torso", PrimitiveType.Capsule, UpperBodyPoint(0, 1.40f, 0), new(.70f, .96f, .49f));
 
             head = MakeLimb("Casco", UpperBodyPoint(0, 1.84f, .01f), 1.5f, UpperBodyPoint(0, 1.62f, .015f),
                 -76, 75);
-            head.Contact = MakeShape(head, "Casco", PrimitiveType.Sphere, head.Rest, new(.53f, .52f, .52f), trim);
-            if (Visuals.Enabled)
-                Visuals.Part("Visor", PrimitiveType.Sphere, head.Body.transform,
-                new(0, .015f, .206f), new(.41f, .20f, .15f), Visuals.Ink);
+            head.Contact = MakeShape(head, "Casco", PrimitiveType.Sphere, head.Rest, new(.53f, .52f, .52f));
 
             for (int side = 0; side < 2; side++)
             {
                 float sign = side == 0 ? -1 : 1;
                 Limb arm = arms[side] = MakeLimb($"Brazo {side}", UpperBodyPoint(sign * .413f, 1.22f, .025f),
                     1f + .8f + .55f, UpperBodyPoint(sign * .374f, 1.56f, .02f), -65, 178);
-                MakeShape(arm, "Brazo", PrimitiveType.Capsule, arm.Rest, new(.24f, .59f, .24f), suit);
+                MakeShape(arm, "Brazo", PrimitiveType.Capsule, arm.Rest, new(.24f, .59f, .24f));
                 arm.Contact = MakeShape(arm, "Puño", PrimitiveType.Sphere, UpperBodyPoint(sign * .428f, .94f, .05f),
-                    new(.25f, .25f, .25f), trim);
+                    new(.25f, .25f, .25f));
 
                 Limb leg = legs[side] = MakeLimb($"Pierna {side}", LegPoint(sign * .188f, .55f, -.01f),
                     1.5f + 1.1f + .85f, LegPoint(sign * .185f, OriginalHipHeight, 0), -98, 63);
-                MakeShape(leg, "Pierna", PrimitiveType.Capsule, leg.Rest, LegPoint(.25f, .78f, .25f), suit);
+                MakeShape(leg, "Pierna", PrimitiveType.Capsule, leg.Rest, LegPoint(.25f, .78f, .25f));
                 leg.Contact = MakeShape(leg, "Bota", PrimitiveType.Cube, LegPoint(sign * .191f, .155f, .066f),
-                    LegPoint(.27f, .23f, .38f), trim);
+                    LegPoint(.27f, .23f, .38f));
             }
             IgnoreSelfCollisions();
         }
 
-        private static Vector3 UpperBodyPoint(float x, float y, float z) => new(x, y - UpperBodyDrop, z);
-        private static Vector3 LegPoint(float x, float y, float z) => new(x, y * LegLengthScale, z);
+        internal static Vector3 UpperBodyPoint(float x, float y, float z) => new(x, y - UpperBodyDrop, z);
+        internal static Vector3 LegPoint(float x, float y, float z) => new(x, y * LegLengthScale, z);
 
         private Limb MakeLimb(string name, Vector3 rest, float mass, Vector3? pivot = null,
             float lowPitch = 0, float highPitch = 0)
@@ -252,8 +286,8 @@ namespace GangFight
             return limb;
         }
 
-        private Collider MakeShape(Limb limb, string name, PrimitiveType shape, Vector3 rest,
-            Vector3 size, Material material)
+        // Physical shapes only; FighterLook builds the visible body.
+        private Collider MakeShape(Limb limb, string name, PrimitiveType shape, Vector3 rest, Vector3 size)
         {
             var part = new GameObject(name);
             part.transform.SetParent(limb.Body.transform, false);
@@ -280,8 +314,6 @@ namespace GangFight
                 collider = capsule;
             }
             colliders.Add(collider);
-            if (Visuals.Enabled)
-                Visuals.Part(name, shape, part.transform, Vector3.zero, size, material);
             return collider;
         }
 
@@ -304,7 +336,10 @@ namespace GangFight
             gait = jumpTimer = stagger = recovery = 0;
             Array.Fill(touchTicks, int.MinValue);
             kickSide = 0;
+            sceneryGripAfter = 0;
             airBoostSpent = false;
+            wasGrounded = climbing = false;
+            fallSpeed = climbTime = mantleTime = 0;
             yaw = Mathf.Atan2(facing.x, facing.z) * Mathf.Rad2Deg;
             Quaternion rotation = Quaternion.Euler(0, yaw, 0);
             foreach (Limb limb in limbs)
@@ -321,6 +356,8 @@ namespace GangFight
                 limb.Body.linearVelocity = Vector3.zero;
                 limb.Body.angularVelocity = Vector3.zero;
                 limb.Body.WakeUp();
+                if (Visuals.Enabled)
+                    Smoothing.Snap(limb.Body);
             }
         }
 
@@ -391,10 +428,19 @@ namespace GangFight
             float motor = Mathf.Lerp(1, .15f, recovery / RecoveryDuration);
             bool support = Physics.Raycast(Position + Vector3.up * .24f, Vector3.down,
                 out RaycastHit hit, 1.52f, 1 << Arena.FloorLayer, QueryTriggerInteraction.Ignore);
+            // Moving floors (boats, lifts) are the reference frame for walking and standing.
+            Vector3 floorVelocity = Vector3.zero;
+            if (support && hit.rigidbody && hit.rigidbody.TryGetComponent(out MovingPlatform platform))
+                floorVelocity = platform.PointVelocity(hit.point);
+            Vector3 relative = Velocity - floorVelocity;
             float clearance = support ? hit.distance - .24f : 0;
-            Grounded = support && clearance <= StanceHeight + .07f && Velocity.y < 2.1f && jumpTimer < .13f;
+            Grounded = support && clearance <= StanceHeight + .07f && relative.y < 2.1f && jumpTimer < .13f;
             if (Grounded)
                 airBoostSpent = false;
+            if (Grounded && !wasGrounded && fallSpeed > 3.2f)
+                arena.Notify("land", Slot, -1, Position);
+            fallSpeed = Grounded ? 0 : Mathf.Max(fallSpeed, -relative.y);
+            wasGrounded = Grounded;
             if (CanJump && (pending & FighterButtons.Jump) != 0)
             {
                 jumpTimer = .34f;
@@ -430,9 +476,24 @@ namespace GangFight
                 kickSide = 1 - kickSide;
                 StartStrike(kick, legs[kickSide].Contact, move);
             }
+            if (arena.Brawl)
+            {
+                Hang(pending, relative);
+                if (mantleTime > 0)
+                {
+                    mantleTime -= Time.fixedDeltaTime;
+                    if (Position.y > ledgeTop + StanceHeight * .55f)
+                    {
+                        float forward = Vector3.Dot(Vector3.ProjectOnPlane(relative, Vector3.up), mantleDirection);
+                        core.Body.AddForce(mantleDirection * Mathf.Clamp((3.2f - forward) * 14, 0, 40), ForceMode.Acceleration);
+                    }
+                    if (Grounded && Position.y > ledgeTop + .3f)
+                        mantleTime = 0;
+                }
+            }
             pending = 0;
 
-            Vector3 planarVelocity = Vector3.ProjectOnPlane(Velocity, Vector3.up);
+            Vector3 planarVelocity = Vector3.ProjectOnPlane(relative, Vector3.up);
             bool lunging = Grounded && !headbutt.Airborne && headbutt.Active(arena.Tick);
             Vector3 wanted = lunging ? headbutt.Direction * HeadbuttLungeSpeed
                 : move * ((LeftGrip || RightGrip) ? CarrySpeed : WalkSpeed);
@@ -453,13 +514,124 @@ namespace GangFight
                 core.Body.AddForce(drive * (Grounded ? 1 : .18f) * motor, ForceMode.Acceleration);
             if (support && jumpTimer <= .10f)
             {
-                float spring = Mathf.Clamp(105 * (StanceHeight - clearance) - 16 * Velocity.y + 15, 0, 95);
+                float spring = Mathf.Clamp(105 * (StanceHeight - clearance) - 16 * relative.y + 15, 0, 95);
                 core.Body.AddForce(Vector3.up * spring * motor, ForceMode.Acceleration);
             }
             if (support && clearance < StanceHeight - .14f && recovery > 0)
                 core.Body.AddForce(Vector3.up * 24f, ForceMode.Acceleration);
 
             PoseAttacks(move, motor, dt);
+        }
+
+        // Ledge play: hold I to pull up onto what you grip, or press Space to vault over it.
+        private void Hang(FighterButtons pressed, Vector3 relative)
+        {
+            bool anchored = Anchored(grips[0]) || Anchored(grips[1]);
+            if (climbing && (Grounded || !anchored))
+            {
+                if (Grounded)
+                    for (int side = 0; side < 2; side++)
+                        if (Anchored(grips[side]))
+                            Release(side);
+                climbing = false;
+            }
+            if (!Hanging)
+            {
+                climbTime = 0;
+                // Stuck against an edge without gripping the scenery (perched on the arms, tangled with a
+                // rival): Space scrambles up onto the nearest ledge.
+                if ((pressed & FighterButtons.Jump) != 0 && !Grounded && jumpTimer <= 0 && relative.magnitude < 1.2f &&
+                    FindLedge(out float perchTop, out Vector3 perchDirection))
+                {
+                    Release(0);
+                    Release(1);
+                    Mantle(perchTop, perchDirection, relative, .95f);
+                }
+                return;
+            }
+
+            Vector3 hold = AnchorPoint();
+            Vector3 toward = Vector3.ProjectOnPlane(hold - Position, Vector3.up);
+            toward = toward.sqrMagnitude > .0025f ? toward.normalized : Facing;
+            float top = Mathf.Max(ledgeTop, hold.y);
+            if ((pressed & FighterButtons.Jump) != 0 && jumpTimer <= 0)
+            {
+                Mantle(top, toward, relative, 1.15f);
+                return;
+            }
+            if (!command.Has(FighterButtons.RaiseArms))
+            {
+                climbTime = 0;
+                return;
+            }
+            climbing = true;
+            climbTime += Time.fixedDeltaTime;
+            // Pull the trunk up to the hands, then heave over the edge.
+            float up = Mathf.Clamp((hold.y + .1f - Position.y) * 40 - relative.y * 6, 0, 38);
+            core.Body.AddForce(Vector3.up * up + toward * 6, ForceMode.Acceleration);
+            if (Position.y > hold.y - .12f || climbTime > 1.1f)
+                Mantle(top, toward, relative, .95f);
+        }
+
+        private bool FindLedge(out float top, out Vector3 direction)
+        {
+            top = float.NegativeInfinity;
+            direction = Facing;
+            float best = float.PositiveInfinity;
+            for (int i = 0; i < 8; i++)
+            {
+                float angle = i * Mathf.PI / 4;
+                var around = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle));
+                for (float reach = .45f; reach <= 1.05f; reach += .3f)
+                {
+                    if (!Physics.Raycast(Position + Vector3.up * 1.8f + around * reach, Vector3.down, out RaycastHit hit, 2.6f,
+                        1 << Arena.FloorLayer, QueryTriggerInteraction.Ignore))
+                        continue;
+                    float rise = hit.point.y - Position.y;
+                    // A walkable surface between knee and head height is a ledge to scramble onto.
+                    if (rise < -.45f || rise > 1.3f || reach >= best)
+                        continue;
+                    best = reach;
+                    top = hit.point.y;
+                    direction = around;
+                    break;
+                }
+            }
+            return best < float.PositiveInfinity;
+        }
+
+        // Let go of the scenery with just enough speed to land on top of the ledge.
+        private void Mantle(float top, Vector3 toward, Vector3 relative, float clearance)
+        {
+            for (int side = 0; side < 2; side++)
+                if (Anchored(grips[side]))
+                    Release(side);
+            float rise = Mathf.Max(.3f, top + StanceHeight + clearance - Position.y);
+            float speed = Mathf.Clamp(Mathf.Sqrt(2 * 9.81f * rise), 2.5f, 8.5f);
+            ChangeVelocity(Vector3.up * (speed - relative.y) + toward * .6f);
+            // The rest of the push over the edge comes once the body clears it (see Step).
+            mantleTime = .9f;
+            mantleDirection = toward;
+            // Hands still held down must not catch the same wall on the way up.
+            sceneryGripAfter = arena.Tick + 28;
+            ledgeTop = top;
+            jumpTimer = .34f;
+            climbing = false;
+            climbTime = 0;
+            arena.Record("jump", Slot);
+        }
+
+        private Vector3 AnchorPoint()
+        {
+            Vector3 sum = Vector3.zero;
+            int count = 0;
+            for (int side = 0; side < 2; side++)
+                if (Anchored(grips[side]))
+                {
+                    sum += arms[side].Contact.bounds.center;
+                    count++;
+                }
+            return count > 0 ? sum / count : Position;
         }
 
         private void StartStrike(Strike strike, Collider surface, Vector3 move)
@@ -549,10 +721,11 @@ namespace GangFight
                 Limb arm = arms[side];
                 arm.RaisePitch = raise ? Mathf.MoveTowards(arm.RaisePitch, -174, 1100 * dt) : reaching ? -80 : 0;
                 float inward = side == 0 ? 1 : -1;
-                float pitch = punching ? -104 : punchWindup ? 10 : raise ? arm.RaisePitch :
-                    reaching ? -80 : -swing * .62f;
+                bool hanging = Anchored(grips[side]) && Hanging;
+                float pitch = punching ? -104 : punchWindup ? 10 : hanging ? (climbing && Position.y > AnchorPoint().y - .1f ? 20 : -168) :
+                    raise ? arm.RaisePitch : reaching ? -80 : -swing * .62f;
                 Pose(arm, new(pitch, punching ? 30 * inward : 0, (raise ? -6 : 9) * inward),
-                    (punching ? 175 : raise ? 145 : 80) * motor);
+                    (punching ? 175 : hanging ? 130 : raise ? 145 : 80) * motor);
                 if (punching)
                     arms[side].Body.AddForceAtPosition(punches[side].Direction * 55,
                         arms[side].Contact.bounds.center, ForceMode.Force);
@@ -566,7 +739,7 @@ namespace GangFight
                 UpdateGrip(side, reaching);
             }
 
-            bool lift = LeftGrip && RightGrip &&
+            bool lift = LeftGrip && RightGrip && !grips[0].World && !grips[1].World &&
                 (grips[0].Rival != null ? grips[0].Rival == grips[1].Rival : grips[0].Body == grips[1].Body);
             if (lift && !Lifting)
             {
@@ -584,7 +757,7 @@ namespace GangFight
             }
             Lifting = lift;
             for (int side = 0; side < arms.Length; side++)
-                if (lift || (grips[side].Joint && RaisingHand(side, tick)))
+                if (lift || (grips[side].Joint && !grips[side].World && RaisingHand(side, tick)))
                 {
                     Limb arm = arms[side];
                     Vector3 palm = arm.Contact.bounds.center;
@@ -603,6 +776,16 @@ namespace GangFight
 
         private void Balance(float pitch, float strength, float dt)
         {
+            if (arena.Brawl)
+            {
+                // Dazed fighters lose part of their balance and sway like they had one too many; everyone
+                // keeps a little wobble so bodies never look rigid.
+                float daze = Mathf.Max(Stagger, .14f);
+                strength *= Mathf.Lerp(1, .4f, daze);
+                float t = arena.Tick * .02f + Slot * 1.7f;
+                core.Body.AddTorque(new Vector3(Mathf.Sin(t * 2.3f), 0, Mathf.Cos(t * 1.7f)) * (daze * 16f),
+                    ForceMode.Acceleration);
+            }
             Quaternion target = Quaternion.Euler(pitch, yaw, 0);
             Vector3 error = AngularError(target, core.Body.rotation);
             Vector3 angularVelocity = core.Body.angularVelocity;
@@ -670,7 +853,7 @@ namespace GangFight
         private void UpdateGrip(int side, bool reaching)
         {
             Grip grip = grips[side];
-            if (!grip.Joint && grip.Body)
+            if (!grip.Joint && (grip.Body || grip.World))
                 Release(side);
             if (!reaching)
                 return;
@@ -688,41 +871,63 @@ namespace GangFight
             Rigidbody target = null;
             Fighter rival = null;
             Vector3 anchor = default;
+            bool world = false;
+            int targetId = 0;
             for (int i = 0; i < count; i++)
             {
                 Collider candidate = nearby[i];
                 Rigidbody body = candidate.attachedRigidbody;
-                if (!body)
-                    continue;
-                Fighter owner = OwnerOf(body);
-                if (owner == null ? body != arena.PracticeBlock : owner == this || owner.Eliminated || owner.arena != arena)
+                Fighter owner = body ? OwnerOf(body) : null;
+                bool scenery = !body || body.isKinematic && owner == null && !arena.IsProp(body);
+                if (scenery)
+                {
+                    // Static or moving scenery is only grippable with the full brawler physics.
+                    if (!arena.Brawl || candidate.isTrigger || colliders.Contains(candidate) || arena.Tick < sceneryGripAfter)
+                        continue;
+                }
+                else if (owner == null ? !arena.IsProp(body) : owner == this || owner.Eliminated || owner.arena != arena)
                     continue;
                 Vector3 point = candidate.ClosestPoint(palm);
-                float squared = (point - palm).sqrMagnitude;
-                if (squared > distance || (squared == distance && target &&
-                    body.GetInstanceID() >= target.GetInstanceID()))
+                // Bodies win over the scenery behind them.
+                float squared = (point - palm).sqrMagnitude + (scenery ? .004f : 0);
+                int id = body ? body.GetInstanceID() : candidate.GetInstanceID();
+                if (squared > distance || (squared == distance && (target || world) && id >= targetId))
                     continue;
-                target = body;
+                target = scenery ? body : body;
                 rival = owner;
                 anchor = point;
                 distance = squared;
+                world = scenery;
+                targetId = id;
             }
-            if (!target)
+            if (!target && !world)
                 return;
 
             var joint = arm.Body.gameObject.AddComponent<ConfigurableJoint>();
             joint.connectedBody = target;
             joint.autoConfigureConnectedAnchor = false;
             joint.anchor = arm.Body.transform.InverseTransformPoint(palm);
-            joint.connectedAnchor = target.transform.InverseTransformPoint(anchor);
+            // Scenery grips hold the hand where it is: snapping it across the reach would spike the joint.
+            if (world)
+                anchor = palm;
+            joint.connectedAnchor = target ? target.transform.InverseTransformPoint(anchor) : anchor;
             joint.xMotion = joint.yMotion = joint.zMotion = ConfigurableJointMotion.Locked;
             joint.angularXMotion = joint.angularYMotion = joint.angularZMotion = ConfigurableJointMotion.Free;
-            joint.breakForce = 520;
-            joint.breakTorque = 310;
+            joint.breakForce = world ? WorldGripBreakForce : 520;
+            joint.breakTorque = world ? WorldGripBreakForce * .6f : 310;
             joint.enableCollision = false;
             grip.Joint = joint;
             grip.Body = target;
             grip.Rival = rival;
+            grip.World = world;
+            if (world)
+            {
+                // Find the walkable top of what we grabbed, to know how high a climb must go.
+                Vector3 inward = Vector3.ProjectOnPlane(anchor - Position, Vector3.up);
+                inward = inward.sqrMagnitude > .0025f ? inward.normalized : Facing;
+                ledgeTop = Physics.Raycast(anchor + Vector3.up * 2.5f + inward * .3f, Vector3.down, out RaycastHit top, 3.2f,
+                    1 << Arena.FloorLayer, QueryTriggerInteraction.Ignore) ? top.point.y : anchor.y;
+            }
             rival?.Touch(this);
             arena.Record(side == 0 ? "grab_left" : "grab_right", Slot, rival?.Slot ?? -1);
         }
@@ -739,10 +944,10 @@ namespace GangFight
                     Release(side);
         }
 
-        internal void ReleaseBlock()
+        internal void ReleaseBody(Rigidbody body)
         {
             for (int side = 0; side < 2; side++)
-                if (grips[side].Body == arena.PracticeBlock)
+                if (grips[side].Body == body && !grips[side].World)
                     Release(side);
         }
 
@@ -756,18 +961,31 @@ namespace GangFight
                 grip.Joint.enableCollision = true;
                 grip.Joint.connectedBody = null;
                 UnityEngine.Object.Destroy(grip.Joint);
-                if (deliberate && grip.Body)
+                if (deliberate && grip.Body && !grip.World)
                     AddThrowImpulse(grip, grips[1 - side]);
             }
-            if (grip.Body)
+            if (grip.Body || grip.World)
                 arena.Record(side == 0 ? "release_left" : "release_right", Slot, grip.Rival?.Slot ?? -1);
             grip.Joint = null;
             grip.Body = null;
             grip.Rival = null;
+            grip.World = false;
         }
 
         private void AddThrowImpulse(Grip released, Grip otherHand)
         {
+            if (arena.Brawl && Lifting && !SharesTarget(released, otherHand))
+            {
+                // Release a lifted body to toss it forward; higher and further with arms raised.
+                float power = command.Has(FighterButtons.RaiseArms) ? 1 : .6f;
+                Vector3 toss = Facing * (TossForward * power) + Vector3.up * (TossUp * power);
+                if (released.Rival != null)
+                    released.Rival.ChangeVelocity(toss);
+                else
+                    released.Body.AddForce(toss, ForceMode.VelocityChange);
+                arena.Record("throw", Slot, released.Rival?.Slot ?? -1);
+                return;
+            }
             float bonus = arena.ThrowMultiplier - 1;
             float turn = core.Body.angularVelocity.y;
             if (bonus <= 0 || Mathf.Abs(turn) < ThrowTurnThreshold || SharesTarget(released, otherHand))
@@ -825,11 +1043,20 @@ namespace GangFight
         {
             if (Eliminated)
                 return;
+            // Party brawls need a few hits for a knockout; training keeps the original scale.
+            if (arena.Brawl)
+                impact = Mathf.Min(BrawlImpactCap, impact * .7f);
             float before = Stagger;
             LatestHit = type;
             HitFlashTime = .5f;
             Touch(attacker);
             core.Body.AddForce(direction * Mathf.Min(.9f, impact * .40f), ForceMode.VelocityChange);
+            if (arena.Brawl)
+            {
+                // Hits snap the head back and rock the trunk so impacts read physically.
+                core.Body.AddTorque(Vector3.Cross(Vector3.up, direction) * Mathf.Min(5.5f, impact * 2.2f), ForceMode.VelocityChange);
+                head.Body.AddForce(direction * Mathf.Min(2.4f, impact * 1.1f) + Vector3.up * .35f, ForceMode.VelocityChange);
+            }
             bool knockedOut = ReceiveImpact(impact);
             arena.RecordImpact(type + "_hit", attacker.Slot, Slot, airborne, impulse, before,
                 knockedOut ? 1f : Stagger, knockedOut);
@@ -870,6 +1097,8 @@ namespace GangFight
                 limb.Body.position += delta;
                 limb.Body.linearVelocity = Vector3.zero;
                 limb.Body.angularVelocity = Vector3.zero;
+                if (Visuals.Enabled)
+                    Smoothing.Snap(limb.Body);
             }
         }
 
@@ -880,7 +1109,7 @@ namespace GangFight
             stagger = Mathf.Min(KnockoutThreshold, stagger + impact);
             if (stagger < KnockoutThreshold)
                 return false;
-            KoTime = InitialKoDuration + knockoutsThisRound++;
+            KoTime = KoBase + knockoutsThisRound++;
             Grounded = false;
             ResetCombat();
             stagger = 0;

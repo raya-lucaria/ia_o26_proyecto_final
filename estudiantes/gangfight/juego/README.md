@@ -20,27 +20,53 @@ Compila el jugador de entrenamiento desde el menú de Unity antes de ejecutar lo
 
 ## Jugar
 
-Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**. También puedes abrir directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** en la barra superior y haz clic dentro de la pestaña **Game**. La plataforma y los luchadores aparecen al iniciar la partida. La escena comparte el mismo generador de arena y luchadores que el simulador de entrenamiento.
+Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**, o abre directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** y haz clic dentro de la pestaña **Game**. También puedes compilar el juego con **GangFight → Compilar → macOS** y abrir `builds/macOS/GangFight.app`. La primera vez que abras el proyecto ejecuta **GangFight → Configurar gráficos y controles** si Unity no encuentra el pipeline URP.
 
-| Teclas | Acción |
+El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil, el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Si existe `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece además **IA entrenada**, que juega con la red del equipo. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú.
+
+| Acción | Teclado | Teclado izq. | Teclado der. | Mando |
+|---|---|---|---|---|
+| Moverse | W A S D | W A S D | Flechas | Stick o cruceta |
+| Saltar | Espacio | Espacio | Shift der. o Enter | A |
+| Mano izquierda | J | Q | J | LT o LB |
+| Mano derecha | L | E | L | RT o RB |
+| Alzar brazos · trepar | I | R | I | Y |
+| Cabezazo | K | F | K | X |
+| Patada | , | C | , | B |
+
+Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el escenario. Con las dos manos sobre el mismo rival lo levantas; con los brazos arriba, suelta para lanzarlo lejos. Si te avientan, mantén las manos para colgarte del borde: mantén **I** para trepar o pulsa **Saltar** para impulsarte arriba. Los golpes llenan la barra de aturdimiento; al llenarse, el luchador queda KO unos segundos y otros pueden cargarlo hasta la orilla.
+
+### Escenarios
+
+| Escenario | Qué tiene |
 |---|---|
-| W / A / S / D | Arriba / izquierda / abajo / derecha |
-| Espacio | Saltar |
-| J / L | Tocar y soltar para golpear con la izquierda / derecha. Mantener para agarrar. |
-| I | Alzar los brazos por encima de la cabeza mientras mantienes la tecla |
-| K | Lanzar el cuerpo hacia delante para dar un cabezazo |
-| , | Patear |
-| R | Reiniciar la ronda |
+| Plataforma de Pruebas | La arena del entrenamiento de la IA, sobre un mar de nubes, con ventilador y bloque de práctica. |
+| Coliseo de Lucha | Ring sobre un foso con cuerdas elásticas: hay que levantar al rival por encima de la cuerda superior. Público animado y reflectores. |
+| Azotea al Atardecer | Techo en la CDMX con pretiles bajos, cubo de escalera para trepar, tinacos, antena, tambos y un tablón sobre el callejón. Cada tanto llega una ráfaga de viento desde la calle. |
+| Trajineras de Noche | Tres trajineras que se mecen sobre el canal de Xochimilco. Caer al agua elimina. |
+| Templo del Sol | Disco de piedra tallada que gira sobre una pirámide en la selva; sus pilares barren la arena. Desde los primeros escalones aún puedes trepar. |
 
-El selector del primer rival permite jugar contra el muñeco o contra un bot. Para jugar con hasta tres rivales, inicia el ejecutable con `--gf-opponents edge,chase,passive`. Si importas una política de observaciones V4 como `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece la opción **Modelo**.
+### Físicas de pelea
 
-Mantén J y L para elevar al rival o al bloque de la arena tomándolo con ambas manos. WASD también orienta al luchador mientras lleva una presa. Para lanzarla, cambia de dirección con rapidez y suelta la última mano durante el giro. El multiplicador inicial es **1,2** sobre la velocidad que la presa lleva en la dirección tangencial del giro. Inicia el ejecutable con `--gf-throw-multiplier 1` para usar la suelta por inercia natural. En el Editor, el valor inicial se ajusta en `RunOptions.DefaultThrowMultiplier`.
+Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse, trepar e impulsarse, tambaleo al estar aturdido, reacciones físicas a los golpes, lanzamiento por encima de la cabeza, KO de 3 s y un límite de aturdimiento por golpe para que hagan falta varios impactos. El entrenamiento y la evaluación conservan la física original salvo que se añada `--gf-brawl`; así los modelos ya entrenados y los registros anteriores siguen siendo comparables. La interfaz de la IA (526 observaciones, ocho ramas de acciones y 25 Hz) no cambia en ningún caso.
 
-La arena cuadrada mide aproximadamente **12,25 m por lado**. Cada luchador pesa 8,6 kg y sus piernas son un 30 % más cortas que en la revisión anterior. El giro responde más rápido y la carrera tiene un objetivo de 5,2 m/s. K da un cabezazo con más alcance e inclinación. En el aire, WASD orienta los ataques y la primera acción aérea aporta un impulso horizontal. Prueba una patada voladora con **D + Espacio + coma**.
+| Opción | Uso |
+|---|---|
+| `--gf-stage plataforma\|coliseo\|azotea\|trajineras\|templo` | Escenario inicial al jugar; también sirve para entrenar o evaluar en otro escenario. |
+| `--gf-brawl` | Activa la física de pelea fuera de las partidas jugables. |
+| `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]` o `model:Nombre`). |
+| `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. |
+| `--gf-demo` | Partida solo de CPUs que se repite, útil para exhibir el juego. |
+| `--gf-mode brawlsmoke` | Pruebas sin gráficos de la física de pelea; termina con `GANGFIGHT_BRAWL_OK`. |
+| `--gf-capture DIR --gf-capture-at 2,5` | Guarda capturas en esos segundos de juego. En `-batchmode` dibuja sin abrir ventana. Con `--gf-capture-every 0.033 --gf-capture-count 210` produce secuencias para video. |
 
-La barra de cada luchador indica cuánto aturdimiento lleva acumulado. El primer KO de cada luchador dura 2 s. Cada KO siguiente suma 1 s y la cuenta vuelve a cero al empezar otra ronda. Cruzar el límite inferior elimina al luchador. Gana quien quede en la plataforma. Una caída simultánea de los últimos participantes produce un empate.
+Si una ronda pasa de 75 s empieza la **muerte súbita**: un viento creciente empuja a todos hacia afuera hasta que alguien cae.
+
+La barra de cada luchador indica cuánto aturdimiento lleva acumulado. En el entrenamiento, el primer KO de cada luchador dura 2 s; al jugar dura 3 s. Cada KO siguiente suma 1 s y la cuenta vuelve a cero al empezar otra ronda. Caer por debajo del escenario o al agua elimina al luchador. Gana quien quede en pie. Una caída simultánea de los últimos participantes produce un empate.
 
 El menú **GangFight → Compilar** genera jugadores locales. Para macOS se configura ARM64. El destino Windows es x86-64. Instala el módulo de compilación correspondiente en Unity Hub.
+
+Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. El render usa URP con sombras suaves, oclusión ambiental, bloom y tonemapping ACES; los archivos del pipeline están en `Assets/GangFight/Settings` y los materiales base en `Assets/GangFight/Resources/Materials`.
 
 ## Observaciones físicas V4
 

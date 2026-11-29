@@ -1,0 +1,107 @@
+using UnityEngine;
+
+namespace GangFight
+{
+    // Frames every fighter still in the round, like a party brawler camera: it pulls back as the fighters
+    // spread out, eases toward the action and shakes on heavy hits.
+    internal sealed class CameraRig : MonoBehaviour
+    {
+        private Camera view;
+        private Arena arena;
+        private Vector3 focus, focusVelocity, position, positionVelocity;
+        private float distance, distanceVelocity, shake, orbit;
+        private bool snapped;
+
+        public bool Orbit { get; set; }
+        public float Zoom { get; set; } = 1;
+        public Camera View => view;
+
+        public void Connect(Camera camera, Arena target)
+        {
+            view = camera;
+            arena = target;
+            snapped = false;
+        }
+
+        public void Shake(float amount) => shake = Mathf.Min(1.2f, shake + amount);
+
+        private void LateUpdate()
+        {
+            if (arena == null || !view)
+                return;
+            Vector3 min = Vector3.positiveInfinity, max = Vector3.negativeInfinity;
+            Vector3 sum = Vector3.zero;
+            int alive = 0;
+            for (int i = 0; i < arena.Count; i++)
+            {
+                Fighter fighter = arena.Get(i);
+                if (fighter.Eliminated)
+                    continue;
+                Vector3 p = fighter.Position;
+                // Ignore a fighter falling far below so the camera does not dive after them.
+                p.y = Mathf.Max(p.y, arena.Center.y + arena.Stage.KillHeight * .5f);
+                min = Vector3.Min(min, p);
+                max = Vector3.Max(max, p);
+                sum += p;
+                alive++;
+            }
+            Vector3 targetFocus;
+            float spread;
+            if (alive == 0)
+            {
+                targetFocus = arena.Center + Vector3.up;
+                spread = arena.Stage.HalfSize;
+            }
+            else
+            {
+                targetFocus = Vector3.Lerp(sum / alive, (min + max) / 2, .5f) + Vector3.up * .7f;
+                spread = Mathf.Max((max - min).magnitude * .5f, 1.6f);
+            }
+            // When the round is decided, ease in on the winner.
+            bool celebrating = arena.Finished && arena.Winner >= 0 && !arena.Get(arena.Winner).Eliminated && !Orbit &&
+                arena.Get(arena.Winner).Position.y > arena.Center.y - .3f;
+            if (celebrating)
+            {
+                targetFocus = arena.Get(arena.Winner).Position + Vector3.up * .8f;
+                spread = 1.2f;
+            }
+            // Keep the stage in the shot: never chase a fighter far off the edge or below the floor.
+            Vector3 offset = targetFocus - arena.Center;
+            float reach = arena.Stage.HalfSize * 1.15f + 1;
+            offset.x = Mathf.Clamp(offset.x, -reach, reach);
+            offset.z = Mathf.Clamp(offset.z, -reach, reach);
+            offset.y = Mathf.Clamp(offset.y, .4f, 3.5f);
+            targetFocus = arena.Center + offset;
+            float scale = arena.Stage.CameraDistanceScale * Zoom;
+            float targetDistance = celebrating ? 6.5f * scale : Mathf.Clamp(spread * 2.1f + 6.2f, 8f, 21f) * scale;
+            if (Orbit)
+            {
+                targetFocus = arena.Center + Vector3.up * 1.2f;
+                targetDistance = (arena.Stage.HalfSize * 1.75f + 9) * scale;
+                orbit += Time.unscaledDeltaTime * 4f;
+            }
+
+            Vector3 direction = arena.Stage.CameraDirection;
+            if (Orbit)
+                direction = Quaternion.Euler(0, Mathf.Sin(orbit * Mathf.Deg2Rad * 6) * 28, 0) * direction;
+            if (!snapped)
+            {
+                focus = targetFocus;
+                distance = targetDistance;
+                snapped = true;
+            }
+            float dt = Mathf.Max(.0001f, Time.unscaledDeltaTime);
+            focus = Vector3.SmoothDamp(focus, targetFocus, ref focusVelocity, .32f, 40, dt);
+            distance = Mathf.SmoothDamp(distance, targetDistance, ref distanceVelocity, .55f, 40, dt);
+            Vector3 targetPosition = focus + direction * distance;
+            position = Vector3.SmoothDamp(position == default ? targetPosition : position, targetPosition, ref positionVelocity, .12f, 80, dt);
+
+            shake = Mathf.Max(0, shake - dt * 2.6f);
+            float t = Time.unscaledTime * 31;
+            Vector3 jitter = new Vector3(Mathf.PerlinNoise(t, 1.3f) - .5f, Mathf.PerlinNoise(2.7f, t) - .5f, 0) * (shake * shake * .5f);
+            view.transform.position = position;
+            view.transform.rotation = Quaternion.LookRotation(focus - position, Vector3.up);
+            view.transform.position += view.transform.rotation * jitter;
+        }
+    }
+}

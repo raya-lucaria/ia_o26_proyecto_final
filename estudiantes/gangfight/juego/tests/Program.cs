@@ -62,4 +62,20 @@ try
     throw new InvalidOperationException("Invalid opponent accepted.");
 }
 catch (ArgumentException) { }
+
+var ring = RunOptions.Parse(new[] { "--gf-stage", "coliseo" }, true);
+Check(ring.Stage == "coliseo" && ring.Brawl, "Play sessions use brawler physics on any stage.");
+var training = RunOptions.Parse(new[] { "--gf-mode", "chase" }, false);
+Check(!training.Brawl && training.Stage == "plataforma" && training.Learning, "Training keeps the original platform physics by default.");
+Check(RunOptions.Parse(new[] { "--gf-mode", "chase", "--gf-brawl" }, false).Brawl, "Brawler physics can be enabled for training.");
+var cpus = RunOptions.Parse(new[] { "--gf-opponents", "brawler:3,brawler" }, true);
+Check(cpus.Fighters == 3 && cpus.Roles[1] == "brawler:3" && cpus.Roles[2] == "brawler", "CPU brawlers are valid opponents.");
+var brawlSmoke = RunOptions.Parse(new[] { "--gf-mode", "brawlsmoke" }, false);
+Check(brawlSmoke.BrawlSmoke && brawlSmoke.Brawl && !brawlSmoke.Learning && brawlSmoke.Fighters == 2, "Brawl smoke runs headless checks.");
+try
+{
+    RunOptions.Parse(new[] { "--gf-stage", "luna" }, true);
+    throw new InvalidOperationException("Unknown stage accepted.");
+}
+catch (ArgumentException) { }
 Console.WriteLine("GANGFIGHT_RULES_OK");

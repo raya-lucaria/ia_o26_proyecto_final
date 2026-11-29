@@ -12,7 +12,7 @@ namespace GangFight
         private const float StepSeconds = .02f;
         private RunOptions options;
         private Arena[] arenas;
-        private KeyboardCommands keyboard;
+        private MatchDirector director;
         private Academy academy;
         private StreamWriter events;
         private int smokeStep;
@@ -62,8 +62,6 @@ namespace GangFight
                     };
                 }
 
-                if (options.Session)
-                    keyboard = new KeyboardCommands();
                 var replay = options.ReplayFile != null ? new CommandReplay(options.ReplayFile, options.ReplayRound) : null;
                 if (options.Learning)
                 {
@@ -81,15 +79,15 @@ namespace GangFight
                 }
 
                 arenas = new Arena[options.Arenas];
-                for (int i = 0; i < arenas.Length; i++)
-                    arenas[i] = new Arena(transform, new Vector3(i * 42, 0, 0), options, i, Sink(), keyboard, replay);
+                if (!options.Session)
+                    for (int i = 0; i < arenas.Length; i++)
+                        arenas[i] = new Arena(transform, new Vector3(i * 42, 0, 0), options, i, Sink(), null, replay);
                 Debug.Log($"GANGFIGHT_INTERFACE {FighterAgent.Behavior} observations={FighterAgent.ObservationCount}");
                 if (options.Session)
                 {
-                    var cameraHost = new GameObject("Cámara");
-                    cameraHost.transform.SetParent(transform, false);
-                    ConfigureView(cameraHost.AddComponent<Camera>(), arenas[0]);
-                    gameObject.AddComponent<PlayHud>().Connect(arenas[0]);
+                    // The play session builds its own arenas for menus, stages and matches.
+                    director = gameObject.AddComponent<MatchDirector>();
+                    director.Begin(this, options, args);
                 }
                 else if (!options.Learning)
                     Time.timeScale = options.Smoke ? 6 : 20;
@@ -126,15 +124,21 @@ namespace GangFight
 
         private Action<string> Sink() => events == null ? null : events.WriteLine;
 
+        internal void UseArena(Arena arena) => arenas[0] = arena;
+
         private void ResetArenas()
         {
             foreach (Arena arena in arenas)
                 arena.Reset();
         }
 
-        private void Update()
+        private void LateUpdate()
         {
-            keyboard?.Poll();
+            if (!Visuals.Enabled)
+                return;
+            Smoothing.Apply();
+            if (director != null)
+                arenas[0]?.UpdateVisuals(Time.deltaTime);
         }
 
         private void FixedUpdate()
@@ -147,6 +151,8 @@ namespace GangFight
                 foreach (Arena arena in arenas)
                     arena.Apply(StepSeconds);
                 Physics.Simulate(StepSeconds);
+                if (Visuals.Enabled)
+                    Smoothing.Capture();
                 foreach (Arena arena in arenas)
                     arena.Resolve(StepSeconds);
 
@@ -158,6 +164,12 @@ namespace GangFight
                 }
                 else if (options.Smoke)
                     TestSimulation();
+                else if (options.BrawlSmoke)
+                {
+                    new BrawlSmoke(transform).Run();
+                    enabled = false;
+                    Application.Quit();
+                }
                 else if (options.Learning)
                     Benchmark();
             }
