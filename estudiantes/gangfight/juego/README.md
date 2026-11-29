@@ -68,6 +68,7 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 | `--gf-perf` | Reporta cuadros por segundo (`GANGFIGHT_PERF`). En `-batchmode` dibuja cada cuadro a 1920×1080 con MSAA 4x y espera a la GPU. |
 | `--gf-profile` | Reporta cuánto tarda cada textura procedural (`GANGFIGHT_BAKE`) y cada malla combinada; `GANGFIGHT_STAGE` siempre dice cuánto tardó el escenario. |
 | `--gf-capture DIR --gf-capture-at 2,5` | Guarda capturas en esos segundos de juego. En `-batchmode` dibuja sin abrir ventana. Con `--gf-capture-every 0.033 --gf-capture-count 210` produce secuencias para video. |
+| `--gf-reel DIR` | Graba un clip para tráiler: el reloj avanza 1/60 s por cuadro (`--gf-reel-fps`), así el video sale fluido aunque cada cuadro tarde. Guarda `cuadro-00000.jpg…` a 2560×1440 con MSAA 4x (`--gf-reel-size`) y el sonido del juego en `sonido.wav`. `--gf-reel-from 0.4 --gf-reel-length 12.6` eligen el tramo; `--gf-reel-orbit 6` abre con una vuelta alrededor del escenario que baja a la cámara de juego; `--gf-reel-music off\|solo` quita la música o deja solo la música; `--gf-reel-audio-only` no dibuja cuadros. Junto con `--gf-capture DIR --gf-capture-at 999` incluye la interfaz (p. ej. la pantalla de título). |
 
 Si una ronda pasa de 75 s empieza la **muerte súbita**: un viento creciente empuja a todos hacia afuera hasta que alguien cae.
 
