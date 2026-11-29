@@ -419,7 +419,7 @@ namespace GangFight
             Bake($"rock-{tone}-{seams}-{seed}-{strata:F2}-{vesicles:F2}-{moss}-{mossAmount:F2}", 512, metres, (float u, float v, ref Texel t) =>
             {
                 Cells(u, v, 6, 6, seed, out float f1, out float f2, out uint id, out _);
-                float facet = Smooth(0, .25f, f2 - f1);
+                float facet = Smooth(0, .4f, f2 - f1);
                 float broad = Fbm(u, v, 4, seed + 1, 5);
                 float detail = Fbm(u, v, 32, seed + 2, 3);
                 float ridge = Ridged(u, v, 5, 5, seed + 3, 4);
@@ -427,13 +427,13 @@ namespace GangFight
                 Cells(u, v, 60, 60, seed + 4, out float vf, out _, out uint vid, out _);
                 float hole = (vid & 3) == 0 ? (1 - Smooth(.12f, .3f, vf)) * vesicles : 0;
                 Color c = Shade(tone, .75f + broad * .35f + (Unit(id, 0) - .5f) * .15f);
-                c = Mix(c, Shade(seams, .9f), (1 - facet) * .6f + Smooth(.82f, .95f, ridge) * .5f);
+                c = Mix(c, Shade(seams, .9f), (1 - facet) * .32f + Smooth(.82f, .95f, ridge) * .35f);
                 c = Mix(c, Shade(c, .78f + band * .3f), strata);
                 c = Mix(c, Shade(c, .4f), hole);
                 if (moss.HasValue && mossAmount > 0)
                     c = Mix(c, moss.Value, Smooth(.55f, .7f, Fbm(u, v, 6, seed + 6, 4) + (1 - facet) * .2f) * mossAmount);
                 t.Color = c * (.92f + detail * .16f);
-                t.Height = facet * .03f + broad * .05f + detail * .004f - Smooth(.82f, .95f, ridge) * .012f - hole * .006f + band * strata * .01f;
+                t.Height = facet * .02f + broad * .05f + detail * .004f - Smooth(.82f, .95f, ridge) * .012f - hole * .006f + band * strata * .01f;
                 t.Smoothness = .14f + detail * .1f + (1 - facet) * .05f;
             });
 
@@ -574,6 +574,23 @@ namespace GangFight
                 t.Color = Shade(tone, .55f + fissure * .5f + fine * .15f);
                 t.Height = fissure * .015f + fine * .003f;
                 t.Smoothness = .12f + fine * .06f;
+            });
+
+        // A woven Rarámuri-style blanket: bold bands with stepped diamonds.
+        public static Surface Blanket(Color[] colors, int seed = 49, float metres = 1.6f) =>
+            Bake($"blanket-{colors[0]}-{colors.Length}-{seed}", 256, metres, (float u, float v, ref Texel t) =>
+            {
+                float band = v * colors.Length * 2;
+                int index = Mathf.FloorToInt(band) % colors.Length;
+                float local = band - Mathf.Floor(band);
+                float dx = Mathf.Abs(Mathf.Repeat(u * 6, 1) - .5f) * 2, dy = Mathf.Abs(local - .5f) * 2;
+                bool diamond = Mathf.Floor((dx + dy) * 3) % 2 == 0 && index % 2 == 0;
+                Color c = colors[diamond ? (index + 1) % colors.Length : index];
+                float weave = (Mathf.Sin(u * 512) * Mathf.Sin(v * 512)) * .5f + .5f;
+                float fuzz = Fbm(u, v, 32, seed, 2);
+                t.Color = Shade(c, .82f + weave * .1f + fuzz * .12f);
+                t.Height = weave * .0012f + fuzz * .0008f;
+                t.Smoothness = .12f;
             });
 
         // Woven palm mat (petate) for seats and shade roofs.

@@ -116,6 +116,7 @@ namespace GangFight
             }
             BuildStair(t, blocks, edge);
             BuildBraziers(t);
+            BuildOvergrowth(t);
             BuildJungle(t);
         }
 
@@ -180,6 +181,45 @@ namespace GangFight
                 StageEffects.Flicker(t, light, 4, .3f, 7, i * 3.1f);
             }
             batch.Build(t, "Braseros");
+        }
+
+        // The jungle reclaiming the pyramid: ferns and grass on every terrace and small torches on the corners.
+        private void BuildOvergrowth(Transform t)
+        {
+            var batch = new Decor.Batch();
+            Material ferns = Decor.Leaves(1), grass = Decor.Leaves(0);
+            var random = new System.Random(64);
+            for (int step = 0; step < 6; step++)
+            {
+                float half = 5.2f + step * 1.25f, topY = -1.3f - step * 1f;
+                for (int side = 0; side < 4; side++)
+                {
+                    Quaternion turn = Quaternion.Euler(0, side * 90, 0);
+                    int count = 6 + step * 2;
+                    for (int i = 0; i < count; i++)
+                    {
+                        float along = ((float)random.NextDouble() * 2 - 1) * (half - .4f);
+                        // Leave the front stair clear.
+                        if (side == 2 && Mathf.Abs(along) < 1.9f)
+                            continue;
+                        var at = turn * new Vector3(along, topY, half - .35f - (float)random.NextDouble() * .5f);
+                        Mesh clump = MeshKit.Foliage($"terraza-{(step + i) % 5}", 900 + (step + i) % 5, 8, .35f, .2f, .9f, i % 3 == 0 ? 0 : 2, .5f);
+                        batch.Add(clump, i % 3 == 0 ? grass : ferns, at, Quaternion.Euler(0, (float)random.NextDouble() * 360, 0),
+                            Vector3.one * (.7f + (float)random.NextDouble() * .6f), false);
+                    }
+                }
+                if (step == 2 || step == 4)
+                    for (int c = 0; c < 4; c++)
+                    {
+                        Quaternion corner = Quaternion.Euler(0, c * 90 + 45, 0);
+                        Vector3 at = corner * new Vector3(0, topY, (half - .5f) * 1.414f);
+                        batch.Add(MeshKit.Cylinder(8, true, .7f), Visuals.Paint(Visuals.Hex("4A3428"), .3f), at + Vector3.up * .5f, Quaternion.identity, new Vector3(.1f, 1, .1f));
+                        Effects.Fire(t, at + Vector3.up * 1.1f);
+                    }
+            }
+            batch.Build(t, "Maleza");
+            Light glow = StageEffects.Lamp(t, "Antorchas de la terraza", new Vector3(0, -3, -9), Visuals.Hex("FF9A3C"), 3, 12);
+            StageEffects.Flicker(t, glow, 3, .25f, 5, 9);
         }
 
         private void BuildJungle(Transform t)

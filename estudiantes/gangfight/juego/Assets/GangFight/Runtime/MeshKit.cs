@@ -450,6 +450,32 @@ namespace GangFight
                 return Finish(vertices, null, uvs, triangles, true);
             });
 
+        // A parametric sheet: point(u, v) and uv(u, v) over [0, 1]²; flip reverses the facing.
+        public static Mesh Sheet(string key, int uCount, int vCount, Func<float, float, Vector3> point, Func<float, float, Vector2> uv, bool flip = false) =>
+            Cached($"sheet-{key}", () =>
+            {
+                var vertices = new List<Vector3>();
+                var uvs = new List<Vector2>();
+                var triangles = new List<int>();
+                for (int j = 0; j <= vCount; j++)
+                    for (int i = 0; i <= uCount; i++)
+                    {
+                        float u = (float)i / uCount, v = (float)j / vCount;
+                        vertices.Add(point(u, v));
+                        uvs.Add(uv(u, v));
+                    }
+                for (int j = 0; j < vCount; j++)
+                    for (int i = 0; i < uCount; i++)
+                    {
+                        int a = j * (uCount + 1) + i, b = a + uCount + 1;
+                        if (flip)
+                            triangles.AddRange(new[] { a, a + 1, b, a + 1, b + 1, b });
+                        else
+                            triangles.AddRange(new[] { a, b, a + 1, a + 1, b, b + 1 });
+                    }
+                return Finish(vertices, null, uvs, triangles, true);
+            });
+
         // Points along a sagging cable from a to b.
         public static Vector3[] Cable(Vector3 a, Vector3 b, float sag, int segments = 12)
         {

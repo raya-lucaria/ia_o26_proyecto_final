@@ -23,7 +23,7 @@ namespace GangFight
         private Material lavaMaterial, craterGlow;
         private Light ventLight, boltLight;
         private Renderer bolt;
-        private ParticleSystem burst, crater;
+        private ParticleSystem burst, crater, fountain;
 
         public override string Id => "volcan";
         public override float KillHeight => -2f;
@@ -104,6 +104,14 @@ namespace GangFight
                             (i - 1) * 2.1f + ((float)random.NextDouble() - .5f) * 1.2f);
                     if (burst)
                         StageEffects.Emit(burst, CraterTop, 120, new Color(1, .55f, .2f, 1));
+                    // Lava spurts up around the ruins as the volcano rumbles.
+                    if (fountain)
+                        for (int k = 0; k < 3; k++)
+                        {
+                            float a = Random.value * Mathf.PI * 2, d = 7 + Random.value * 5;
+                            var at = arena.Center + new Vector3(Mathf.Cos(a) * d, Lava, Mathf.Sin(a) * d * .8f + 1);
+                            StageEffects.Emit(fountain, at, 70, new Color(1, .62f, .22f, 1));
+                        }
                 }
                 // The rocks are launched so they land as the warning ends.
                 if (cycle + dt >= Warning - 1.05f && cycle < Warning - 1.05f)
@@ -286,6 +294,15 @@ namespace GangFight
                 shape.radius = 3;
             }
             ventLight = StageEffects.Lamp(t, "Brillo del cráter", foot + Vector3.up * 40, Visuals.Hex("FF5A14"), 30, 90);
+            fountain = StageEffects.Burst(t, "Fuente de lava", TextureKit.SoftDot(), true, 1.8f, .22f, 9, 1.1f);
+            if (fountain)
+            {
+                var shape = fountain.shape;
+                shape.shapeType = ParticleSystemShapeType.Cone;
+                shape.angle = 14;
+                shape.radius = .35f;
+                shape.rotation = new Vector3(-90, 0, 0);
+            }
             // Volcanic lightning inside the plume.
             var boltPath = new Vector3[9];
             for (int k = 0; k < boltPath.Length; k++)
