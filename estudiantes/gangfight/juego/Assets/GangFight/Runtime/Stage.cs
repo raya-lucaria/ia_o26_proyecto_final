@@ -140,6 +140,7 @@ namespace GangFight
         public virtual Vector3 CameraDirection => new Vector3(0, .62f, -1).normalized;
         public virtual float CameraDistanceScale => 1;
         public Transform Root => root;
+        internal Vector3 Center => arena.Center;
 
         public void Attach(Arena owner, Transform parent, RunOptions runOptions)
         {
