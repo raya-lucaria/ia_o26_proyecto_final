@@ -25,7 +25,11 @@ namespace GangFight
             new("Chile", "E8452C", "FFC93C", "E8452C", "FFF3D6", "C98B5E", "F4EFE6", 0),
             new("Marea", "13B5B8", "F1F3F8", "0F8C96", "FFD23F", "8D5A3B", "1D2B44", 1),
             new("Elote", "F6B93B", "6C3FB5", "F6B93B", "E8452C", "E3AE86", "6C3FB5", 2),
-            new("Jacaranda", "9B6CF2", "FF7EB6", "2A2342", "FFFFFF", "6B4630", "FF7EB6", 3)
+            new("Jacaranda", "9B6CF2", "FF7EB6", "2A2342", "FFFFFF", "6B4630", "FF7EB6", 3),
+            new("Nopal", "2E9E4F", "F2E14C", "2E9E4F", "FFFFFF", "A86B47", "1F3A2A", 1),
+            new("Pitaya", "FF4F8B", "1EC8A5", "FF4F8B", "FFE15C", "D79A73", "1EC8A5", 3),
+            new("Obsidiana", "3A3A4E", "C9CED8", "1A1A26", "FF5A3C", "7A4B33", "C9CED8", 2),
+            new("Cempasúchil", "FF8C1A", "7A2E8E", "FF8C1A", "FFF0B3", "C68A5C", "7A2E8E", 0)
         };
     }
 
@@ -33,22 +37,37 @@ namespace GangFight
     // fighter's state.
     internal sealed class FighterLook
     {
-        private static readonly Texture2D[][] masks = new Texture2D[4][];
+        private static readonly Texture2D[][] masks = new Texture2D[8][];
         private readonly Arena arena;
         private readonly Fighter fighter;
-        private readonly int slot;
+        private readonly int slot, palette;
         private readonly Material suit, mask;
         private readonly Transform head, stars;
         private Expression shown = (Expression)(-1);
         private float blinkTimer, blinkLeft, flash, lastHitFlash, starsAngle;
+        // Gummy body: a damped spring squashes the trunk on landings and hits and stretches it on jumps.
+        private readonly Transform body;
+        private readonly Transform[] gloves = new Transform[2];
+        private float squash, squashSpeed, dustTimer, lastVertical;
+        private bool wasGrounded = true;
         private readonly System.Random random;
 
         public Palette Palette { get; }
-        public Texture2D Portrait => Masks(slot)[(int)Expression.Normal];
+        public Texture2D Portrait => Masks(palette)[(int)Expression.Normal];
 
-        public static Texture2D[] Masks(int slot)
+        // Builds every luchador's mask a frame at a time so the menus never hitch.
+        public static System.Collections.IEnumerator Prewarm()
         {
-            int index = slot % Palette.All.Length;
+            for (int i = 0; i < Palette.All.Length; i++)
+            {
+                Masks(i);
+                yield return null;
+            }
+        }
+
+        public static Texture2D[] Masks(int palette)
+        {
+            int index = Mathf.Abs(palette) % Palette.All.Length;
             if (masks[index] == null)
             {
                 Palette p = Palette.All[index];
@@ -57,13 +76,14 @@ namespace GangFight
             return masks[index];
         }
 
-        public FighterLook(Arena arena, Fighter fighter, int slot)
+        public FighterLook(Arena arena, Fighter fighter, int slot, int palette)
         {
             this.arena = arena;
             this.fighter = fighter;
             this.slot = slot;
+            this.palette = palette = Mathf.Abs(palette) % Palette.All.Length;
             random = new System.Random(slot * 31 + 7);
-            Palette = Palette.All[slot % Palette.All.Length];
+            Palette = Palette.All[palette];
             Palette p = Palette;
 
             suit = Visuals.Textured(Texture2D.whiteTexture, p.Suit, .42f, 0, null, Texture2D.whiteTexture, Color.black, unique: true);
@@ -74,31 +94,35 @@ namespace GangFight
             Material boots = Visuals.Paint(p.Boots, .55f);
             Material sole = Visuals.Paint(Visuals.Hex("1A1822"), .3f);
             Material gold = Visuals.Paint(Visuals.Hex("FFC93C"), .62f, .35f);
-            mask = Visuals.Textured(Masks(slot)[0], Color.white, .38f, 0, null, Texture2D.whiteTexture, Color.black, unique: true);
+            mask = Visuals.Textured(Masks(palette)[0], Color.white, .38f, 0, null, Texture2D.whiteTexture, Color.black, unique: true);
 
             Transform container = arena.VisualRoot;
             // Trunk: one smooth bean from hips to collar, with trunks and a championship belt.
             Transform trunk = Smoothing.Follow(fighter.BodyAt(0), container, $"Cuerpo {slot + 1}");
             float coreHeight = Fighter.UpperBodyPoint(0, 1.04f, 0).y;
-            Vector2[] body = MeshKit.SmoothProfile(new[]
+            // Everything on the trunk hangs from a pivot at foot level so squashing keeps the feet planted.
+            body = new GameObject("Gomita").transform;
+            body.SetParent(trunk, false);
+            body.localPosition = Vector3.down * coreHeight;
+            Vector2[] profile = MeshKit.SmoothProfile(new[]
             {
                 new Vector2(.33f, 0), new Vector2(.345f, .1f), new Vector2(.40f, .19f), new Vector2(.5f, .245f),
                 new Vector2(.64f, .268f), new Vector2(.82f, .262f), new Vector2(1.0f, .268f), new Vector2(1.16f, .28f),
                 new Vector2(1.3f, .262f), new Vector2(1.4f, .2f), new Vector2(1.46f, .1f), new Vector2(1.48f, 0)
             }, 3);
-            Visuals.Mesh("Tronco", MeshKit.Lathe("tronco", body, 40, .9f), trunk, Vector3.down * coreHeight, Vector3.one, suit);
+            Visuals.Mesh("Tronco", MeshKit.Lathe("tronco", profile, 40, .9f), this.body, Vector3.zero, Vector3.one, suit);
             Vector2[] shorts = MeshKit.SmoothProfile(new[]
             {
                 new Vector2(.34f, .1f), new Vector2(.40f, .197f), new Vector2(.5f, .252f), new Vector2(.64f, .27f),
                 new Vector2(.8f, .261f)
             }, 3);
-            Visuals.Mesh("Calzón", MeshKit.Lathe("calzon", shorts, 40, .9f), trunk, Vector3.down * coreHeight, Vector3.one, trunks);
-            float beltY = .80f - coreHeight;
-            Visuals.Mesh("Cinturón", MeshKit.Torus(.262f, .048f, 40, 10), trunk, new Vector3(0, beltY, 0), Quaternion.identity,
+            Visuals.Mesh("Calzón", MeshKit.Lathe("calzon", shorts, 40, .9f), this.body, Vector3.zero, Vector3.one, trunks);
+            const float beltY = .80f;
+            Visuals.Mesh("Cinturón", MeshKit.Torus(.262f, .048f, 40, 10), this.body, new Vector3(0, beltY, 0), Quaternion.identity,
                 new Vector3(1, 1, .9f), gold);
-            Visuals.Mesh("Hebilla", MeshKit.RoundedBox(new Vector3(.19f, .14f, .05f), .03f), trunk,
+            Visuals.Mesh("Hebilla", MeshKit.RoundedBox(new Vector3(.19f, .14f, .05f), .03f), this.body,
                 new Vector3(0, beltY, .262f * .9f + .03f), Vector3.one, gold);
-            Visuals.Mesh("Estrella", MeshKit.Star(5, .45f, .25f), trunk, new Vector3(0, beltY, .262f * .9f + .06f),
+            Visuals.Mesh("Estrella", MeshKit.Star(5, .45f, .25f), this.body, new Vector3(0, beltY, .262f * .9f + .06f),
                 Quaternion.identity, Vector3.one * .045f, Visuals.Paint(p.Trim, .6f));
 
             // Head with the luchador mask and the stars shown while knocked out.
@@ -130,7 +154,7 @@ namespace GangFight
                     Quaternion.FromToRotation(Vector3.up, b - a), Vector3.one, skin);
                 Visuals.Mesh("Muñequera", MeshKit.Cylinder(20), arm, Vector3.Lerp(shoulder, fist, .8f),
                     Quaternion.FromToRotation(Vector3.up, b - a), new Vector3(.245f, .07f, .245f), trunks);
-                Visuals.Mesh("Guante", MeshKit.Sphere(24, 14), arm, fist, Quaternion.identity, new Vector3(.31f, .3f, .33f), gloves);
+                this.gloves[side] = Visuals.Mesh("Guante", MeshKit.Sphere(24, 14), arm, fist, Quaternion.identity, new Vector3(.31f, .3f, .33f), gloves).transform;
 
                 // Legs: tights, tall boots and soles.
                 Transform leg = Smoothing.Follow(fighter.BodyAt(side == 0 ? 3 : 5), container, $"Pierna {slot + 1}.{side}");
@@ -178,16 +202,21 @@ namespace GangFight
             if (expression != shown)
             {
                 shown = expression;
-                mask.SetTexture("_BaseMap", Masks(slot)[(int)expression]);
+                mask.SetTexture("_BaseMap", Masks(palette)[(int)expression]);
             }
 
             if (fighter.HitFlashTime > lastHitFlash + .01f)
+            {
                 flash = .14f;
+                squashSpeed -= 1.4f;
+            }
             lastHitFlash = fighter.HitFlashTime;
             flash = Mathf.Max(0, flash - dt);
             Color glow = Color.white * (flash / .14f) * .9f;
             suit.SetColor("_EmissionColor", glow);
             mask.SetColor("_EmissionColor", glow * .6f);
+
+            Gummy(dt);
 
             bool dazed = fighter.KoTime > 0;
             if (stars.gameObject.activeSelf != dazed)
@@ -199,6 +228,46 @@ namespace GangFight
                 stars.position = head.position + Vector3.up * .42f;
                 for (int i = 0; i < stars.childCount; i++)
                     stars.GetChild(i).localRotation = Quaternion.Euler(0, -starsAngle * 2, 0);
+            }
+        }
+
+        private void Gummy(float dt)
+        {
+            if (dt <= 0)
+                return;
+            bool grounded = fighter.Grounded;
+            float vertical = fighter.Velocity.y;
+            if (grounded && !wasGrounded && lastVertical < -2.5f)
+                squashSpeed -= Mathf.Min(2.6f, -lastVertical * .32f);
+            if (!grounded && wasGrounded && vertical > 2.5f)
+                squashSpeed += 1.6f;
+            wasGrounded = grounded;
+            lastVertical = vertical;
+            // Damped spring, a little bouncy, integrated in small steps for stability.
+            for (float left = dt; left > 0; left -= .01f)
+            {
+                float step = Mathf.Min(.01f, left);
+                squashSpeed += (-210 * squash - 11 * squashSpeed) * step;
+                squash += squashSpeed * step;
+            }
+            squash = Mathf.Clamp(squash, -.24f, .2f);
+            body.localScale = new Vector3(1 - squash * .55f, 1 + squash, 1 - squash * .55f);
+
+            // Gloves clench while gripping.
+            for (int side = 0; side < 2; side++)
+            {
+                bool closed = fighter.Reaching(side);
+                Vector3 target = closed ? new Vector3(.27f, .27f, .3f) : new Vector3(.31f, .3f, .33f);
+                gloves[side].localScale = Vector3.Lerp(gloves[side].localScale, target, 1 - Mathf.Exp(-dt * 18));
+            }
+
+            // Dust kicks up behind running feet.
+            Vector3 planar = Vector3.ProjectOnPlane(fighter.Velocity, Vector3.up);
+            dustTimer -= dt;
+            if (grounded && planar.magnitude > 3.6f && dustTimer <= 0 && Effects.Current != null)
+            {
+                dustTimer = .16f;
+                Effects.Current.Dust(fighter.Position + Vector3.down * .72f - planar.normalized * .2f, .05f);
             }
         }
     }

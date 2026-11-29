@@ -57,6 +57,8 @@ namespace GangFight
         private const float HeadbuttLungeSpeed = 5.2f;
         private const float WorldGripBreakForce = 1700f;
         private const float BrawlImpactCap = 1.45f;
+        // Catching a ledge is a little more forgiving than grabbing a body.
+        private const float SceneryReach = .29f;
         private const float VaultSpeed = 5.6f;
         private const float TossForward = 7f, TossUp = 3.6f;
 
@@ -154,7 +156,7 @@ namespace GangFight
         private bool wasGrounded, climbing;
         private float fallSpeed, ledgeTop, climbTime, mantleTime;
         private Vector3 mantleDirection;
-        private int sceneryGripAfter;
+        private int sceneryGripAfter, hangHand;
 
         public GameObject Root { get; }
         public int Slot { get; }
@@ -197,6 +199,17 @@ namespace GangFight
             }
         }
         internal bool Reaching(int side) => hands[side].Reaching;
+
+        // Leg and boot shapes, so elastic stage ropes can let legs pass instead of snagging them.
+        internal IEnumerable<Collider> LegColliders
+        {
+            get
+            {
+                foreach (Limb leg in legs)
+                    foreach (Collider shape in leg.Body.GetComponentsInChildren<Collider>())
+                        yield return shape;
+            }
+        }
         internal bool HoldsScenery(int side) => Anchored(grips[side]);
         internal string GripName(int side)
         {
@@ -540,12 +553,20 @@ namespace GangFight
                 climbTime = 0;
                 // Stuck against an edge without gripping the scenery (perched on the arms, tangled with a
                 // rival): Space scrambles up onto the nearest ledge.
-                if ((pressed & FighterButtons.Jump) != 0 && !Grounded && jumpTimer <= 0 && relative.magnitude < 1.2f &&
-                    FindLedge(out float perchTop, out Vector3 perchDirection))
+                if ((pressed & FighterButtons.Jump) != 0 && !Grounded && jumpTimer <= 0 && relative.magnitude < 1.2f)
                 {
                     Release(0);
                     Release(1);
-                    Mantle(perchTop, perchDirection, relative, .95f);
+                    if (FindLedge(out float perchTop, out Vector3 perchDirection))
+                        Mantle(perchTop, perchDirection, relative, .95f);
+                    else
+                    {
+                        // Wedged with nothing above (leaning on ropes, tangled limbs): hop free.
+                        ChangeVelocity(Vector3.up * 3.2f - Facing * 1.2f);
+                        jumpTimer = .34f;
+                        sceneryGripAfter = arena.Tick + 20;
+                        arena.Record("jump", Slot);
+                    }
                 }
                 return;
             }
@@ -865,9 +886,10 @@ namespace GangFight
 
             Limb arm = arms[side];
             Vector3 palm = arm.Contact.transform.position;
-            int count = Physics.OverlapSphereNonAlloc(palm, GripReach, nearby,
+            float reach = arena.Brawl ? SceneryReach : GripReach;
+            int count = Physics.OverlapSphereNonAlloc(palm, reach, nearby,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            float distance = GripReach * GripReach;
+            float distance = reach * reach;
             Rigidbody target = null;
             Fighter rival = null;
             Vector3 anchor = default;
@@ -888,8 +910,10 @@ namespace GangFight
                 else if (owner == null ? !arena.IsProp(body) : owner == this || owner.Eliminated || owner.arena != arena)
                     continue;
                 Vector3 point = candidate.ClosestPoint(palm);
-                // Bodies win over the scenery behind them.
+                // Bodies win over the scenery behind them and keep the original reach.
                 float squared = (point - palm).sqrMagnitude + (scenery ? .004f : 0);
+                if (!scenery && squared > GripReach * GripReach)
+                    continue;
                 int id = body ? body.GetInstanceID() : candidate.GetInstanceID();
                 if (squared > distance || (squared == distance && (target || world) && id >= targetId))
                     continue;
@@ -1057,6 +1081,18 @@ namespace GangFight
                 core.Body.AddTorque(Vector3.Cross(Vector3.up, direction) * Mathf.Min(5.5f, impact * 2.2f), ForceMode.VelocityChange);
                 head.Body.AddForce(direction * Mathf.Min(2.4f, impact * 1.1f) + Vector3.up * .35f, ForceMode.VelocityChange);
             }
+            if (arena.Brawl && Hanging)
+            {
+                // A hit on someone hanging knocks one hand loose; two hits and they drop.
+                int side = Anchored(grips[hangHand]) ? hangHand : 1 - hangHand;
+                hangHand = 1 - hangHand;
+                if (Anchored(grips[side]))
+                {
+                    Release(side);
+                    sceneryGripAfter = arena.Tick + 18;
+                    arena.Notify("grip_lost", Slot, attacker.Slot, arms[side].Contact.bounds.center);
+                }
+            }
             bool knockedOut = ReceiveImpact(impact);
             arena.RecordImpact(type + "_hit", attacker.Slot, Slot, airborne, impulse, before,
                 knockedOut ? 1f : Stagger, knockedOut);
@@ -1065,6 +1101,20 @@ namespace GangFight
         }
 
         private void Touch(Fighter other) => touchTicks[other.Slot] = arena.Tick;
+
+        // Most recent rival to touch this fighter in the last three seconds, for the scoreboard.
+        internal int LastToucher(int tick)
+        {
+            int best = -1;
+            long latest = long.MinValue;
+            for (int slot = 0; slot < touchTicks.Length; slot++)
+                if (slot != Slot && tick - (long)touchTicks[slot] <= 150 && touchTicks[slot] > latest)
+                {
+                    best = slot;
+                    latest = touchTicks[slot];
+                }
+            return best;
+        }
 
         public int EjectionCredit(int tick)
         {

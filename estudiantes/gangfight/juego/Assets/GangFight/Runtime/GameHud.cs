@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
@@ -19,13 +20,13 @@ namespace GangFight
         private static readonly Color Ink = new(.06f, .03f, .12f, .9f);
         private static readonly Rect FaceArea = new(.385f, .29f, .23f, .48f);
         private static readonly string[] TitleItems = { "JUGAR", "CONTROLES", "SALIR" };
-        private static readonly string[] PauseItems = { "CONTINUAR", "REINICIAR RONDA", "MENÚ DE PELEA", "SALIR DEL JUEGO" };
+        private static readonly string[] PauseItems = { "CONTINUAR", "REINICIAR RONDA", "MÚSICA: SÍ", "PANTALLA COMPLETA", "MENÚ DE PELEA", "SALIR DEL JUEGO" };
         private static readonly string[] ResultItems = { "REVANCHA", "MENÚ DE PELEA" };
 
         private sealed class SeatCard
         {
-            public Image Back, Underline;
-            public Text Kind, Hint, Number;
+            public Image Back, Underline, Bar, Frame;
+            public Text Kind, Hint, Number, Name;
             public RawImage Face;
         }
 
@@ -70,9 +71,15 @@ namespace GangFight
         private PlayerCard[] cards;
         private NameTag[] tags;
         private RawImage championFace;
-        private Text championName, scoreLine;
+        private Text championName, scoreLine, statsLine;
         private int titleChoice, setupRow, pauseChoice, resultChoice;
         private int builtCards = -1;
+        private Image fade;
+        // Texts that only change with the arena or the round are rebuilt only then, to keep frames allocation-free.
+        private Arena textArena;
+        private int textRound = -1;
+        private string[] names = new string[4], controllers = new string[4], tagTexts = new string[4];
+        private readonly int[] koTenths = new int[4];
 
         public void Connect(MatchDirector owner, Camera captureCamera)
         {
@@ -95,6 +102,16 @@ namespace GangFight
                         ActivateTitle();
                     break;
                 case MatchDirector.Phase.Setup:
+                {
+                    bool joined = false;
+                    for (int pad = 0; pad < Gamepad.all.Count; pad++)
+                        if (Gamepad.all[pad].buttonSouth.wasPressedThisFrame && !director.PadSeated(pad))
+                        {
+                            director.JoinPad(pad);
+                            joined = true;
+                        }
+                    if (joined)
+                        break;
                     if (nav.y != 0)
                         setupRow = Mathf.Clamp(setupRow - nav.y, 0, 6);
                     if (nav.x != 0)
@@ -109,10 +126,13 @@ namespace GangFight
                     {
                         if (setupRow == 6)
                             BeginFight();
+                        else if (setupRow >= 1 && setupRow <= 4 && director.Seats[setupRow - 1].Kind != MatchDirector.SeatKind.Empty)
+                            director.ChangeLook(setupRow - 1);
                         else
                             setupRow = 6;
                     }
                     break;
+                }
                 case MatchDirector.Phase.Controls:
                     if (MenuInput.Back() || MenuInput.Confirm())
                         director.ToTitle();
@@ -139,7 +159,7 @@ namespace GangFight
             if (director.Players < 2)
                 return;
             director.Confirm();
-            director.StartMatch();
+            director.Transition(director.StartMatch);
         }
 
         private void ActivateTitle()
@@ -157,17 +177,26 @@ namespace GangFight
             {
                 case 0: director.TogglePause(); break;
                 case 1: director.RestartRound(); break;
-                case 2: director.ToMenu(); break;
+                case 2:
+                    director.ToggleMusic();
+                    pauseChoice = 2;
+                    break;
+                case 3:
+                    director.ToggleFullscreen();
+                    pauseChoice = 3;
+                    break;
+                case 4: director.Transition(director.ToMenu); break;
                 default: director.Quit(); break;
             }
         }
 
         private void ActivateResult()
         {
+            director.Confirm();
             if (resultChoice == 0)
-                director.StartMatch();
+                director.Transition(director.StartMatch);
             else
-                director.ToMenu();
+                director.Transition(director.ToMenu);
         }
 
         // ---------- Construction ----------
@@ -211,6 +240,9 @@ namespace GangFight
             BuildSetup();
             BuildControls();
             BuildMatch();
+            fade = Stretch("Fundido", root).gameObject.AddComponent<Image>();
+            fade.color = new Color(0, 0, 0, 0);
+            fade.raycastTarget = false;
         }
 
         private static Sprite RoundedSprite(int size, int radius)
@@ -360,7 +392,7 @@ namespace GangFight
             stageMark = Box(stageCard.transform, new Vector2(0, .5f), new Vector2(6, 0), new Vector2(10, 150), Gold, pill);
             Label(stageCard.transform, new Vector2(0, 1), new Vector2(330, -32), new Vector2(580, 40), "ESCENARIO", 24, Gold, TextAnchor.MiddleLeft, 1.5f);
             stageName = Label(stageCard.transform, new Vector2(0, 1), new Vector2(480, -82), new Vector2(880, 66), "", 52, TextColor, TextAnchor.MiddleLeft, 3);
-            stageBlurb = Label(stageCard.transform, new Vector2(0, 1), new Vector2(480, -136), new Vector2(880, 44), "", 25, Muted, TextAnchor.MiddleLeft, 1.2f);
+            stageBlurb = Label(stageCard.transform, new Vector2(0, 1), new Vector2(480, -132), new Vector2(880, 52), "", 22, Muted, TextAnchor.MiddleLeft, 1.2f);
             Button(stageCard.transform, new Vector2(1, .5f), new Vector2(-150, 0), new Vector2(70, 70), "<", 42, () => director.ChangeStage(-1));
             Button(stageCard.transform, new Vector2(1, .5f), new Vector2(-65, 0), new Vector2(70, 70), ">", 42, () => director.ChangeStage(1));
 
@@ -373,12 +405,20 @@ namespace GangFight
                 var card = new SeatCard();
                 card.Back = Box(t, new Vector2(.5f, 1), new Vector2(x, -530), new Vector2(cardWidth, 380), Panel);
                 Transform c = card.Back.transform;
-                Box(c, new Vector2(.5f, 1), new Vector2(0, -6), new Vector2(cardWidth - 16, 10), Visuals.ColorFor(i), pill);
+                card.Bar = Box(c, new Vector2(.5f, 1), new Vector2(0, -6), new Vector2(cardWidth - 16, 10), Color.white, pill);
                 card.Number = Label(c, new Vector2(0, 1), new Vector2(60, -42), new Vector2(100, 40), $"J{i + 1}", 32, TextColor, TextAnchor.MiddleLeft);
-                Label(c, new Vector2(1, 1), new Vector2(-88, -42), new Vector2(160, 40), Palette.All[i].Name.ToUpperInvariant(), 20,
-                    Visuals.ColorFor(i), TextAnchor.MiddleRight, 1.5f);
-                card.Face = Face(c, new Vector2(.5f, 1), new Vector2(0, -160), 160, Visuals.ColorFor(i));
-                card.Face.texture = FighterLook.Masks(i)[(int)Expression.Normal];
+                card.Name = Label(c, new Vector2(1, 1), new Vector2(-88, -42), new Vector2(160, 40), "", 20, Color.white, TextAnchor.MiddleRight, 1.5f);
+                card.Name.resizeTextForBestFit = true;
+                card.Name.resizeTextMinSize = 14;
+                card.Name.resizeTextMaxSize = 20;
+                card.Face = Face(c, new Vector2(.5f, 1), new Vector2(0, -160), 160, Color.white);
+                card.Frame = card.Face.transform.parent.GetComponent<Image>();
+                // Clicking the portrait cycles the luchador.
+                card.Frame.raycastTarget = true;
+                var pick = card.Frame.gameObject.AddComponent<UnityEngine.UI.Button>();
+                pick.transition = Selectable.Transition.None;
+                pick.navigation = new Navigation { mode = Navigation.Mode.None };
+                pick.onClick.AddListener(() => director.ChangeLook(seat));
                 card.Kind = Label(c, new Vector2(.5f, 1), new Vector2(0, -282), new Vector2(cardWidth, 44), "", 30, TextColor);
                 card.Hint = Label(c, new Vector2(.5f, 1), new Vector2(0, -318), new Vector2(cardWidth - 16, 34), "", 18, Muted, TextAnchor.MiddleCenter, 1);
                 Button(c, new Vector2(0, 0), new Vector2(50, 30), new Vector2(60, 40), "<", 28, () => director.ChangeSeat(seat, -1));
@@ -393,7 +433,7 @@ namespace GangFight
             Button(roundsCard.transform, new Vector2(1, .5f), new Vector2(-88, 0), new Vector2(44, 52), "-", 34, () => director.ChangeRounds(-1));
             Button(roundsCard.transform, new Vector2(1, .5f), new Vector2(-38, 0), new Vector2(44, 52), "+", 34, () => director.ChangeRounds(1));
             startButton = Button(t, new Vector2(.5f, 1), new Vector2(290, -805), new Vector2(540, 90), "¡A PELEAR!", 44, BeginFight);
-            Label(t, new Vector2(.5f, 0), new Vector2(0, 50), new Vector2(1600, 40), "Flechas: elegir y cambiar · Enter: pelear · Esc: volver", 24, Muted,
+            Label(t, new Vector2(.5f, 0), new Vector2(0, 50), new Vector2(1700, 40), "Flechas: elegir y cambiar · Enter: pelear · Esc: volver · Pulsa A en un mando para unirte", 24, Muted,
                 TextAnchor.MiddleCenter, 1.5f);
         }
 
@@ -433,7 +473,7 @@ namespace GangFight
             for (int i = 0; i < tips.Length; i++)
                 Label(t, new Vector2(.5f, 1), new Vector2(0, -800 - i * 50), new Vector2(1520, 46), "•  " + tips[i], 25, i % 2 == 0 ? TextColor : Muted,
                     TextAnchor.MiddleLeft, 1.4f);
-            Label(t, new Vector2(.5f, 0), new Vector2(0, 44), new Vector2(1600, 40), "Esc o Enter para volver", 24, Muted, TextAnchor.MiddleCenter, 1.5f);
+            Label(t, new Vector2(.5f, 0), new Vector2(0, 44), new Vector2(1600, 40), "Esc o Enter para volver  ·  M: música  ·  Alt+Enter o Cmd+F: pantalla completa", 24, Muted, TextAnchor.MiddleCenter, 1.5f);
         }
 
         private void BuildMatch()
@@ -463,12 +503,12 @@ namespace GangFight
             pauseLayer = Stretch("Pausa", t).gameObject;
             var dim = pauseLayer.AddComponent<Image>();
             dim.color = new Color(.03f, .02f, .06f, .6f);
-            Label(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -300), new Vector2(1200, 120), "PAUSA", 100, TextColor, TextAnchor.MiddleCenter, 5);
+            Label(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -230), new Vector2(1200, 120), "PAUSA", 100, TextColor, TextAnchor.MiddleCenter, 5);
             pauseButtons = new (Image, Text)[PauseItems.Length];
             for (int i = 0; i < PauseItems.Length; i++)
             {
                 int index = i;
-                pauseButtons[i] = Button(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -460 - i * 92), new Vector2(460, 76), PauseItems[i], 32, () =>
+                pauseButtons[i] = Button(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -370 - i * 86), new Vector2(460, 72), PauseItems[i], 30, () =>
                 {
                     pauseChoice = index;
                     ActivatePause();
@@ -476,16 +516,20 @@ namespace GangFight
             }
 
             resultsLayer = Stretch("Resultados", t).gameObject;
-            Box(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -450), new Vector2(1280, 600), new Color(.05f, .03f, .1f, .8f));
+            Box(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -485), new Vector2(1280, 680), new Color(.05f, .03f, .1f, .8f));
             Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -210), new Vector2(1200, 80), "¡CAMPEÓN!", 66, Gold, TextAnchor.MiddleCenter, 4);
             championFace = Face(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -375), 220, Gold);
             championName = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -545), new Vector2(1200, 100), "", 82, TextColor, TextAnchor.MiddleCenter, 5);
+            championName.resizeTextForBestFit = true;
+            championName.resizeTextMinSize = 48;
+            championName.resizeTextMaxSize = 82;
             scoreLine = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -615), new Vector2(1240, 50), "", 30, TextColor, TextAnchor.MiddleCenter, 2);
+            statsLine = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -668), new Vector2(1240, 70), "", 22, Muted, TextAnchor.MiddleCenter, 1.4f);
             resultButtons = new (Image, Text)[ResultItems.Length];
             for (int i = 0; i < ResultItems.Length; i++)
             {
                 int index = i;
-                resultButtons[i] = Button(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(-250 + i * 500, -700), new Vector2(440, 76), ResultItems[i], 32, () =>
+                resultButtons[i] = Button(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(-250 + i * 500, -765), new Vector2(440, 76), ResultItems[i], 32, () =>
                 {
                     resultChoice = index;
                     ActivateResult();
@@ -509,10 +553,16 @@ namespace GangFight
                 card.Rect = card.Back.rectTransform;
                 card.Back.transform.SetSiblingIndex(0);
                 Transform c = card.Back.transform;
-                Box(c, new Vector2(0, .5f), new Vector2(5, 0), new Vector2(10, 106), Visuals.ColorFor(slot), pill);
-                card.Face = Face(c, new Vector2(0, .5f), new Vector2(67, 0), 82, Visuals.ColorFor(slot));
+                Color tint = director.ColorOf(slot);
+                Box(c, new Vector2(0, .5f), new Vector2(5, 0), new Vector2(10, 106), tint, pill);
+                card.Face = Face(c, new Vector2(0, .5f), new Vector2(67, 0), 82, tint);
                 card.Name = Label(c, new Vector2(0, 1), new Vector2(222, -30), new Vector2(196, 40), "", 28, TextColor, TextAnchor.MiddleLeft, 2);
-                card.Controller = Label(c, new Vector2(0, 1), new Vector2(222, -60), new Vector2(196, 30), "", 19, Visuals.ColorFor(slot), TextAnchor.MiddleLeft, 1.2f);
+                // Long names like CEMPASÚCHIL shrink to fit instead of being cut.
+                card.Name.resizeTextForBestFit = true;
+                card.Name.resizeTextMinSize = 18;
+                card.Name.resizeTextMaxSize = 28;
+                card.Name.horizontalOverflow = HorizontalWrapMode.Wrap;
+                card.Controller = Label(c, new Vector2(0, 1), new Vector2(222, -60), new Vector2(196, 30), "", 19, director.AccentOf(slot), TextAnchor.MiddleLeft, 1.2f);
                 // Status badge sits on the card's top edge so it never covers the name.
                 card.Badge = Box(c, new Vector2(1, 1), new Vector2(-72, 2), new Vector2(132, 34), new Color(.12f, .08f, .2f, .95f), pill, "Estado");
                 card.Status = Label(card.Badge.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(132, 34), "", 21, Gold, TextAnchor.MiddleCenter, 1.5f);
@@ -532,6 +582,8 @@ namespace GangFight
             if (director == null)
                 return;
             MatchDirector.Phase phase = director.State;
+            fade.color = new Color(.02f, .01f, .04f, director.Fade);
+            fade.enabled = director.Fade > .001f;
             bool inMatch = phase is not (MatchDirector.Phase.Title or MatchDirector.Phase.Setup or MatchDirector.Phase.Controls);
             Show(titleScreen, phase == MatchDirector.Phase.Title);
             Show(setupScreen, phase == MatchDirector.Phase.Setup);
@@ -578,9 +630,15 @@ namespace GangFight
                 SeatCard card = seats[i];
                 bool selected = setupRow == i + 1;
                 bool empty = seat.Kind == MatchDirector.SeatKind.Empty;
-                card.Back.color = selected ? Color.Lerp(Panel, Visuals.ColorFor(i), .35f) : Panel;
+                Palette look = Palette.All[seat.Look];
+                card.Back.color = selected ? Color.Lerp(Panel, look.Suit, .35f) : Panel;
+                card.Bar.color = look.Suit;
+                card.Frame.color = empty ? new Color(1, 1, 1, .12f) : look.Suit;
+                card.Name.text = look.Name.ToUpperInvariant();
+                float luminance = .2126f * look.Suit.r + .7152f * look.Suit.g + .0722f * look.Suit.b;
+                card.Name.color = empty ? Muted : luminance < .28f ? look.Trim : look.Suit;
                 card.Underline.enabled = selected;
-                card.Face.texture = FighterLook.Masks(i)[(int)(empty ? Expression.Blink : selected ? Expression.Happy : Expression.Normal)];
+                card.Face.texture = FighterLook.Masks(seat.Look)[(int)(empty ? Expression.Blink : selected ? Expression.Happy : Expression.Normal)];
                 card.Face.color = empty ? new Color(1, 1, 1, .3f) : Color.white;
                 card.Number.color = empty ? Muted : TextColor;
                 card.Kind.text = seat.Kind switch
@@ -594,7 +652,7 @@ namespace GangFight
                     _ => "MANDO"
                 };
                 card.Kind.color = empty ? Muted : TextColor;
-                card.Hint.text = seat.Kind switch
+                card.Hint.text = selected && !empty ? "Enter o A: cambiar luchador" : seat.Kind switch
                 {
                     MatchDirector.SeatKind.Keyboard => "WASD · J L I K , · Espacio",
                     MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C · Espacio",
@@ -617,10 +675,25 @@ namespace GangFight
             Arena arena = director.Arena;
             if (arena == null)
                 return;
-            if (builtCards != arena.Count)
+            if (textArena != arena)
+            {
+                // A new arena may have a different cast: rebuild the cards in its colors.
                 BuildCards(arena.Count);
-            stageLabel.text = Stage.TitleOf(director.StageId).ToUpperInvariant();
-            roundLabel.text = $"RONDA {director.MatchRound}";
+                textArena = arena;
+                stageLabel.text = Stage.TitleOf(director.StageId).ToUpperInvariant();
+                for (int slot = 0; slot < arena.Count; slot++)
+                {
+                    names[slot] = director.NameOf(slot).ToUpperInvariant();
+                    controllers[slot] = director.ControllerOf(slot);
+                    tagTexts[slot] = controllers[slot].StartsWith("CPU", StringComparison.Ordinal) ? "CPU" : controllers[slot].Split(' ')[0];
+                    koTenths[slot] = -1;
+                }
+            }
+            if (textRound != director.MatchRound)
+            {
+                textRound = director.MatchRound;
+                roundLabel.text = $"RONDA {director.MatchRound}";
+            }
             hint.enabled = !director.Paused && director.State != MatchDirector.Phase.Results;
             // A rotating tip during the first round of a match.
             bool showTip = director.MatchRound == 1 && director.State == MatchDirector.Phase.Fight && director.Timer > 1 && director.Timer < 26 &&
@@ -642,18 +715,29 @@ namespace GangFight
                 card.Back.color = out_ ? new Color(.05f, .04f, .08f, .55f) : Panel;
                 Expression face = out_ ? Expression.Blink : fighter.KoTime > 0 ? Expression.Knockout :
                     fighter.HitFlashTime > .25f ? Expression.Hurt : arena.Finished && arena.Winner == slot ? Expression.Happy : Expression.Normal;
-                card.Face.texture = FighterLook.Masks(slot)[(int)face];
+                card.Face.texture = FighterLook.Masks(arena.PaletteOf(slot))[(int)face];
                 card.Face.color = out_ ? new Color(1, 1, 1, .45f) : Color.white;
-                card.Name.text = director.NameOf(slot).ToUpperInvariant();
+                card.Name.text = names[slot];
                 card.Name.color = out_ ? Muted : TextColor;
-                card.Controller.text = director.ControllerOf(slot);
-                card.Status.text = out_ ? "FUERA" : fighter.KoTime > 0 ? $"KO {fighter.KoTime:F1}" : fighter.Hanging ? "¡COLGADO!" : "";
-                card.Status.color = out_ ? Muted : Gold;
+                card.Controller.text = controllers[slot];
+                bool won = arena.Finished && arena.Winner == slot;
+                string status;
+                if (won) status = "¡GANÓ!";
+                else if (out_) status = "FUERA";
+                else if (fighter.KoTime > 0)
+                {
+                    int tenths = Mathf.CeilToInt(fighter.KoTime * 10);
+                    status = tenths == koTenths[slot] ? card.Status.text : $"KO {tenths / 10f:F1}";
+                    koTenths[slot] = tenths;
+                }
+                else status = fighter.Hanging ? "¡COLGADO!" : "";
+                card.Status.text = status;
+                card.Status.color = out_ && !won ? Muted : Gold;
                 card.Badge.enabled = card.Status.text.Length > 0;
                 float fill = out_ ? 0 : fighter.KoTime > 0 ? 1 : fighter.Stagger;
                 card.Stagger.rectTransform.sizeDelta = new Vector2(186 * fill, 12);
                 card.Stagger.enabled = fill > .02f;
-                card.Stagger.color = fighter.KoTime > 0 ? Gold : Color.Lerp(Visuals.ColorFor(slot), Pink, fill);
+                card.Stagger.color = fighter.KoTime > 0 ? Gold : Color.Lerp(director.ColorOf(slot), Pink, fill);
                 int wins = director.Scores.Length > slot ? director.Scores[slot] : 0;
                 for (int w = 0; w < card.Pips.Length; w++)
                 {
@@ -665,8 +749,12 @@ namespace GangFight
             Banner();
             Show(pauseLayer, director.Paused);
             if (director.Paused)
+            {
+                pauseButtons[2].label.text = director.MusicOn ? "MÚSICA: SÍ" : "MÚSICA: NO";
+                pauseButtons[3].label.text = UnityEngine.Screen.fullScreen ? "VENTANA" : "PANTALLA COMPLETA";
                 for (int i = 0; i < pauseButtons.Length; i++)
                     pauseButtons[i].back.color = Highlight(i == pauseChoice);
+            }
             Show(resultsLayer, director.State == MatchDirector.Phase.Results);
             if (director.State == MatchDirector.Phase.Results)
                 RefreshResults(arena);
@@ -678,7 +766,8 @@ namespace GangFight
             for (int slot = 0; slot < tags.Length; slot++)
             {
                 NameTag tag = tags[slot];
-                bool visible = view && slot < arena.Count && !arena.Get(slot).Eliminated && director.State != MatchDirector.Phase.Results;
+                bool visible = view && slot < arena.Count && !arena.Get(slot).Eliminated && director.State != MatchDirector.Phase.Results &&
+                    !director.Paused;
                 if (visible)
                 {
                     Vector3 point = view.WorldToScreenPoint(arena.Get(slot).BodyAt(1).position + Vector3.up * .68f);
@@ -695,9 +784,8 @@ namespace GangFight
                     tag.Rect.gameObject.SetActive(visible);
                 if (!visible)
                     continue;
-                string text = director.ControllerOf(slot);
-                tag.Label.text = text.StartsWith("CPU") ? "CPU" : text.Split(' ')[0];
-                Color tint = Visuals.ColorFor(slot);
+                tag.Label.text = tagTexts[slot];
+                Color tint = director.ColorOf(slot);
                 var dark = new Color(tint.r * .6f, tint.g * .6f, tint.b * .6f, .88f);
                 tag.Back.color = dark;
                 tag.Arrow.color = dark;
@@ -744,7 +832,7 @@ namespace GangFight
                 {
                     int winner = director.RoundWinner;
                     text = winner < 0 ? "¡EMPATE!" : $"¡{director.NameOf(winner).ToUpperInvariant()} GANA LA RONDA!";
-                    color = winner < 0 ? TextColor : Color.Lerp(Visuals.ColorFor(winner), Color.white, .15f);
+                    color = winner < 0 ? TextColor : Color.Lerp(director.AccentOf(winner), Color.white, .15f);
                     alpha = Mathf.Clamp01(director.Timer / .3f);
                     back = true;
                     break;
@@ -762,14 +850,22 @@ namespace GangFight
             int champion = director.Champion;
             if (champion >= 0)
             {
-                championFace.texture = FighterLook.Masks(champion)[(int)Expression.Happy];
+                championFace.texture = FighterLook.Masks(arena.PaletteOf(champion))[(int)Expression.Happy];
                 championName.text = director.NameOf(champion).ToUpperInvariant();
-                championName.color = Color.Lerp(Visuals.ColorFor(champion), Color.white, .1f);
+                championName.color = Color.Lerp(director.AccentOf(champion), Color.white, .1f);
             }
             string score = "";
             for (int slot = 0; slot < arena.Count; slot++)
                 score += (slot > 0 ? "   ·   " : "") + $"{director.NameOf(slot)} {director.Scores[slot]}";
             scoreLine.text = score;
+            string knockouts = "KO dados: ", ejections = "Rivales sacados: ";
+            for (int slot = 0; slot < arena.Count; slot++)
+            {
+                string separator = slot > 0 ? "  ·  " : "";
+                knockouts += $"{separator}{director.NameOf(slot)} {director.Knockouts[slot]}";
+                ejections += $"{separator}{director.NameOf(slot)} {director.Ejections[slot]}";
+            }
+            statsLine.text = knockouts + "\n" + ejections;
             for (int i = 0; i < resultButtons.Length; i++)
                 resultButtons[i].back.color = Highlight(i == resultChoice);
         }

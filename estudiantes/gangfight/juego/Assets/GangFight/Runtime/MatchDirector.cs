@@ -20,6 +20,8 @@ namespace GangFight
         {
             public SeatKind Kind;
             public int Level, Pad;
+            // The luchador this seat plays (an index into Palette.All).
+            public int Look;
             // A training bot or trained policy role instead of the stage-aware CPU brawler.
             public string Role;
         }
@@ -52,14 +54,26 @@ namespace GangFight
         internal int RoundWinner { get; private set; } = -2;
         internal int Champion { get; private set; } = -1;
         internal int MatchRound { get; private set; }
+        // Black overlay used to hide round resets and match starts.
+        internal float Fade { get; private set; }
         private bool slowMotion;
-        private float rebuildAt = -1;
+        private float hitstopUntil;
+        private Action pendingAction;
+        private float transitionStarted = -1, fadeInFrom = -1, transitionFade;
+
+        // Per-match stats shown on the champion screen.
+        internal int[] Knockouts = new int[4], Ejections = new int[4];
         private string capture;
         private float[] captureTimes = Array.Empty<float>();
         private int captureIndex;
         private float captureClock;
         private RenderTexture captureTarget;
         private bool demo;
+        private float benchSeconds = -1;
+        private RenderTexture benchTarget, benchResolve;
+        private Texture2D benchProbe;
+        private readonly List<float> benchFrames = new();
+        private float pauseAt = -1, pausedRealTime;
         private float baseScale = 1;
         private float quitAfter = -1;
 
@@ -71,10 +85,11 @@ namespace GangFight
             // The title shows a random stage unless one was asked for.
             StageIndex = Array.IndexOf(args, "--gf-stage") >= 0 ? Math.Max(0, Array.IndexOf(Stage.Ids, options.Stage))
                 : new System.Random().Next(Stage.Ids.Length);
-            Seats[0] = new Seat { Kind = SeatKind.Keyboard };
-            Seats[1] = new Seat { Kind = SeatKind.Cpu, Level = 2 };
-            Seats[2] = new Seat { Kind = SeatKind.Cpu, Level = 2 };
-            Seats[3] = new Seat { Kind = SeatKind.Empty, Level = 2 };
+            Seats[0] = new Seat { Kind = SeatKind.Keyboard, Look = 0 };
+            Seats[1] = new Seat { Kind = SeatKind.Cpu, Level = 2, Look = 1 };
+            Seats[2] = new Seat { Kind = SeatKind.Cpu, Level = 2, Look = 2 };
+            Seats[3] = new Seat { Kind = SeatKind.Empty, Level = 2, Look = 3 };
+            StartCoroutine(FighterLook.Prewarm());
 
             view = Atmosphere.CreateCamera(transform);
             rig = view.gameObject.AddComponent<CameraRig>();
@@ -122,19 +137,38 @@ namespace GangFight
             string scale = RunOptions.Read(args, "--gf-timescale");
             if (scale != null)
                 Time.timeScale = baseScale = float.Parse(scale, System.Globalization.CultureInfo.InvariantCulture);
+            string bench = RunOptions.Read(args, "--gf-bench");
+            if (bench != null)
+            {
+                // Renders every frame at 1080p with 4x MSAA and waits for the GPU, to estimate the real frame time.
+                benchSeconds = float.Parse(bench, System.Globalization.CultureInfo.InvariantCulture);
+                benchTarget = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+                benchResolve = new RenderTexture(1920, 1080, 0, RenderTextureFormat.ARGB32);
+                benchProbe = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+            }
+            string pause = RunOptions.Read(args, "--gf-pause-at");
+            if (pause != null)
+                pauseAt = float.Parse(pause, System.Globalization.CultureInfo.InvariantCulture);
             string quit = RunOptions.Read(args, "--gf-quit-after");
             if (quit != null)
                 quitAfter = float.Parse(quit, System.Globalization.CultureInfo.InvariantCulture);
             if (Array.IndexOf(args, "--gf-demo") >= 0)
             {
                 demo = true;
-                Seats[0] = new Seat { Kind = SeatKind.Cpu, Level = 3 };
-                Seats[3] = new Seat { Kind = SeatKind.Cpu, Level = 2 };
+                Seats[0] = new Seat { Kind = SeatKind.Cpu, Level = 3, Look = 0 };
+                Seats[3] = new Seat { Kind = SeatKind.Cpu, Level = 2, Look = 3 };
                 screen = "match";
             }
             string seatList = RunOptions.Read(args, "--gf-seats");
             if (seatList != null)
                 ParseSeats(seatList);
+            string castList = RunOptions.Read(args, "--gf-cast");
+            if (castList != null)
+            {
+                string[] looks = castList.Split(',');
+                for (int i = 0; i < 4 && i < looks.Length; i++)
+                    Seats[i].Look = Mathf.Clamp(int.Parse(looks[i]), 0, Palette.All.Length - 1);
+            }
             string opponents = RunOptions.Read(args, "--gf-opponents");
             if (opponents != null)
             {
@@ -147,6 +181,7 @@ namespace GangFight
                     Seats[i] = role == null ? new Seat { Kind = SeatKind.Empty, Level = 2 }
                         : role.StartsWith("brawler", StringComparison.Ordinal) ? new Seat { Kind = SeatKind.Cpu, Level = BrawlerBot.LevelOf(role) }
                         : new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role };
+                    Seats[i].Look = i;
                 }
                 screen = "match";
             }
@@ -167,6 +202,7 @@ namespace GangFight
             for (int i = 0; i < 4; i++)
             {
                 string part = i < parts.Length ? parts[i] : "empty";
+                int look = Seats[i].Look;
                 Seats[i] = part switch
                 {
                     "keyboard" => new Seat { Kind = SeatKind.Keyboard },
@@ -178,6 +214,7 @@ namespace GangFight
                     "cpu" or "cpu2" => new Seat { Kind = SeatKind.Cpu, Level = 2 },
                     _ => new Seat { Kind = SeatKind.Empty, Level = 2 }
                 };
+                Seats[i].Look = look;
             }
         }
 
@@ -191,15 +228,19 @@ namespace GangFight
             options.Stage = StageId;
             options.Brawl = true;
             options.ManualRounds = manual;
+            // Every match plays out differently unless a seed was given for a reproducible run.
+            if (Array.IndexOf(args, "--gf-seed") < 0)
+                options.Seed = new System.Random().Next();
             return options;
         }
 
-        // Background brawl of four CPUs behind the menus.
+        // Background brawl of four CPUs behind the menus, with a random cast of luchadores.
         private void ShowAttract()
         {
             humans = null;
             RunOptions options = Options(new[] { "brawler:2", "brawler:3", "brawler:2", "brawler:1" }, false);
-            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null));
+            var cast = Enumerable.Range(0, Palette.All.Length).OrderBy(_ => UnityEngine.Random.value).Take(4).ToArray();
+            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, null, null, cast));
             rig.Orbit = true;
             Arena.ControlsLocked = false;
             for (int i = 0; i < 4; i++)
@@ -223,13 +264,42 @@ namespace GangFight
                 next.Happened += e => Debug.Log($"GANGFIGHT_EVENT t={Time.time:F2} tick={next.RoundTicks} {e.Type} slot={e.Slot} other={e.Other} " +
                     $"impulse={e.Impulse:F2} pos={e.Position}");
             sound.Crowd(next.Stage is RingStage ? .32f : 0);
+            sound.Ambience(next.Stage.Id);
         }
 
         internal string NameOf(int slot)
         {
             if (Arena == null || slot < 0 || slot >= Arena.Count)
                 return "";
-            return Palette.All[slot % 4].Name;
+            return Palette.All[Arena.PaletteOf(slot)].Name;
+        }
+
+        internal Color ColorOf(int slot) =>
+            Arena == null || slot < 0 || slot >= Arena.Count ? Color.white : Palette.All[Arena.PaletteOf(slot)].Suit;
+
+        // A text-friendly color: the suit when it is bright enough, otherwise the trim.
+        internal Color AccentOf(int slot)
+        {
+            if (Arena == null || slot < 0 || slot >= Arena.Count)
+                return Color.white;
+            Palette look = Palette.All[Arena.PaletteOf(slot)];
+            float luminance = .2126f * look.Suit.r + .7152f * look.Suit.g + .0722f * look.Suit.b;
+            return luminance < .28f ? look.Trim : look.Suit;
+        }
+
+        // Next luchador for a seat, skipping the ones other occupied seats already wear.
+        internal void ChangeLook(int seat, int delta = 1)
+        {
+            int look = Seats[seat].Look;
+            for (int i = 0; i < Palette.All.Length; i++)
+            {
+                look = (look + delta + Palette.All.Length) % Palette.All.Length;
+                int candidate = look;
+                if (!Seats.Where((s, index) => index != seat && s.Kind != SeatKind.Empty).Any(s => s.Look == candidate))
+                    break;
+            }
+            Seats[seat].Look = look;
+            sound.Play(sound.Grab, .5f, 1.3f, 0);
         }
 
         internal string ControllerOf(int slot)
@@ -251,18 +321,35 @@ namespace GangFight
 
         internal int Players => Seats.Count(seat => seat.Kind != SeatKind.Empty);
 
+        internal bool PadSeated(int pad) => Seats.Any(seat => seat.Kind == SeatKind.Gamepad && seat.Pad == pad);
+
+        // "Press A to join": the gamepad takes the first empty seat, or else the first CPU seat.
+        internal void JoinPad(int pad)
+        {
+            int seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Empty);
+            if (seat < 0)
+                seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Cpu);
+            if (seat < 0)
+                return;
+            Seats[seat] = new Seat { Kind = SeatKind.Gamepad, Pad = pad, Level = 2, Look = Seats[seat].Look };
+            sound.Play(sound.Grab, .6f, 1.2f, 0);
+        }
+
         internal void StartMatch()
         {
             var roles = new List<string>();
             var sources = new List<ICommandSource>();
+            var cast = new List<int>();
             int keyboards = Seats.Count(seat => seat.Kind is SeatKind.Keyboard or SeatKind.KeyboardLeft or SeatKind.KeyboardRight);
-            int pads = 0;
+            var usedPads = new HashSet<int>(Seats.Where(seat => seat.Kind == SeatKind.Gamepad && seat.Pad < Gamepad.all.Count).Select(seat => seat.Pad));
+            var claimed = new HashSet<int>();
             for (int i = 0; i < 4; i++)
             {
                 Seat seat = Seats[i];
                 if (seat.Kind == SeatKind.Empty)
                     continue;
                 SeatOfSlot[roles.Count] = i;
+                cast.Add(seat.Look);
                 switch (seat.Kind)
                 {
                     case SeatKind.Cpu:
@@ -271,10 +358,21 @@ namespace GangFight
                         sources.Add(null);
                         break;
                     case SeatKind.Gamepad:
+                    {
                         roles.Add("keyboard");
-                        Seats[i].Pad = seat.Pad = pads++;
-                        sources.Add(new GamepadCommands(seat.Pad));
+                        // Keep the pad that joined this seat; otherwise take the next pad nobody claimed.
+                        int pad = seat.Pad;
+                        if (pad >= Gamepad.all.Count || claimed.Contains(pad))
+                        {
+                            pad = 0;
+                            while (claimed.Contains(pad) || usedPads.Contains(pad) && pad != seat.Pad)
+                                pad++;
+                        }
+                        claimed.Add(pad);
+                        Seats[i].Pad = pad;
+                        sources.Add(new GamepadCommands(pad));
                         break;
+                    }
                     default:
                         roles.Add("keyboard");
                         // Two people on one keyboard split it in halves.
@@ -294,11 +392,18 @@ namespace GangFight
                 SeatOfSlot[roles.Count] = roles.Count;
                 roles.Add("brawler:2");
                 sources.Add(null);
+                cast.Add(Enumerable.Range(0, Palette.All.Length).First(look => !cast.Contains(look)));
             }
+            // Two seats wearing the same luchador would be confusing: give later duplicates a free one.
+            for (int i = 1; i < cast.Count; i++)
+                if (cast.Take(i).Contains(cast[i]))
+                    cast[i] = Enumerable.Range(0, Palette.All.Length).First(look => !cast.Contains(look));
             humans = sources.ToArray();
-            UseArena(new Arena(game.transform, Vector3.zero, Options(roles.ToArray(), true), 0, null, humans));
+            UseArena(new Arena(game.transform, Vector3.zero, Options(roles.ToArray(), true), 0, null, humans, null, cast.ToArray()));
             rig.Orbit = false;
             Scores = new int[roles.Count];
+            Knockouts = new int[roles.Count];
+            Ejections = new int[roles.Count];
             Champion = -1;
             MatchRound = 0;
             BeginRound(false);
@@ -316,19 +421,34 @@ namespace GangFight
             SetSlowMotion(false);
         }
 
+        private void Rumble(int slot, float low, float high, float seconds)
+        {
+            if (humans != null && slot >= 0 && slot < humans.Length && humans[slot] is GamepadCommands pad)
+                pad.Rumble(low, high, seconds);
+        }
+
         private void OnArenaEvent(ArenaEvent e)
         {
             if (sound == null)
                 return;
+            if (e.Type.EndsWith("_hit", StringComparison.Ordinal))
+            {
+                Rumble(e.Slot, .15f, .3f, .07f);
+                Rumble(e.Other, e.Knockout ? .9f : .45f, e.Knockout ? .7f : .35f, e.Knockout ? .32f : .13f);
+            }
+            else if (e.Type is "fell" or "grip_lost")
+                Rumble(e.Slot, .7f, .2f, e.Type == "fell" ? .45f : .12f);
             switch (e.Type)
             {
                 case "punch_left_hit":
                 case "punch_right_hit":
                     sound.Play(sound.Punch, .55f + Mathf.Clamp01(e.Impulse * .1f) * .4f, e.Knockout ? .8f : 1.05f);
+                    Hitstop(e.Knockout ? .13f : e.Impulse > 18 ? .05f : 0);
                     break;
                 case "kick_hit":
                 case "headbutt_hit":
                     sound.Play(sound.Kick, .75f, e.Knockout ? .75f : .95f);
+                    Hitstop(e.Knockout ? .14f : e.Impulse > 18 ? .06f : .03f);
                     break;
                 case "punch_left":
                 case "punch_right":
@@ -349,12 +469,19 @@ namespace GangFight
                 case "throw":
                     sound.Play(sound.Throw, .5f);
                     break;
+                case "grip_lost":
+                    sound.Play(sound.Grab, .45f, .6f, .1f);
+                    break;
                 case "ko":
+                    if (State is Phase.Fight && e.Other >= 0 && e.Other < Knockouts.Length)
+                        Knockouts[e.Other]++;
                     sound.Play(sound.Knockout, .65f);
                     if (Arena.Stage is RingStage)
                         sound.Play(sound.Cheer, .5f);
                     break;
                 case "fell":
+                    if (State is Phase.Fight && e.Other >= 0 && e.Other < Ejections.Length)
+                        Ejections[e.Other]++;
                     sound.Play(Arena.Stage is CanalStage ? sound.Splash : sound.Fall, .6f);
                     if (State == Phase.Fight && AliveCount() <= 1)
                         SetSlowMotion(true);
@@ -374,8 +501,22 @@ namespace GangFight
         private void SetSlowMotion(bool on)
         {
             slowMotion = on;
-            if (!Paused)
-                Time.timeScale = (on ? .35f : 1) * baseScale;
+            ApplyTimeScale();
+        }
+
+        // A short freeze on heavy hits sells the impact; knockouts freeze a little longer.
+        private void Hitstop(float seconds)
+        {
+            if (seconds <= 0 || State != Phase.Fight)
+                return;
+            hitstopUntil = Mathf.Max(hitstopUntil, Time.unscaledTime + seconds);
+            ApplyTimeScale();
+        }
+
+        private void ApplyTimeScale()
+        {
+            float scale = Paused ? 0 : Time.unscaledTime < hitstopUntil ? .04f : slowMotion ? .35f : 1;
+            Time.timeScale = scale * baseScale;
         }
 
         internal void TogglePause()
@@ -383,21 +524,62 @@ namespace GangFight
             if (State is Phase.Title or Phase.Setup or Phase.Controls or Phase.Results)
                 return;
             Paused = !Paused;
-            Time.timeScale = Paused ? 0 : (slowMotion ? .35f : 1) * baseScale;
+            if (Paused)
+                InputSystem.ResetHaptics();
+            ApplyTimeScale();
             sound.Play(sound.Click, .5f, 1, 0);
         }
 
-        internal void RestartRound()
+        internal void RestartRound() => Transition(() =>
         {
             Paused = false;
             Arena.Restart();
             BeginRound(false);
+        });
+
+        // Fade to black, run the change while hidden, then fade back in.
+        internal void Transition(Action action)
+        {
+            if (pendingAction != null)
+                return;
+            pendingAction = action;
+            transitionStarted = Time.unscaledTime;
+        }
+
+        private void UpdateTransition()
+        {
+            if (pendingAction != null)
+            {
+                float t = Time.unscaledTime - transitionStarted;
+                transitionFade = Mathf.Clamp01(t / .22f);
+                if (t >= .25f)
+                {
+                    Action action = pendingAction;
+                    pendingAction = null;
+                    fadeInFrom = Time.unscaledTime;
+                    action();
+                }
+            }
+            else if (fadeInFrom > 0)
+            {
+                float t = Time.unscaledTime - fadeInFrom;
+                transitionFade = 1 - Mathf.Clamp01(t / .35f);
+                if (t > .35f)
+                    fadeInFrom = -1;
+            }
+            else
+                transitionFade = 0;
+            if (Paused || State is Phase.Title or Phase.Setup or Phase.Controls or Phase.Results)
+                Fade = transitionFade;
         }
 
         internal void ToMenu()
         {
+            InputSystem.ResetHaptics();
             Paused = false;
-            Time.timeScale = baseScale;
+            slowMotion = false;
+            hitstopUntil = 0;
+            ApplyTimeScale();
             State = Phase.Setup;
             ShowAttract();
         }
@@ -412,10 +594,28 @@ namespace GangFight
             Application.Quit();
         }
 
+        internal bool MusicOn => sound.MusicOn;
+
+        internal void ToggleMusic()
+        {
+            sound.ToggleMusic();
+            sound.Play(sound.Click, .5f, 1, 0);
+        }
+
+        internal void ToggleFullscreen()
+        {
+            UnityEngine.Screen.fullScreen = !UnityEngine.Screen.fullScreen;
+            sound.Play(sound.Click, .5f, 1, 0);
+        }
+
         internal void ChangeStage(int delta)
         {
             StageIndex = (StageIndex + delta + Stage.Ids.Length) % Stage.Ids.Length;
-            rebuildAt = Time.unscaledTime + .25f;
+            Transition(() =>
+            {
+                if (State is Phase.Title or Phase.Setup or Phase.Controls)
+                    ShowAttract();
+            });
             sound.Play(sound.Click, .5f, 1, 0);
         }
 
@@ -434,7 +634,9 @@ namespace GangFight
             int current = options.FindIndex(o => o.Kind == Seats[seat].Kind && o.Role == Seats[seat].Role &&
                 (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level));
             int next = (Math.Max(0, current) + delta + options.Count) % options.Count;
+            int keepLook = Seats[seat].Look;
             Seats[seat] = options[next];
+            Seats[seat].Look = keepLook;
             sound.Play(sound.Click, .5f, 1, 0);
         }
 
@@ -462,20 +664,38 @@ namespace GangFight
         {
             if (humans != null)
                 foreach (ICommandSource source in humans)
+                {
                     source?.Poll();
-            if (rebuildAt > 0 && Time.unscaledTime >= rebuildAt)
-            {
-                rebuildAt = -1;
-                if (State is Phase.Title or Phase.Setup or Phase.Controls)
-                    ShowAttract();
-            }
+                    (source as GamepadCommands)?.Tick();
+                }
+            UpdateTransition();
 
             if (MenuInput.Pause() && State is Phase.Countdown or Phase.Fight or Phase.RoundOver)
                 TogglePause();
+            if (Input.GetKeyDown(KeyCode.M))
+                ToggleMusic();
+            bool alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+            bool command = Input.GetKey(KeyCode.LeftCommand) || Input.GetKey(KeyCode.RightCommand);
+            if (alt && Input.GetKeyDown(KeyCode.Return) || command && Input.GetKeyDown(KeyCode.F))
+                ToggleFullscreen();
 
             if (Paused)
                 return;
+            if (hitstopUntil > 0 && Time.unscaledTime >= hitstopUntil)
+            {
+                hitstopUntil = 0;
+                ApplyTimeScale();
+            }
             Timer += Time.deltaTime;
+            float phaseFade = State switch
+            {
+                Phase.Countdown => 1 - Mathf.Clamp01(Timer / .45f),
+                // Fade out only when another round follows; the champion screen comes straight in.
+                Phase.RoundOver when RoundWinner < 0 || Scores[RoundWinner] < RoundsToWin => Mathf.Clamp01((Timer - 3.02f) / .35f),
+                _ => 0
+            };
+            Fade = Mathf.Max(phaseFade, transitionFade);
+            rig.Intro = State == Phase.Countdown ? 1 - Mathf.Clamp01(Timer / 2.1f) : 0;
             switch (State)
             {
                 case Phase.Countdown:
@@ -514,7 +734,7 @@ namespace GangFight
                     break;
                 case Phase.Results:
                     if (demo && Timer > 4)
-                        StartMatch();
+                        Transition(StartMatch);
                     break;
                 case Phase.RoundOver:
                     if (Timer > .9f && slowMotion)
@@ -568,6 +788,8 @@ namespace GangFight
         {
             if (Array.IndexOf(args, "--gf-trace") >= 0)
                 CheckAnomalies();
+            if (benchSeconds > 0)
+                Bench();
             if (Arena != null && Time.time >= nextTrace && Array.IndexOf(args, "--gf-trace") >= 0)
             {
                 nextTrace = Time.time + 5;
@@ -584,9 +806,17 @@ namespace GangFight
                 Debug.Log($"GANGFIGHT_SCORES {string.Join(",", Scores)} rounds={MatchRound}");
                 Application.Quit();
             }
+            if (pauseAt > 0 && Time.time >= pauseAt && !Paused)
+            {
+                pauseAt = -1;
+                TogglePause();
+            }
+            if (Paused)
+                pausedRealTime += Time.unscaledDeltaTime;
             if (capture == null)
                 return;
-            captureClock = Time.time;
+            // Paused time still counts for captures, so a paused screen can be photographed.
+            captureClock = Time.time + pausedRealTime;
             if (captureIndex < captureTimes.Length && captureClock >= captureTimes[captureIndex])
             {
                 string path = Path.Combine(capture, $"captura-{captureIndex:D3}.png");
@@ -620,8 +850,33 @@ namespace GangFight
             else
                 ScreenCapture.CaptureScreenshot(path);
             Fighter first = Arena.Get(0);
-            Debug.Log($"GANGFIGHT_CAPTURE {path} phase={State} tick={Arena.Tick} round={MatchRound} time={Time.time:F2} " +
+            Debug.Log($"GANGFIGHT_CAPTURE {path} phase={State} timer={Timer:F2} fade={Fade:F2} tick={Arena.Tick} round={MatchRound} time={Time.time:F2} " +
                 $"fixed={Time.fixedTime:F2} scale={Time.timeScale} locked={Arena.ControlsLocked} p0={first.Position} v0={first.Velocity}");
+        }
+
+        private void Bench()
+        {
+            var request = new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = benchTarget };
+            UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(view, request);
+            benchTarget.ResolveAntiAliasedSurface(benchResolve);
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture.active = benchResolve;
+            benchProbe.ReadPixels(new Rect(0, 0, 1, 1), 0, 0, false);
+            RenderTexture.active = previous;
+            if (Time.realtimeSinceStartup > 6)
+                benchFrames.Add(Time.unscaledDeltaTime * 1000);
+            if (Time.realtimeSinceStartup > 6 + benchSeconds)
+            {
+                benchFrames.Sort();
+                float average = 0;
+                foreach (float frame in benchFrames)
+                    average += frame;
+                average /= Mathf.Max(1, benchFrames.Count);
+                float p95 = benchFrames.Count > 0 ? benchFrames[(int)(benchFrames.Count * .95f)] : 0;
+                Debug.Log($"GANGFIGHT_BENCH stage={StageId} frames={benchFrames.Count} avg_ms={average:F2} p95_ms={p95:F2} fps={1000 / Mathf.Max(.01f, average):F0}");
+                benchSeconds = -1;
+                Application.Quit();
+            }
         }
 
         private IEnumerator QuitSoon()

@@ -13,6 +13,8 @@ namespace GangFight
         private bool snapped;
 
         public bool Orbit { get; set; }
+        // 1 at the start of a countdown: the camera swings in from wider and to the side.
+        public float Intro { get; set; }
         public float Zoom { get; set; } = 1;
         public Camera View => view;
 
@@ -82,6 +84,12 @@ namespace GangFight
             }
 
             Vector3 direction = arena.Stage.CameraDirection;
+            float swing = Intro * Intro * (3 - 2 * Intro);
+            if (swing > 0)
+            {
+                direction = Quaternion.Euler(0, swing * 38, 0) * direction;
+                targetDistance *= 1 + swing * .55f;
+            }
             if (Orbit)
                 direction = Quaternion.Euler(0, Mathf.Sin(orbit * Mathf.Deg2Rad * 6) * 28, 0) * direction;
             if (!snapped)

@@ -21,7 +21,8 @@ namespace GangFight
         private float edgeDistance = 99;
         private int edgeCheckedAt = -99;
         private bool punchHeld;
-        private int punchSide, stuckAir;
+        private int punchSide, stuckAir, stuckGround, detour;
+        private Vector3 detourDirection;
 
         internal string PlanName => plan.ToString();
 
@@ -278,6 +279,22 @@ namespace GangFight
         private FighterCommand Move(Vector3 direction, FighterButtons buttons, bool careful = false)
         {
             direction.y = 0;
+            // Wanting to move but going nowhere (snagged, wedged against something): hop and take a detour.
+            bool wants = direction.sqrMagnitude > .01f;
+            float planarSpeed = Vector3.ProjectOnPlane(self.Velocity, Vector3.up).magnitude;
+            stuckGround = wants && self.Grounded && planarSpeed < .3f && !self.Gripping ? stuckGround + 1 : 0;
+            if (stuckGround > 40)
+            {
+                stuckGround = 0;
+                detour = 12;
+                detourDirection = Quaternion.Euler(0, random.Next(2) == 0 ? 100 : -100, 0) * direction.normalized;
+                buttons |= FighterButtons.Jump;
+            }
+            if (detour > 0)
+            {
+                detour--;
+                direction = detourDirection;
+            }
             if (direction.sqrMagnitude > .0001f)
                 direction.Normalize();
             if (careful && direction.sqrMagnitude > 0 && self.Grounded)

@@ -22,7 +22,7 @@ Compila el jugador de entrenamiento desde el menú de Unity antes de ejecutar lo
 
 Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**, o abre directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** y haz clic dentro de la pestaña **Game**. También puedes compilar el juego con **GangFight → Compilar → macOS** y abrir `builds/macOS/GangFight.app`. La primera vez que abras el proyecto ejecuta **GangFight → Configurar gráficos y controles** si Unity no encuentra el pipeline URP.
 
-El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil, el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Si existe `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece además **IA entrenada**, que juega con la red del equipo. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú.
+El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil, el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Si existe `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece además **IA entrenada**, que juega con la red del equipo. Hay ocho luchadores: Chile, Marea, Elote, Jacaranda, Nopal, Pitaya, Obsidiana y Cempasúchil, cada uno con su máscara y expresiones. Con un lugar seleccionado, **Enter** o **A** (o un clic en el retrato) cambia de luchador sin repetir. En la preparación, pulsa **A** en cualquier mando para tomar el primer lugar libre; los mandos vibran con los golpes y las caídas. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
 
 | Acción | Teclado | Teclado izq. | Teclado der. | Mando |
 |---|---|---|---|---|
@@ -33,6 +33,8 @@ El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Ju
 | Alzar brazos · trepar | I | R | I | Y |
 | Cabezazo | K | F | K | X |
 | Patada | , | C | , | B |
+
+**M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa.
 
 Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el escenario. Con las dos manos sobre el mismo rival lo levantas; con los brazos arriba, suelta para lanzarlo lejos. Si te avientan, mantén las manos para colgarte del borde: mantén **I** para trepar o pulsa **Saltar** para impulsarte arriba. Los golpes llenan la barra de aturdimiento; al llenarse, el luchador queda KO unos segundos y otros pueden cargarlo hasta la orilla.
 
@@ -48,7 +50,7 @@ Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el es
 
 ### Físicas de pelea
 
-Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse, trepar e impulsarse, tambaleo al estar aturdido, reacciones físicas a los golpes, lanzamiento por encima de la cabeza, KO de 3 s y un límite de aturdimiento por golpe para que hagan falta varios impactos. El entrenamiento y la evaluación conservan la física original salvo que se añada `--gf-brawl`; así los modelos ya entrenados y los registros anteriores siguen siendo comparables. La interfaz de la IA (526 observaciones, ocho ramas de acciones y 25 Hz) no cambia en ningún caso.
+Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse, trepar e impulsarse, tambaleo al estar aturdido, reacciones físicas a los golpes, lanzamiento por encima de la cabeza, KO de 3 s y un límite de aturdimiento por golpe para que hagan falta varios impactos. Un golpe a quien está colgado le suelta una mano, así que dos golpes lo tiran. Si quedas atorado en el aire contra una orilla, **Saltar** te sube a ella. Los golpes fuertes congelan la acción una fracción de segundo y el último en caer se ve en cámara lenta. El entrenamiento y la evaluación conservan la física original salvo que se añada `--gf-brawl`; así los modelos ya entrenados y los registros anteriores siguen siendo comparables. La interfaz de la IA (526 observaciones, ocho ramas de acciones y 25 Hz) no cambia en ningún caso.
 
 | Opción | Uso |
 |---|---|
@@ -56,8 +58,10 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 | `--gf-brawl` | Activa la física de pelea fuera de las partidas jugables. |
 | `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]` o `model:Nombre`). |
 | `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. |
+| `--gf-cast 4,5,6,7` | Luchador de cada lugar (0 a 7) para partidas directas o capturas. |
 | `--gf-demo` | Partida solo de CPUs que se repite, útil para exhibir el juego. |
 | `--gf-mode brawlsmoke` | Pruebas sin gráficos de la física de pelea; termina con `GANGFIGHT_BRAWL_OK`. |
+| `--gf-bench 12` | Mide el tiempo por cuadro a 1080p con MSAA 4x durante esos segundos (`GANGFIGHT_BENCH`). En un Apple M4 los cinco escenarios van entre 88 y 109 fps. |
 | `--gf-capture DIR --gf-capture-at 2,5` | Guarda capturas en esos segundos de juego. En `-batchmode` dibuja sin abrir ventana. Con `--gf-capture-every 0.033 --gf-capture-count 210` produce secuencias para video. |
 
 Si una ronda pasa de 75 s empieza la **muerte súbita**: un viento creciente empuja a todos hacia afuera hasta que alguien cae.

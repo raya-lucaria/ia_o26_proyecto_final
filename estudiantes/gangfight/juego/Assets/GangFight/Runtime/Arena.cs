@@ -55,6 +55,7 @@ namespace GangFight
         private readonly RunOptions options;
         private readonly Action<string> output;
         private readonly ICommandSource[] humans;
+        private readonly int[] palettes;
         private readonly CommandReplay replay;
         private float nextRound, potential;
         private int round, roundStart, learnerDecisions;
@@ -78,6 +79,8 @@ namespace GangFight
         internal bool IsHuman(int slot) => humans != null && slot < humans.Length && humans[slot] != null;
         internal FighterLook LookOf(int slot) => looks?[slot];
         internal BrawlerBot BrainOf(int slot) => brains[slot];
+        // Which luchador (palette) each slot wears; slot order by default.
+        internal int PaletteOf(int slot) => palettes != null && slot < palettes.Length ? palettes[slot] : slot;
         internal int RoundTicks => Tick - roundStart;
 
         internal bool IsCarried(Fighter fighter)
@@ -101,8 +104,9 @@ namespace GangFight
         public string RivalRole => roles[1];
 
         internal Arena(Transform parent, Vector3 center, RunOptions options, int arenaIndex, Action<string> output,
-            ICommandSource[] humans = null, CommandReplay replay = null)
+            ICommandSource[] humans = null, CommandReplay replay = null, int[] palettes = null)
         {
+            this.palettes = palettes;
             this.options = options;
             this.humans = humans;
             this.replay = replay;
@@ -160,11 +164,18 @@ namespace GangFight
                 if (roles[i].StartsWith("brawler", StringComparison.Ordinal))
                     brains[i] = new BrawlerBot(this, fighters[i], BrawlerBot.LevelOf(roles[i]), options.Seed + i * 7919);
             }
+            // Stage ropes (physics material "Cuerda") bounce bodies but let legs slip through, so nobody snags.
+            if (options.Brawl)
+                foreach (Collider rope in stage.Root.GetComponentsInChildren<Collider>())
+                    if (rope.sharedMaterial && rope.sharedMaterial.name == "Cuerda")
+                        foreach (Fighter fighter in fighters)
+                            foreach (Collider leg in fighter.LegColliders)
+                                Physics.IgnoreCollision(rope, leg);
             if (Visuals.Enabled)
             {
                 looks = new FighterLook[fighters.Length];
                 for (int i = 0; i < fighters.Length; i++)
-                    looks[i] = new FighterLook(this, fighters[i], i);
+                    looks[i] = new FighterLook(this, fighters[i], i, PaletteOf(i));
             }
             Reset();
         }
@@ -324,7 +335,7 @@ namespace GangFight
                 {
                     Vector3 outward = Vector3.ProjectOnPlane(fighter.Position - Center, Vector3.up);
                     outward = outward.sqrMagnitude > .01f ? outward.normalized : Vector3.right;
-                    fighter.BodyAt(0).AddForce(outward * (Pressure * 11), ForceMode.Acceleration);
+                    fighter.BodyAt(0).AddForce(outward * (Pressure * 16), ForceMode.Acceleration);
                 }
             }
         }
@@ -334,6 +345,18 @@ namespace GangFight
             if (Finished)
             {
                 Tick++;
+                // After the result, play sessions still clear fighters that fall away, for the show only.
+                if (options.Session)
+                    foreach (Fighter fighter in fighters)
+                        if (!fighter.Eliminated && stage.IsOut(fighter.Position))
+                        {
+                            Vector3 where = fighter.Position;
+                            foreach (Fighter other in fighters)
+                                other.ReleaseFrom(fighter);
+                            // -3 marks a fall after the result, so stats do not count it as a mistake.
+                            Notify("fell", fighter.Slot, -3, where);
+                            fighter.Eliminate();
+                        }
                 if (!options.Evaluate && !options.Smoke && !options.ManualRounds &&
                     (nextRound += dt) >= (options.Session ? 2.5f : 0))
                     Reset();
@@ -386,7 +409,7 @@ namespace GangFight
                     survivor.ReleaseFrom(fighter);
                 Vector3 where = fighter.Position;
                 Record("elimination", fighter.Slot, credited);
-                Notify("fell", fighter.Slot, credited, where);
+                Notify("fell", fighter.Slot, fighter.LastToucher(Tick), where);
                 fighter.Eliminate();
             }
 

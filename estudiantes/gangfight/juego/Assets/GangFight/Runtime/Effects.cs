@@ -9,8 +9,12 @@ namespace GangFight
         private readonly CameraRig rig;
         private Arena arena;
 
+        // The effects of the play session currently on screen, for visuals that react on their own.
+        public static Effects Current { get; private set; }
+
         public Effects(Transform parent, CameraRig rig)
         {
+            Current = this;
             this.rig = rig;
             var host = new GameObject("Efectos").transform;
             host.SetParent(parent, false);
@@ -139,6 +143,8 @@ namespace GangFight
                 Vector3 at = victim != null ? Vector3.Lerp(victim.Position, victim.BodyAt(1).position, .5f) : e.Position;
                 Hit(at, Mathf.Clamp(e.Impulse * .35f, .2f, 3), e.Knockout);
             }
+            else if (e.Type == "grip_lost")
+                Emit(sparks, e.Position, 6, new Color(1, .8f, .5f));
             else if (e.Type == "land")
                 Dust(e.Position + Vector3.down * .7f, 1);
             else if (e.Type == "jump" && e.Slot >= 0)

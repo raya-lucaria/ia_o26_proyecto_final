@@ -8,7 +8,8 @@ namespace GangFight
     {
         private const int Rate = 44100;
         private readonly AudioSource[] voices = new AudioSource[12];
-        private readonly AudioSource music, crowd;
+        private readonly AudioSource music, crowd, ambience;
+        private readonly System.Collections.Generic.Dictionary<string, AudioClip> ambiences = new();
         private int next;
         private readonly System.Random random = new(3);
         public readonly AudioClip Punch, Kick, Whoosh, Jump, Land, Grab, Knockout, Splash, Fall, Cheer, Beep, Go, Bell, Click, Throw;
@@ -32,6 +33,10 @@ namespace GangFight
             crowd = host.gameObject.AddComponent<AudioSource>();
             crowd.loop = true;
             crowd.volume = 0;
+            ambience = host.gameObject.AddComponent<AudioSource>();
+            ambience.loop = true;
+            ambience.volume = .22f;
+            MusicOn = PlayerPrefs.GetInt("gangfight.musica", 1) == 1;
 
             Punch = Make("golpe", .32f, t => Thump(t, 95, 16, .55f) + Noise(t) * Decay(t, 38) * .5f);
             Kick = Make("patada", .38f, t => Thump(t, 70, 11, .7f) + Noise(t) * Decay(t, 25) * .45f);
@@ -71,12 +76,91 @@ namespace GangFight
             voice.PlayOneShot(clip, Mathf.Clamp01(volume));
         }
 
+        public bool MusicOn { get; private set; }
+
         public void PlayMusic(bool on)
         {
+            on &= MusicOn;
             if (on && !music.isPlaying)
                 music.Play();
             else if (!on && music.isPlaying)
                 music.Stop();
+        }
+
+        public void ToggleMusic()
+        {
+            MusicOn = !MusicOn;
+            PlayerPrefs.SetInt("gangfight.musica", MusicOn ? 1 : 0);
+            PlayerPrefs.Save();
+            PlayMusic(MusicOn);
+        }
+
+        // A quiet looping bed of sound for each stage.
+        public void Ambience(string stage)
+        {
+            if (!ambiences.TryGetValue(stage, out AudioClip clip))
+                ambiences[stage] = clip = stage switch
+                {
+                    "azotea" => Loop("ciudad", 9, t => Lowpass(t * .18f) * .55f * (.8f + .2f * Mathf.Sin(2 * Mathf.PI * .13f * t)) +
+                        Horn(t, 2.7f) + Horn(t - 5.9f, 3.4f) * .7f),
+                    "trajineras" => Loop("canal", 8, t => Lowpass(t * .35f) * (.35f + .3f * Mathf.Pow(Mathf.Sin(Mathf.PI * t / 2), 2)) +
+                        Chirp(t, 4600, 1.3f) + Chirp(t - .37f, 5200, 1.7f) * .8f),
+                    "templo" => Loop("selva", 8, t => Lowpass(t * .25f) * .25f + Chirp(t, 3700, .9f) * .7f + Chirp(t - .2f, 6100, 2.3f) * .5f +
+                        Croak(t, 1.6f) + Croak(t - .8f, 2.9f) * .7f),
+                    "coliseo" => null,
+                    _ => Loop("viento", 8, t => Lowpass(t * .5f) * (.45f + .35f * Mathf.Sin(2 * Mathf.PI * .17f * t) * Mathf.Sin(2 * Mathf.PI * .06f * t)))
+                };
+            ambience.Stop();
+            ambience.clip = clip;
+            if (clip)
+                ambience.Play();
+        }
+
+        private static float Horn(float t, float every)
+        {
+            float local = Mathf.Repeat(t, every);
+            if (local > .32f)
+                return 0;
+            float envelope = Mathf.Clamp01(local * 40) * Mathf.Clamp01((.32f - local) * 25);
+            return (Mathf.Sin(2 * Mathf.PI * 392 * t) + Mathf.Sin(2 * Mathf.PI * 466 * t)) * envelope * .045f;
+        }
+
+        private static float Chirp(float t, float pitch, float every)
+        {
+            float local = Mathf.Repeat(t, every);
+            float burst = local < .18f ? Mathf.Sin(Mathf.PI * local / .18f) : 0;
+            float pulses = Mathf.Clamp01(Mathf.Sin(2 * Mathf.PI * 38 * t) * 3);
+            return Mathf.Sin(2 * Mathf.PI * pitch * t) * burst * pulses * .05f;
+        }
+
+        private static float Croak(float t, float every)
+        {
+            float local = Mathf.Repeat(t, every);
+            if (local > .22f)
+                return 0;
+            float envelope = Mathf.Sin(Mathf.PI * local / .22f);
+            return Mathf.Sin(2 * Mathf.PI * (140 + 40 * Mathf.Sin(2 * Mathf.PI * 18 * t)) * t) * envelope * .09f;
+        }
+
+        // A clip whose end blends into its start so the loop has no seam.
+        private static AudioClip Loop(string name, float seconds, Func<float, float> wave)
+        {
+            int count = Mathf.CeilToInt(seconds * Rate), blend = Rate / 2;
+            var data = new float[count];
+            for (int i = 0; i < count; i++)
+            {
+                float t = (float)i / Rate;
+                float sample = wave(t);
+                if (i < blend)
+                {
+                    float mix = (float)i / blend;
+                    sample = Mathf.Lerp(wave(t + seconds), sample, mix);
+                }
+                data[i] = Mathf.Clamp(sample, -1, 1);
+            }
+            var clip = AudioClip.Create(name, count, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
         }
 
         public void Crowd(float volume)

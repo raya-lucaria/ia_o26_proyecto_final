@@ -166,6 +166,26 @@ namespace GangFight
         private Gamepad Pad => index < Gamepad.all.Count ? Gamepad.all[index] : null;
         public override bool Connected => Pad != null;
         public override string Label => $"Mando {index + 1}";
+        private float rumbleUntil;
+
+        // Short force feedback; the director calls Tick every frame to stop it on time.
+        public void Rumble(float low, float high, float seconds)
+        {
+            Gamepad pad = Pad;
+            if (pad == null)
+                return;
+            pad.SetMotorSpeeds(low, high);
+            rumbleUntil = Mathf.Max(rumbleUntil, Time.unscaledTime + seconds);
+        }
+
+        public void Tick()
+        {
+            if (rumbleUntil > 0 && Time.unscaledTime >= rumbleUntil)
+            {
+                rumbleUntil = 0;
+                Pad?.SetMotorSpeeds(0, 0);
+            }
+        }
 
         private bool Button(int button, System.Func<UnityEngine.InputSystem.Controls.ButtonControl, bool> test)
         {
