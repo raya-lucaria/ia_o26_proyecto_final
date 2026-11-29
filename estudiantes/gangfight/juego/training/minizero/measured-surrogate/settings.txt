@@ -1,0 +1,9 @@
+domain=surrogate-v1
+training_games=256
+training_seed=41
+evaluation_seed=9001
+rounds_per_cell=40
+simulations=32
+depth=8
+macro_seconds=.20
+timeout_seconds=30

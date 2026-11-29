@@ -8,13 +8,18 @@ namespace GangFight
         private static readonly Color Text = new(.96f, .96f, .97f);
         private static readonly Color Muted = new(.68f, .77f, .81f);
         private Arena arena;
+        private KeyboardCommands controls;
         private GUIStyle title, section, label, minor, center, button;
 
-        public void Connect(Arena value) => arena = value;
+        public void Connect(Arena value, KeyboardCommands input)
+        {
+            arena = value;
+            controls = input;
+        }
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.R))
+            if (controls != null && controls.RestartPressed)
                 arena.Restart();
         }
 
@@ -38,13 +43,28 @@ namespace GangFight
 
             float bar = height - 113;
             Frame(new Rect(24, bar, width - 48, 89), Panel);
-            GUI.Label(new Rect(40, bar + 6, width - 80, 23), "W A S D   Mover     Espacio   Saltar     I   Alzar brazos     K   Cabezazo     ,   Patada", label);
-            GUI.Label(new Rect(40, bar + 27, width - 80, 23), "J / L   Toca para golpear · Mantén para agarrar · Sujeta con ambas para alzar", label);
-            GUI.Label(new Rect(40, bar + 56, 110, 21), "R   Reiniciar", minor);
+            bool pad = controls != null && controls.GamepadConnected;
+            GUI.Label(new Rect(40, bar + 6, width - 80, 23), pad
+                ? "Stick izq.   Mover     A   Saltar     X   Patada     B   Giro     Y   Alzar     RB   Cabezazo"
+                : "W A S D   Mover     Espacio   Saltar     E   Giro     I   Alzar     K   Cabezazo     ,   Patada", label);
+            GUI.Label(new Rect(40, bar + 27, width - 80, 23), pad ? "LT / RT   Toca para golpear · Mantén para agarrar · Suelta durante el giro para lanzar"
+                : "J / L   Toca para golpear · Mantén para agarrar · Sujeta con ambas para alzar", label);
+            GUI.Label(new Rect(40, bar + 56, 110, 21), pad ? "Start   Reiniciar" : "R   Reiniciar", minor);
             RivalButton(new Rect(160, bar + 53, 104, 26), "Muñeco", "passive");
             RivalButton(new Rect(272, bar + 53, 104, 26), "Bot", "edge");
             if (arena.HasPolicy)
                 RivalButton(new Rect(384, bar + 53, 104, 26), "Modelo", "model:Champion");
+
+            if (arena.HasMiniZero)
+            {
+                RivalButton(new Rect(496, bar + 53, 112, 26), "MiniZero*", "minizero");
+                RivalButton(new Rect(616, bar + 53, 112, 26), "Red sola*", "minizero-policy");
+            }
+
+            if (arena.HasMiniZeroV3)
+                RivalButton(new Rect(856, bar + 53, 112, 26), "V3 (red)*", "minizero-v3-policy");
+            if (arena.HasMiniZeroV2)
+                RivalButton(new Rect(736, bar + 53, 112, 26), "V2 (red)*", "minizero-v2-policy");
 
             if (arena.Finished)
             {

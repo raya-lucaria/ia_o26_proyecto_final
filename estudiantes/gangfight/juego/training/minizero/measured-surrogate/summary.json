@@ -1,0 +1,207 @@
+{
+  "domain": "surrogate-v1",
+  "unity_results": false,
+  "model_sha256": "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759",
+  "source_sha256": {
+    "Assets/GangFight/Runtime/MiniZero/DuelModel.cs": "839e35a77d4e47ca4fd0b4a977780ecca9b42093f77d09839dfadb1c7c52089b",
+    "Assets/GangFight/Runtime/MiniZero/MiniZeroBot.cs": "ece94dd2a12fc0be9014844ad5fa450c34b6085f5d524698fb558f4520b5e613",
+    "Assets/GangFight/Runtime/MiniZero/MiniZeroDiagnostics.cs": "2fde79ba17418e9b9f585a81ab0ef548021d5dd989d940aa406b0845b7e67014",
+    "Assets/GangFight/Runtime/MiniZero/PolicyValueNetwork.cs": "04a705fade7b7cdd568d1375b5e0bc8b2a6ba1e9d36f5ac85cf8240db7de47f8",
+    "Assets/GangFight/Runtime/MiniZero/SimultaneousSearch.cs": "19f80a10d4ce34205a9d71582da18b7632e735f160b2e7d5f89e007be496b3c0"
+  },
+  "settings": "domain=surrogate-v1\ntraining_games=256\ntraining_seed=41\nevaluation_seed=9001\nrounds_per_cell=40\nsimulations=32\ndepth=8\nmacro_seconds=.20\ntimeout_seconds=30\n",
+  "summary": [
+    {
+      "mode": "uniform-macro",
+      "opponent": "passive",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 27,
+      "draws_or_timeouts": 13,
+      "win_rate": 0.0,
+      "score": 0.1625,
+      "paired_seed_bootstrap_score_95": [
+        0.075,
+        0.2625
+      ],
+      "mean_decision_ms": 2.4828343861576495e-05,
+      "max_decision_ms": 0.0297
+    },
+    {
+      "mode": "uniform-macro",
+      "opponent": "random",
+      "rounds": 40,
+      "wins": 21,
+      "losses": 17,
+      "draws_or_timeouts": 2,
+      "win_rate": 0.525,
+      "score": 0.55,
+      "paired_seed_bootstrap_score_95": [
+        0.3875,
+        0.7125
+      ],
+      "mean_decision_ms": 1.7625329815303433e-05,
+      "max_decision_ms": 0.0024000000000000002
+    },
+    {
+      "mode": "uniform-macro",
+      "opponent": "chase",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 38,
+      "draws_or_timeouts": 2,
+      "win_rate": 0.0,
+      "score": 0.025,
+      "paired_seed_bootstrap_score_95": [
+        0.0,
+        0.075
+      ],
+      "mean_decision_ms": 1.650853889943074e-05,
+      "max_decision_ms": 0.0001
+    },
+    {
+      "mode": "uniform-macro",
+      "opponent": "edge",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 39,
+      "draws_or_timeouts": 1,
+      "win_rate": 0.0,
+      "score": 0.0125,
+      "paired_seed_bootstrap_score_95": [
+        0.0,
+        0.0375
+      ],
+      "mean_decision_ms": 1.8077601410934745e-05,
+      "max_decision_ms": 0.0001
+    },
+    {
+      "mode": "policy",
+      "opponent": "passive",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 0,
+      "draws_or_timeouts": 40,
+      "win_rate": 0.0,
+      "score": 0.5,
+      "paired_seed_bootstrap_score_95": [
+        0.5,
+        0.5
+      ],
+      "mean_decision_ms": 0.0027984166666666648,
+      "max_decision_ms": 0.6812
+    },
+    {
+      "mode": "policy",
+      "opponent": "random",
+      "rounds": 40,
+      "wins": 29,
+      "losses": 0,
+      "draws_or_timeouts": 11,
+      "win_rate": 0.725,
+      "score": 0.8625,
+      "paired_seed_bootstrap_score_95": [
+        0.775,
+        0.9375
+      ],
+      "mean_decision_ms": 0.0027620064346300073,
+      "max_decision_ms": 0.0296
+    },
+    {
+      "mode": "policy",
+      "opponent": "chase",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 38,
+      "draws_or_timeouts": 2,
+      "win_rate": 0.0,
+      "score": 0.025,
+      "paired_seed_bootstrap_score_95": [
+        0.0,
+        0.075
+      ],
+      "mean_decision_ms": 0.0027133064516129033,
+      "max_decision_ms": 0.0054
+    },
+    {
+      "mode": "policy",
+      "opponent": "edge",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 23,
+      "draws_or_timeouts": 17,
+      "win_rate": 0.0,
+      "score": 0.2125,
+      "paired_seed_bootstrap_score_95": [
+        0.1125,
+        0.3125
+      ],
+      "mean_decision_ms": 0.0027174158625558943,
+      "max_decision_ms": 0.027700000000000002
+    },
+    {
+      "mode": "search",
+      "opponent": "passive",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 0,
+      "draws_or_timeouts": 40,
+      "win_rate": 0.0,
+      "score": 0.5,
+      "paired_seed_bootstrap_score_95": [
+        0.5,
+        0.5
+      ],
+      "mean_decision_ms": 0.11453536666666665,
+      "max_decision_ms": 10.5431
+    },
+    {
+      "mode": "search",
+      "opponent": "random",
+      "rounds": 40,
+      "wins": 29,
+      "losses": 0,
+      "draws_or_timeouts": 11,
+      "win_rate": 0.725,
+      "score": 0.8625,
+      "paired_seed_bootstrap_score_95": [
+        0.775,
+        0.9375
+      ],
+      "mean_decision_ms": 0.10646332260894999,
+      "max_decision_ms": 0.2036
+    },
+    {
+      "mode": "search",
+      "opponent": "chase",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 38,
+      "draws_or_timeouts": 2,
+      "win_rate": 0.0,
+      "score": 0.025,
+      "paired_seed_bootstrap_score_95": [
+        0.0,
+        0.075
+      ],
+      "mean_decision_ms": 0.09934036144578313,
+      "max_decision_ms": 0.1967
+    },
+    {
+      "mode": "search",
+      "opponent": "edge",
+      "rounds": 40,
+      "wins": 0,
+      "losses": 15,
+      "draws_or_timeouts": 25,
+      "win_rate": 0.0,
+      "score": 0.3125,
+      "paired_seed_bootstrap_score_95": [
+        0.2125,
+        0.4125
+      ],
+      "mean_decision_ms": 0.10061689335698798,
+      "max_decision_ms": 0.191
+    }
+  ]
+}

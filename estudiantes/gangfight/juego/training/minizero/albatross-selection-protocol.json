@@ -1,0 +1,103 @@
+{
+  "experiment": "checkpoint selection on gameplay validation, then one-pass independent test",
+  "data": "albatross-expanded-training-v1",
+  "train": {
+    "old_states": 21,
+    "new_states": 28,
+    "seeds": "old72001..72006;new76001..76008",
+    "bank_sampler": "0.5 old/new then uniform state",
+    "updates": 8192,
+    "checkpoints": [
+      0,
+      512,
+      1024,
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "learning_rate": 0.003,
+    "sampler_seed": 91,
+    "anchor_every": 4,
+    "anchor": "parent policy and value at tau5",
+    "other_targets": "search tau0/tau10",
+    "architecture": "25->16->17;705 parameters",
+    "played_game_counter": "unchanged24"
+  },
+  "validation": {
+    "role": "checkpoint selection only; no gradients",
+    "seeds": [
+      79001,
+      79002,
+      79003,
+      79004,
+      79005,
+      79006,
+      79007,
+      79008
+    ],
+    "rounds": 336,
+    "conditions_per_checkpoint": 48,
+    "inference": "adaptive for all checkpoints",
+    "metric": "highest total integer points: win2/draw1/loss0; equivalent mean score win1/draw0.5/loss0",
+    "tie_break": "smallest checkpoint update count",
+    "initial_checkpoint_competes": true,
+    "checkpoints_fixed_before_training": true,
+    "root_validation770xx": "previously inspected development diagnostic; not selection criterion here"
+  },
+  "test": {
+    "role": "one pass after selected weights and validation log are sealed",
+    "seeds": [
+      80001,
+      80002,
+      80003,
+      80004,
+      80005,
+      80006,
+      80007,
+      80008,
+      80009,
+      80010,
+      80011,
+      80012,
+      80013,
+      80014,
+      80015,
+      80016
+    ],
+    "rounds": 288,
+    "conditions_per_variant": 96,
+    "variants": [
+      "selected",
+      "parent",
+      "v3"
+    ],
+    "used_for_selection": false,
+    "used_for_gradients": false,
+    "reselection_after_test": false,
+    "selection_seal": "selection.json and selected-response.txt saved before first test; test-start.json records both hashes",
+    "bootstrap": "10000 percentile resamples by16 environment seeds, Random95,exploratory",
+    "automatic_game_promotion": false
+  },
+  "shared": {
+    "opponents": [
+      "proxy-tau0",
+      "proxy-tau10",
+      "frozen-v3"
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "timeout_seconds": 20,
+    "search": false,
+    "weights_frozen_during_duels": true
+  },
+  "limits": [
+    "validation winner can overfit8 seeds and7 checkpoints; validation score is optimistic",
+    "test includes16 seeds, only3 frozen opponent types, one SGD seed; no universal strength claim",
+    "training labels and value critic remain approximate",
+    "after reporting this test, any further tuning needs a new independent final test",
+    "previous780xx/750xx duels are development evidence, never this final test"
+  ]
+}

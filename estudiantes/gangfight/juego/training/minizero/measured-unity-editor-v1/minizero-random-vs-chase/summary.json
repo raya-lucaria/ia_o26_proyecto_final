@@ -1,0 +1,21 @@
+{
+  "roles": [
+    "minizero-random",
+    "chase"
+  ],
+  "rounds": 40,
+  "wins": 13,
+  "losses": 26,
+  "draws": 0,
+  "timeouts": 1,
+  "mean_seconds": 9.2165,
+  "self_ejections": 0,
+  "minizero_decisions": 1860,
+  "minizero_total_ms": 0.07540000000000001,
+  "minizero_max_ms": 0.0004,
+  "minizero_budget_overruns": 0,
+  "minizero_model_hashes": [
+    "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+  ],
+  "win_rate": 0.325
+}

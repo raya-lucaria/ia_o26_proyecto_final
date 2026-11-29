@@ -1,0 +1,3028 @@
+{
+  "rounds": [
+    {
+      "index": 0,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 1,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 2,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 3,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 4,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 5,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 6,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 7,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 8,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 9,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 10,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 11,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 12,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 13,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 14,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 15,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 16,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 17,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 18,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 19,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 20,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 21,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 22,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 23,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 24,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 25,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 26,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 27,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 28,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 29,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 30,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 31,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 32,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 33,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 34,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 35,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 36,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 37,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 38,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 39,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 40,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 41,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 42,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 43,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 44,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 45,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 46,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 47,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 48,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 49,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 50,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 51,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 52,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 53,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 54,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 55,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 56,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 57,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 58,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 59,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 60,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 61,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 62,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 63,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 64,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 65,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 66,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 67,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 68,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 69,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 70,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 71,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 72,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 73,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 74,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 75,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 76,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 77,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 78,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 79,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 80,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 81,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 82,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 83,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 84,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 85,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 86,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 87,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 88,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 89,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 90,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 91,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 92,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 93,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 94,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 95,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 96,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 97,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 98,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 99,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 100,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 101,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 102,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 103,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 104,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 105,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 106,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 107,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 108,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 109,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 110,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 111,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 112,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 113,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 114,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 115,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 116,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 117,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 118,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 119,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 120,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 121,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 122,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 123,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 124,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 125,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 126,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 127,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 128,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 129,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 130,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 131,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 132,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 133,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 134,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 135,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 136,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 137,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 138,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 139,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 140,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 141,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 142,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 143,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 144,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 145,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 146,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 147,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 148,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 149,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 150,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 151,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 152,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 153,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 154,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 155,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 156,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 157,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 158,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 159,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 160,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 161,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 162,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 163,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 164,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 165,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 166,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 167,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 168,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 169,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 170,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 171,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 172,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 173,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 174,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 175,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 176,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 177,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 178,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 179,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 180,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 181,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 182,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 183,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 184,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 185,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 186,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 187,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 188,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 189,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 190,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 191,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 192,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 193,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 194,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 195,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 196,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 197,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 198,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 199,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 200,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 201,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 202,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 203,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 204,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 205,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 206,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 207,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 208,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 209,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 210,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 211,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 212,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 213,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 214,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 215,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 216,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 217,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 218,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 219,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 220,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 221,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 222,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 223,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 224,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 225,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 226,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 227,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 228,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 229,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 230,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 0
+    },
+    {
+      "index": 231,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 232,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 233,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 234,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 235,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 236,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 237,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79001,
+      "seat": 1
+    },
+    {
+      "index": 238,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 239,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 240,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 241,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 242,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 243,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 244,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 0
+    },
+    {
+      "index": 245,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 246,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 247,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 248,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 249,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 250,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 251,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79002,
+      "seat": 1
+    },
+    {
+      "index": 252,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 253,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 254,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 255,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 256,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 257,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 258,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 0
+    },
+    {
+      "index": 259,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 260,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 261,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 262,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 263,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 264,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 265,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79003,
+      "seat": 1
+    },
+    {
+      "index": 266,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 267,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 268,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 269,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 270,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 271,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 272,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 0
+    },
+    {
+      "index": 273,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 274,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 275,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 276,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 277,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 278,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 279,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79004,
+      "seat": 1
+    },
+    {
+      "index": 280,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 281,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 282,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 283,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 284,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 285,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 286,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 0
+    },
+    {
+      "index": 287,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 288,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 289,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 290,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 291,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 292,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 293,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79005,
+      "seat": 1
+    },
+    {
+      "index": 294,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 295,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 296,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 297,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 298,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 299,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 300,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 0
+    },
+    {
+      "index": 301,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 302,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 303,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 304,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 305,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 306,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 307,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79006,
+      "seat": 1
+    },
+    {
+      "index": 308,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 309,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 310,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 311,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 312,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 313,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 314,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 0
+    },
+    {
+      "index": 315,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 316,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 317,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 318,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 319,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 320,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 321,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79007,
+      "seat": 1
+    },
+    {
+      "index": 322,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 323,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 324,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 325,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 326,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 327,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 328,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 0
+    },
+    {
+      "index": 329,
+      "variant": "checkpoint-0",
+      "checkpoint_updates": 0,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 330,
+      "variant": "checkpoint-512",
+      "checkpoint_updates": 512,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 331,
+      "variant": "checkpoint-1024",
+      "checkpoint_updates": 1024,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 332,
+      "variant": "checkpoint-2048",
+      "checkpoint_updates": 2048,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 333,
+      "variant": "checkpoint-4096",
+      "checkpoint_updates": 4096,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 334,
+      "variant": "checkpoint-6144",
+      "checkpoint_updates": 6144,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 1
+    },
+    {
+      "index": 335,
+      "variant": "checkpoint-8192",
+      "checkpoint_updates": 8192,
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 79008,
+      "seat": 1
+    }
+  ]
+}

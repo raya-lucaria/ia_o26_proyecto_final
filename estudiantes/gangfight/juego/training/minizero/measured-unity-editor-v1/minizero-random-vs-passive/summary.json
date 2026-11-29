@@ -1,0 +1,21 @@
+{
+  "roles": [
+    "minizero-random",
+    "passive"
+  ],
+  "rounds": 40,
+  "wins": 1,
+  "losses": 37,
+  "draws": 0,
+  "timeouts": 2,
+  "mean_seconds": 12.6385,
+  "self_ejections": 35,
+  "minizero_decisions": 2546,
+  "minizero_total_ms": 0.15510000000000002,
+  "minizero_max_ms": 0.0465,
+  "minizero_budget_overruns": 0,
+  "minizero_model_hashes": [
+    "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+  ],
+  "win_rate": 0.025
+}

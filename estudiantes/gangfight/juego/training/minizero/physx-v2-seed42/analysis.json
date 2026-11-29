@@ -1,0 +1,80 @@
+[
+  {
+    "variant": "v1-policy",
+    "opponent": "chase",
+    "rounds": 20,
+    "wins": 3,
+    "losses": 16,
+    "draws": 1,
+    "timeouts": 1,
+    "hits": 0,
+    "rounds_with_hits": 0,
+    "idle_percent": 100.0,
+    "mean_final_distance": 0.6647460386157036
+  },
+  {
+    "variant": "v1-policy",
+    "opponent": "passive",
+    "rounds": 20,
+    "wins": 0,
+    "losses": 0,
+    "draws": 20,
+    "timeouts": 20,
+    "hits": 0,
+    "rounds_with_hits": 0,
+    "idle_percent": 100.0,
+    "mean_final_distance": 3.7047590136528017
+  },
+  {
+    "variant": "v1-policy",
+    "opponent": "passive-near",
+    "rounds": 20,
+    "wins": 0,
+    "losses": 0,
+    "draws": 20,
+    "timeouts": 20,
+    "hits": 0,
+    "rounds_with_hits": 0,
+    "idle_percent": 100.0,
+    "mean_final_distance": 1.0047549903392792
+  },
+  {
+    "variant": "v2-policy",
+    "opponent": "chase",
+    "rounds": 20,
+    "wins": 8,
+    "losses": 7,
+    "draws": 5,
+    "timeouts": 5,
+    "hits": 358,
+    "rounds_with_hits": 20,
+    "idle_percent": 0.0880281690140845,
+    "mean_final_distance": 0.7087572179734707
+  },
+  {
+    "variant": "v2-policy",
+    "opponent": "passive",
+    "rounds": 20,
+    "wins": 16,
+    "losses": 2,
+    "draws": 2,
+    "timeouts": 1,
+    "hits": 153,
+    "rounds_with_hits": 20,
+    "idle_percent": 0.0,
+    "mean_final_distance": 0.6400875441730023
+  },
+  {
+    "variant": "v2-policy",
+    "opponent": "passive-near",
+    "rounds": 20,
+    "wins": 16,
+    "losses": 3,
+    "draws": 1,
+    "timeouts": 1,
+    "hits": 342,
+    "rounds_with_hits": 20,
+    "idle_percent": 0.0,
+    "mean_final_distance": 0.5786599788814784
+  }
+]

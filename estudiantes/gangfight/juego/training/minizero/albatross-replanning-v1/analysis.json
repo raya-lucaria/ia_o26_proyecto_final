@@ -1,0 +1,50 @@
+{
+  "physical_states": 21,
+  "coverage": {
+    "near": 18,
+    "edge": 6,
+    "rival_grip": 5,
+    "recovery": 11
+  },
+  "signal": {
+    "hold": {
+      "train": {
+        "states": 14,
+        "changed_actions": 2,
+        "exploratory_robust_states": 2,
+        "exploratory_robust_seeds": 2,
+        "mean_target_total_variation": 0.0356640941710614
+      },
+      "validation": {
+        "states": 7,
+        "changed_actions": 0,
+        "exploratory_robust_states": 0,
+        "exploratory_robust_seeds": 0,
+        "mean_target_total_variation": 0.024207927632541367
+      }
+    },
+    "replan": {
+      "train": {
+        "states": 14,
+        "changed_actions": 8,
+        "exploratory_robust_states": 7,
+        "exploratory_robust_seeds": 3,
+        "mean_target_total_variation": 0.1009970181246335
+      },
+      "validation": {
+        "states": 7,
+        "changed_actions": 3,
+        "exploratory_robust_states": 3,
+        "exploratory_robust_seeds": 2,
+        "mean_target_total_variation": 0.16471804662167772
+      }
+    }
+  },
+  "best_action_changes_hold_to_replan": {
+    "0": 18,
+    "10": 18
+  },
+  "prefix_checks": 10752,
+  "prefix_max_position_error": 1.3684816622117069e-05,
+  "continuation_replication_required": true
+}
