@@ -8,7 +8,7 @@ namespace GangFight
     {
         internal static readonly float DefaultHalfSize = 5f * MathF.Sqrt(1.5f);
         internal const float DefaultThrowMultiplier = 1.2f;
-        internal static readonly string[] StageIds = { "plataforma", "coliseo", "azotea", "trajineras", "templo" };
+        internal static readonly string[] StageIds = { "plataforma", "coliseo", "azotea", "trajineras", "templo", "cenote", "volcan", "barranca" };
         public bool Session, SelfPlay, Evaluate, Smoke, Shaping, RecordCommands;
         // Full brawler physics (scenery grips, hanging, climbing, wobble, overhead throws). Always on when playing.
         public bool Brawl;

@@ -42,11 +42,14 @@ Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el es
 
 | Escenario | Qué tiene |
 |---|---|
-| Plataforma de Pruebas | La arena del entrenamiento de la IA, sobre un mar de nubes, con ventilador y bloque de práctica. |
-| Coliseo de Lucha | Ring sobre un foso con cuerdas elásticas: hay que levantar al rival por encima de la cuerda superior. Público animado y reflectores. |
-| Azotea al Atardecer | Techo en la CDMX con pretiles bajos, cubo de escalera para trepar, tinacos, antena, tambos y un tablón sobre el callejón. Cada tanto llega una ráfaga de viento desde la calle. |
-| Trajineras de Noche | Tres trajineras que se mecen sobre el canal de Xochimilco. Caer al agua elimina. |
-| Templo del Sol | Disco de piedra tallada que gira sobre una pirámide en la selva; sus pilares barren la arena. Desde los primeros escalones aún puedes trepar. |
+| Plataforma de Pruebas | La arena del entrenamiento de la IA (su física no cambia): cancha de hule con relieve y desgaste, turbinas con haces de luz, un mar de nubes al atardecer, islas flotantes y globos aerostáticos. |
+| Coliseo de Lucha | Ring sobre un foso rojo con humo, cuerdas a la altura del pecho que regresan al ring, gradas con miles de aficionados animados, pantallas LED, armazón de reflectores con haces y cabezas móviles. En muerte súbita las cuerdas se aflojan y caen al delantal. |
+| Azotea al Atardecer | Techo en la CDMX con impermeabilizante y charcos, varillas en los castillos, tinacos acanalados, tanque de gas, macetas, bugambilia, cables enredados, una iglesia con cúpula de talavera y espectaculares. Cada tanto llega una ráfaga de viento desde la calle. |
+| Trajineras de Noche | Tres trajineras con pintura desgastada, guirnaldas de cempasúchil y velas, que se mecen sobre el canal de Xochimilco. El agua refleja todo en tiempo real; hay lirios, neblina, trajineras amarradas y una de mariachis a lo lejos. Caer al agua elimina. |
+| Templo del Sol | Piedra del sol con relieve que gira sobre una pirámide cubierta de helechos, escalinata con cabezas de serpiente emplumada, braseros con brasas y una selva nocturna con ceibas, palmas, lianas y neblina. Sus pilares barren la arena y desde los escalones aún puedes trepar. |
+| Cenote Sagrado | Muelle de madera sobre agua turquesa transparente dentro de una caverna de Yucatán, con un rayo de sol por el hueco del techo, cáusticas, raíces colgantes, estalactitas, peces y golondrinas. Dos columpios de tablones se mecen a los lados y una repisa de piedra queda a un salto. Caer al agua elimina. |
+| Volcán de Paricutín | Ruinas de una iglesia de tezontle con su campanario en medio de un mar de lava que fluye. Cuando el volcán retumba aparecen círculos de aviso, brota lava alrededor y caen piedras ardientes que luego se enfrían y se pueden aventar. Caer a la lava elimina. |
+| Barranca del Cobre | Puente colgante de tablones entre dos riscos sobre un cañón profundo al amanecer. El viento mece el puente, más fuerte en las ráfagas; puedes aventar a los rivales por debajo de la cuerda o por la orilla de los riscos. |
 
 ### Físicas de pelea
 
@@ -54,7 +57,7 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 
 | Opción | Uso |
 |---|---|
-| `--gf-stage plataforma\|coliseo\|azotea\|trajineras\|templo` | Escenario inicial al jugar; también sirve para entrenar o evaluar en otro escenario. |
+| `--gf-stage plataforma\|coliseo\|azotea\|trajineras\|templo\|cenote\|volcan\|barranca` | Escenario inicial al jugar; también sirve para entrenar o evaluar en otro escenario. |
 | `--gf-brawl` | Activa la física de pelea fuera de las partidas jugables. |
 | `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]` o `model:Nombre`). |
 | `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. |
@@ -62,6 +65,8 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 | `--gf-demo` | Partida solo de CPUs que se repite, útil para exhibir el juego. |
 | `--gf-mode brawlsmoke` | Pruebas sin gráficos de la física de pelea; termina con `GANGFIGHT_BRAWL_OK`. |
 | `--gf-bench 12` | Mide el tiempo por cuadro a 1080p con MSAA 4x durante esos segundos (`GANGFIGHT_BENCH`). En un Apple M4 los cinco escenarios van entre 88 y 109 fps. |
+| `--gf-perf` | Reporta cuadros por segundo (`GANGFIGHT_PERF`). En `-batchmode` dibuja cada cuadro a 1920×1080 con MSAA 4x y espera a la GPU. |
+| `--gf-profile` | Reporta cuánto tarda cada textura procedural (`GANGFIGHT_BAKE`) y cada malla combinada; `GANGFIGHT_STAGE` siempre dice cuánto tardó el escenario. |
 | `--gf-capture DIR --gf-capture-at 2,5` | Guarda capturas en esos segundos de juego. En `-batchmode` dibuja sin abrir ventana. Con `--gf-capture-every 0.033 --gf-capture-count 210` produce secuencias para video. |
 
 Si una ronda pasa de 75 s empieza la **muerte súbita**: un viento creciente empuja a todos hacia afuera hasta que alguien cae.
@@ -70,7 +75,7 @@ La barra de cada luchador indica cuánto aturdimiento lleva acumulado. En el ent
 
 El menú **GangFight → Compilar** genera jugadores locales. Para macOS se configura ARM64. El destino Windows es x86-64. Instala el módulo de compilación correspondiente en Unity Hub.
 
-Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. El render usa URP con sombras suaves, oclusión ambiental, bloom y tonemapping ACES; los archivos del pipeline están en `Assets/GangFight/Settings` y los materiales base en `Assets/GangFight/Resources/Materials`.
+Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
 
 ## Observaciones físicas V4
 

@@ -4,17 +4,26 @@ Shader "GangFight/Water"
     {
         _Deep ("Profunda", Color) = (0.03, 0.16, 0.2, 1)
         _Shallow ("Somera", Color) = (0.1, 0.42, 0.42, 1)
-        _Reflection ("Reflejo", Color) = (0.7, 0.6, 0.8, 1)
+        _Reflection ("Reflejo de respaldo", Color) = (0.7, 0.6, 0.8, 1)
         _Foam ("Espuma", Color) = (0.9, 0.95, 1, 1)
         _WaveHeight ("Altura de olas", Float) = 0.05
+        _WaveScale ("Escala de ondas", Float) = 1
+        _Choppy ("Rizado", Float) = 1
         _FoamDistance ("Distancia de espuma", Float) = 0.35
+        _Clarity ("Claridad en metros", Float) = 2.5
+        _Refraction ("Refracción", Float) = 0.035
+        _Distortion ("Distorsión del reflejo", Float) = 0.025
+        _ReflectionStrength ("Fuerza del reflejo", Float) = 1
+        _Gloss ("Brillo del sol", Float) = 900
         _Opacity ("Opacidad", Float) = 0.86
+        _FresnelBias ("Reflejo mínimo", Float) = 0.02
+        _Glitter ("Destellos", Float) = 1
     }
     SubShader
     {
         Tags { "Queue"="Transparent-10" "RenderType"="Transparent" "IgnoreProjector"="True" }
-        Blend SrcAlpha OneMinusSrcAlpha
-        ZWrite Off
+        Blend One Zero
+        ZWrite On
         Cull Back
         Pass
         {
@@ -24,9 +33,12 @@ Shader "GangFight/Water"
             #include "UnityCG.cginc"
 
             fixed4 _Deep, _Shallow, _Reflection, _Foam;
-            float _WaveHeight, _FoamDistance, _Opacity;
+            float _WaveHeight, _WaveScale, _Choppy, _FoamDistance, _Opacity, _Clarity, _Refraction, _Distortion, _ReflectionStrength, _Gloss, _FresnelBias, _Glitter;
             float4 _GangFightSunDirection, _GangFightSunColor, _GangFightFog;
             fixed4 _GangFightFogColor;
+            float _GangFightMirrorOn;
+            sampler2D _GangFightMirrorTex;
+            sampler2D _CameraOpaqueTexture;
             UNITY_DECLARE_DEPTH_TEXTURE(_CameraDepthTexture);
 
             struct appdata { float4 vertex : POSITION; };
@@ -35,30 +47,22 @@ Shader "GangFight/Water"
                 float4 pos : SV_POSITION;
                 float3 world : TEXCOORD0;
                 float4 screen : TEXCOORD1;
-                float3 normal : TEXCOORD2;
             };
 
-            float3 waves(float2 p, out float3 normal)
+            float swell(float2 p)
             {
                 float t = _Time.y;
                 float2 d1 = normalize(float2(1, 0.35)), d2 = normalize(float2(-0.4, 1)), d3 = normalize(float2(0.7, -0.8));
-                float f1 = 0.9, f2 = 1.7, f3 = 3.1;
-                float a1 = _WaveHeight, a2 = _WaveHeight * 0.55, a3 = _WaveHeight * 0.25;
-                float s1 = dot(p, d1) * f1 + t * 1.1, s2 = dot(p, d2) * f2 + t * 1.6, s3 = dot(p, d3) * f3 + t * 2.3;
-                float h = sin(s1) * a1 + sin(s2) * a2 + sin(s3) * a3;
-                float2 grad = d1 * cos(s1) * a1 * f1 + d2 * cos(s2) * a2 * f2 + d3 * cos(s3) * a3 * f3;
-                normal = normalize(float3(-grad.x, 1, -grad.y));
-                return float3(0, h, 0);
+                return sin(dot(p, d1) * 0.9 + t * 1.1) * _WaveHeight + sin(dot(p, d2) * 1.7 + t * 1.6) * _WaveHeight * 0.55 +
+                    sin(dot(p, d3) * 3.1 + t * 2.3) * _WaveHeight * 0.25;
             }
 
             v2f vert (appdata v)
             {
                 v2f o;
                 float3 world = mul(unity_ObjectToWorld, v.vertex).xyz;
-                float3 n;
-                world += waves(world.xz, n);
+                world.y += swell(world.xz);
                 o.world = world;
-                o.normal = n;
                 o.pos = UnityWorldToClipPos(world);
                 o.screen = ComputeScreenPos(o.pos);
                 COMPUTE_EYEDEPTH(o.screen.z);
@@ -79,35 +83,84 @@ Shader "GangFight/Water"
                 return lerp(lerp(hash21(i), hash21(i + float2(1, 0)), f.x), lerp(hash21(i + float2(0, 1)), hash21(i + float2(1, 1)), f.x), f.y);
             }
 
+            // Slope of many small directional waves plus the swell: the detail that sells the surface.
+            float2 slope(float2 p)
+            {
+                static const float2 dirs[8] =
+                {
+                    float2(0.94, 0.33), float2(-0.37, 0.93), float2(0.66, -0.75), float2(-0.86, -0.5),
+                    float2(0.2, 0.98), float2(0.99, -0.12), float2(-0.6, 0.8), float2(0.45, 0.89)
+                };
+                static const float freqs[8] = { 1.7, 2.3, 3.4, 4.9, 6.7, 9.1, 12.8, 17.3 };
+                static const float speeds[8] = { 1.3, 1.6, 2.0, 2.4, 2.9, 3.4, 4.1, 4.8 };
+                float t = _Time.y;
+                float2 g = 0;
+                for (int k = 0; k < 8; k++)
+                {
+                    float f = freqs[k] * _WaveScale;
+                    float a = 0.018 / (1 + k * 0.6) * _Choppy;
+                    g += dirs[k] * cos(dot(p, dirs[k]) * f + t * speeds[k]) * a * f;
+                }
+                float2 q = p * 3.1 * _WaveScale;
+                float e = 0.05;
+                float n0 = noise2(q + t * 0.4), nx = noise2(q + float2(e, 0) + t * 0.4), nz = noise2(q + float2(0, e) + t * 0.4);
+                g += float2(nx - n0, nz - n0) / e * 0.012 * _Choppy;
+                return g;
+            }
+
             fixed4 frag (v2f i) : SV_Target
             {
-                float3 n = normalize(i.normal);
-                float2 ripple = float2(noise2(i.world.xz * 2.2 + _Time.y * 0.35), noise2(i.world.xz * 2.2 - _Time.y * 0.3)) - 0.5;
-                n = normalize(n + float3(ripple.x, 0, ripple.y) * 0.06);
+                float2 g = slope(i.world.xz);
+                float3 n = normalize(float3(-g.x, 1, -g.y));
                 float3 view = normalize(_WorldSpaceCameraPos - i.world);
-                float fresnel = pow(1 - saturate(dot(n, view)), 4);
+                float nv = saturate(dot(n, view));
+                float fresnel = _FresnelBias + (1 - _FresnelBias) * pow(1 - nv, 5);
 
-                float sceneDepth = LinearEyeDepth(SAMPLE_DEPTH_TEXTURE_PROJ(_CameraDepthTexture, UNITY_PROJ_COORD(i.screen)));
-                float difference = max(0, sceneDepth - i.screen.z);
-                float shore = saturate(difference / 1.6);
-                float3 water = lerp(_Shallow.rgb, _Deep.rgb, shore);
-                water = lerp(water, _Reflection.rgb, saturate(fresnel * 0.85 + 0.08));
+                float2 uv = i.screen.xy / i.screen.w;
+                float surfaceDepth = i.screen.z;
+                float sceneDepth = LinearEyeDepth(SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture, uv));
+                float thickness = max(0, sceneDepth - surfaceDepth);
 
+                // Refraction: bend the view of what lies below, but never pull in things above the water.
+                float2 bent = uv + n.xz * _Refraction * saturate(thickness * 1.5);
+                float bentDepth = LinearEyeDepth(SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture, bent));
+                if (bentDepth < surfaceDepth)
+                {
+                    bent = uv;
+                    bentDepth = sceneDepth;
+                }
+                float3 below = tex2D(_CameraOpaqueTexture, bent).rgb;
+                float path = max(0, bentDepth - surfaceDepth);
+                // Absorption: red goes first, so deep water turns to the deep color.
+                float3 absorb = exp(-path / max(0.05, _Clarity) * float3(2.2, 1.0, 0.75));
+                float3 transmitted = below * _Shallow.rgb * 1.6 * absorb + _Deep.rgb * (1 - absorb.g);
+
+                // Reflection: the planar mirror when a stage has one, otherwise the reflection probe.
+                float3 r = reflect(-view, n);
+                float3 env = DecodeHDR(UNITY_SAMPLE_TEXCUBE(unity_SpecCube0, r), unity_SpecCube0_HDR);
+                env = lerp(_Reflection.rgb, env, 0.85);
+                if (_GangFightMirrorOn > 0.5)
+                {
+                    float2 mirrorUv = float2(1 - uv.x, uv.y) + n.xz * _Distortion;
+                    env = tex2D(_GangFightMirrorTex, mirrorUv).rgb;
+                }
+                float3 color = lerp(transmitted, env * _ReflectionStrength, fresnel);
+
+                // Sun glitter.
                 float3 sun = normalize(_GangFightSunDirection.xyz);
-                float spec = pow(saturate(dot(reflect(-view, n), sun)), 700) * 0.9;
-                water += _GangFightSunColor.rgb * spec;
+                float spec = (pow(saturate(dot(r, sun)), _Gloss) * 2.5 + pow(saturate(dot(r, sun)), _Gloss * 0.08) * 0.04) * _Glitter;
+                color += _GangFightSunColor.rgb * spec;
 
-                float foamNoise = noise2(i.world.xz * 6 + _Time.y * 0.6);
-                float foam = saturate(1 - difference / max(0.01, _FoamDistance));
-                foam = smoothstep(0.35, 0.9, foam + foamNoise * 0.35 * foam);
-                water = lerp(water, _Foam.rgb, foam * 0.9);
-
-                float alpha = lerp(_Opacity * 0.55, _Opacity, shore) + foam * 0.3 + fresnel * 0.2;
+                // Foam where the water meets hulls, posts and banks.
+                float foamNoise = noise2(i.world.xz * 5 + _Time.y * 0.5) * 0.6 + noise2(i.world.xz * 13 - _Time.y * 0.8) * 0.4;
+                float edge = saturate(1 - thickness / max(0.01, _FoamDistance));
+                float foam = smoothstep(0.45, 0.85, edge * (0.55 + foamNoise * 0.8));
+                color = lerp(color, _Foam.rgb * (0.6 + 0.4 * saturate(_GangFightSunColor.rgb + 0.4)), foam * 0.85);
 
                 float distance = length(_WorldSpaceCameraPos - i.world);
                 float fog = saturate(exp2(-pow(_GangFightFog.x * distance, 2)));
-                water = lerp(_GangFightFogColor.rgb, water, fog);
-                return fixed4(water, saturate(alpha));
+                color = lerp(_GangFightFogColor.rgb, color, fog);
+                return fixed4(color, 1);
             }
             ENDCG
         }

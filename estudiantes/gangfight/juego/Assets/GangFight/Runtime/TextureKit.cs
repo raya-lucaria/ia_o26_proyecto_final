@@ -138,6 +138,33 @@ namespace GangFight
 
         private static float Coverage(float distance, float pixel) => Mathf.Clamp01(.5f - distance / pixel);
 
+        // Shared shapes for the surface recipes.
+        internal static float StarDistance(Vector2 p, float radius, float inner, int points = 5) =>
+            StarShape(p, Vector2.zero, radius, inner, points);
+
+        internal static float CircleDistance(Vector2 p, Vector2 center, float radius) => Circle(p, center, radius);
+
+        // Text coverage that recipes can sample from worker threads once it is built.
+        internal sealed class Stamp
+        {
+            public int Width, Height;
+            public float[] Alpha;
+
+            public float Sample(float u, float v, Rect area)
+            {
+                float x = (u - area.x) / area.width, y = (v - area.y) / area.height;
+                if (x < 0 || y < 0 || x >= 1 || y >= 1)
+                    return 0;
+                return TextureKit.Sample((Width, Height, Alpha), x, y);
+            }
+        }
+
+        internal static Stamp TextStamp(string text, int scale, int padding)
+        {
+            var mask = TextMask(text, scale, padding);
+            return new Stamp { Width = mask.width, Height = mask.height, Alpha = mask.alpha };
+        }
+
         // ---------- Masks ----------
         private sealed class FaceCanvas
         {
@@ -401,33 +428,6 @@ namespace GangFight
         }
 
         // ---------- Surfaces ----------
-        public static Texture2D Court(Color mat, Color line, Color accent, int seed = 3) => Cached($"court-{mat}-{line}", () =>
-        {
-            const int size = 1024;
-            var pixels = new Color[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float u = (x + .5f) / size, v = (y + .5f) / size;
-                    float grain = TileFbm(u, v, 16, seed, 4);
-                    Color c = mat * (.92f + grain * .16f);
-                    Vector2 p = new(u - .5f, v - .5f);
-                    float px = 1f / size;
-                    // Tile seams of the rubber mat.
-                    float seam = Mathf.Min(Mathf.Abs(Mathf.Repeat(u * 6, 1) - .5f), Mathf.Abs(Mathf.Repeat(v * 6, 1) - .5f)) / 6;
-                    c = Color.Lerp(c, c * .82f, Coverage(seam - px * .9f, px));
-                    float border = Mathf.Abs(Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.y)) - .43f) - .006f;
-                    float circle = Mathf.Abs(p.magnitude - .14f) - .005f;
-                    float middle = Mathf.Max(Mathf.Abs(p.x) - .004f, Mathf.Abs(p.y) - .43f);
-                    float lines = Mathf.Min(border, Mathf.Min(circle, middle));
-                    c = Color.Lerp(c, line, Coverage(lines, px) * .92f);
-                    float star = StarShape(p, Vector2.zero, .085f, .45f);
-                    c = Color.Lerp(c, accent, Coverage(star, px));
-                    pixels[y * size + x] = new Color(c.r, c.g, c.b, 1);
-                }
-            return Make(size, size, pixels, true, TextureWrapMode.Clamp, "Cancha");
-        });
-
         public static Texture2D Stripes(Color a, Color b, int count = 8) => Cached($"stripes-{a}-{b}-{count}", () =>
         {
             const int size = 256;
@@ -443,71 +443,6 @@ namespace GangFight
                     pixels[y * size + x] = new Color(c.r, c.g, c.b, 1);
                 }
             return Make(size, size, pixels, true, TextureWrapMode.Repeat, "Franjas");
-        });
-
-        public static Texture2D Wood(Color light, Color dark, int planks = 5, int seed = 7) => Cached($"wood-{light}-{dark}-{planks}-{seed}", () =>
-        {
-            const int size = 512;
-            var pixels = new Color[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float u = (x + .5f) / size, v = (y + .5f) / size;
-                    float plank = v * planks;
-                    int index = Mathf.FloorToInt(plank);
-                    float local = plank - index;
-                    float offset = Hash(index, 0, seed);
-                    float grain = TileFbm(Mathf.Repeat(u + offset, 1) * 1, v * 8, 4, seed + index, 4);
-                    float rings = Mathf.Sin((grain * 9 + u * 3) * Mathf.PI) * .5f + .5f;
-                    Color c = Color.Lerp(dark, light, .55f + rings * .3f + (Hash(index, 1, seed) - .5f) * .25f);
-                    float gap = Mathf.Min(local, 1 - local) * size / planks;
-                    c = Color.Lerp(c * .35f, c, Mathf.Clamp01(gap / 2.2f));
-                    float joint = Mathf.Abs(Mathf.Repeat(u + offset * .5f, .5f) - .25f) * size;
-                    if (joint < 1.6f)
-                        c *= .55f;
-                    pixels[y * size + x] = new Color(c.r, c.g, c.b, 1);
-                }
-            return Make(size, size, pixels, true, TextureWrapMode.Repeat, "Madera");
-        });
-
-        public static Texture2D Concrete(Color tone, int seed = 13) => Cached($"concrete-{tone}-{seed}", () =>
-        {
-            const int size = 512;
-            var pixels = new Color[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float u = (x + .5f) / size, v = (y + .5f) / size;
-                    float n = TileFbm(u, v, 6, seed, 5);
-                    float stain = Mathf.Clamp01((TileFbm(u, v, 3, seed + 9, 3) - .55f) * 4);
-                    Color c = tone * (.82f + n * .3f);
-                    c = Color.Lerp(c, c * .7f, stain * .6f);
-                    float tile = Mathf.Min(Mathf.Abs(Mathf.Repeat(u * 4, 1) - .5f), Mathf.Abs(Mathf.Repeat(v * 4, 1) - .5f));
-                    if (tile < .006f)
-                        c *= .8f;
-                    pixels[y * size + x] = new Color(c.r, c.g, c.b, 1);
-                }
-            return Make(size, size, pixels, true, TextureWrapMode.Repeat, "Concreto");
-        });
-
-        public static Texture2D Canvas(Color tone, string logo, Color logoColor) => Cached($"canvas-{tone}-{logo}", () =>
-        {
-            const int size = 1024;
-            var pixels = new Color[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float u = (x + .5f) / size, v = (y + .5f) / size;
-                    float weave = (Mathf.Sin(x * .9f) * Mathf.Sin(y * .9f)) * .015f;
-                    float dirt = TileFbm(u, v, 5, 21, 4);
-                    Color c = tone * (.94f + weave + dirt * .08f);
-                    float center = (new Vector2(u, v) - new Vector2(.5f, .5f)).magnitude;
-                    c = Color.Lerp(c, c * .9f, Mathf.Clamp01((center - .3f) * 3) * .5f);
-                    pixels[y * size + x] = new Color(c.r, c.g, c.b, 1);
-                }
-            var text = TextMask(logo, 10, 3);
-            Blit(pixels, size, size, text, new Rect(.18f, .42f, .64f, .16f), logoColor, .85f);
-            return Make(size, size, pixels, true, TextureWrapMode.Clamp, "Lona");
         });
 
         // A building facade: rows of windows, some lit. Returns albedo and the matching emission.
@@ -569,48 +504,6 @@ namespace GangFight
                 }
             var texture = Make(width, height, pixels, true, TextureWrapMode.Clamp, "Papel picado");
             return texture;
-        });
-
-        // A round carved stone: concentric bands with blocks, rays and a central face, for the temple disk.
-        public static Texture2D Carving(Color stone, Color groove, Color paint) => Cached($"carving-{stone}-{groove}-{paint}", () =>
-        {
-            const int size = 1024;
-            var pixels = new Color[size * size];
-            float px = 2f / size;
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    var p = new Vector2((x + .5f) / size * 2 - 1, (y + .5f) / size * 2 - 1);
-                    float r = p.magnitude, a = Mathf.Atan2(p.y, p.x);
-                    float grain = TileFbm((float)x / size, (float)y / size, 8, 41, 4);
-                    Color c = stone * (.86f + grain * .25f);
-                    float cut = 1;
-                    // Concentric grooves.
-                    foreach (float ring in new[] { .17f, .3f, .46f, .62f, .78f, .93f })
-                        cut = Mathf.Min(cut, Mathf.Abs(r - ring) - .008f);
-                    // Radial blocks in the outer bands.
-                    float blocks = r > .62f && r < .93f ? Mathf.Abs(Mathf.Repeat(a / (2 * Mathf.PI) * 40, 1) - .5f) * 2 * Mathf.PI * r / 40 - .006f : 1;
-                    float teeth = r > .3f && r < .46f ? Mathf.Abs(Mathf.Repeat(a / (2 * Mathf.PI) * 16, 1) - .5f) * 2 * Mathf.PI * r / 16 - .007f : 1;
-                    // Eight sun rays between the inner bands.
-                    float ray = 1;
-                    if (r > .46f && r < .62f)
-                    {
-                        float sector = Mathf.Repeat(a / (2 * Mathf.PI) * 8, 1) - .5f;
-                        float width = (.62f - r) / .16f * .32f;
-                        ray = Mathf.Abs(sector) - width;
-                    }
-                    float face = Mathf.Min(Circle(p, new Vector2(-.06f, .04f), .03f), Mathf.Min(Circle(p, new Vector2(.06f, .04f), .03f),
-                        Mathf.Max(Mathf.Abs(p.y + .06f) - .012f, Mathf.Abs(p.x) - .06f)));
-                    float groove = Mathf.Min(cut, Mathf.Min(blocks, Mathf.Min(teeth, face)));
-                    c = Color.Lerp(c, stone * .5f, Coverage(groove, px) * .75f);
-                    c = Color.Lerp(c, paint * (.9f + grain * .2f), Coverage(ray, px) * .85f);
-                    if (r < .17f)
-                        c = Color.Lerp(c, paint * .95f, .55f);
-                    // Weathered edge.
-                    c *= 1 - Mathf.Clamp01((r - .95f) * 12) * .35f;
-                    pixels[y * size + x] = new Color(c.r, c.g, c.b, 1);
-                }
-            return Make(size, size, pixels, true, TextureWrapMode.Clamp, "Piedra tallada");
         });
 
         // ---------- Particles ----------
@@ -730,21 +623,6 @@ namespace GangFight
                     }
             }
             return (width, height, alpha);
-        }
-
-        private static void Blit(Color[] pixels, int width, int height, (int width, int height, float[] alpha) text,
-            Rect area, Color color, float opacity)
-        {
-            for (int y = 0; y < height; y++)
-                for (int x = 0; x < width; x++)
-                {
-                    float u = ((float)x / width - area.x) / area.width, v = ((float)y / height - area.y) / area.height;
-                    if (u < 0 || v < 0 || u >= 1 || v >= 1)
-                        continue;
-                    float a = Sample(text, u, v) * opacity;
-                    int index = y * width + x;
-                    pixels[index] = Color.Lerp(pixels[index], color, a);
-                }
         }
 
         private static float Sample((int width, int height, float[] alpha) text, float u, float v)

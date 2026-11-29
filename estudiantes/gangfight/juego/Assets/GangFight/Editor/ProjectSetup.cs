@@ -17,6 +17,8 @@ namespace GangFight.Editor
         private const string MaterialFolder = "Assets/GangFight/Resources/Materials";
         private const string PipelinePath = SettingsFolder + "/GangFightURP.asset";
         private const string RendererPath = SettingsFolder + "/GangFightRenderer.asset";
+        // A light renderer without ambient occlusion for the planar water reflection camera.
+        private const string MirrorRendererPath = SettingsFolder + "/GangFightMirrorRenderer.asset";
 
         [MenuItem("GangFight/Configurar gráficos y controles")]
         public static void Apply()
@@ -53,6 +55,16 @@ namespace GangFight.Editor
                 EditorUtility.SetDirty(renderer);
             }
 
+            var mirror = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(MirrorRendererPath);
+            if (!mirror)
+            {
+                mirror = ScriptableObject.CreateInstance<UniversalRendererData>();
+                mirror.postProcessData = renderer.postProcessData;
+                AssetDatabase.CreateAsset(mirror, MirrorRendererPath);
+                ResourceReloader.ReloadAllNullIn(mirror, UniversalRenderPipelineAsset.packagePath);
+                EditorUtility.SetDirty(mirror);
+            }
+
             var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);
             if (!pipeline)
             {
@@ -78,6 +90,11 @@ namespace GangFight.Editor
             pipelineSettings.FindProperty("m_MainLightShadowsSupported").boolValue = true;
             pipelineSettings.FindProperty("m_AdditionalLightsRenderingMode").intValue = (int)LightRenderingMode.PerPixel;
             pipelineSettings.FindProperty("m_AdditionalLightShadowsSupported").boolValue = true;
+            SerializedProperty renderers = pipelineSettings.FindProperty("m_RendererDataList");
+            if (renderers.arraySize < 2)
+                renderers.arraySize = 2;
+            renderers.GetArrayElementAtIndex(0).objectReferenceValue = renderer;
+            renderers.GetArrayElementAtIndex(1).objectReferenceValue = mirror;
             pipelineSettings.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(pipeline);
 
@@ -132,6 +149,46 @@ namespace GangFight.Editor
                 material.renderQueue = (int)RenderQueue.Transparent;
                 material.SetShaderPassEnabled("DepthOnly", false);
                 material.SetShaderPassEnabled("ShadowCaster", false);
+            });
+            // Procedural PBR surfaces: normal map, smoothness from the albedo alpha, optional metal or emission.
+            // The keywords live on these templates so the player build keeps the matching shader variants.
+            Template("LitSurface", "Universal Render Pipeline/Lit", material =>
+            {
+                material.SetFloat("_Smoothness", 1);
+                material.SetFloat("_SmoothnessTextureChannel", 1);
+                material.EnableKeyword("_NORMALMAP");
+                material.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
+                material.enableInstancing = true;
+            });
+            Template("LitSurfaceMetal", "Universal Render Pipeline/Lit", material =>
+            {
+                material.SetFloat("_Smoothness", 1);
+                material.SetFloat("_Metallic", 1);
+                material.EnableKeyword("_NORMALMAP");
+                material.EnableKeyword("_METALLICSPECGLOSSMAP");
+                material.enableInstancing = true;
+            });
+            Template("LitSurfaceEmissive", "Universal Render Pipeline/Lit", material =>
+            {
+                material.SetFloat("_Smoothness", 1);
+                material.SetFloat("_SmoothnessTextureChannel", 1);
+                material.EnableKeyword("_NORMALMAP");
+                material.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
+                material.EnableKeyword("_EMISSION");
+                material.SetColor("_EmissionColor", Color.white);
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            });
+            Template("LitFoliage", "Universal Render Pipeline/Lit", material =>
+            {
+                material.SetFloat("_AlphaClip", 1);
+                material.SetFloat("_Cutoff", .45f);
+                material.SetFloat("_Cull", 0);
+                material.SetFloat("_Smoothness", .12f);
+                material.EnableKeyword("_ALPHATEST_ON");
+                material.SetOverrideTag("RenderType", "TransparentCutout");
+                material.renderQueue = (int)RenderQueue.AlphaTest;
+                material.doubleSidedGI = true;
+                material.enableInstancing = true;
             });
             Template("Unlit", "Universal Render Pipeline/Unlit", material => material.enableInstancing = true);
             Template("ParticleAdditive", "Universal Render Pipeline/Particles/Unlit", material =>
