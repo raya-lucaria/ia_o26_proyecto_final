@@ -138,6 +138,33 @@ namespace GangFight
 
         private static float Coverage(float distance, float pixel) => Mathf.Clamp01(.5f - distance / pixel);
 
+        // Shared shapes for the surface recipes.
+        internal static float StarDistance(Vector2 p, float radius, float inner, int points = 5) =>
+            StarShape(p, Vector2.zero, radius, inner, points);
+
+        internal static float CircleDistance(Vector2 p, Vector2 center, float radius) => Circle(p, center, radius);
+
+        // Text coverage that recipes can sample from worker threads once it is built.
+        internal sealed class Stamp
+        {
+            public int Width, Height;
+            public float[] Alpha;
+
+            public float Sample(float u, float v, Rect area)
+            {
+                float x = (u - area.x) / area.width, y = (v - area.y) / area.height;
+                if (x < 0 || y < 0 || x >= 1 || y >= 1)
+                    return 0;
+                return TextureKit.Sample((Width, Height, Alpha), x, y);
+            }
+        }
+
+        internal static Stamp TextStamp(string text, int scale, int padding)
+        {
+            var mask = TextMask(text, scale, padding);
+            return new Stamp { Width = mask.width, Height = mask.height, Alpha = mask.alpha };
+        }
+
         // ---------- Masks ----------
         private sealed class FaceCanvas
         {

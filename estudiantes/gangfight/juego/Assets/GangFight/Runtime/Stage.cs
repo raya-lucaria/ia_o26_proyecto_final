@@ -11,13 +11,32 @@ namespace GangFight
         public Color SunColor = Visuals.Hex("FFE2B8"), CloudColor = Visuals.Hex("FFD9CF");
         public Vector3 SunDirection = new(.45f, .55f, -.7f);
         public float SunIntensity = 1.7f, SunSize = .03f, Stars, Clouds = .45f, ShadowStrength = .82f;
+        // Sky details: shaded cloud undersides, haze toward the sun, the milky way and a moon.
+        public Color CloudShade = Visuals.Hex("8C7F99"), MoonColor = Visuals.Hex("E8EEFF");
+        public float CloudScale = 1, HorizonGlow = 1, MilkyWay, MoonSize;
+        public Vector3 MoonDirection = new(.4f, .5f, .75f);
         public Color AmbientSky = Visuals.Hex("8FA6D6"), AmbientEquator = Visuals.Hex("C99A8C"), AmbientGround = Visuals.Hex("3D3346");
         public float AmbientIntensity = 1;
+        // Light bounced off the sunlit ground back onto the shaded sides (cheap global illumination).
+        public Color Bounce = Color.black;
         public Color FogColor = Visuals.Hex("D9A08F");
         public float FogDensity = .012f;
+        // Environment reflections from a probe captured once the stage is built.
+        public float Reflections = 1;
+        public Vector3 ProbeOffset = new(0, 1.6f, 0);
         public float Exposure = .1f, Bloom = .55f, BloomThreshold = 1.05f, Saturation = 12, Contrast = 14, Vignette = .26f;
         public float Temperature, Tint;
         public Color BloomTint = Color.white;
+        // Cinematic finish: lens dirt under bloom, split toning, a touch of grain and fringe, background blur.
+        public float LensDirt = .25f, Grain = .12f, Fringe = .04f, BackgroundBlur, Flares;
+        public Color ShadowTone = new(.5f, .5f, .5f), HighlightTone = new(.5f, .5f, .5f);
+        public float ToneBalance;
+    }
+
+    // Lets the atmosphere find the stage that owns an arena.
+    internal sealed class StageMarker : MonoBehaviour
+    {
+        public Stage Stage;
     }
 
     // Kinematic bodies that carry fighters: the fighter controller reads this velocity as its floor.
@@ -69,6 +88,8 @@ namespace GangFight
             "azotea" => new RooftopStage(),
             "trajineras" => new CanalStage(),
             "templo" => new TempleStage(),
+            "cenote" => new CenoteStage(),
+            "volcan" => new VolcanoStage(),
             _ => new PlatformStage()
         };
 
@@ -78,6 +99,8 @@ namespace GangFight
             "azotea" => "Azotea al Atardecer",
             "trajineras" => "Trajineras de Noche",
             "templo" => "Templo del Sol",
+            "cenote" => "Cenote Sagrado",
+            "volcan" => "Volcán de Paricutín",
             _ => "Plataforma de Pruebas"
         };
 
@@ -87,6 +110,8 @@ namespace GangFight
             "azotea" => "Tinacos, antenas y un tablón sobre el callejón. Cuélgate del borde si te avientan.",
             "trajineras" => "Tres trajineras que se mecen sobre el canal. Salta entre ellas sin caer al agua.",
             "templo" => "Una piedra tallada gira sobre la pirámide y sus pilares te empujan. Trepa desde los escalones.",
+            "cenote" => "Un muelle sobre agua turquesa bajo un rayo de sol. Salta a los columpios o a la repisa; si caes al agua, fuera.",
+            "volcan" => "Ruinas de una iglesia en un mar de lava. Cuando el volcán retumba llueven piedras ardientes; agárralas y avientalas.",
             _ => "La arena donde entrena la IA: plataforma cuadrada, ventilador y bloque de práctica."
         };
 
@@ -119,7 +144,16 @@ namespace GangFight
             options = runOptions;
             root = new GameObject($"Escenario · {Title}").transform;
             root.SetParent(parent, false);
+            if (Visuals.Enabled)
+                root.gameObject.AddComponent<StageMarker>().Stage = this;
+            AttachedAt = Time.realtimeSinceStartup;
         }
+
+        // When the stage started building, to report how long dressing it took.
+        internal float AttachedAt { get; private set; }
+
+        // Water that ends the round on contact, for splash effects and sounds.
+        internal virtual bool HasWater => false;
 
         public abstract void Build();
 
@@ -190,6 +224,20 @@ namespace GangFight
                 box.sharedMaterial = material;
             return box;
         }
+
+        // ---------- Dressing helpers ----------
+
+        protected Transform Group(string name, Transform parent = null)
+        {
+            var group = new GameObject(name).transform;
+            group.SetParent(parent ? parent : root, false);
+            return group;
+        }
+
+        // A bevelled box without a collider. With tile > 0 its UVs are in metres divided by tile.
+        protected static MeshRenderer Box(Transform parent, string name, Vector3 center, Vector3 size, Material material, float radius = .03f,
+            Quaternion? rotation = null, float tile = 0, bool shadows = true, int segments = 3) =>
+            Visuals.Mesh(name, MeshKit.RoundedBox(size, radius, segments, tile), parent, center, rotation ?? Quaternion.identity, Vector3.one, material, shadows);
 
         protected static void Light(Transform parent, string name, Vector3 position, Color color, float intensity,
             float range, LightType type = LightType.Point, Vector3? direction = null, float angle = 50, bool shadows = false)

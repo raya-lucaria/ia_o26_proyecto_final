@@ -142,6 +142,87 @@ namespace GangFight
             return key == null ? new Material(shader) : Shared($"custom-{shaderName}-{key}", () => new Material(shader));
         }
 
+        // Layers for presentation: scenery is what the reflection probe sees; water stays out of mirrors.
+        public const int SceneryLayer = 9, WaterLayer = 4, InterfaceLayer = 5;
+        private static readonly Dictionary<string, Material> templates = new();
+
+        private static Material TemplateNamed(string name)
+        {
+            if (!templates.TryGetValue(name, out Material template) || !template)
+                templates[name] = template = Resources.Load<Material>("Materials/" + name);
+            return template;
+        }
+
+        // A procedural PBR surface: tiling counts repeats of the texture across the mesh UVs.
+        public static Material Surface(Surface surface, Vector2? tiling = null, Color? tint = null, float smoothness = 1,
+            float bump = 1, Color? glow = null, bool unique = false)
+        {
+            if (!Enabled)
+                return null;
+            Vector2 scale = tiling ?? Vector2.one;
+            Color color = (tint ?? Color.white) * surface.Tint;
+            color.a = 1;
+            Material Build()
+            {
+                string name = surface.Metal ? "LitSurfaceMetal" : surface.Glows ? "LitSurfaceEmissive" : "LitSurface";
+                var material = new Material(TemplateNamed(name));
+                material.SetTexture("_BaseMap", surface.Albedo);
+                material.SetTextureScale("_BaseMap", scale);
+                material.SetColor("_BaseColor", color);
+                material.SetTexture("_BumpMap", surface.Normal);
+                material.SetFloat("_BumpScale", bump);
+                material.SetFloat("_Smoothness", smoothness);
+                if (surface.Metal)
+                {
+                    material.SetTexture("_MetallicGlossMap", surface.Mask);
+                    material.SetFloat("_Metallic", 1);
+                }
+                if (surface.Glows)
+                {
+                    material.SetTexture("_EmissionMap", surface.Emission);
+                    material.SetColor("_EmissionColor", glow ?? Color.white);
+                }
+                return material;
+            }
+            return unique ? Build() : Shared($"surface-{surface.Albedo.GetInstanceID()}-{scale}-{color}-{smoothness:F2}-{bump:F2}-{glow}", Build);
+        }
+
+        // Alpha-tested, double-sided leaves.
+        public static Material Foliage(Texture2D atlas, Color tint, float cutoff = .45f)
+        {
+            if (!Enabled)
+                return null;
+            return Shared($"foliage-{atlas.GetInstanceID()}-{tint}-{cutoff:F2}", () =>
+            {
+                var material = new Material(TemplateNamed("LitFoliage"));
+                material.SetTexture("_BaseMap", atlas);
+                material.SetColor("_BaseColor", tint);
+                material.SetFloat("_Cutoff", cutoff);
+                return material;
+            });
+        }
+
+        // Flat colors for merged meshes whose UVs point at palette cells.
+        public static Material Palette(Texture2D palette, float smoothness = .3f, Texture glow = null, float glowIntensity = 0)
+        {
+            if (!Enabled)
+                return null;
+            return Shared($"palette-{palette.GetInstanceID()}-{smoothness:F2}-{(glow ? glow.GetInstanceID() : 0)}-{glowIntensity:F2}", () =>
+            {
+                var material = new Material(glow ? Template(ref emissive, "LitEmissive") : Template(ref lit, "Lit"));
+                material.SetTexture("_BaseMap", palette);
+                material.SetColor("_BaseColor", Color.white);
+                material.SetFloat("_Smoothness", smoothness);
+                material.SetFloat("_Metallic", 0);
+                if (glow)
+                {
+                    material.SetTexture("_EmissionMap", glow);
+                    material.SetColor("_EmissionColor", Color.white * glowIntensity);
+                }
+                return material;
+            });
+        }
+
         // Legacy helper used by the training arena layout: primitive meshes without colliders.
         public static GameObject Part(string name, PrimitiveType shape, Transform parent,
             Vector3 localPosition, Vector3 localScale, Material paint)
