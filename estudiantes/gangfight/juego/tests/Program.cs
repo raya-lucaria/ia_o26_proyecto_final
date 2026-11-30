@@ -98,3 +98,5 @@ foreach (var invalid in new[] {
     Check(rejected, "MiniZero rejects unsupported FFA, fan evaluation and invalid search budgets.");
 }
 Console.WriteLine("GANGFIGHT_MINIZERO_OPTIONS_OK");
+
+GeneticTests.Run();
