@@ -1,0 +1,100 @@
+{
+  "experiment": "focused continuation refinement then anchored response distillation",
+  "warm_start": "training/minizero/albatross-continuation-v2",
+  "cached_roots": "/Users/parisschool/Desktop/Proyecto_IA_OZY/GangFight/training/minizero/albatross-replanning-replicated-v1",
+  "refinement": {
+    "seeds": [
+      72001,
+      72002,
+      72003,
+      72004,
+      72005,
+      72006
+    ],
+    "episodes": 12,
+    "root_keys": "exact cached seed/seat/tick",
+    "actions": "union of top3 own actions per tau on averaged preliminary utility; at most6",
+    "baseline_samples": 4,
+    "new_replica_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "samples_refined_rows": 8,
+    "samples_other_rows": 4,
+    "all_16_actions_retained": true,
+    "budget_active_ms": 180000,
+    "cohort_use": "all old cohort now training; earlier labels are not validation"
+  },
+  "fresh_validation": {
+    "seeds": [
+      74001,
+      74002
+    ],
+    "episodes": 4,
+    "seats": [
+      0,
+      1
+    ],
+    "max_states_per_episode": 1,
+    "continuation_samples": 4,
+    "full_action_pairs": 256,
+    "used_for_model_selection": false
+  },
+  "training": {
+    "updates": 8192,
+    "learning_rate": 0.003,
+    "sampler_seed": 91,
+    "anchor_every": 4,
+    "anchor": "parent response policy and value at tau5 on each training state",
+    "other_updates": "uniform training root then tau0 or tau10 search targets",
+    "architecture_changed": false,
+    "played_episode_counter": "unchanged at24; offline updates counted separately",
+    "checkpoint_selection": "fixed final update count"
+  },
+  "evaluation": {
+    "rounds": 304,
+    "seeds": [
+      75001,
+      75002,
+      75003,
+      75004,
+      75005,
+      75006,
+      75007,
+      75008
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "variants": [
+      "v3",
+      "parent-fixed",
+      "parent-adaptive",
+      "parent-oracle",
+      "candidate-fixed",
+      "candidate-adaptive",
+      "candidate-oracle"
+    ],
+    "opponents": [
+      "proxy-tau0",
+      "proxy-tau10",
+      "frozen-v3"
+    ],
+    "oracle_only_on_known_proxy": true,
+    "primary": "candidate-adaptive versus parent-adaptive and v3 on all48 matched rounds",
+    "timeout_seconds": 20,
+    "training": false,
+    "search": false,
+    "automatic_promotion": false
+  },
+  "limits": [
+    "adaptive allocation reuses samples for allocation and targets; estimates are not unbiased confidence bounds",
+    "mixed precision: selected rows8 samples, other rows4; report if target greedy leaves allocation",
+    "cached physics estimates can differ numerically despite matching features",
+    "two seeds and at most4 physical states for fresh target validation",
+    "proxy/rival model and MLE remain frozen; oracle is privileged diagnostic information"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "experiment": "replication of the same physical-state cohort with four conditional continuations",
+  "parent": "training/minizero/albatross-continuation-v2",
+  "audit_only": true,
+  "training": false,
+  "collection": {
+    "episodes": 12,
+    "seeds": [
+      72001,
+      72002,
+      72003,
+      72004,
+      72005,
+      72006
+    ],
+    "train_seeds": [
+      72001,
+      72002,
+      72003,
+      72004
+    ],
+    "validation_seeds": [
+      72005,
+      72006
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "profiles_by_seat": [
+      "strike",
+      "grab-carry"
+    ],
+    "actual_opponent_tau": [
+      0,
+      10
+    ],
+    "timeout_seconds": 10,
+    "maximum_states_per_episode": 2,
+    "minimum_tick": 100,
+    "cooldown_ticks": 100,
+    "interaction_criteria": "distance<=2.2 OR edge<=1.2 OR holds rival OR KO/stagger recovery",
+    "timeout_guard": "root+60 ticks strictly before timeout"
+  },
+  "comparison": {
+    "horizon_ticks": 60,
+    "first_macro_ticks": 10,
+    "tick_seconds": 0.02,
+    "root_action_pairs": 256,
+    "rollouts_per_pair": 9,
+    "branches": [
+      "hold same pair",
+      "replan tau0",
+      "replan tau10"
+    ],
+    "decision_interval_ticks": 10,
+    "own_continuation": "frozen response argmax, conditioned on branch tau",
+    "opponent_continuation": "sample frozen proxy conditioned on branch tau",
+    "leaf_critic": "same frozen parent response at tau5 for every branch",
+    "target_temperatures": [
+      0,
+      10
+    ],
+    "response_tau": 10,
+    "common_random_numbers": "same seeded System.Random stream for both temperature continuations for each root/action pair",
+    "seed_formula": "unchecked(seed*31 + originTick*7919 + ownAction*101 + opponentAction*997 + replica*104729)",
+    "continuation_samples_per_temperature_per_action_pair": 4,
+    "prefix_check": "12 body poses/velocities/angular velocities and grip flags after common first macro",
+    "root_active_budget_ms": 360000,
+    "replanning_is_tree_search": false
+  },
+  "limits": [
+    "no new model trained or promoted",
+    "scripted collection distribution",
+    "proxy temperature does not guarantee actual skill",
+    "few independent seeds",
+    "comparison changes both agents continuations; does not isolate one side",
+    "four continuation samples remain a small Monte Carlo budget",
+    "no neural training or promotion",
+    "reused physical-state cohort measures replication; fresh validation required for future model selection"
+  ],
+  "future_training_gate": "requires replication of sampled continuations; this audit cannot authorize automatic distillation",
+  "replication_parent": "training/minizero/albatross-replanning-v1",
+  "replication_analysis": {
+    "samples": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sample0": "same RNG formula as pilot, rerun under the current physical replay",
+    "mean_teacher": "average payoff matrices first, then compute softmax response",
+    "independent_confirmation": "select actions on rerun sample0; evaluate their cross-regret on the average of new samples1..3",
+    "two_bank_check": "select actions on average samples0..1 and check cross-regret on average samples2..3",
+    "margin": 0.005,
+    "cohort": "same seeds and scripted trajectories as pilot; previously inspected validation cohort is not a fresh strength test",
+    "pilot_alignment": "report state feature and payoff drift; do not assume exact PhysX replay across runs",
+    "uncertainty": "report Monte Carlo policy argmax agreement and variation, not proof of strength"
+  }
+}

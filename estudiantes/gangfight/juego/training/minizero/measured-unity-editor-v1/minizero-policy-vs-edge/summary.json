@@ -1,0 +1,21 @@
+{
+  "roles": [
+    "minizero-policy",
+    "edge"
+  ],
+  "rounds": 40,
+  "wins": 0,
+  "losses": 40,
+  "draws": 0,
+  "timeouts": 0,
+  "mean_seconds": 5.2915,
+  "self_ejections": 0,
+  "minizero_decisions": 1078,
+  "minizero_total_ms": 8.2561,
+  "minizero_max_ms": 0.0183,
+  "minizero_budget_overruns": 0,
+  "minizero_model_hashes": [
+    "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+  ],
+  "win_rate": 0.0
+}

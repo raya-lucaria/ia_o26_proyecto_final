@@ -8,8 +8,16 @@ namespace GangFight
     {
         internal static readonly float DefaultHalfSize = 5f * MathF.Sqrt(1.5f);
         internal const float DefaultThrowMultiplier = 1.2f;
+        internal static readonly string[] StageIds = { "plataforma", "coliseo", "azotea", "trajineras", "templo", "cenote", "volcan", "barranca" };
         public bool Session, SelfPlay, Evaluate, Smoke, Shaping, RecordCommands;
+        // Full brawler physics (scenery grips, hanging, climbing, wobble, overhead throws). Always on when playing.
+        public bool Brawl;
+        // The play session decides when a finished round restarts.
+        public bool ManualRounds;
+        public string Stage = "plataforma";
+        internal bool ImmediateGripCleanup;
         public int Fighters = 2, Arenas = 1, Seed = 41;
+        public int ZeroSimulations = 32;
         public float HalfSize = DefaultHalfSize, FanStrength, Timeout = 60;
         public float SpawnRadius = 1.85f;
         public float ThrowMultiplier = DefaultThrowMultiplier;
@@ -18,7 +26,8 @@ namespace GangFight
         public string EventFile, ReplayFile;
         public bool ReplayAgent, InteractiveLayout;
         public int ReplayRound, SeatOffset;
-        public bool Learning => !Session && !Evaluate && !Smoke;
+        public bool BrawlSmoke;
+        public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke;
 
         internal static RunOptions Parse(string[] args, bool inPlayScene)
         {
@@ -27,6 +36,7 @@ namespace GangFight
             options.Session = mode == "play";
             options.Evaluate = mode == "evaluate";
             options.Smoke = mode == "smoke";
+            options.BrawlSmoke = mode == "brawlsmoke";
             options.SelfPlay = mode == "selfplay";
             options.EventFile = Read(args, "--gf-events");
             options.ReplayFile = Read(args, "--gf-replay");
@@ -43,6 +53,10 @@ namespace GangFight
             options.SpawnRadius = Number(args, "--gf-spawn-radius", options.SpawnRadius, .5f, 3.84f);
             options.ThrowMultiplier = Number(args, "--gf-throw-multiplier", DefaultThrowMultiplier, 1, 3);
             options.FanStrength = Number(args, "--gf-fan", options.Session || options.InteractiveLayout ? 6 : 0, 0, 18);
+            options.Stage = Read(args, "--gf-stage", "plataforma");
+            if (Array.IndexOf(StageIds, options.Stage) < 0)
+                throw new ArgumentException($"Escenario desconocido: {options.Stage}. Usa {string.Join(", ", StageIds)}.");
+            options.Brawl = options.Session || Array.IndexOf(args, "--gf-brawl") >= 0;
             if (options.Shaping && mode != "passive")
                 throw new ArgumentException("--gf-shaping requiere --gf-mode passive.");
 
@@ -55,6 +69,10 @@ namespace GangFight
                 case "smoke":
                     options.Roles = new[] { "passive", "passive", "passive", "passive" };
                     options.Arenas = 2;
+                    break;
+                case "brawlsmoke":
+                    options.Roles = new[] { "passive", "passive" };
+                    options.Brawl = true;
                     break;
                 case "selfplay":
                     options.Roles = new[] { "learn", "learn" };
@@ -78,7 +96,13 @@ namespace GangFight
                     throw new ArgumentException($"Modo desconocido: {mode}.");
             }
 
+            options.ZeroSimulations = Integer(args, "--gf-zero-simulations", 32, 1, 512);
             options.Fighters = options.Roles.Length;
+            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy");
+            if (zero && options.Fighters != 2)
+                throw new ArgumentException("MiniZero v1 requiere un duelo de dos luchadores.");
+            if (zero && options.Evaluate && options.FanStrength != 0)
+                throw new ArgumentException("El benchmark MiniZero v1 requiere --gf-fan 0.");
             if (options.Fighters is < 2 or > 4 || options.Roles.Any(role => !ValidRole(role)))
                 throw new ArgumentException("La arena acepta dos a cuatro roles válidos.");
             if (options.Roles.Skip(1).Concat(options.OpponentPool)
@@ -97,7 +121,9 @@ namespace GangFight
         }
 
         private static bool ValidRole(string role) => role is
-            "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" ||
+            "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or
+            "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
+            "minizero-v2-policy" or "minizero-v3-policy" ||
             role.StartsWith("model:", StringComparison.Ordinal) && role.Length > 6;
 
         internal static string Read(string[] args, string key, string fallback = null)

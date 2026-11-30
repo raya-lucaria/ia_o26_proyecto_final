@@ -21,8 +21,14 @@ def summarize_round(events, seed, seat):
         raise ValueError(f"Expected one round result, found {len(endings)}.")
     ending = endings[0]
     eliminations = [event for event in events if event["type"] == "elimination"]
-    counts = Counter((event["slot"], event["type"]) for event in events)
+    counts = Counter((event.get("slot", -1), event["type"]) for event in events)
+    zero = [event for event in events if event["type"] == "minizero_decision" and event["slot"] == 0]
     return {
+        "minizero_decisions": len(zero),
+        "minizero_total_ms": sum(event["milliseconds"] for event in zero),
+        "minizero_max_ms": max((event["milliseconds"] for event in zero), default=0),
+        "minizero_budget_overruns": sum(event["milliseconds"] > 200 for event in zero),
+        "minizero_model_hashes": sorted({event["model_sha256"] for event in zero}),
         "seed": seed,
         "seat_offset": seat,
         "outcome": ending["type"],
@@ -38,7 +44,7 @@ def summarize_round(events, seed, seat):
         "learner_headbutt_hits": counts[0, "headbutt_hit"],
         "learner_kick_hits": counts[0, "kick_hit"],
         "learner_air_hits": sum(
-            event["slot"] == 0 and event.get("airborne", False) and event["type"].endswith("_hit")
+            event.get("slot", -1) == 0 and event.get("airborne", False) and event["type"].endswith("_hit")
             for event in events
         ),
         "learner_knockouts": sum(event["type"] == "ko" and event.get("other") == 0 for event in events),
@@ -67,6 +73,7 @@ def run_round(args, number):
         "--gf-events", str(events), "--gf-fan", str(args.fan),
         "--gf-half-size", str(args.half_size), "--gf-timeout", str(args.timeout),
     ]
+    command += ["--gf-zero-simulations", str(args.zero_simulations)]
     if args.record:
         command.append("--gf-record-commands")
     try:
@@ -91,11 +98,14 @@ def main():
     cli.add_argument("--timeout", type=float, default=60)
     cli.add_argument("--process-timeout", type=int, default=180)
     cli.add_argument("--record", action="store_true")
+    cli.add_argument("--zero-simulations", type=int, default=32)
     args = cli.parse_args()
     if not 2 <= len(args.roles) <= 4 or args.rounds <= 0 or args.jobs <= 0:
         cli.error("Use two to four roles and positive values for --rounds and --jobs.")
     if args.rounds % len(args.roles):
         cli.error("--rounds must be divisible by the number of slots for paired evaluation.")
+    if not 1 <= args.zero_simulations <= 512:
+        cli.error("--zero-simulations must be 1..512")
     args.player = args.player.resolve()
     args.output = args.output.resolve()
     if not args.player.is_file():
@@ -107,7 +117,7 @@ def main():
     wins = sum(record["winner"] == 0 for record in records)
     summary = {
         "roles": args.roles,
-        "settings": {"fan": args.fan, "half_size": args.half_size, "timeout": args.timeout},
+        "settings": {"fan": args.fan, "half_size": args.half_size, "timeout": args.timeout, "zero_simulations": args.zero_simulations},
         "player_sha256": sha256(args.player),
         "rounds": args.rounds,
         "wins": wins,
@@ -120,6 +130,11 @@ def main():
         "ambiguous_ejections": sum(record["ambiguous_ejections"] for record in records),
         "self_ejections": sum(record["learner_self_ejection"] for record in records),
         "mean_seconds": sum(record["seconds"] for record in records) / args.rounds,
+        "minizero_decisions": sum(record["minizero_decisions"] for record in records),
+        "minizero_total_ms": sum(record["minizero_total_ms"] for record in records),
+        "minizero_max_ms": max(record["minizero_max_ms"] for record in records),
+        "minizero_budget_overruns": sum(record["minizero_budget_overruns"] for record in records),
+        "minizero_model_hashes": sorted({value for record in records for value in record["minizero_model_hashes"]}),
     }
     (args.output / "rounds.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
     formatted = json.dumps(summary, indent=2)

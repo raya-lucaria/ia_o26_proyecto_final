@@ -1,6 +1,6 @@
 # GangFight
 
-Combate físico en una plataforma para jugar con teclado y entrenar agentes de IA. El juego resuelve la locomoción y las articulaciones. La política decide qué controles usar para quedar como última participante en la arena.
+Combate físico en una plataforma para jugar con teclado o mando y entrenar agentes de IA. El juego resuelve la locomoción y las articulaciones. La política decide qué controles usar para quedar como última participante en la arena.
 
 ## Preparar una máquina nueva
 
@@ -20,29 +20,142 @@ Compila el jugador de entrenamiento desde el menú de Unity antes de ejecutar lo
 
 ## Jugar
 
-Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**. También puedes abrir directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** en la barra superior y haz clic dentro de la pestaña **Game**. La plataforma y los luchadores aparecen al iniciar la partida. La escena comparte el mismo generador de arena y luchadores que el simulador de entrenamiento.
+Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**, o abre directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** y haz clic dentro de la pestaña **Game**. También puedes compilar el juego con **GangFight → Compilar → macOS** y abrir `builds/macOS/GangFight.app`. La primera vez que abras el proyecto ejecuta **GangFight → Configurar gráficos y controles** si Unity no encuentra el pipeline URP.
 
-| Teclas | Acción |
+El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Se incluyen **IA V1** (`model:Champion`, red densa entrenada durante cinco millones de decisiones) y **LSTM** (`model:Lstm128`, modelo recurrente de validación técnica de 32.834 decisiones). Ambas se ejecutan localmente en Unity y se eligen en los lugares de CPU. Para iniciar directamente contra una red, usa `--gf-opponents model:Champion` o `--gf-opponents model:Lstm128`. Con los pesos MiniZero del repositorio también aparecen **MiniZero**, **MiniZero red sola**, **MiniZero v2** y **MiniZero v3**, que solo juegan duelos 1 contra 1 en la plataforma. Hay ocho luchadores: Chile, Marea, Elote, Jacaranda, Nopal, Pitaya, Obsidiana y Cempasúchil, cada uno con su máscara y expresiones. Con un lugar seleccionado, **Enter** o **A** (o un clic en el retrato) cambia de luchador sin repetir. En la preparación, pulsa **A** en cualquier mando para tomar el primer lugar libre; los mandos vibran con los golpes y las caídas. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
+
+| Acción | Teclado | Teclado izq. | Teclado der. | Mando |
+|---|---|---|---|---|
+| Moverse | W A S D | W A S D | Flechas | Stick o cruceta |
+| Saltar | Espacio | Espacio | Shift der. o Enter | A |
+| Mano izquierda | J | Q | J | LT |
+| Mano derecha | L | E | L | RT |
+| Alzar brazos · trepar | I | R | I | Y |
+| Cabezazo | K | F | K | RB |
+| Patada | , | C | , | X |
+| Girar para lanzar (mantener) | E | X | . | B |
+
+**M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa. Cada escenario tiene su propio sonido ambiente: viento, ciudad, canal con grillos, selva, cueva con goteras, lava que truena y un cañón con halcones.
+
+Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el escenario. Con las dos manos sobre el mismo rival lo levantas; con los brazos arriba, suelta para lanzarlo lejos. Si te avientan, mantén las manos para colgarte del borde: mantén **I** para trepar o pulsa **Saltar** para impulsarte arriba. Los golpes llenan la barra de aturdimiento; al llenarse, el luchador queda KO unos segundos y otros pueden cargarlo hasta la orilla.
+
+### Jugar con mando
+
+Conecta los mandos por Bluetooth o USB. En la preparación, pulsa **A** en un mando para tomar el primer lugar libre; los botones siguen la distribución Xbox de la tabla. **Start** pausa la pelea y desde la pausa se reinicia la ronda.
+
+Para lanzar girando, agarra al rival con uno o ambos gatillos, mantén **B** y suelta los gatillos durante el giro. B recorre las ocho direcciones de movimiento en sentido horario, con el mismo giro físico que se usa al cambiar de dirección; al soltarlo vuelves a moverte con el stick. En el teclado se gira con **E**, **X** o **.** según la mitad. El giro se traduce en la misma secuencia de direcciones que puede emitir un agente, así que las ocho ramas de acciones y las grabaciones V3 no cambian.
+
+La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o sufrir un KO, suelta los botones y gatillos antes de volver a usarlos. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico. El proyecto usa **Input System 1.19** con ambos sistemas de entrada activos; Unity descarga el paquete al abrir el proyecto, y si estaba abierto durante el cambio hay que cerrarlo y volver a abrirlo.
+
+La comprobación **GangFight → Pruebas → Controles de mando** usa un mando virtual para revisar botones, toques rápidos, agarres independientes, zona muerta, giro, pausa y desconexión. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`. Después prueba el movimiento, los ataques y los lanzamientos con un mando físico.
+
+### Escenarios
+
+| Escenario | Qué tiene |
 |---|---|
-| W / A / S / D | Arriba / izquierda / abajo / derecha |
-| Espacio | Saltar |
-| J / L | Tocar y soltar para golpear con la izquierda / derecha. Mantener para agarrar. |
-| I | Alzar los brazos por encima de la cabeza mientras mantienes la tecla |
-| K | Lanzar el cuerpo hacia delante para dar un cabezazo |
-| , | Patear |
-| R | Reiniciar la ronda |
+| Plataforma de Pruebas | La arena del entrenamiento de la IA (su física no cambia): cancha de hule con relieve y desgaste, turbinas con haces de luz, un mar de nubes al atardecer, islas flotantes y globos aerostáticos. |
+| Coliseo de Lucha | Ring sobre un foso rojo con humo, cuerdas a la altura del pecho que regresan al ring, gradas con miles de aficionados animados, pantallas LED, armazón de reflectores con haces y cabezas móviles. En muerte súbita las cuerdas se aflojan y caen al delantal. |
+| Azotea al Atardecer | Techo en la CDMX con impermeabilizante y charcos, varillas en los castillos, tinacos acanalados, tanque de gas, macetas, bugambilia, cables enredados, una iglesia con cúpula de talavera y espectaculares. Cada tanto llega una ráfaga de viento desde la calle. |
+| Trajineras de Noche | Tres trajineras con pintura desgastada, guirnaldas de cempasúchil y velas, que se mecen sobre el canal de Xochimilco. El agua refleja todo en tiempo real; hay lirios, neblina, trajineras amarradas y una de mariachis a lo lejos. Caer al agua elimina. |
+| Templo del Sol | Piedra del sol con relieve que gira sobre una pirámide cubierta de helechos, escalinata con cabezas de serpiente emplumada, braseros con brasas y una selva nocturna con ceibas, palmas, lianas y neblina. Sus pilares barren la arena y desde los escalones aún puedes trepar. |
+| Cenote Sagrado | Muelle de madera sobre agua turquesa transparente dentro de una caverna de Yucatán, con un rayo de sol por el hueco del techo, cáusticas, raíces colgantes, estalactitas, peces y golondrinas. Dos columpios de tablones se mecen a los lados y una repisa de piedra queda a un salto. Caer al agua elimina. |
+| Volcán de Paricutín | Ruinas de una iglesia de tezontle con su campanario en medio de un mar de lava que fluye. Cuando el volcán retumba (se oye, tiembla la cámara y vibran los mandos) aparecen círculos de aviso, brota lava alrededor y caen piedras ardientes que luego se enfrían y se pueden aventar. Caer a la lava elimina. |
+| Barranca del Cobre | Puente colgante de tablones entre dos riscos sobre un cañón profundo al amanecer. El viento mece el puente, más fuerte en las ráfagas; puedes aventar a los rivales por debajo de la cuerda o por la orilla de los riscos. |
 
-El selector del primer rival ofrece **Muñeco**, **Bot** (rival de reglas `edge`), **IA V1** y **LSTM**. **IA V1** usa la política densa entrenada durante cinco millones de decisiones en el escenario mixto. **LSTM** permite probar el modelo recurrente de la validación técnica, que entrenó 32.834 decisiones. Ambos modelos están incluidos en el proyecto y juegan con inferencia local dentro de Unity.
+### Físicas de pelea
 
-Para iniciar directamente contra una red desde el ejecutable, usa `--gf-opponents model:Champion` o `--gf-opponents model:Lstm128`. Para jugar con hasta tres rivales, usa por ejemplo `--gf-opponents model:Champion,edge,passive`.
+Se conserva el ajuste local de giro y agarres: la carga acompaña el giro con fuerzas y torque limitados que dependen de su movimiento real, en lugar de sumar rotación a cada cuerpo de la presa. La suelta mantiene el multiplicador tangencial inicial de 1,2 (`--gf-throw-multiplier 1` usa inercia natural).
 
-Mantén J y L para elevar al rival o al bloque de la arena tomándolo con ambas manos. WASD también orienta al luchador mientras lleva una presa. Durante el agarre, la carga acompaña el giro con fuerzas limitadas y una respuesta que depende de su masa. Para lanzarla, cambia de dirección con rapidez y suelta la última mano durante el giro. En ese momento se aplica el multiplicador **1,2** a la velocidad tangencial de la presa. Inicia el ejecutable con `--gf-throw-multiplier 1` para usar la suelta por inercia natural. En el Editor, el valor inicial se ajusta en `RunOptions.DefaultThrowMultiplier`.
+Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse, trepar e impulsarse, tambaleo al estar aturdido, reacciones físicas a los golpes, lanzamiento por encima de la cabeza, KO de 3 s y un límite de aturdimiento por golpe para que hagan falta varios impactos. Al agarrar a un rival, la mano se desliza hasta su cuerpo y ahí se fija, así que el agarre aguanta hasta que alguien jala con fuerza. Un golpe a quien está colgado le suelta una mano, así que dos golpes lo tiran. Si quedas atorado en el aire contra una orilla, **Saltar** te sube a ella. Los golpes fuertes congelan la acción una fracción de segundo y el último en caer se ve en cámara lenta. El entrenamiento y la evaluación conservan la física original salvo que se añada `--gf-brawl`; así los modelos ya entrenados y los registros anteriores siguen siendo comparables. La interfaz de la IA (526 observaciones, ocho ramas de acciones y 25 Hz) no cambia en ningún caso.
 
-La arena cuadrada mide aproximadamente **12,25 m por lado**. Cada luchador pesa 8,6 kg y sus piernas son un 30 % más cortas que en la revisión anterior. El giro responde más rápido y la carrera tiene un objetivo de 5,2 m/s. K da un cabezazo con más alcance e inclinación. En el aire, WASD orienta los ataques y la primera acción aérea aporta un impulso horizontal. Prueba una patada voladora con **D + Espacio + coma**.
+| Opción | Uso |
+|---|---|
+| `--gf-stage plataforma\|coliseo\|azotea\|trajineras\|templo\|cenote\|volcan\|barranca` | Escenario inicial al jugar; también sirve para entrenar o evaluar en otro escenario. |
+| `--gf-brawl` | Activa la física de pelea fuera de las partidas jugables. |
+| `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]`, `model:Nombre` o los roles MiniZero). |
+| `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. |
+| `--gf-cast 4,5,6,7` | Luchador de cada lugar (0 a 7) para partidas directas o capturas. |
+| `--gf-demo` | Partida solo de CPUs que se repite, útil para exhibir el juego. |
+| `--gf-mode brawlsmoke` | Pruebas sin gráficos de la física de pelea; termina con `GANGFIGHT_BRAWL_OK`. |
+| `--gf-bench 12` | Mide el rendimiento sostenido durante esos segundos, dibujando a 1080p con MSAA 4x y esperando a la GPU cada 30 cuadros (`GANGFIGHT_BENCH`). `--gf-bench-size 2560x1664` mide a otra resolución. `--gf-bench-off ssao,post,msaa,sunshadow,shadows,lights,particles,mist,crowd,shafts,transparent,casters,fog,mirror` apaga partes del cuadro para ver cuánto cuestan. En un MacBook con M4 a su resolución nativa (2560×1664) los ocho escenarios van de 89 fps (coliseo) a 142 fps (plataforma). |
+| `--gf-perf` | Reporta cuadros por segundo (`GANGFIGHT_PERF`). En `-batchmode` dibuja cada cuadro a 1920×1080 con MSAA 4x y espera a la GPU. |
+| `--gf-profile` | Reporta cuánto tarda cada textura procedural (`GANGFIGHT_BAKE`) y cada malla combinada; `GANGFIGHT_STAGE` siempre dice cuánto tardó el escenario. |
+| `--gf-capture DIR --gf-capture-at 2,5` | Guarda capturas en esos segundos de juego. En `-batchmode` dibuja sin abrir ventana. Con `--gf-capture-every 0.033 --gf-capture-count 210` produce secuencias para video. |
+| `--gf-reel DIR` | Graba un clip para tráiler: el reloj avanza 1/60 s por cuadro (`--gf-reel-fps`), así el video sale fluido aunque cada cuadro tarde. Guarda `cuadro-00000.jpg…` a 2560×1440 con MSAA 4x (`--gf-reel-size`) y el sonido del juego en `sonido.wav`. `--gf-reel-from 0.4 --gf-reel-length 12.6` eligen el tramo; `--gf-reel-orbit 6` abre con una vuelta alrededor del escenario que baja a la cámara de juego; `--gf-reel-music off\|solo` quita la música o deja solo la música; `--gf-reel-audio-only` no dibuja cuadros. Junto con `--gf-capture DIR --gf-capture-at 999` incluye la interfaz (p. ej. la pantalla de título). |
 
-La barra de cada luchador indica cuánto aturdimiento lleva acumulado. El primer KO de cada luchador dura 2 s. Cada KO siguiente suma 1 s y la cuenta vuelve a cero al empezar otra ronda. Cruzar el límite inferior elimina al luchador. Gana quien quede en la plataforma. Una caída simultánea de los últimos participantes produce un empate.
+Si una ronda pasa de 75 s empieza la **muerte súbita**: un viento creciente empuja a todos hacia afuera hasta que alguien cae.
+
+La barra de cada luchador indica cuánto aturdimiento lleva acumulado. En el entrenamiento, el primer KO de cada luchador dura 2 s; al jugar dura 3 s. Cada KO siguiente suma 1 s y la cuenta vuelve a cero al empezar otra ronda. Caer por debajo del escenario, al agua o a la lava elimina al luchador. Gana quien quede en pie. Una caída simultánea de los últimos participantes produce un empate.
 
 El menú **GangFight → Compilar** genera jugadores locales. Para macOS se configura ARM64. El destino Windows es x86-64. Instala el módulo de compilación correspondiente en Unity Hub.
+
+Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
+
+## Albatross adaptado: aprender cómo juega el rival
+
+Piloto de dos redes pequeñas: un proxy condicionado por temperatura inversa y una respuesta entrenada contra ese proxy congelado. Durante la evaluación, la variante adaptativa estima la temperatura a partir de las últimas acciones completas del rival. Se compara con la misma respuesta a temperatura fija y con MiniZero v3; los pesos originales se conservan.
+
+[Método y diferencias con el artículo](docs/Albatross_adaptado.md) · [Resultados medidos](training/minizero/albatross-pilot-v1/RESULTADOS.md). Menú **GangFight → Entrenamiento → Entrenar y medir Albatross adaptado**. Es un benchmark experimental fuera de tiempo real; sus redes todavía no se añaden al rival jugable.
+
+Para ampliar ese entrenamiento desde sus pesos congelados: **GangFight → Entrenamiento → Continuar Albatross 32 episodios**. Añade 16 intentos para cada red y evalúa 72 duelos con cuatro semillas nuevas por rival y ambas posiciones. Conserva el piloto anterior y la arquitectura; guarda la continuación en `results/albatross-continuation-v2`. El protocolo distingue los episodios heredados, los nuevos y los objetivos antiguos que se reutilizan.
+
+La [continuación medida](training/minizero/albatross-continuation-v2/RESULTADOS.md) aceptó los 32 episodios y guardó 2,058 objetivos nuevos; cada red llegó a 24 episodios contando los ocho heredados. En esta matriz, v3 obtuvo 10 victorias, 8 derrotas y 6 empates; respuesta fija y adaptativa, 7/10/7 cada una. No se demostró mejora ni beneficio global de la adaptación, y estas redes no sustituyen al rival actual.
+
+El [diagnóstico con temperatura verdadera](training/minizero/albatross-oracle-v1/RESULTADOS.md) evaluó los mismos pesos congelados en 96 duelos nuevos: fija 17/10/5, adaptativa 17/10/5 y oracle 18/10/4. Oracle cambió de acción frente a fija en 7/1,954 estados revisados; el resultado no respalda corregir solo el estimador. Menú **GangFight → Entrenamiento → Diagnosticar Albatross con temperatura verdadera**. Oracle es exclusivamente diagnóstico y no se incorpora al juego.
+
+El [estudio corregido de objetivos completos](training/minizero/albatross-response-study-v2/RESULTADOS.md) reemplaza el subconjunto de cuatro acciones por 16×16 y enseña seis temperaturas en el mismo estado. Excluye raíces que alcanzan el corte temporal; la [primera corrida](training/minizero/albatross-response-study-v1/RESULTADOS.md) se conserva porque ocho de sus matrices estaban contaminadas por ese corte. La repetición guardó 24 matrices, 4,096 actualizaciones y 64 duelos nuevos. Mejoró KL, MSE de valor y utilidad argmax en validación, pero los objetivos siguieron recomendando la misma acción para τ1/τ8. Con temperatura verdadera la candidata obtuvo 9/5/2 frente a 7/4/5 de la anterior; con fija, 5/10/1 frente a 7/4/5. No se promueve. Menú **GangFight → Entrenamiento → Revisar objetivos y entrenar respuesta Albatross**, que ahora ejecuta la versión corregida.
+
+La [auditoría de interacción y horizontes](training/minizero/albatross-contact-horizons-v1/RESULTADOS.md) recogió 22 estados cercanos, incluidos agarres, borde y recuperación, y comparó 0.4/1.2 s en las mismas 256 ramas por estado. Ambos horizontes aportaron solo un cambio robusto de acción en una semilla de entrenamiento; el criterio exigía dos semillas. Se guardaron 44 matrices y 5,632 pares simulados sin entrenar otra candidata. Menú **GangFight → Entrenamiento → Medir interacciones y horizontes Albatross**. Los guiones solo generan datos; no se incorporan al rival del juego.
+
+La [comparación de continuaciones](training/minizero/albatross-replanning-v1/RESULTADOS.md) conserva la primera macro y permite que las redes congeladas vuelvan a decidir cada 0.2 s hasta 1.2 s. En los mismos siete estados de validación, los objetivos cambiaron de acción según el rival en 3/7 casos frente a 0/7 al sostener la macro. Se verificó el prefijo común en 10,752 ocasiones sin rechazos. Es una medición con una continuación muestreada por temperatura/par: requiere replicación antes de entrenar, no demuestra mayor fuerza. Menú **GangFight → Entrenamiento → Comparar continuaciones Albatross**.
+
+La [repetición con cuatro muestras](training/minizero/albatross-replanning-replicated-v1/RESULTADOS.md) ejecutó 48,384 ramas en 19.2 minutos y conservó todas las muestras. De los tres cambios originales en la cohorte retenida, dos mantuvieron ventaja en el promedio de tres muestras nuevas y uno recibió respaldo en cada muestra por separado. La señal es parcial y todavía ruidosa; no se entrenó ni promovió una red. Menú **GangFight → Entrenamiento → Repetir continuaciones Albatross 4 muestras**. La cohorte reutilizada comprueba repetición, no nueva generalización.
+
+
+La [destilación con refinamiento focalizado](training/minizero/albatross-focused-training-v1/RESULTADOS.md) reforzó 93 de 336 filas propias, conservó las 16 acciones en cada objetivo y entrenó una candidata con 8,192 actualizaciones y anclaje a la respuesta anterior. Se verificaron 21,120 ramas nuevas sin fallos y se midieron 304 duelos con ocho semillas nuevas. En las 48 condiciones comunes, la candidata adaptativa obtuvo 15 victorias / 16 derrotas / 17 empates; la anterior, 19 / 11 / 18; MiniZero v3, 20 / 9 / 19. Aunque la KL de política en cuatro estados nuevos bajó de 0.31881 a 0.07063, empeoró el MSE del valor y no mejoró el regret del argmax. Se conserva como experimento y no se promueve. Menú **GangFight → Entrenamiento → Refinar y entrenar respuesta Albatross**. El protocolo, los pesos, las muestras y la evaluación emparejada están guardados para revisión.
+
+
+La [ampliación de situaciones](training/minizero/albatross-expanded-training-v1/RESULTADOS.md) añadió 28 estados nuevos con cuatro perfiles (atacar, agarrar/cargar, retirada/regreso al centro y política v3), para un total de 49 de entrenamiento, y reservó ocho nuevos de validación en cuatro semillas. Completó 82,944 ramas físicas y 352 duelos en 32 minutos, sin fallos. Con arquitectura y receta de ajuste conservadas, la candidata adaptativa obtuvo 18 victorias / 17 derrotas / 13 empates; el padre, 19 / 16 / 13; la candidata focalizada anterior, 20 / 15 / 13; v3, 22 / 12 / 14, todos sobre las mismas 48 condiciones nuevas. La KL y el regret del argmax mejoraron respecto al padre, pero empeoró el error del valor y no apareció adaptación de argmax en los ocho estados nuevos. No se promueve. Menú **GangFight → Entrenamiento → Ampliar situaciones y entrenar Albatross**. Se guardan ambos bancos, muestras, pesos y protocolo; comparar estos modelos dentro de esta corrida, pues las semillas cambian entre experimentos.
+
+
+La [selección con train/validation/test separados](docs/Seleccion_Train_Validation_Test.md) guarda siete checkpoints y los compara solo en 336 duelos de validation (ocho semillas nuevas, 48 condiciones por checkpoint). Ganó el **checkpoint0**, conservando el padre: puntuación 0.59375 frente a 0.55208 del mejor actualizado (1,024 ajustes). Los pesos y la elección se sellan antes de los 288 duelos de test en otras 16 semillas; el test no cambia el ganador ni actualiza pesos. Se guardan todos los checkpoints, registros, calendarios y hashes. Menú **GangFight → Entrenamiento → Escoger Albatross con validation y medir test**. [Informe de selección y test](training/minizero/albatross-validation-selection-v1/RESULTADOS.md). En test, el elegido obtuvo 34 victorias / 31 derrotas / 31 empates en 96 condiciones; v3, 41 / 20 / 35. Esto se informa sin cambiar la elección. Las evaluaciones anteriores permanecen como desarrollo; un nuevo ajuste guiado por este test requerirá otras semillas para su evaluación final.
+
+## MiniZero: red neuronal y planificación simultánea
+
+El nuevo piloto conecta una red de política/valor (24 entradas, 16 neuronas ocultas, 689 parámetros) con búsqueda conjunta de corto alcance. Reconstruye el historial de controles en escenas PhysX aisladas, comprueba fidelidad y compara 16 pares de acciones. Una copia de v3 puede aprender las políticas recomendadas por esa búsqueda y los resultados de cuatro episodios de autojuego. Es un piloto de integración, con búsqueda matricial en la raíz; no es todavía MCTS completo ni Gumbel AlphaZero.
+
+La ejecución cooperativa completó cuatro intentos de autojuego: tres válidos, un rechazo y 240 ejemplos usados. Se congeló el último checkpoint válido y se evaluó en 24 rondas: la candidata y v3 obtuvieron una victoria y once empates cada una. El ciclo funciona, pero no hay mejora de fuerza demostrada y siguen pendientes algunas reconstrucciones con agarres.
+
+[Cómo funcionan la red, la búsqueda y el entrenamiento](docs/MiniZero_busqueda_y_red.md). [Resultados del piloto](training/minizero/planning-cooperative-evaluated/RESULTADOS.md). Menú **GangFight → Entrenamiento → Medir busqueda simultanea y piloto AlphaZero**. La búsqueda física es una referencia de entrenamiento fuera de tiempo real; no se añadió al rival interactivo ni se reemplazaron los pesos v3.
+
+## MiniZero v3: rivales variados y selección por validación
+
+La v3 continúa los pesos v2 en tres corridas de 768 episodios, alternando pasivo, perseguidor, bot de borde y v2 congelada. Se eligen checkpoints con validación separada y después se comparan las tres candidatas con v2 en 640 rondas finales. Registra caídas, agarres al rival, tiempo de sujeción y expulsiones posteriores, además de victorias e impactos. El método sigue siendo actor-critic; no usa objetivos MCTS ni una liga de autojuego dinámica.
+
+En la prueba final, la seleccionada ganó 74/160 frente a 63/160 de v2 y cayó 38 frente a 46 veces. Frente al perseguidor mejoró de 8/40 a 18/40 victorias; frente al bot de borde retrocedió de 13/40 a 11/40. El intervalo de la diferencia global incluye cero y no mejoraron las expulsiones asociadas a agarres: sigue siendo una candidata experimental.
+
+[Diseño y límites](docs/MiniZero_v3_rivales_variados.md) · [Resultados](training/minizero/physx-v3-mixed/RESULTADOS.md). Menú **GangFight → Entrenamiento → Entrenar MiniZero v3 con rivales variados**; en la preparación de la pelea es **MiniZero v3** (rol `minizero-v3-policy`). Los pesos anteriores se conservan. La selección se decide antes de la prueba final: publicar la candidata por separado no implica que sea superior a v2.
+
+## MiniZero v2: primera red entrenada en PhysX
+
+La candidata está disponible para duelos como **MiniZero v2** en la preparación de la pelea. Se entrenó desde cero durante 512 episodios con física real y se evaluó en 120 rondas separadas: ganó 16/20 contra el pasivo normal y 8/20 contra el perseguidor, frente a 0/20 y 3/20 de la v1 en las mismas condiciones. Es un calentamiento actor-critic con recompensa auxiliar; aún no entrena con MCTS ni autojuego AlphaZero.
+
+[Entrenamiento, método y límites](docs/MiniZero_v2_entrenamiento.md) · [Resultados completos](training/minizero/physx-v2-seed42/RESULTADOS.md). El menú **GangFight → Entrenamiento → Entrenar MiniZero v2 en fisica real** ejecuta la corrida; conserva los archivos existentes. Los pesos y las opciones v1 permanecen disponibles. La candidata usa el rol `minizero-v2-policy`.
+
+## Minibenchmark AlphaZero adaptado (MiniZero v1)
+
+Se incluye una red pequeña de política y valor entrenada en 256 episodios de autojuego, búsqueda PUCT para acciones simultáneas y un modelo planar simplificado del duelo. En la preparación de la pelea, para un duelo en la plataforma, **MiniZero** elige con búsqueda y **MiniZero red sola** usa la misma red sin búsqueda. Es una referencia experimental inicial; no es el AlphaZero de DeepMind ni una simulación exacta de PhysX.
+
+El [documento de justificación y protocolo](docs/AlphaZero_adaptado_benchmark.md) explica por qué usamos esta referencia, las adaptaciones, los límites y los comandos para entrenar y evaluar. Se conservan por separado los [resultados del modelo simplificado](training/minizero/measured-surrogate/RESULTADOS.md) y las [480 rondas medidas con física real en Play del Editor](training/minizero/measured-unity-editor-v1/RESULTADOS.md). En la matriz real la red sola ganó 50/160 rondas, la búsqueda 49/160 y las macros aleatorias 54/160. Las redes eligieron principalmente quedarse quietas; esta versión es una referencia débil, no un campeón.
+
+```sh
+python3 training/minizero/run.py check
+python3 training/minizero/benchmark_unity.py \
+  --player builds/macOS/GangFight.app/Contents/MacOS/GangFight \
+  --rounds 40 --simulations 32 --seed 9001 --output results/minizero-unity-v1
+```
+
+La matriz requiere compilar un jugador actualizado. Compara macros aleatorias, red sola y red con búsqueda contra los mismos cuatro bots; conserva semillas, asientos, latencias y hash de los pesos embebidos. Para la prueba de integración usa **GangFight → Pruebas → MiniZero en fisica real**, fuera de Play. También puedes lanzar la matriz nativa desde **GangFight → Pruebas → Medir MiniZero 480 rondas**: usa una escena temporal en Play, restaura la original al terminar y guarda los eventos en `results/minizero-unity-editor-v1/`. El presupuesto del jugador se configura con `--gf-zero-simulations 32`. Los roles nuevos son `minizero`, `minizero-policy` y `minizero-random`, restringidos a 1v1. La evaluación formal requiere ventilador 0.
 
 ## Observaciones físicas V4
 

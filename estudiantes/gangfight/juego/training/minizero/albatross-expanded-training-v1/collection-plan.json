@@ -1,0 +1,220 @@
+{
+  "rounds": [
+    {
+      "phase": "training",
+      "index": 0,
+      "seed": 76001,
+      "seat": 0,
+      "profile": 1,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 1,
+      "seed": 76001,
+      "seat": 1,
+      "profile": 1,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 2,
+      "seed": 76002,
+      "seat": 0,
+      "profile": 2,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 3,
+      "seed": 76002,
+      "seat": 1,
+      "profile": 2,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 4,
+      "seed": 76003,
+      "seat": 0,
+      "profile": 3,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 5,
+      "seed": 76003,
+      "seat": 1,
+      "profile": 3,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 6,
+      "seed": 76004,
+      "seat": 0,
+      "profile": 4,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 7,
+      "seed": 76004,
+      "seat": 1,
+      "profile": 4,
+      "true_temperature": 0,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 8,
+      "seed": 76005,
+      "seat": 0,
+      "profile": 1,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 9,
+      "seed": 76005,
+      "seat": 1,
+      "profile": 1,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 10,
+      "seed": 76006,
+      "seat": 0,
+      "profile": 2,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 11,
+      "seed": 76006,
+      "seat": 1,
+      "profile": 2,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 12,
+      "seed": 76007,
+      "seat": 0,
+      "profile": 3,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 13,
+      "seed": 76007,
+      "seat": 1,
+      "profile": 3,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 14,
+      "seed": 76008,
+      "seat": 0,
+      "profile": 4,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "training",
+      "index": 15,
+      "seed": 76008,
+      "seat": 1,
+      "profile": 4,
+      "true_temperature": 10,
+      "max_states": 2
+    },
+    {
+      "phase": "validation",
+      "index": 0,
+      "seed": 77001,
+      "seat": 0,
+      "profile": 1,
+      "true_temperature": 0,
+      "max_states": 1
+    },
+    {
+      "phase": "validation",
+      "index": 1,
+      "seed": 77001,
+      "seat": 1,
+      "profile": 1,
+      "true_temperature": 0,
+      "max_states": 1
+    },
+    {
+      "phase": "validation",
+      "index": 2,
+      "seed": 77002,
+      "seat": 0,
+      "profile": 2,
+      "true_temperature": 10,
+      "max_states": 1
+    },
+    {
+      "phase": "validation",
+      "index": 3,
+      "seed": 77002,
+      "seat": 1,
+      "profile": 2,
+      "true_temperature": 10,
+      "max_states": 1
+    },
+    {
+      "phase": "validation",
+      "index": 4,
+      "seed": 77003,
+      "seat": 0,
+      "profile": 3,
+      "true_temperature": 0,
+      "max_states": 1
+    },
+    {
+      "phase": "validation",
+      "index": 5,
+      "seed": 77003,
+      "seat": 1,
+      "profile": 3,
+      "true_temperature": 0,
+      "max_states": 1
+    },
+    {
+      "phase": "validation",
+      "index": 6,
+      "seed": 77004,
+      "seat": 0,
+      "profile": 4,
+      "true_temperature": 10,
+      "max_states": 1
+    },
+    {
+      "phase": "validation",
+      "index": 7,
+      "seed": 77004,
+      "seat": 1,
+      "profile": 4,
+      "true_temperature": 10,
+      "max_states": 1
+    }
+  ]
+}

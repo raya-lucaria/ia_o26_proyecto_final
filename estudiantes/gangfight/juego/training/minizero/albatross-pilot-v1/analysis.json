@@ -1,0 +1,182 @@
+[
+  {
+    "variant": "adaptive",
+    "opponent": "frozen-v3",
+    "rounds": 4,
+    "wins": 0,
+    "losses": 1,
+    "draws": 3,
+    "observed_actions": 370,
+    "nll": 1.7747941084082612,
+    "mean_temperature": 9.946091644204852,
+    "final_temperatures": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "own_falls": 1,
+    "hits": 55,
+    "selection_ms": 2.4847832884097034
+  },
+  {
+    "variant": "adaptive",
+    "opponent": "proxy-tau1",
+    "rounds": 4,
+    "wins": 2,
+    "losses": 2,
+    "draws": 0,
+    "observed_actions": 190,
+    "nll": 2.6510714327548097,
+    "mean_temperature": 6.751288659793815,
+    "final_temperatures": [
+      10.0,
+      0.0,
+      10.0,
+      10.0
+    ],
+    "own_falls": 2,
+    "hits": 24,
+    "selection_ms": 2.0801237113402062
+  },
+  {
+    "variant": "adaptive",
+    "opponent": "proxy-tau8",
+    "rounds": 4,
+    "wins": 3,
+    "losses": 1,
+    "draws": 0,
+    "observed_actions": 183,
+    "nll": 2.622555651637448,
+    "mean_temperature": 7.3449197860962565,
+    "final_temperatures": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "own_falls": 1,
+    "hits": 17,
+    "selection_ms": 2.003927272727273
+  },
+  {
+    "variant": "fixed",
+    "opponent": "frozen-v3",
+    "rounds": 4,
+    "wins": 0,
+    "losses": 1,
+    "draws": 3,
+    "observed_actions": 370,
+    "nll": 1.7890060933196958,
+    "mean_temperature": 5.0,
+    "final_temperatures": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "own_falls": 1,
+    "hits": 55,
+    "selection_ms": 0.010599191374663074
+  },
+  {
+    "variant": "fixed",
+    "opponent": "proxy-tau1",
+    "rounds": 4,
+    "wins": 2,
+    "losses": 2,
+    "draws": 0,
+    "observed_actions": 190,
+    "nll": 2.636127893114257,
+    "mean_temperature": 5.0,
+    "final_temperatures": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "own_falls": 2,
+    "hits": 24,
+    "selection_ms": 0.00946443298969072
+  },
+  {
+    "variant": "fixed",
+    "opponent": "proxy-tau8",
+    "rounds": 4,
+    "wins": 3,
+    "losses": 1,
+    "draws": 0,
+    "observed_actions": 183,
+    "nll": 2.609530626827525,
+    "mean_temperature": 5.0,
+    "final_temperatures": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "own_falls": 1,
+    "hits": 17,
+    "selection_ms": 0.010167379679144386
+  },
+  {
+    "variant": "v3",
+    "opponent": "frozen-v3",
+    "rounds": 4,
+    "wins": 0,
+    "losses": 1,
+    "draws": 3,
+    "observed_actions": 370,
+    "nll": 1.7957524301629157,
+    "mean_temperature": 5.0,
+    "final_temperatures": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "own_falls": 1,
+    "hits": 55,
+    "selection_ms": 0.009306738544474393
+  },
+  {
+    "variant": "v3",
+    "opponent": "proxy-tau1",
+    "rounds": 4,
+    "wins": 1,
+    "losses": 3,
+    "draws": 0,
+    "observed_actions": 186,
+    "nll": 2.6162802964456664,
+    "mean_temperature": 5.0,
+    "final_temperatures": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "own_falls": 3,
+    "hits": 22,
+    "selection_ms": 0.019632631578947367
+  },
+  {
+    "variant": "v3",
+    "opponent": "proxy-tau8",
+    "rounds": 4,
+    "wins": 2,
+    "losses": 2,
+    "draws": 0,
+    "observed_actions": 179,
+    "nll": 2.588312514841465,
+    "mean_temperature": 5.0,
+    "final_temperatures": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "own_falls": 2,
+    "hits": 15,
+    "selection_ms": 0.010260109289617486
+  }
+]

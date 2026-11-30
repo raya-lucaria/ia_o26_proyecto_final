@@ -1,0 +1,2820 @@
+{
+  "rounds": [
+    {
+      "index": 0,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 1,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 2,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 3,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 4,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 5,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 6,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 7,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 8,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 9,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 10,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 11,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 12,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 13,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 14,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 15,
+      "variant": "v3",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 16,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 17,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 18,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 19,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 20,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 21,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 22,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 23,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 24,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 25,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 26,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 27,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 28,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 29,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 30,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 31,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 32,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 33,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 34,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 35,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 36,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 37,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 38,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 39,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 40,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 41,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 42,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 43,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 44,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 45,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 46,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 47,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 48,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 49,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 50,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 51,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 52,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 53,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 54,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 55,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 56,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 57,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 58,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 59,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 60,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 61,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 62,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 63,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 64,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 65,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 66,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 67,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 68,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 69,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 70,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 71,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 72,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 73,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 74,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 75,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 76,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 77,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 78,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 79,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 80,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 81,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 82,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 83,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 84,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 85,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 86,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 87,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 88,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 89,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 90,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 91,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 92,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 93,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 94,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 95,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 96,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 97,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 98,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 99,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 100,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 101,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 102,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 103,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 104,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 105,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 106,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 107,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 108,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 109,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 110,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 111,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 112,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 113,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 114,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 115,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 116,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 117,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 118,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 119,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 120,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 121,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 122,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 123,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 124,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 125,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 126,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 127,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau0",
+      "true_temperature": 0,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 128,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 129,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 130,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 131,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 132,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 133,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 134,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 135,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 136,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 137,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 138,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 139,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 140,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 141,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 142,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 143,
+      "variant": "v3",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 144,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 145,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 146,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 147,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 148,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 149,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 150,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 151,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 152,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 153,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 154,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 155,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 156,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 157,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 158,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 159,
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 160,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 161,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 162,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 163,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 164,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 165,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 166,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 167,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 168,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 169,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 170,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 171,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 172,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 173,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 174,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 175,
+      "variant": "parent-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 176,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 177,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 178,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 179,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 180,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 181,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 182,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 183,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 184,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 185,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 186,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 187,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 188,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 189,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 190,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 191,
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 192,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 193,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 194,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 195,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 196,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 197,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 198,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 199,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 200,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 201,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 202,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 203,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 204,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 205,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 206,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 207,
+      "variant": "previous-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 208,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 209,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 210,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 211,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 212,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 213,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 214,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 215,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 216,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 217,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 218,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 219,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 220,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 221,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 222,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 223,
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 224,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 225,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 226,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 227,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 228,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 229,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 230,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 231,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 232,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 233,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 234,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 235,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 236,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 237,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 238,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 239,
+      "variant": "candidate-adaptive",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 240,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 241,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 242,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 243,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 244,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 245,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 246,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 247,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 248,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 249,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 250,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 251,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 252,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 253,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 254,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 255,
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau10",
+      "true_temperature": 10,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 256,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 257,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 258,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 259,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 260,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 261,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 262,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 263,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 264,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 265,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 266,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 267,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 268,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 269,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 270,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 271,
+      "variant": "v3",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 272,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 273,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 274,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 275,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 276,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 277,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 278,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 279,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 280,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 281,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 282,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 283,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 284,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 285,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 286,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 287,
+      "variant": "parent-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 288,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 289,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 290,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 291,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 292,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 293,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 294,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 295,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 296,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 297,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 298,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 299,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 300,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 301,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 302,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 303,
+      "variant": "parent-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 304,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 305,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 306,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 307,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 308,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 309,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 310,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 311,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 312,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 313,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 314,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 315,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 316,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 317,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 318,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 319,
+      "variant": "previous-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 320,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 321,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 322,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 323,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 324,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 325,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 326,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 327,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 328,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 329,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 330,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 331,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 332,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 333,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 334,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 335,
+      "variant": "candidate-fixed",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 1
+    },
+    {
+      "index": 336,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 0
+    },
+    {
+      "index": 337,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78001,
+      "seat": 1
+    },
+    {
+      "index": 338,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 0
+    },
+    {
+      "index": 339,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78002,
+      "seat": 1
+    },
+    {
+      "index": 340,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 0
+    },
+    {
+      "index": 341,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78003,
+      "seat": 1
+    },
+    {
+      "index": 342,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 0
+    },
+    {
+      "index": 343,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78004,
+      "seat": 1
+    },
+    {
+      "index": 344,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 0
+    },
+    {
+      "index": 345,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78005,
+      "seat": 1
+    },
+    {
+      "index": 346,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 0
+    },
+    {
+      "index": 347,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78006,
+      "seat": 1
+    },
+    {
+      "index": 348,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 0
+    },
+    {
+      "index": 349,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78007,
+      "seat": 1
+    },
+    {
+      "index": 350,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 0
+    },
+    {
+      "index": 351,
+      "variant": "candidate-adaptive",
+      "opponent": "frozen-v3",
+      "true_temperature": -1,
+      "seed": 78008,
+      "seat": 1
+    }
+  ]
+}

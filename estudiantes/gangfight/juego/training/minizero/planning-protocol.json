@@ -1,0 +1,112 @@
+{
+  "source_model": "Policies/MiniZero/V3Selected",
+  "source_sha256": "07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975",
+  "network": {
+    "features": 24,
+    "hidden": 16,
+    "policy_actions": 16,
+    "value_outputs": 1,
+    "parameters": 689
+  },
+  "algorithm": "simultaneous root matrix search, regret matching; not full MCTS or Gumbel AlphaZero",
+  "candidates_per_player": 4,
+  "shortlist": "greedy prior action plus weighted sampling without replacement (prior weight + 0.01)",
+  "pairs_per_decision": 16,
+  "regret_iterations": 512,
+  "horizon_physics_ticks": 20,
+  "physics_step_seconds": 0.02,
+  "macro_seconds": 0.2,
+  "timeout_seconds": 8,
+  "fan_strength": 0,
+  "reconstruction": "complete command-request history in a fresh isolated PhysX scene for each pair",
+  "reconstruction_attempts": 3,
+  "maximum_root_position_error_m": 0.02,
+  "maximum_root_velocity_error_mps": 0.1,
+  "maximum_root_orientation_error_degrees": 2,
+  "maximum_root_angular_velocity_error_radians_per_second": 0.5,
+  "discrete_checks": [
+    "grip states and rival identity",
+    "KO",
+    "stagger",
+    "attack phase and progress",
+    "elapsed ticks",
+    "finished flag"
+  ],
+  "failed_decision": "argmax of source policy; no partial payoff matrix accepted",
+  "selection_budget_ms": 2000,
+  "budget_boundary": "between whole pair simulations; 2000 ms active computation excluding cooperative frame waits; no hard real-time deadline",
+  "benchmark": {
+    "seeds": [
+      58001,
+      58002,
+      58003
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "rivals": [
+      "chase",
+      "edge"
+    ],
+    "modes": [
+      "policy",
+      "planar",
+      "physx"
+    ],
+    "rounds": 36
+  },
+  "planar_reference": {
+    "simulations": 16,
+    "depth": 2
+  },
+  "compute_matching": false,
+  "inference": "argmax for policy/planar; reproducibly sampled mixed strategies for physx",
+  "selfplay": {
+    "episodes": 4,
+    "seeds": [
+      270001,
+      270002,
+      270003,
+      270004
+    ],
+    "updates": "one pass after each episode",
+    "rate": 0.003,
+    "value_target": "actual terminal outcome, zero for draw or timeout",
+    "policy_target": "joint-search marginal strategy",
+    "actor_critic_shaping": false
+  },
+  "final_policy_evaluation": {
+    "seeds": [
+      59001,
+      59002,
+      59003
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "rivals": [
+      "chase",
+      "edge"
+    ],
+    "models": [
+      "frozen v3",
+      "four-episode candidate"
+    ],
+    "rounds": 24
+  },
+  "candidate_publication": "results checkpoint only; source resource and default game rival preserved",
+  "execution": "cooperative-v2; one pair or live physics step per editor update; wait for scene unload",
+  "selection_compute_metric": "selection_compute_ms; wall selection latency remains selection_ms",
+  "continuation": {
+    "benchmark_source": "results/minizero-planning-validated-pilot",
+    "training_source": "results/minizero-planning-cooperative-pilot",
+    "evaluation_output": "results/minizero-planning-cooperative-evaluated",
+    "benchmark_reused": true,
+    "accepted_episodes": 3,
+    "rejected_episodes": 1,
+    "selection_rule": "last physically valid checkpoint, never selected by evaluation score",
+    "chosen_checkpoint": 3
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "experiment": "interaction states and paired physical horizons",
+  "parent": "training/minizero/albatross-continuation-v2",
+  "collection": {
+    "episodes": 12,
+    "seeds": [
+      70001,
+      70002,
+      70003,
+      70004,
+      70005,
+      70006
+    ],
+    "validation_seeds": [
+      70005,
+      70006
+    ],
+    "train_seeds": [
+      70001,
+      70002,
+      70003,
+      70004
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "timeout_seconds": 10,
+    "minimum_tick": 100,
+    "cooldown_ticks": 100,
+    "maximum_physical_states_per_episode": 2,
+    "profiles_by_seat": [
+      "approach-strike: punch/kick/jump cyclic",
+      "approach-grab-carry: grab until holds rival, then carry outward"
+    ],
+    "actual_opponent_tau_by_seed": {
+      "70001": 0,
+      "70002": 10,
+      "70003": 0,
+      "70004": 10,
+      "70005": 0,
+      "70006": 10
+    },
+    "criteria": {
+      "near_distance_m": 2.2,
+      "edge_clearance_m": 1.2,
+      "rival_grip": true,
+      "recovery": "KO>0 or normalized stagger>0.15"
+    },
+    "timeout_guard": "longest horizon must end strictly before episode timeout",
+    "failure_filter": "reject every matrix from an episode with any replay or budget failure"
+  },
+  "teacher": {
+    "physical_pairs_per_state": 256,
+    "horizon_ticks": [
+      20,
+      60
+    ],
+    "seconds_per_tick": 0.02,
+    "shared_replay": true,
+    "rollout": "same joint macros repeated through both horizons; no replanning at deeper nodes",
+    "root_budget_active_ms": 30000,
+    "temperatures": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      10
+    ],
+    "response_tau": 10,
+    "leaf_critic": "frozen parent response at tau5",
+    "physics_profile": "isolated-physx-synchronous-grip-lifetime-v1"
+  },
+  "signal_gate": {
+    "primary_temperature_pair": [
+      0,
+      10
+    ],
+    "secondary_pair": [
+      1,
+      8
+    ],
+    "minimum_robust_states": 2,
+    "minimum_distinct_training_seeds": 2,
+    "cross_regret_threshold": 0.005,
+    "selection": "training roots only; prefer horizon with more robust switches, shorter on ties; no training if neither qualifies"
+  },
+  "training": {
+    "updates_if_gate_passes": 4096,
+    "rate": 0.005,
+    "sampler_seed": 81,
+    "sampler": "uniform training state at selected horizon then uniform temperature",
+    "warm_start": "unchanged parent response",
+    "architecture_changed": false
+  },
+  "evaluation": {
+    "rounds_if_trained": 64,
+    "seeds": [
+      71001,
+      71002,
+      71003,
+      71004
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "opponent_temperatures": [
+      0,
+      10
+    ],
+    "variants": [
+      "parent-fixed",
+      "parent-oracle",
+      "candidate-fixed",
+      "candidate-oracle"
+    ],
+    "timeout_seconds": 20,
+    "training": false,
+    "search": false
+  },
+  "limits": [
+    "scripted collection distribution differs from evaluated neural actor",
+    "proxy tau10 need not be stronger in actual game than uniform opponent",
+    "long horizon holds same macro, not a deeper tree",
+    "few independent training, validation, and evaluation seeds",
+    "no automatic promotion"
+  ]
+}

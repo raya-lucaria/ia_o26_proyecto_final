@@ -1,0 +1,268 @@
+{
+  "fit": {
+    "train": {
+      "initial-response": {
+        "examples": 144,
+        "policy_cross_entropy": 2.9557142243181453,
+        "policy_kl": 0.22403803255564306,
+        "value_mse": 0.017272673551650384,
+        "argmax_utility_regret": 0.026058504761707083,
+        "target_argmax_agreement": 0.25,
+        "temperature_action_changes": 0,
+        "states": 24
+      },
+      "candidate-frozen": {
+        "examples": 144,
+        "policy_cross_entropy": 2.773133068556444,
+        "policy_kl": 0.04145687679394395,
+        "value_mse": 0.004192216587801661,
+        "argmax_utility_regret": 0.027613190559034367,
+        "target_argmax_agreement": 0.25,
+        "temperature_action_changes": 1,
+        "states": 24
+      }
+    },
+    "validation": {
+      "initial-response": {
+        "examples": 48,
+        "policy_cross_entropy": 2.93826416550694,
+        "policy_kl": 0.1908964442441596,
+        "value_mse": 0.007116240022510674,
+        "argmax_utility_regret": 0.011567776201411445,
+        "target_argmax_agreement": 0.25,
+        "temperature_action_changes": 1,
+        "states": 8
+      },
+      "candidate-frozen": {
+        "examples": 48,
+        "policy_cross_entropy": 2.7872379180673224,
+        "policy_kl": 0.039870196804541916,
+        "value_mse": 0.008049161872145105,
+        "argmax_utility_regret": 0.011296704471764835,
+        "target_argmax_agreement": 0.25,
+        "temperature_action_changes": 0,
+        "states": 8
+      }
+    }
+  },
+  "teacher": {
+    "train": {
+      "states": 24,
+      "different_teacher_argmax_tau1_tau8": 0,
+      "mean_teacher_total_variation": 0.0008909455490616645
+    },
+    "validation": {
+      "states": 8,
+      "different_teacher_argmax_tau1_tau8": 0,
+      "mean_teacher_total_variation": 0.0005873199378952506
+    }
+  },
+  "evaluation": [
+    {
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau1",
+      "rounds": 8,
+      "wins": 3,
+      "losses": 5,
+      "draws": 0,
+      "observed_actions": 413,
+      "nll": 2.554823143469555,
+      "mean_temperature": 5.0,
+      "final_temperatures": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "own_falls": 5,
+      "hits": 23,
+      "selection_ms": 0.012860952380952381
+    },
+    {
+      "variant": "candidate-fixed",
+      "opponent": "proxy-tau8",
+      "rounds": 8,
+      "wins": 4,
+      "losses": 4,
+      "draws": 0,
+      "observed_actions": 499,
+      "nll": 2.548277144162195,
+      "mean_temperature": 5.0,
+      "final_temperatures": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "own_falls": 4,
+      "hits": 28,
+      "selection_ms": 0.011955029585798818
+    },
+    {
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau1",
+      "rounds": 8,
+      "wins": 6,
+      "losses": 2,
+      "draws": 0,
+      "observed_actions": 345,
+      "nll": 2.5272943262612704,
+      "mean_temperature": 1.0,
+      "final_temperatures": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "own_falls": 2,
+      "hits": 22,
+      "selection_ms": 0.011892045454545457
+    },
+    {
+      "variant": "candidate-oracle",
+      "opponent": "proxy-tau8",
+      "rounds": 8,
+      "wins": 5,
+      "losses": 2,
+      "draws": 1,
+      "observed_actions": 390,
+      "nll": 2.553479772614495,
+      "mean_temperature": 8.0,
+      "final_temperatures": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      "own_falls": 2,
+      "hits": 43,
+      "selection_ms": 0.012147355163727959
+    },
+    {
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau1",
+      "rounds": 8,
+      "wins": 6,
+      "losses": 2,
+      "draws": 0,
+      "observed_actions": 375,
+      "nll": 2.5332053376141395,
+      "mean_temperature": 5.0,
+      "final_temperatures": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "own_falls": 2,
+      "hits": 48,
+      "selection_ms": 0.011542408376963348
+    },
+    {
+      "variant": "parent-fixed",
+      "opponent": "proxy-tau8",
+      "rounds": 8,
+      "wins": 4,
+      "losses": 3,
+      "draws": 1,
+      "observed_actions": 447,
+      "nll": 2.5755252968105617,
+      "mean_temperature": 5.0,
+      "final_temperatures": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "own_falls": 3,
+      "hits": 67,
+      "selection_ms": 0.011719911504424778
+    },
+    {
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau1",
+      "rounds": 8,
+      "wins": 6,
+      "losses": 2,
+      "draws": 0,
+      "observed_actions": 375,
+      "nll": 2.5333573696530127,
+      "mean_temperature": 1.0,
+      "final_temperatures": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "own_falls": 2,
+      "hits": 48,
+      "selection_ms": 0.01346832460732984
+    },
+    {
+      "variant": "parent-oracle",
+      "opponent": "proxy-tau8",
+      "rounds": 8,
+      "wins": 3,
+      "losses": 3,
+      "draws": 2,
+      "observed_actions": 455,
+      "nll": 2.578086808685618,
+      "mean_temperature": 8.0,
+      "final_temperatures": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      "own_falls": 3,
+      "hits": 68,
+      "selection_ms": 0.012632897603485842
+    }
+  ],
+  "paired_candidate_vs_parent": {
+    "fixed": {
+      "better": 4,
+      "worse": 7,
+      "equal": 5,
+      "mean_score_delta": -0.21875
+    },
+    "oracle": {
+      "better": 4,
+      "worse": 3,
+      "equal": 9,
+      "mean_score_delta": 0.09375
+    }
+  }
+}
