@@ -6,6 +6,7 @@
 /MemoryCaptures/
 /builds/
 /results/
+/trainig_record/
 /*.csproj
 *.sln
 .DS_Store
