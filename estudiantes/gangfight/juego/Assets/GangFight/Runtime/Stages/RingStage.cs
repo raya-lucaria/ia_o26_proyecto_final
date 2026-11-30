@@ -15,7 +15,10 @@ namespace GangFight
         private const float RopeSpring = 30, SpringFade = .5f;
         private const float PitFloor = -6, StandStart = 9, TierDepth = .95f, TierRise = .6f, FirstTier = -1.2f;
         private const int Tiers = 12;
-        private Material ledBoard, screenLoop;
+        // The entrance ramp climbs through the middle of the far stands to a lit portal.
+        private const float AisleHalf = 2.4f, PortalHalf = 3.3f;
+        private const int AisleTiers = 6;
+        private Material ledBoard, screenLoop, portalScreen;
         private readonly List<(Transform head, Light light, float phase, float speed, float sweep)> movers = new();
         private readonly List<Collider> ropes = new();
         private readonly List<(Transform rope, float height)> ropeVisuals = new();
@@ -29,16 +32,18 @@ namespace GangFight
         public override float CameraDistanceScale => .92f;
         public override Vector3 CameraDirection => new Vector3(0, .58f, -1).normalized;
 
+        // Broadcast lighting: a dim top fill, the ring lit by hard white spots through haze, the arena falling
+        // into a cool dark with distance. Neutral grade; the color comes from the LEDs, ropes and crowd.
         public override Ambience Ambience => new()
         {
-            SkyTop = Visuals.Hex("05040B"), SkyHorizon = Visuals.Hex("120B22"), SkyBottom = Visuals.Hex("030206"),
-            SunColor = Visuals.Hex("FFF1DC"), SunDirection = new Vector3(.12f, .97f, -.22f), SunIntensity = 1.15f, SunSize = 0,
-            Clouds = 0, Stars = 0, ShadowStrength = .78f, HorizonGlow = 0,
-            AmbientSky = Visuals.Hex("2E2752"), AmbientEquator = Visuals.Hex("221935"), AmbientGround = Visuals.Hex("0C0912"),
-            AmbientIntensity = 1.1f, Bounce = Visuals.Hex("3A2230"),
-            FogColor = Visuals.Hex("120C22"), FogDensity = .021f, Reflections = .8f, ProbeOffset = new Vector3(0, 2.2f, 0),
-            Exposure = .25f, Bloom = 1f, BloomThreshold = .95f, Contrast = 18, Saturation = 16, Vignette = .36f, LensDirt = .45f,
-            Grain = .14f, Fringe = .05f, Flares = .35f, ShadowTone = Visuals.Hex("6A5AA0"), HighlightTone = Visuals.Hex("F2C48A"), ToneBalance = -10
+            SkyTop = Visuals.Hex("05060A"), SkyHorizon = Visuals.Hex("0B0D15"), SkyBottom = Visuals.Hex("030305"),
+            SunColor = Visuals.Hex("FFF3E4"), SunDirection = new Vector3(.12f, .97f, -.22f), SunIntensity = .6f, SunSize = 0,
+            Clouds = 0, Stars = 0, ShadowStrength = .75f, HorizonGlow = 0,
+            AmbientSky = Visuals.Hex("232A40"), AmbientEquator = Visuals.Hex("171B2A"), AmbientGround = Visuals.Hex("0A0A0E"),
+            AmbientIntensity = 1.12f, Bounce = Visuals.Hex("3A3438"),
+            FogColor = Visuals.Hex("0D1019"), FogDensity = .019f, Reflections = .7f, ProbeOffset = new Vector3(0, 2.2f, 0),
+            Exposure = .05f, Bloom = .75f, BloomThreshold = 1, Contrast = 14, Saturation = 4, Vignette = .3f, LensDirt = .3f,
+            Grain = .1f, Fringe = .03f, Flares = .2f
         };
 
         public override void Build()
@@ -148,30 +153,46 @@ namespace GangFight
             BuildRing(t);
             BuildPit(t);
             BuildStands(t);
+            BuildEntrance(t);
             BuildRig(t);
             BuildShow(t);
             StageMotion.On(t).Add(Animate);
         }
 
+        private static Mesh[] ropeMeshes;
+
         private void BuildRing(Transform t)
         {
-            Material canvas = Visuals.Surface(Surfaces.Canvas(Visuals.Hex("ECE7DC"), "GANGFIGHT", Visuals.Hex("C8323C")), smoothness: 1, bump: 1.2f);
-            Material apronTop = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("2B2E3A"), 1, .5f, 0, 2), new Vector2(1, 1), null, 1.3f);
-            var skirtText = TextureKit.Sign("LUCHA LIBRE - GANGFIGHT - ", Visuals.Hex("17205A"), Visuals.Hex("F4EFE2"), false, 10);
-            Material skirt = Visuals.Textured(skirtText.albedo, Color.white, .55f, 0, new Vector2(1 / (1.1f * skirtText.aspect), 1 / 1.1f), unique: true);
-            skirt.SetTextureOffset("_BaseMap", new Vector2(0, .5f));
-            Material vinylRed = Visuals.Paint(Visuals.Hex("C8202C"), .72f);
+            Material canvas = Visuals.Surface(ColiseoKit.Canvas(), Vector2.one, null, 1, 1.2f);
+            Material apronTop = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("1C2036"), 1, .5f, 0, 2), new Vector2(1, 1), null, 1.3f);
+            Material skirt = Visuals.Textured(ColiseoKit.Skirt(), Color.white, .45f);
+            Material vinylRed = Visuals.Paint(Visuals.Hex("B81E2A"), .72f);
             Material vinylBlue = Visuals.Paint(Visuals.Hex("1C2A7A"), .7f);
             Material steel = Visuals.Surface(Surfaces.Steel(Visuals.Hex("B9C0C8"), 30, .15f), new Vector2(1, 2));
-            Material[] ropes = { Visuals.Paint(Visuals.Hex("D8202C"), .78f), Visuals.Paint(Visuals.Hex("F4F4F2"), .78f), Visuals.Paint(Visuals.Hex("128A44"), .78f) };
-            Material[] pads = { Visuals.Paint(Visuals.Hex("C8202C"), .7f), Visuals.Paint(Visuals.Hex("F2F2F0"), .7f), Visuals.Paint(Visuals.Hex("128A44"), .7f) };
-            Material strip = Visuals.Glow(Visuals.Hex("FF2E8A"), 3.2f);
+            Material[] pads = { Visuals.Paint(Visuals.Hex("C8202C"), .62f), Visuals.Paint(Visuals.Hex("ECECEA"), .62f), Visuals.Paint(Visuals.Hex("128A44"), .62f) };
+            Material strip = Visuals.Glow(Visuals.Hex("FF2E8A"), 2.2f);
+            // Ropes in the colors of the flag, wrapped in black tape every metre or so.
+            Material rope = Visuals.Palette(Surfaces.Palette(new[] { Visuals.Hex("D8202C"), Visuals.Hex("F4F4F2"), Visuals.Hex("128A44"), Visuals.Hex("1A1A1E") },
+                "coliseo-cuerdas"), .72f);
+            if (ropeMeshes == null)
+            {
+                ropeMeshes = new Mesh[RopeHeights.Length];
+                for (int r = 0; r < RopeHeights.Length; r++)
+                {
+                    var geo = new AzoteaGeo();
+                    geo.Add(MeshKit.Capsule(.055f, Ring * 2 - .3f, 14, 4), Matrix4x4.identity, Vector2.zero, Surfaces.PaletteCell(r));
+                    foreach (float along in new[] { -2.7f, -1.35f, 0, 1.35f, 2.7f })
+                        geo.Add(MeshKit.Cylinder(14), Matrix4x4.TRS(new Vector3(0, along, 0), Quaternion.identity, new Vector3(.122f, .08f, .122f)), Vector2.zero,
+                            Surfaces.PaletteCell(3));
+                    ropeMeshes[r] = geo.Build($"cuerda-{r}");
+                }
+            }
 
             Visuals.Mesh("Lona", MeshKit.RoundedBox(new Vector3(Ring * 2 + .3f, .2f, Ring * 2 + .3f), .06f), t, new Vector3(0, -.1f, 0), Vector3.one, canvas);
             Visuals.Mesh("Delantal", MeshKit.RoundedBox(new Vector3(Apron * 2, .22f, Apron * 2), .08f, 3, 2.2f), t, new Vector3(0, -.12f, 0), Vector3.one, apronTop);
-            Visuals.Mesh("Faldón", MeshKit.RoundedBox(new Vector3(Apron * 2 - .05f, 1.1f, Apron * 2 - .05f), .05f, 2, 1), t, new Vector3(0, -.78f, 0), Vector3.one, skirt);
+            Visuals.Mesh("Faldón", MeshKit.RoundedBox(new Vector3(Apron * 2 - .05f, 1.1f, Apron * 2 - .05f), .05f, 2), t, new Vector3(0, -.78f, 0), Vector3.one, skirt);
             Visuals.Mesh("Base", MeshKit.RoundedBox(new Vector3(Apron * 2 - .3f, 5, Apron * 2 - .3f), .05f, 2, 2), t, new Vector3(0, -3.8f, 0), Vector3.one,
-                Visuals.Surface(Surfaces.PaintedMetal(Visuals.Hex("1B1A22"), 24, .2f, .1f, 6), new Vector2(1, 1)));
+                Visuals.Surface(Surfaces.PaintedMetal(Visuals.Hex("16161C"), 24, .2f, .1f, 6), new Vector2(1, 1)));
             // A glowing strip under the apron edge.
             for (int side = 0; side < 4; side++)
             {
@@ -189,44 +210,69 @@ namespace GangFight
                         Visuals.Mesh("Esquinero", MeshKit.RoundedBox(new Vector3(.3f, .27f, .3f), .1f), t, post + Vector3.up * RopeHeights[r],
                             Quaternion.Euler(0, 45, 0), Vector3.one, pads[r]);
                     Visuals.Mesh("Funda", MeshKit.Cylinder(16), t, post + Vector3.up * .2f, new Vector3(.3f, .4f, .3f), x * z > 0 ? vinylRed : vinylBlue);
+                    // Turnbuckle hooks between the pads and the post.
+                    for (int r = 0; r < RopeHeights.Length; r++)
+                        Visuals.Mesh("Tensor", MeshKit.Cylinder(8), t, post + Vector3.up * RopeHeights[r] + new Vector3(-x, 0, -z).normalized * .2f,
+                            Quaternion.LookRotation(new Vector3(-x, 0, -z)) * Quaternion.Euler(90, 0, 0), new Vector3(.035f, .14f, .035f), steel, false);
                 }
             for (int side = 0; side < 4; side++)
             {
                 Quaternion turn = Quaternion.Euler(0, side * 90, 0);
                 for (int r = 0; r < RopeHeights.Length; r++)
-                    ropeVisuals.Add((Visuals.Mesh("Cuerda", MeshKit.Capsule(.055f, Ring * 2 - .3f, 14, 4), t, turn * new Vector3(0, RopeHeights[r], Ring),
-                        turn * Quaternion.Euler(0, 0, 90), Vector3.one, ropes[r]).transform, RopeHeights[r]));
+                    ropeVisuals.Add((Visuals.Mesh("Cuerda", ropeMeshes[r], t, turn * new Vector3(0, RopeHeights[r], Ring), turn * Quaternion.Euler(0, 0, 90),
+                        Vector3.one, rope).transform, RopeHeights[r]));
                 // Turnbuckle ties between the ropes at the middle of each side.
-                Visuals.Mesh("Amarre", MeshKit.Cylinder(8), t, turn * new Vector3(0, .69f, Ring), turn, new Vector3(.03f, .82f, .03f), ropes[1]);
+                Visuals.Mesh("Amarre", MeshKit.Cylinder(8), t, turn * new Vector3(0, .69f, Ring), turn, new Vector3(.03f, .82f, .03f), pads[1]);
             }
         }
 
         private void BuildPit(Transform t)
         {
-            Material floor = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("3A3640"), 71, .7f, .6f), new Vector2(1, 1));
+            Material floor = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("26262C"), 71, .7f, .6f), new Vector2(1, 1));
             Visuals.Mesh("Fondo del foso", MeshKit.RoundedBox(new Vector3(60, 1, 60), .1f, 1, 4), t, new Vector3(0, PitFloor - .5f, 0), Vector3.one, floor);
-            // Red haze glowing up from the pit.
+            // Stage smoke pooling in the pit, cool and faintly lit from the ring above.
             var puffs = new List<Vector4>();
             var random = new System.Random(19);
-            for (int i = 0; i < 60; i++)
+            for (int i = 0; i < 44; i++)
             {
-                float a = (float)random.NextDouble() * Mathf.PI * 2, d = Apron + .6f + (float)random.NextDouble() * (StandStart - Apron - 1);
+                float a = (float)random.NextDouble() * Mathf.PI * 2, d = Apron + .8f + (float)random.NextDouble() * (StandStart - Apron - 1.4f);
                 puffs.Add(new Vector4(Mathf.Cos(a) * d, PitFloor + .8f + (float)random.NextDouble() * 1.8f, Mathf.Sin(a) * d, 1.4f + (float)random.NextDouble() * 1.6f));
             }
-            StageEffects.Puffs(t, "Humo del foso", puffs, Visuals.Hex("3B1426"), Visuals.Hex("12070F"), .55f, 1.5f, Visuals.Hex("8A1C34"), 1.5f);
-            Light(t, "Brillo del foso", new Vector3(0, PitFloor + 1.4f, 5.5f), Visuals.Hex("FF2850"), 12, 13);
+            StageEffects.Puffs(t, "Humo del foso", puffs, Visuals.Hex("3A3E4E"), Visuals.Hex("0C0E14"), .5f, 1.5f, Visuals.Hex("161C30"), 1.2f);
+            // Lucha libre posters pasted along the pit walls under the LED boards.
+            var posters = new AzoteaGeo();
+            for (int side = 0; side < 4; side++)
+            {
+                Quaternion turn = Quaternion.Euler(0, side * 90, 0);
+                Vector3 right = turn * Vector3.right, normal = turn * Vector3.back;
+                int count = 0;
+                for (float x = -StandStart + 1.1f; x < StandStart - 1; x += 1.32f + (float)random.NextDouble() * .25f, count++)
+                {
+                    Vector3 at = turn * new Vector3(x, -2.15f + (float)random.NextDouble() * .12f, StandStart - .012f);
+                    int cell = (side * 5 + count * 3 + (int)(random.NextDouble() * 2)) % ColiseoKit.Posters;
+                    Quaternion tilt = Quaternion.AngleAxis(((float)random.NextDouble() - .5f) * 4, normal);
+                    posters.Panel(at, tilt * right * .5f, tilt * Vector3.up * .72f, ColiseoKit.PosterCell(cell));
+                }
+            }
+            Visuals.Mesh("Carteles", posters.Build("carteles"), t, Vector3.zero, Vector3.one, Visuals.Textured(ColiseoKit.PosterAtlas(), new Color(.92f, .9f, .88f), .2f), false);
         }
+
+        // Whether a fan or a seat at x on tier k of a side stands where the entrance cuts through the far stands.
+        private static bool InEntrance(int side, int k, float x) => side == 0 && ((k >= 1 && k < AisleTiers && Mathf.Abs(x) < AisleHalf + .1f) ||
+            (k >= AisleTiers && Mathf.Abs(x) < PortalHalf + .3f));
 
         private void BuildStands(Transform t)
         {
-            Material concrete = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("4B4756"), 72, .4f, .3f), new Vector2(1, 1));
+            Material concrete = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("34353E"), 72, .4f, .3f), new Vector2(1, 1));
             Material seats = Visuals.Palette(Surfaces.Palette(Decor.CrowdColors, "multitud"), .45f);
             Material rail = Visuals.Surface(Surfaces.Steel(Visuals.Hex("9AA0AA"), 31, .25f), new Vector2(1, 1));
-            var sign = TextureKit.Sign("   LUCHA LIBRE - GANGFIGHT - ARENA DE LA IA - ARRIBA MEXICO -   ", Visuals.Hex("05040A"), Visuals.Hex("FFC23C"), true, 8);
-            ledBoard = Visuals.Textured(sign.albedo, Color.white, .3f, 0, new Vector2(1 / (.7f * sign.aspect), 1 / .7f), sign.emission, Color.white * 3.2f, unique: true);
+            Material barricade = Visuals.Foliage(ColiseoKit.Barricade(), new Color(.78f, .8f, .84f), .5f);
+            var led = ColiseoKit.LedBoard();
+            ledBoard = Visuals.Textured(led.albedo, Color.white, .3f, 0, new Vector2(1 / (.7f * 1024 / 48f), 1 / .7f), led.glow, Color.white * 2.6f, unique: true);
             ledBoard.SetTextureOffset("_BaseMap", new Vector2(0, .5f));
             var crowd = new List<MeshKit.Part>();
-            var seatParts = new Decor.Batch();
+            var stand = new Decor.Batch();
+            var fences = new AzoteaGeo();
             var random = new System.Random(9);
             for (int side = 0; side < 4; side++)
             {
@@ -236,35 +282,64 @@ namespace GangFight
                 {
                     float z0 = StandStart + k * TierDepth, top = FirstTier + k * TierRise;
                     float half = wide ? z0 + TierDepth : z0;
-                    Vector3 center = turn * new Vector3(0, (top + PitFloor) / 2, z0 + TierDepth / 2);
-                    Visuals.Mesh("Grada", MeshKit.RoundedBox(new Vector3(half * 2, top - PitFloor, TierDepth), .02f, 1, 3), t, center, turn, Vector3.one, concrete);
-                    // A continuous seat row; people stand in front of it.
-                    seatParts.Add(MeshKit.RoundedBox(new Vector3(half * 2 - .2f, .12f, .38f), .03f, 1), seats,
-                        turn * new Vector3(0, top + .42f, z0 + TierDepth - .25f), turn, Vector3.one, true, Decor.SeatRed - (k % 3 == 0 ? 1 : 0));
-                    seatParts.Add(MeshKit.RoundedBox(new Vector3(half * 2 - .2f, .4f, .06f), .02f, 1), seats,
-                        turn * new Vector3(0, top + .62f, z0 + TierDepth - .08f), turn, Vector3.one, true, Decor.SeatRed - (k % 3 == 0 ? 1 : 0));
+                    // The far stands open in the middle for the entrance ramp (lower tiers only; the portal covers the rest).
+                    bool cut = side == 0 && k >= 1 && k < AisleTiers;
+                    foreach (var (from, to) in cut ? new[] { (-half, -AisleHalf), (AisleHalf, half) } : new[] { (-half, half) })
+                    {
+                        float mid = (from + to) * .5f, width = to - from;
+                        stand.Add(MeshKit.RoundedBox(new Vector3(width, top - PitFloor, TierDepth), .02f, 1, 3), concrete,
+                            turn * new Vector3(mid, (top + PitFloor) / 2, z0 + TierDepth / 2), turn, Vector3.one);
+                        // A continuous seat row; people stand in front of it.
+                        int color = Decor.SeatRed - (k % 3 == 0 ? 1 : 0);
+                        stand.Add(MeshKit.RoundedBox(new Vector3(width - .2f, .12f, .38f), .03f, 1), seats, turn * new Vector3(mid, top + .42f, z0 + TierDepth - .25f), turn,
+                            Vector3.one, true, color);
+                        stand.Add(MeshKit.RoundedBox(new Vector3(width - .2f, .4f, .06f), .02f, 1), seats, turn * new Vector3(mid, top + .62f, z0 + TierDepth - .08f), turn,
+                            Vector3.one, true, color);
+                    }
                     int people = Mathf.FloorToInt(half * 2 / .58f);
                     for (int i = 0; i < people; i++)
                     {
                         if (random.NextDouble() < .07)
                             continue;
                         float x = -half + (i + .5f) * (half * 2 / people) + ((float)random.NextDouble() - .5f) * .12f;
+                        if (InEntrance(side, k, x))
+                            continue;
                         Vector3 feet = turn * new Vector3(x, top, z0 + .38f + (float)random.NextDouble() * .1f);
                         Vector3 toward = -(turn * Vector3.forward) + new Vector3(-feet.x, 0, -feet.z).normalized * .3f;
                         Decor.Fan(crowd, random, feet, toward.normalized, 1 + k * .03f);
                     }
                 }
-                // Barrier with an LED board along the front of the first tier.
-                Visuals.Mesh("Pantalla LED", MeshKit.RoundedBox(new Vector3((StandStart) * 2, .7f, .12f), .02f, 1, 1), t,
-                    turn * new Vector3(0, FirstTier + .35f, StandStart - .08f), turn, Vector3.one, ledBoard, false);
-                seatParts.Add(MeshKit.Tube($"baranda-{side}", new[] { new Vector3(-StandStart, 0, 0), new Vector3(StandStart, 0, 0) }, .04f, 8), rail,
-                    turn * new Vector3(0, FirstTier + 1.05f, StandStart + .05f), turn, Vector3.one);
+                // LED board along the front of the first tier with a steel barricade on top; the far side leaves
+                // room for the ramp.
+                foreach (var (from, to) in side == 0 ? new[] { (-StandStart, -AisleHalf), (AisleHalf, StandStart) } : new[] { (-StandStart, StandStart) })
+                {
+                    float mid = (from + to) * .5f, width = to - from;
+                    Vector3 board = turn * new Vector3(mid, FirstTier + .35f, StandStart - .08f);
+                    var mesh = MeshKit.RoundedBox(new Vector3(width, .7f, .12f), .02f, 1, 1);
+                    MeshRenderer screen = Visuals.Mesh("Pantalla LED", mesh, t, board, turn, Vector3.one, ledBoard, false);
+                    Vector3 right = turn * Vector3.right;
+                    fences.Panel(turn * new Vector3(mid, FirstTier + 1.25f, StandStart - .1f), right * (width * .5f), Vector3.up * .55f,
+                        new Rect(from / 2.2f, 0, width / 2.2f, 1));
+                    stand.Add(MeshKit.Tube($"baranda-{side}-{from:F1}", new[] { new Vector3(from, 0, 0), new Vector3(to, 0, 0) }, .035f, 8), rail,
+                        turn * new Vector3(0, FirstTier + 1.79f, StandStart - .1f), turn, Vector3.one);
+                }
             }
-            seatParts.Build(t, "Asientos");
+            stand.Build(t, "Gradas");
+            Visuals.Mesh("Vallas", fences.Build("vallas"), t, Vector3.zero, Vector3.one, barricade, false);
+            // Fan banners hung over the barricades.
+            var banners = new AzoteaGeo();
+            (int side, float x, int cell)[] hung = { (0, -6.2f, 6), (0, 4.6f, 7), (1, -3.4f, 3), (1, 5.1f, 0), (3, 2.2f, 6), (3, -5.6f, 5), (0, -4.0f, 1) };
+            foreach (var (side, x, cell) in hung)
+            {
+                Quaternion turn = Quaternion.Euler(0, side * 90, 0);
+                Vector3 right = turn * Vector3.right;
+                banners.Panel(turn * new Vector3(x, FirstTier + 1.32f, StandStart - .16f), right * .42f, Vector3.up * .6f, ColiseoKit.PosterCell(cell));
+            }
+            Visuals.Mesh("Mantas", banners.Build("mantas"), t, Vector3.zero, Vector3.one, Visuals.Textured(ColiseoKit.PosterAtlas(), new Color(.88f, .86f, .84f), .15f), false);
             Material audience = Visuals.Custom("GangFightCrowd", "multitud");
             audience.SetTexture("_BaseMap", Surfaces.Palette(Decor.CrowdColors, "multitud"));
-            audience.SetColor("_Wash", Visuals.Hex("120E22"));
-            audience.SetColor("_Spot", Visuals.Hex("7A5CFF") * .9f);
+            audience.SetColor("_Wash", Visuals.Hex("1A1E30"));
+            audience.SetColor("_Spot", Visuals.Hex("5A6696") * .8f);
             for (int start = 0; start < crowd.Count; start += 2400)
             {
                 Mesh mesh = MeshKit.Combine(crowd.GetRange(start, Mathf.Min(2400, crowd.Count - start)), "Público");
@@ -274,19 +349,72 @@ namespace GangFight
                 mesh.bounds = bounds;
                 Visuals.Mesh("Público", mesh, t, Vector3.zero, Vector3.one, audience, false);
             }
-            StageEffects.Flashes(t, new Vector3(0, 2, 16), new Vector3(34, 6, 6), 5);
-            StageEffects.Flashes(t, new Vector3(16, 2, 0), new Vector3(6, 6, 30), 3);
-            StageEffects.Flashes(t, new Vector3(-16, 2, 0), new Vector3(6, 6, 30), 3);
-            // Soft washes so the crowd reads in the dark.
-            Light(t, "Luz de gradas", new Vector3(0, 9, 17), Visuals.Hex("8C6CFF"), 9, 18);
-            Light(t, "Luz de gradas", new Vector3(17, 9, 0), Visuals.Hex("FF6FB0"), 7, 16);
-            Light(t, "Luz de gradas", new Vector3(-17, 9, 0), Visuals.Hex("4FD0FF"), 7, 16);
+            StageEffects.Flashes(t, new Vector3(0, 2.5f, 15), new Vector3(34, 6, 9), 9);
+            StageEffects.Flashes(t, new Vector3(15, 2.5f, 0), new Vector3(9, 6, 30), 5);
+            StageEffects.Flashes(t, new Vector3(-15, 2.5f, 0), new Vector3(9, 6, 30), 5);
+            // Dim house lights on the front rows so the barricades, banners and posters read in the dark.
+            Light(t, "Luz de gradas", new Vector3(0, 8, 5.6f), Visuals.Hex("BFC8FF"), 9, 16, LightType.Spot, new Vector3(0, -.75f, .66f), 75);
+            Light(t, "Luz de gradas", new Vector3(5.6f, 8, 0), Visuals.Hex("FFC9E4"), 6, 15, LightType.Spot, new Vector3(.66f, -.75f, 0), 75);
+            Light(t, "Luz de gradas", new Vector3(-5.6f, 8, 0), Visuals.Hex("BFE8FF"), 6, 15, LightType.Spot, new Vector3(-.66f, -.75f, 0), 75);
+        }
+
+        // The entrance: a carpeted ramp with LED edges climbing through the far stands to a portal whose back
+        // wall is a screen, with smoke and two beams on it.
+        private void BuildEntrance(Transform t)
+        {
+            float z0 = StandStart, y0 = FirstTier, z1 = StandStart + AisleTiers * TierDepth, y1 = FirstTier + AisleTiers * TierRise;
+            float length = new Vector2(z1 - z0, y1 - y0).magnitude, pitch = Mathf.Atan2(y1 - y0, z1 - z0) * Mathf.Rad2Deg;
+            Quaternion slope = Quaternion.Euler(-pitch, 0, 0);
+            var middle = new Vector3(0, (y0 + y1) * .5f - .08f, (z0 + z1) * .5f);
+            Material carpet = Visuals.Surface(Surfaces.Planks(Visuals.Hex("4E1018"), Visuals.Hex("300810"), 1, 77, null, 0, 1.5f), new Vector2(1, 3), null, .6f);
+            Material frame = Visuals.Surface(Surfaces.Steel(Visuals.Hex("3A3E48"), 33, .2f), new Vector2(1, 1));
+            Material pinkGlow = Visuals.Glow(Visuals.Hex("FF4F9A"), 2), cyanGlow = Visuals.Glow(Visuals.Hex("3CE0FF"), 2), warm = Visuals.Glow(Visuals.Hex("FFD9A0"), 4);
+            Box(t, "Rampa", middle, new Vector3(AisleHalf * 2 - .1f, .16f, length + .1f), carpet, .02f, slope, 0, true, 1);
+            foreach (float side in new[] { -1f, 1f })
+            {
+                Box(t, "Orilla de la rampa", middle + new Vector3(side * (AisleHalf - .12f), .14f, 0), new Vector3(.08f, .1f, length), side < 0 ? pinkGlow : cyanGlow, .02f, slope,
+                    0, false, 1);
+                // Light posts along the ramp.
+                for (int i = 1; i < 5; i++)
+                {
+                    float f = i / 5f;
+                    var at = new Vector3(side * (AisleHalf - .05f), Mathf.Lerp(y0, y1, f), Mathf.Lerp(z0, z1, f));
+                    Box(t, "Poste de luz", at + Vector3.up * .45f, new Vector3(.12f, .9f, .12f), frame, .02f, null, 0, false, 1);
+                    Visuals.Mesh("Foco", MeshKit.Sphere(10, 8), t, at + Vector3.up * .95f, Vector3.one * .14f, warm, false);
+                }
+            }
+            // The portal: steel pillars and lintel with chasing light bars, the tunnel and its screen.
+            float top = y1 + 3.6f, zp = z1 + .1f;
+            foreach (float side in new[] { -1f, 1f })
+            {
+                Box(t, "Pilar", new Vector3(side * PortalHalf, (y1 + top) * .5f, zp), new Vector3(.6f, top - y1, .7f), frame, .04f, null, 0, true, 1);
+                Box(t, "Barra de luz", new Vector3(side * (PortalHalf - .32f), (y1 + top) * .5f, zp - .3f), new Vector3(.08f, top - y1 - .3f, .08f), side < 0 ? pinkGlow : cyanGlow,
+                    .02f, null, 0, false, 1);
+            }
+            Box(t, "Dintel", new Vector3(0, top + .35f, zp), new Vector3(PortalHalf * 2 + .6f, .7f, .7f), frame, .04f, null, 0, true, 1);
+            for (int i = 0; i < 14; i++)
+                Visuals.Mesh("Foco", MeshKit.Sphere(8, 6), t, new Vector3(-PortalHalf + .1f + i * (PortalHalf * 2 - .2f) / 13, top + .35f, zp - .37f), Vector3.one * .16f, warm, false);
+            Box(t, "Túnel", new Vector3(0, (y1 + top) * .5f, zp + 1.6f), new Vector3(PortalHalf * 2 - .6f, top - y1, .1f), Visuals.Paint(Visuals.Hex("08080C"), .2f), .02f, null, 0,
+                false, 1);
+            Box(t, "Techo del túnel", new Vector3(0, top - .05f, zp + .8f), new Vector3(PortalHalf * 2 - .6f, .1f, 1.6f), Visuals.Paint(Visuals.Hex("08080C"), .2f), .02f, null, 0,
+                false, 1);
+            portalScreen = Visuals.Textured(ColiseoKit.EntranceScreen(), Color.white, .2f, 0, null, ColiseoKit.EntranceScreen(), Color.white * 2.2f, unique: true);
+            Visuals.Mesh("Pantalla de entrada", MeshKit.Quad(), t, new Vector3(0, y1 + 1.9f, zp + 1.5f), Quaternion.identity, new Vector3(PortalHalf * 2 - .8f, 3.2f, 1),
+                portalScreen, false);
+            StageEffects.Smoke(t, new Vector3(-PortalHalf + .6f, y1 + .1f, zp + .2f), new Color(.75f, .78f, .9f, .25f), 1.5f, 1.4f, .25f, 5);
+            StageEffects.Smoke(t, new Vector3(PortalHalf - .6f, y1 + .1f, zp + .2f), new Color(.75f, .78f, .9f, .25f), 1.5f, 1.4f, .25f, 5);
+            // Two spots from the rig crossing on the ramp.
+            foreach (float side in new[] { -1f, 1f })
+            {
+                var from = new Vector3(side * 4.2f, 8.2f, 5.4f);
+                StageEffects.Shaft(t, from, new Vector3(0, y0 + 1.2f, z0 + 2.2f), .9f, Visuals.Hex("FFF1D6"), .14f, .7f, .6f);
+            }
         }
 
         private void BuildRig(Transform t)
         {
             var rig = new Decor.Batch();
-            Material truss = Visuals.Surface(Surfaces.Steel(Visuals.Hex("2C2F38"), 32, .2f), new Vector2(1, 1));
+            Material truss = Visuals.Surface(Surfaces.Steel(Visuals.Hex("8C929C"), 32, .2f), new Vector2(1, 1));
             Material housing = Visuals.Paint(Visuals.Hex("16171C"), .5f, .4f);
             Material lens = Visuals.Glow(Visuals.Hex("FFF4DC"), 9);
             float height = 8.6f, half = 5.4f;
@@ -308,20 +436,20 @@ namespace GangFight
                     rig.Add(MeshKit.Tube("diagonal", new[] { new Vector3(0, -.2f, 0), new Vector3(.4f, .2f, 0) }, .015f, 4), truss,
                         turn * new Vector3(x0, height, half + .2f), turn, Vector3.one, false);
                 }
-                // Hanging cables up into the dark.
+                // Chain hoists up into the dark.
                 rig.Add(MeshKit.Tube("colgante", new[] { Vector3.zero, Vector3.up * 9 }, .02f, 4), truss, turn * new Vector3(half, height, half), Quaternion.identity, Vector3.one, false);
             }
-            // Fixed key lights at the corners and par cans along the sides.
+            // Four hard key lights at the corners, through the haze, and par cans along the sides.
             for (int i = 0; i < 4; i++)
             {
                 float angle = Mathf.PI / 4 + i * Mathf.PI / 2;
                 var position = new Vector3(Mathf.Sin(angle) * half * 1.2f, height - .35f, Mathf.Cos(angle) * half * 1.2f);
                 Vector3 direction = (new Vector3(0, .6f, 0) - position).normalized;
-                Light(t, "Reflector", position, Visuals.Hex("FFE9CC"), 26, 24, LightType.Spot, direction, 50, i < 2);
+                Light(t, "Reflector", position, Visuals.Hex("FFF1DE"), 40, 24, LightType.Spot, direction, 48, i < 2);
                 Quaternion aim = Quaternion.FromToRotation(Vector3.down, direction);
                 rig.Add(MeshKit.Cylinder(16, true, .85f), housing, position - direction * .25f, aim, new Vector3(.55f, .55f, .55f));
                 rig.Add(MeshKit.Cylinder(16), lens, position + direction * .02f, aim, new Vector3(.42f, .03f, .42f), false);
-                StageEffects.Shaft(t, position, new Vector3(0, -.2f, 0), 2.6f, Visuals.Hex("FFF1D6"), .22f, .6f, .6f);
+                StageEffects.Shaft(t, position, new Vector3(0, -.2f, 0), 2.8f, Visuals.Hex("FFF3E0"), .26f, .6f, .6f);
             }
             for (int side = 0; side < 4; side++)
             {
@@ -329,11 +457,15 @@ namespace GangFight
                 for (int i = 0; i < 5; i++)
                 {
                     Vector3 position = turn * new Vector3(-3.2f + i * 1.6f, height - .45f, half);
-                    Vector3 direction = (new Vector3(0, 0, 0) - position).normalized;
+                    Vector3 target = turn * new Vector3(-2.4f + i * 1.2f, 0, 2.2f);
+                    Vector3 direction = (target - position).normalized;
                     Quaternion aim = Quaternion.FromToRotation(Vector3.down, direction);
                     rig.Add(MeshKit.Cylinder(12, true, .9f), housing, position, aim, new Vector3(.26f, .32f, .26f));
-                    rig.Add(MeshKit.Cylinder(12), Visuals.Glow(i % 2 == 0 ? Visuals.Hex("FF4FA3") : Visuals.Hex("6FD8FF"), 5), position + direction * .17f, aim,
+                    rig.Add(MeshKit.Cylinder(12), Visuals.Glow(i % 2 == 0 ? Visuals.Hex("FFF1D6") : Visuals.Hex("FF4FA3"), 5), position + direction * .17f, aim,
                         new Vector3(.2f, .02f, .2f), false);
+                    // The middle can of each side throws a narrow beam that crowns the ring with light.
+                    if (i == 2)
+                        StageEffects.Shaft(t, position + direction * .2f, target, .75f, Visuals.Hex("FFE8D0"), .14f, .7f, .5f);
                 }
             }
             // Moving heads on the far side that sweep colored beams over the crowd.
@@ -345,7 +477,7 @@ namespace GangFight
                 head.localPosition = new Vector3(-6 + i * 4, height + .3f, 12.5f);
                 Visuals.Mesh("Cuerpo", MeshKit.RoundedBox(new Vector3(.4f, .5f, .4f), .08f), head, Vector3.zero, Vector3.one, housing);
                 Visuals.Mesh("Lente", MeshKit.Cylinder(12), head, new Vector3(0, -.26f, 0), new Vector3(.28f, .02f, .28f), Visuals.Glow(colors[i], 8), false);
-                MeshRenderer beam = StageEffects.Shaft(head, Vector3.zero, Vector3.down * 18, 2.4f, colors[i], .14f, .4f, .5f);
+                MeshRenderer beam = StageEffects.Shaft(head, Vector3.zero, Vector3.down * 18, 2.4f, colors[i], .12f, .4f, .5f);
                 beam.transform.localPosition = Vector3.zero;
                 beam.transform.localRotation = Quaternion.identity;
                 beam.transform.localScale = new Vector3(2.4f, 18, 2.4f);
@@ -358,7 +490,7 @@ namespace GangFight
                     light = host.AddComponent<Light>();
                     light.type = LightType.Spot;
                     light.color = colors[i];
-                    light.intensity = 14;
+                    light.intensity = 12;
                     light.range = 26;
                     light.spotAngle = 22;
                     light.innerSpotAngle = 10;
@@ -367,38 +499,32 @@ namespace GangFight
                 movers.Add((head, light, i * 1.7f, .35f + i * .07f, i % 2 == 0 ? 1 : -1));
             }
             rig.Build(t, "Armazón");
-            Light(t, "Contraluz rosa", new Vector3(-9, 5, 9), Visuals.Hex("FF3C8E"), 16, 24);
-            Light(t, "Contraluz azul", new Vector3(9, 5, 9), Visuals.Hex("3CD6FF"), 16, 24);
+            Light(t, "Contraluz", new Vector3(0, 6, 14), Visuals.Hex("5A6CFF"), 9, 22);
         }
 
         private void BuildShow(Transform t)
         {
-            // Center-hung screen.
-            var screenText = TextureKit.Sign("GANGFIGHT", Visuals.Hex("08060F"), Visuals.Hex("FFD23F"), true, 14);
-            screenLoop = Visuals.Textured(screenText.albedo, Color.white, .2f, 0, null, screenText.emission, Color.white * 3, unique: true);
+            // Center-hung screen showing the arena mask.
+            screenLoop = Visuals.Textured(ColiseoKit.EntranceScreen(), Color.white, .2f, 0, null, ColiseoKit.EntranceScreen(), Color.white * 2.4f, unique: true);
             Material frame = Visuals.Paint(Visuals.Hex("101116"), .5f, .5f);
             float h = 12.6f;
             Visuals.Mesh("Marcador", MeshKit.RoundedBox(new Vector3(5, 2.6f, 5), .1f), t, new Vector3(0, h, 0), Vector3.one, frame, false);
             for (int side = 0; side < 4; side++)
             {
                 Quaternion turn = Quaternion.Euler(0, side * 90, 0);
-                Visuals.Mesh("Pantalla", MeshKit.Quad(), t, turn * new Vector3(0, h, -2.52f), turn, new Vector3(4.6f, 4.6f / screenText.aspect * 1.6f, 1), screenLoop, false);
+                Visuals.Mesh("Pantalla", MeshKit.Quad(), t, turn * new Vector3(0, h, -2.52f), turn, new Vector3(4.6f, 2.3f, 1), screenLoop, false);
             }
-            // Giant entrance wall on the far side with the four champions' masks.
-            var wallText = TextureKit.Sign("ARENA GANGFIGHT", Visuals.Hex("C8202C"), Visuals.Hex("FFF3D6"), true, 12);
-            Material wall = Visuals.Textured(wallText.albedo, Color.white, .3f, 0, null, wallText.emission, Color.white * 1.8f);
-            float wallZ = StandStart + Tiers * TierDepth + .6f, wallY = FirstTier + Tiers * TierRise + 2.6f;
-            Visuals.Mesh("Manta", MeshKit.RoundedBox(new Vector3(14, 14 / wallText.aspect, .12f), .03f), t, new Vector3(0, wallY, wallZ), Quaternion.identity, Vector3.one, wall, false);
-            for (int i = 0; i < 4; i++)
+            // Giant banners of the arena's stars hung from the roof over the stands.
+            Material posters = Visuals.Textured(ColiseoKit.PosterAtlas(), Color.white, .25f);
+            var banners = new AzoteaGeo();
+            float wallZ = StandStart + Tiers * TierDepth + .6f, wallY = FirstTier + Tiers * TierRise + 3.2f;
+            for (int i = 0; i < 6; i++)
             {
-                Texture2D face = FighterLook.Masks(i)[(int)Expression.Angry];
-                var banner = Visuals.Textured(face, Color.white, .35f, 0, new Vector2(.42f, .72f), unique: true);
-                banner.SetTextureOffset("_BaseMap", new Vector2(.29f, .16f));
-                float x = (i < 2 ? -1 : 1) * (11 + (i % 2) * 5);
-                Vector3 at = new(x, wallY + 1.2f, wallZ - 1.5f);
-                Visuals.Mesh("Estandarte", MeshKit.Quad(), t, at, Quaternion.identity, new Vector3(3.6f, 5.2f, 1), banner, false);
-                Visuals.Mesh("Asta", MeshKit.Cylinder(8), t, at + Vector3.up * 2.7f, Quaternion.Euler(0, 0, 90), new Vector3(.08f, 4, .08f), frame, false);
+                float x = -12.5f + i * 5;
+                banners.Panel(new Vector3(x, wallY, wallZ - 1.5f), Vector3.right * 1.6f, Vector3.up * 2.3f, ColiseoKit.PosterCell(i));
+                Visuals.Mesh("Asta", MeshKit.Cylinder(8), t, new Vector3(x, wallY + 2.45f, wallZ - 1.5f), Quaternion.Euler(0, 0, 90), new Vector3(.08f, 3.6f, .08f), frame, false);
             }
+            Visuals.Mesh("Estandartes", banners.Build("estandartes"), t, Vector3.zero, Vector3.one, posters, false);
             // Papel picado across the far half, high above the action.
             for (int i = 0; i < 4; i++)
             {
@@ -425,7 +551,9 @@ namespace GangFight
             if (ledBoard)
                 ledBoard.SetTextureOffset("_BaseMap", new Vector2(time * .02f, .5f));
             if (screenLoop)
-                screenLoop.SetColor("_EmissionColor", Color.white * (2.4f + Mathf.Sin(time * 2.4f) * .6f));
+                screenLoop.SetColor("_EmissionColor", Color.white * (2.1f + Mathf.Sin(time * 2.4f) * .5f));
+            if (portalScreen)
+                portalScreen.SetColor("_EmissionColor", Color.white * (1.9f + Mathf.Sin(time * 1.3f) * .5f));
             foreach (var (head, light, phase, speed, sweep) in movers)
             {
                 if (!head)

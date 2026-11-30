@@ -72,7 +72,7 @@ var cpus = RunOptions.Parse(new[] { "--gf-opponents", "brawler:3,brawler" }, tru
 Check(cpus.Fighters == 3 && cpus.Roles[1] == "brawler:3" && cpus.Roles[2] == "brawler", "CPU brawlers are valid opponents.");
 var brawlSmoke = RunOptions.Parse(new[] { "--gf-mode", "brawlsmoke" }, false);
 Check(brawlSmoke.BrawlSmoke && brawlSmoke.Brawl && !brawlSmoke.Learning && brawlSmoke.Fighters == 2, "Brawl smoke runs headless checks.");
-foreach (string id in new[] { "plataforma", "coliseo", "azotea", "trajineras", "templo", "cenote", "volcan", "barranca" })
+foreach (string id in new[] { "plataforma", "coliseo", "azotea", "trajineras", "templo", "cenote", "volcan", "barranca", "itam" })
     Check(RunOptions.Parse(new[] { "--gf-stage", id }, true).Stage == id, $"Stage {id} is selectable.");
 Check(RunOptions.StageIds.Length == RunOptions.StageIds.Distinct().Count(), "Stage ids are unique.");
 var cenote = RunOptions.Parse(new[] { "--gf-mode", "chase", "--gf-stage", "cenote", "--gf-brawl" }, false);

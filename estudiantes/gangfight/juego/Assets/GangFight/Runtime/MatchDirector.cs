@@ -974,9 +974,11 @@ namespace GangFight
                 benchProbe.ReadPixels(new Rect(0, 0, 1, 1), 0, 0, false);
                 RenderTexture.active = previous;
             }
-            if (Time.realtimeSinceStartup > 6)
+            // Measure from 2 s after the stage is ready (and never before 6 s), so slow loads do not count as frames.
+            float start = Mathf.Max(6, Atmosphere.StageReadyAt + 2);
+            if (Atmosphere.StageReadyAt > 0 && Time.realtimeSinceStartup > start)
                 benchFrames.Add(Time.unscaledDeltaTime * 1000);
-            if (Time.realtimeSinceStartup > 6 + benchSeconds)
+            if (Atmosphere.StageReadyAt > 0 && Time.realtimeSinceStartup > start + benchSeconds)
             {
                 benchFrames.Sort();
                 float average = 0;
