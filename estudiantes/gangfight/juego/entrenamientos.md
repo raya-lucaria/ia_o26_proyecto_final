@@ -63,3 +63,7 @@ Los hitos de esta familia se registran por episodio o actualización del optimiz
 - Añade la fecha, el commit del juego, el modelo base, la semilla, el hardware, las decisiones nuevas y acumuladas, el tiempo de aprendizaje y la ruta al checkpoint o exportación. Si se dispone del hash del modelo, inclúyelo junto a la ruta.
 - En cada millón de decisiones PPO, congela el checkpoint para evaluar y registra rivales, mapa, física, semillas y resultados. Para una habilidad, anota la primera aparición observada y cuándo vuelve a aparecer. Incluye la frecuencia y el denominador, por ejemplo, ocho rondas de cien con la secuencia contra `edge`.
 - Guarda el archivo de evidencia bajo `trainig_record/` con el nombre de la fila. Para combos, conserva la ronda completa o muestra suficiente contexto antes y después del evento. El documento conserva el nombre y el estado del archivo para que podamos encontrarlo al preparar una presentación.
+
+### Comprobación en los PR
+
+La comprobación `registro-entrenamientos` revisa el PR completo hacia `main`. Si añade, cambia, renombra o elimina pesos, exige líneas añadidas o actualizadas en este documento. Incluye formatos como ONNX y PyTorch, las políticas de Unity y los pesos de MiniZero guardados como texto. Al revisar el PR, comprueba que la entrada documenta el modelo afectado y su presupuesto.
