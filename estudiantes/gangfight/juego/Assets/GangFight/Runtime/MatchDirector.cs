@@ -26,8 +26,8 @@ namespace GangFight
             public string Role;
         }
 
-        internal static bool HasChampion => FighterAgent.LoadModel(FighterAgent.ChampionRole) != null;
-        internal static string ModelName(string role) => role == FighterAgent.LstmRole ? "LSTM" : "IA V1";
+        internal static bool HasChampion => FighterAgent.LoadModel(FighterAgent.OzyRole) != null;
+        internal static string ModelName(string role) => role == FighterAgent.LstmRole ? "LSTM" : "OZY_NN";
 
         // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
         internal static readonly (string Role, string Name)[] MiniZeroRivals =

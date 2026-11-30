@@ -864,7 +864,7 @@ namespace GangFight
                 if (!grip.Joint || (side == 1 && twoHands))
                     continue;
                 Rigidbody load = grip.Joint.connectedBody;
-                if (!load)
+                if (!load || load.isKinematic)
                     continue;
 
                 // Assist the grip with a limited force based on the load's actual motion.
@@ -1085,36 +1085,34 @@ namespace GangFight
 
         private void AddThrowImpulse(Grip released, Grip otherHand)
         {
-            if (arena.Brawl && Lifting && !SharesTarget(released, otherHand))
-            {
-                // Release a lifted body to toss it forward; higher and further with arms raised.
-                float power = command.Has(FighterButtons.RaiseArms) ? 1 : .6f;
-                Vector3 toss = Facing * (TossForward * power) + Vector3.up * (TossUp * power);
-                if (released.Rival != null)
-                    released.Rival.ChangeVelocity(toss);
-                else
-                    released.Body.AddForce(toss, ForceMode.VelocityChange);
-                arena.Record("throw", Slot, released.Rival?.Slot ?? -1);
-                return;
-            }
-            float bonus = arena.ThrowMultiplier - 1;
-            float turn = core.Body.angularVelocity.y;
-            if (bonus <= 0 || Mathf.Abs(turn) < ThrowTurnThreshold || SharesTarget(released, otherHand))
+            if (SharesTarget(released, otherHand))
                 return;
 
             Fighter rival = released.Rival;
-            Vector3 targetPosition = rival != null ? rival.Position : released.Body.worldCenterOfMass;
-            Vector3 targetVelocity = rival != null ? rival.Velocity : released.Body.linearVelocity;
-            Vector3 tangent = Vector3.Cross(Vector3.up * Mathf.Sign(turn), targetPosition - Position).normalized;
-            float tangentialSpeed = Vector3.Dot(targetVelocity - Velocity, tangent);
-            if (tangentialSpeed <= 0)
+            float multiplier = arena.ThrowMultiplier;
+            Vector3 impulse = Vector3.zero;
+            if (arena.Brawl && Lifting)
+            {
+                // Release a lifted body to toss it forward; higher and further with arms raised.
+                float power = command.Has(FighterButtons.RaiseArms) ? 1 : .6f;
+                impulse = (Facing * TossForward + Vector3.up * TossUp) * (power * multiplier);
+            }
+            float turn = core.Body.angularVelocity.y;
+            if (multiplier > 1 && Mathf.Abs(turn) >= ThrowTurnThreshold)
+            {
+                Vector3 targetPosition = rival != null ? rival.Position : released.Body.worldCenterOfMass;
+                Vector3 targetVelocity = rival != null ? rival.Velocity : released.Body.linearVelocity;
+                Vector3 tangent = Vector3.Cross(Vector3.up * Mathf.Sign(turn), targetPosition - Position).normalized;
+                float tangentialSpeed = Mathf.Max(0, Vector3.Dot(targetVelocity - Velocity, tangent));
+                impulse += tangent * (tangentialSpeed * (multiplier - 1));
+            }
+            if (impulse.sqrMagnitude <= 0)
                 return;
 
-            Vector3 delta = tangent * (tangentialSpeed * bonus);
             if (rival != null)
-                rival.ChangeVelocity(delta);
+                rival.ChangeVelocity(impulse);
             else
-                released.Body.AddForce(delta, ForceMode.VelocityChange);
+                released.Body.AddForce(impulse, ForceMode.VelocityChange);
             arena.Record("throw", Slot, rival?.Slot ?? -1);
         }
 
