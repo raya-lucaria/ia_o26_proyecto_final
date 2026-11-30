@@ -39,8 +39,23 @@ namespace GangFight
         public const int FloorLayer = 8;
         public const int DecisionPeriod = 2;
         private const float Gamma = .995f;
+        private const int ThrownPropTicks = 90;
+        private const float MinPropImpactSpeed = 2.5f;
+        private const float MinPropImpulse = 4f;
+        private const float PropImpactScale = .16f;
+
+        private sealed class PropFlight
+        {
+            public Fighter Thrower;
+            public int ReleaseTick;
+            public Vector3 Velocity;
+            public int HitSlots;
+        }
+
+        private readonly Dictionary<Rigidbody, PropFlight> thrownProps = new();
+        private readonly List<Rigidbody> expiredThrows = new();
         private readonly List<(Fighter attacker, Fighter rival, string type, Vector3 direction, bool airborne,
-            float impulse, float stagger)> impacts = new();
+            float impulse, float stagger, Rigidbody prop)> impacts = new();
         private readonly MatchRules rules = new();
         private readonly Fighter[] fighters;
         private readonly FighterAgent[] agents;
@@ -264,6 +279,73 @@ namespace GangFight
             return false;
         }
 
+        internal bool HeldByAnother(Rigidbody body, Fighter holder)
+        {
+            foreach (Fighter fighter in fighters)
+                if (fighter != holder && fighter.HoldsBody(body))
+                    return true;
+            return false;
+        }
+
+        internal void ArmPropThrow(Rigidbody body, Fighter thrower, Vector3 boost)
+        {
+            if (!Brawl || Finished || !IsProp(body))
+                return;
+            thrownProps[body] = new PropFlight
+            {
+                Thrower = thrower,
+                ReleaseTick = Tick,
+                Velocity = body.linearVelocity + boost
+            };
+        }
+
+        internal void CancelPropThrow(Rigidbody body)
+        {
+            if (body)
+                thrownProps.Remove(body);
+        }
+
+        internal void CheckPropImpact(Fighter rival, Collision collision)
+        {
+            Rigidbody body = collision.rigidbody;
+            if (!Brawl || Finished || !body || !thrownProps.TryGetValue(body, out PropFlight flight) ||
+                flight.Thrower == rival || (flight.HitSlots & (1 << rival.Slot)) != 0 ||
+                rival.Eliminated || rival.KoTime > 0)
+                return;
+
+            float impulse = collision.impulse.magnitude;
+            if (impulse <= MinPropImpulse || collision.relativeVelocity.sqrMagnitude < MinPropImpactSpeed * MinPropImpactSpeed)
+                return;
+            for (int i = 0; i < collision.contactCount; i++)
+            {
+                Vector3 normal = collision.GetContact(i).normal;
+                if (Vector3.Dot(flight.Velocity, normal) < MinPropImpactSpeed ||
+                    Mathf.Abs(Vector3.Dot(collision.relativeVelocity, normal)) < MinPropImpactSpeed)
+                    continue;
+
+                // A heavy item can knock out a fresh fighter, while a light item needs a cleaner hit.
+                float weight = 1 + Mathf.Clamp((body.mass - 3) * .18f, 0, .8f);
+                float damage = Mathf.Min(Fighter.KnockoutThreshold, (impulse - MinPropImpulse) * PropImpactScale * weight);
+                Vector3 direction = Vector3.ProjectOnPlane(flight.Velocity, Vector3.up).normalized;
+                QueueImpact(flight.Thrower, rival, "prop", direction, !rival.Grounded, impulse, damage, body);
+                break;
+            }
+        }
+
+        private void TrackPropFlights()
+        {
+            foreach (var (body, flight) in thrownProps)
+            {
+                if (!body || !body.gameObject.activeInHierarchy || body.isKinematic || Tick - flight.ReleaseTick >= ThrownPropTicks)
+                    expiredThrows.Add(body);
+                else if (Tick != flight.ReleaseTick)
+                    flight.Velocity = body.linearVelocity;
+            }
+            foreach (Rigidbody body in expiredThrows)
+                thrownProps.Remove(body);
+            expiredThrows.Clear();
+        }
+
         public void Reset()
         {
             round++;
@@ -275,6 +357,7 @@ namespace GangFight
             float fan = platform ? Mathf.Clamp(Parameter("fan_strength", options.FanStrength), 0, 18) : 0;
             stage.ResetLayout(HalfSize, fan, round);
             impacts.Clear();
+            thrownProps.Clear();
 
             int offset = options.Session || options.InteractiveLayout ? 0 : (round - 1 + options.SeatOffset) % fighters.Length;
             for (int i = 0; i < fighters.Length; i++)
@@ -366,6 +449,7 @@ namespace GangFight
                     fighter.BodyAt(0).AddForce(outward * (Pressure * 16), ForceMode.Acceleration);
                 }
             }
+            TrackPropFlights();
         }
 
         public void Resolve(float dt)
@@ -392,7 +476,11 @@ namespace GangFight
             }
 
             foreach (var hit in impacts)
-                hit.rival.ApplyStrike(hit.attacker, hit.type, hit.direction, hit.airborne, hit.impulse, hit.stagger);
+            {
+                if (hit.prop && thrownProps.TryGetValue(hit.prop, out PropFlight flight))
+                    flight.HitSlots |= 1 << hit.rival.Slot;
+                hit.rival.ApplyHit(hit.attacker, hit.type, hit.direction, hit.airborne, hit.impulse, hit.stagger);
+            }
             impacts.Clear();
             Tick++;
 
@@ -402,6 +490,7 @@ namespace GangFight
                     continue;
                 foreach (Fighter fighter in fighters)
                     fighter.ReleaseBody(prop.body);
+                CancelPropThrow(prop.body);
                 prop.body.gameObject.SetActive(false);
                 Notify("prop_lost", -1, -1, prop.body.position);
             }
@@ -591,10 +680,23 @@ namespace GangFight
         }
 
         internal void QueueImpact(Fighter attacker, Fighter rival, string type, Vector3 direction, bool airborne,
-            float impulse, float stagger)
+            float impulse, float stagger, Rigidbody prop = null)
         {
-            if (!Finished)
-                impacts.Add((attacker, rival, type, direction, airborne, impulse, stagger));
+            if (Finished)
+                return;
+
+            // A prop can touch multiple limbs in one physics step. Keep the strongest contact for that fighter.
+            var hit = (attacker, rival, type, direction, airborne, impulse, stagger, prop);
+            if (prop)
+                for (int i = 0; i < impacts.Count; i++)
+                {
+                    if (impacts[i].prop != prop || impacts[i].rival != rival)
+                        continue;
+                    if (impulse > impacts[i].impulse)
+                        impacts[i] = hit;
+                    return;
+                }
+            impacts.Add(hit);
         }
 
         internal void RecordImpact(string type, int slot, int other, bool airborne, float impulse,
