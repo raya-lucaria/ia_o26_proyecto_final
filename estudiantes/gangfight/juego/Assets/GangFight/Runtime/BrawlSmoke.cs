@@ -11,6 +11,7 @@ namespace GangFight
         private readonly Transform parent;
         private readonly List<string> events = new();
         private Arena arena;
+        private RunOptions options;
         private Fighter Player => arena.Get(0);
         private Fighter Rival => arena.Get(1);
 
@@ -20,7 +21,7 @@ namespace GangFight
         {
             if (arena != null)
                 UnityEngine.Object.Destroy(arena.Root);
-            var options = new RunOptions
+            options = new RunOptions
             {
                 Smoke = true,
                 Brawl = true,
@@ -118,6 +119,15 @@ namespace GangFight
 
         private void CheckToss()
         {
+            float baseline = TossSpeed(1);
+            float boosted = TossSpeed(RunOptions.DefaultThrowMultiplier);
+            options.ThrowMultiplier = RunOptions.DefaultThrowMultiplier;
+            Require(boosted > baseline * 1.1f, "the throw multiplier boosts a lifted rival's release");
+        }
+
+        private float TossSpeed(float multiplier)
+        {
+            options.ThrowMultiplier = multiplier;
             Place(arena.Center + Vector3.back * .43f, Vector3.forward);
             Rival.Reset(arena.Center + Vector3.forward * .43f, Vector3.back);
             Physics.SyncTransforms();
@@ -128,9 +138,11 @@ namespace GangFight
             events.Clear();
             Advance(FighterButtons.RaiseArms, 2);
             Vector3 relative = Rival.Velocity - Player.Velocity;
-            Debug.Log($"GangFight brawl · toss speed {relative.magnitude:F2} m/s, up {relative.y:F2}");
-            Require(Count("throw") == 1 && Vector3.ProjectOnPlane(relative, Vector3.up).magnitude > 3.5f && relative.y > 1.5f,
+            float horizontal = Vector3.ProjectOnPlane(relative, Vector3.up).magnitude;
+            Debug.Log($"GangFight brawl · toss x{multiplier:F2}: horizontal {horizontal:F2} m/s, up {relative.y:F2}");
+            Require(Count("throw") == 1 && horizontal > 3.5f && relative.y > 1.5f,
                 "releasing a lifted rival with arms raised tosses them forward");
+            return horizontal;
         }
 
         private void CheckBoat()

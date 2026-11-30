@@ -47,7 +47,7 @@ namespace GangFight
         private const float OriginalHipHeight = .97f;
         private const float UpperBodyDrop = OriginalHipHeight * (1 - LegLengthScale);
         private const float StanceHeight = 1.04f - UpperBodyDrop;
-        private const float TurnSpeed = 2100f;
+        private const float TurnSpeed = 1850f;
         private const float ThrowTurnThreshold = 3f;
         private const float JumpSpeed = 5.65f;
         private const float GripReach = .29f;
@@ -835,35 +835,49 @@ namespace GangFight
                 return;
             }
             Vector3 tilt = Vector3.ProjectOnPlane(error * 45 - angularVelocity * 8, Vector3.up);
-            float turn = canSteer ? Mathf.Clamp(error.y * 235 - angularVelocity.y * 20, -255, 255) : 0;
+            float turn = canSteer ? Mathf.Clamp(error.y * 212 - angularVelocity.y * 20, -230, 230) : 0;
             core.Body.AddTorque((Vector3.ClampMagnitude(tilt, 55) + Vector3.up * turn) * strength,
                 ForceMode.Acceleration);
         }
 
         private void SteerTurn(Vector3 headingError, Vector3 currentRate, float dt, float strength, bool carrying)
         {
-            float rateLimit = carrying ? 10 : 17;
-            float yawAcceleration = carrying ? 70 : 145;
-            float wantedRate = Mathf.Clamp(headingError.y * (carrying ? 14 : 19), -rateLimit, rateLimit);
+            float rateLimit = carrying ? 8.8f : 15;
+            float yawAcceleration = carrying ? 60 : 128;
+            float wantedRate = Mathf.Clamp(headingError.y * (carrying ? 12.5f : 17), -rateLimit, rateLimit);
             float yawChange = Mathf.Clamp(wantedRate - currentRate.y, -yawAcceleration * dt, yawAcceleration * dt);
             Vector3 correction = Vector3.ProjectOnPlane(headingError * (carrying ? 12 : 16) - currentRate, Vector3.up);
             Vector3 tiltChange = Vector3.ClampMagnitude(correction, (carrying ? 70 : 100) * dt) * strength;
 
-            // Lead with the carrier's trunk and give the gripped bodies the same turn around it.
-            Vector3 center = core.Body.worldCenterOfMass;
-            Vector3 turn = Vector3.up * (yawChange * strength);
-            RotateAround(center, turn + tiltChange);
-            if (!carrying || Mathf.Abs(yawChange) < .005f)
-                return;
+            Vector3 pivot = core.Body.worldCenterOfMass;
+            RotateAround(pivot, Vector3.up * (yawChange * strength) + tiltChange);
+            if (carrying)
+                GuideHeldLoads(pivot, Mathf.Clamp(wantedRate, -6.2f, 6.2f), strength);
+        }
+
+        private void GuideHeldLoads(Vector3 pivot, float wantedRate, float strength)
+        {
             for (int side = 0; side < grips.Length; side++)
             {
                 Grip grip = grips[side];
-                if (!grip.Joint || !grip.Body || (side == 1 && SharesTarget(grip, grips[0])))
+                bool twoHands = SharesTarget(grip, grips[1 - side]);
+                if (!grip.Joint || (side == 1 && twoHands))
                     continue;
-                if (grip.Rival != null)
-                    grip.Rival.RotateAround(center, turn);
-                else
-                    RotateBodyAround(grip.Body, center, turn);
+                Rigidbody load = grip.Joint.connectedBody;
+                if (!load || load.isKinematic)
+                    continue;
+
+                // Assist the grip with a limited force based on the load's actual motion.
+                Vector3 radius = Vector3.ProjectOnPlane(load.worldCenterOfMass - pivot, Vector3.up);
+                Vector3 tangent = Vector3.Cross(Vector3.up, radius.normalized);
+                float speed = Vector3.Dot(load.linearVelocity - Velocity, tangent);
+                float force = Mathf.Clamp((wantedRate * radius.magnitude - speed) * 85, -145, 145);
+                load.AddForce(tangent * (force * strength), ForceMode.Force);
+                if (twoHands)
+                {
+                    float torque = Mathf.Clamp((wantedRate - load.angularVelocity.y) * 7, -26, 26);
+                    load.AddTorque(Vector3.up * (torque * strength), ForceMode.Force);
+                }
             }
         }
 
@@ -1071,36 +1085,34 @@ namespace GangFight
 
         private void AddThrowImpulse(Grip released, Grip otherHand)
         {
-            if (arena.Brawl && Lifting && !SharesTarget(released, otherHand))
-            {
-                // Release a lifted body to toss it forward; higher and further with arms raised.
-                float power = command.Has(FighterButtons.RaiseArms) ? 1 : .6f;
-                Vector3 toss = Facing * (TossForward * power) + Vector3.up * (TossUp * power);
-                if (released.Rival != null)
-                    released.Rival.ChangeVelocity(toss);
-                else
-                    released.Body.AddForce(toss, ForceMode.VelocityChange);
-                arena.Record("throw", Slot, released.Rival?.Slot ?? -1);
-                return;
-            }
-            float bonus = arena.ThrowMultiplier - 1;
-            float turn = core.Body.angularVelocity.y;
-            if (bonus <= 0 || Mathf.Abs(turn) < ThrowTurnThreshold || SharesTarget(released, otherHand))
+            if (SharesTarget(released, otherHand))
                 return;
 
             Fighter rival = released.Rival;
-            Vector3 targetPosition = rival != null ? rival.Position : released.Body.worldCenterOfMass;
-            Vector3 targetVelocity = rival != null ? rival.Velocity : released.Body.linearVelocity;
-            Vector3 tangent = Vector3.Cross(Vector3.up * Mathf.Sign(turn), targetPosition - Position).normalized;
-            float tangentialSpeed = Vector3.Dot(targetVelocity - Velocity, tangent);
-            if (tangentialSpeed <= 0)
+            float multiplier = arena.ThrowMultiplier;
+            Vector3 impulse = Vector3.zero;
+            if (arena.Brawl && Lifting)
+            {
+                // Release a lifted body to toss it forward; higher and further with arms raised.
+                float power = command.Has(FighterButtons.RaiseArms) ? 1 : .6f;
+                impulse = (Facing * TossForward + Vector3.up * TossUp) * (power * multiplier);
+            }
+            float turn = core.Body.angularVelocity.y;
+            if (multiplier > 1 && Mathf.Abs(turn) >= ThrowTurnThreshold)
+            {
+                Vector3 targetPosition = rival != null ? rival.Position : released.Body.worldCenterOfMass;
+                Vector3 targetVelocity = rival != null ? rival.Velocity : released.Body.linearVelocity;
+                Vector3 tangent = Vector3.Cross(Vector3.up * Mathf.Sign(turn), targetPosition - Position).normalized;
+                float tangentialSpeed = Mathf.Max(0, Vector3.Dot(targetVelocity - Velocity, tangent));
+                impulse += tangent * (tangentialSpeed * (multiplier - 1));
+            }
+            if (impulse.sqrMagnitude <= 0)
                 return;
 
-            Vector3 delta = tangent * (tangentialSpeed * bonus);
             if (rival != null)
-                rival.ChangeVelocity(delta);
+                rival.ChangeVelocity(impulse);
             else
-                released.Body.AddForce(delta, ForceMode.VelocityChange);
+                released.Body.AddForce(impulse, ForceMode.VelocityChange);
             arena.Record("throw", Slot, rival?.Slot ?? -1);
         }
 

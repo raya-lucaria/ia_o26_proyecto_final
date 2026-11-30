@@ -26,9 +26,8 @@ namespace GangFight
             public string Role;
         }
 
-        private static bool? champion;
-        // True when a trained V4 policy is bundled as Resources/Policies/V4/Champion.
-        internal static bool HasChampion => champion ??= Resources.Load<Unity.InferenceEngine.ModelAsset>(FighterAgent.ModelFolder + "/Champion");
+        internal static bool HasChampion => FighterAgent.LoadModel(FighterAgent.OzyRole) != null;
+        internal static string ModelName(string role) => role == FighterAgent.LstmRole ? "LSTM" : "OZY_NN";
 
         // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
         internal static readonly (string Role, string Name)[] MiniZeroRivals =
@@ -342,7 +341,7 @@ namespace GangFight
                 return "CPU";
             Seat seat = Seats[SeatOfSlot[slot]];
             if (seat.Kind == SeatKind.Cpu && seat.Role != null)
-                return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? "CPU · IA entrenada"
+                return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? $"CPU · {ModelName(seat.Role)}"
                     : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}" : $"CPU · bot {seat.Role}";
             return seat.Kind switch
             {
@@ -386,7 +385,7 @@ namespace GangFight
                 switch (seat.Kind)
                 {
                     case SeatKind.Cpu:
-                        roles.Add(seat.Role != null && (!seat.Role.StartsWith("model:", StringComparison.Ordinal) || HasChampion)
+                        roles.Add(seat.Role != null && (!seat.Role.StartsWith("model:", StringComparison.Ordinal) || FighterAgent.LoadModel(seat.Role) != null)
                             ? seat.Role : $"brawler:{seat.Level}");
                         sources.Add(null);
                         break;
@@ -679,8 +678,10 @@ namespace GangFight
             options.Add(new Seat { Kind = SeatKind.KeyboardLeft });
             options.Add(new Seat { Kind = SeatKind.KeyboardRight });
             options.Add(new Seat { Kind = SeatKind.Gamepad });
-            if (HasChampion)
-                options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = "model:Champion" });
+            int modelIndex = 4;
+            foreach (string role in FighterAgent.SessionModelRoles)
+                if (FighterAgent.LoadModel(role) != null)
+                    options.Insert(modelIndex++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             int rivals = options.FindLastIndex(o => o.Kind == SeatKind.Cpu) + 1;
             foreach (var (role, _) in MiniZeroRivals)
                 if (MiniZeroAvailable(role))

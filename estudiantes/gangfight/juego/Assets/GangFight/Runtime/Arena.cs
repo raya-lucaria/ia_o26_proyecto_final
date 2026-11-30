@@ -107,7 +107,7 @@ namespace GangFight
         public int Round => round;
         public int Count => fighters.Length;
         public Fighter Get(int slot) => fighters[slot];
-        public bool HasPolicy => models.ContainsKey("model:Champion");
+        internal bool HasModel(string role) => models.ContainsKey(role);
         public string RivalRole => roles[1];
 
         internal Arena(Transform parent, Vector3 center, RunOptions options, int arenaIndex, Action<string> output,
@@ -142,15 +142,12 @@ namespace GangFight
             spawnOrder = new int[fighters.Length];
             rivals = new int[fighters.Length, fighters.Length - 1];
             foreach (string role in roles)
-                LoadRequiredModel(role);
+                LoadModel(role);
             foreach (string role in options.OpponentPool)
-                LoadRequiredModel(role);
-            if (humans != null && !HasPolicy)
-            {
-                var champion = Resources.Load<ModelAsset>(FighterAgent.ModelFolder + "/Champion");
-                if (champion)
-                    models.Add("model:Champion", champion);
-            }
+                LoadModel(role);
+            if (humans != null)
+                foreach (string role in FighterAgent.SessionModelRoles)
+                    LoadModel(role, required: false);
 
             for (int i = 0; i < fighters.Length; i++)
             {
@@ -161,7 +158,9 @@ namespace GangFight
                 {
                     models.TryGetValue(roles[i], out var model);
                     if (!model && i == 1 && humans != null)
-                        models.TryGetValue("model:Champion", out model);
+                        foreach (string role in FighterAgent.SessionModelRoles)
+                            if (models.TryGetValue(role, out model))
+                                break;
                     foreach (string candidate in options.OpponentPool)
                         if (!model && models.TryGetValue(candidate, out ModelAsset alternative))
                             model = alternative;
@@ -187,7 +186,7 @@ namespace GangFight
             Reset();
         }
 
-        private void LoadRequiredModel(string role)
+        private void LoadModel(string role, bool required = true)
         {
             if (role == "minizero-v3-policy")
             {
@@ -206,10 +205,11 @@ namespace GangFight
             }
             if (!role.StartsWith("model:", StringComparison.Ordinal) || models.ContainsKey(role))
                 return;
-            var model = Resources.Load<ModelAsset>($"{FighterAgent.ModelFolder}/{role.Substring(6)}");
-            if (!model)
+            var model = FighterAgent.LoadModel(role);
+            if (model)
+                models.Add(role, model);
+            else if (required)
                 throw new InvalidOperationException($"Falta el modelo para {role} en Resources/{FighterAgent.ModelFolder}.");
-            models.Add(role, model);
         }
 
         private void AssignRole(int slot, string role)
@@ -232,7 +232,7 @@ namespace GangFight
                 return;
             if ((role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy") && fighters.Length != 2)
                 throw new InvalidOperationException("MiniZero solo admite duelos 1v1.");
-            LoadRequiredModel(role);
+            LoadModel(role);
             InterruptOpenAgents();
             AssignRole(1, role);
             Reset();

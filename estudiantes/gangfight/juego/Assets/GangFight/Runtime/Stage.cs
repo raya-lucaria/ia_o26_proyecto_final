@@ -183,7 +183,7 @@ namespace GangFight
         {
             float angle = baseAngle + order * (2 * Mathf.PI / count);
             var away = new Vector3(Mathf.Sin(angle), 0, -Mathf.Cos(angle));
-            return (away * Mathf.Min(1.85f, HalfSize * .48f), -away);
+            return (away * Mathf.Min(options.SpawnRadius, HalfSize * .48f), -away);
         }
 
         public virtual bool IsOut(Vector3 position) => position.y < arena.Center.y + KillHeight;
