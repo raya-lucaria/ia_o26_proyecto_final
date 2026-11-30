@@ -17,6 +17,8 @@ namespace GangFight
         private const float Lower = Plaza - .68f;
         // Side walls at ±Wall; the steps begin at StepsZ; the portal face at PortalZ; open toward Pastitos at FarZ.
         private const float Wall = 8, StepsZ = 10, PortalZ = 17, FarZ = -40;
+        // The portal's axis, a little left of the plaza's.
+        private const float PortalX = -.9f;
         private readonly List<(Transform banner, float phase)> banners = new();
         private readonly List<(Light light, float baseIntensity, float seed)> lanterns = new();
 
@@ -139,34 +141,38 @@ namespace GangFight
             float lowerStart = StepsZ + 1.26f;
             Visuals.Mesh("Adoquín bajo", MeshKit.RoundedBox(new Vector3(Wall * 2 + 1, .3f, PortalZ + 4 - lowerStart), .01f, 1, 4.8f), t,
                 new Vector3(0, Lower - .15f, (lowerStart + PortalZ + 4) / 2), Vector3.one, pavers);
-            // Four wide concrete risers across the whole plaza.
-            Material concrete = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("B3ADA3"), 6, .4f, .25f, 2), new Vector2(1, 1), null, 1.1f);
+            // Four wide risers of grey stone across the whole plaza, and the cast iron grate of the trench drain at their foot.
+            Material concrete = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("A9A49C"), 6, .4f, .25f, 2), new Vector2(1, 1), null, 1.1f);
             for (int step = 0; step < 3; step++)
             {
                 float top = Plaza - .17f * (step + 1), bottom = Lower - .3f;
                 Box(t, "Escalón", new Vector3(0, (top + bottom) / 2, StepsZ + .21f + step * .42f), new Vector3(Wall * 2, top - bottom, .42f), concrete, .02f, null, 2);
             }
-            // The river-stone circle in the upper plaza, ringed by a granite band.
-            Material cobbles = Visuals.Surface(ItamKit.Cobbles(), new Vector2(1, 1), null, 1, 1.2f);
-            Material granite = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("8E8B85"), 9, .3f, .2f, 2), new Vector2(1, 1), null, .9f);
-            Vector3 oval = new(0, Plaza + .004f, 6.65f);
-            const float radius = 2.4f;
+            Material grate = Visuals.Surface(ItamKit.Grate(), Vector2.one, null, 1);
+            Visuals.Mesh("Rejilla", MeshKit.RoundedBox(new Vector3(Wall * 2, .02f, .22f), .004f, 1, .5f), t, new Vector3(0, Lower - .006f, lowerStart + .13f),
+                Vector3.one, grate);
+            // The circle of river stones in the upper plaza, on the portal's axis and about four metres across, edged by
+            // a thin band of cantera where it meets the pavers.
+            Material cobbles = Visuals.Surface(ItamKit.Cobbles(), new Vector2(1, 1), null, 1, 1.4f);
+            Material edging = Visuals.Surface(ItamKit.Cantera(), Vector2.one, Visuals.Hex("A8A49C"), .9f);
+            Vector3 oval = new(PortalX, Plaza + .004f, 6.65f);
+            const float radius = 2.1f, rim = .96f;
             Mesh inner = MeshKit.Sheet("ovalo-itam", 64, 8, (a, r) =>
             {
                 float angle = a * Mathf.PI * 2;
-                return new Vector3(Mathf.Cos(angle) * radius * r * .9f, 0, Mathf.Sin(angle) * radius * r * .9f);
+                return new Vector3(Mathf.Cos(angle) * radius * r * rim, 0, Mathf.Sin(angle) * radius * r * rim);
             }, (a, r) =>
             {
                 float angle = a * Mathf.PI * 2;
-                return new Vector2(Mathf.Cos(angle) * radius * r * .9f / 1.6f, Mathf.Sin(angle) * radius * r * .9f / 1.6f);
+                return new Vector2(Mathf.Cos(angle) * radius * r * rim / 1.6f, Mathf.Sin(angle) * radius * r * rim / 1.6f);
             }, true);
             Visuals.Mesh("Círculo", inner, t, oval, Vector3.one, cobbles);
             Mesh ring = MeshKit.Sheet("anillo-itam", 64, 1, (a, r) =>
             {
-                float angle = a * Mathf.PI * 2, k = Mathf.Lerp(.9f, 1, r);
+                float angle = a * Mathf.PI * 2, k = Mathf.Lerp(rim, 1, r);
                 return new Vector3(Mathf.Cos(angle) * radius * k, .002f, Mathf.Sin(angle) * radius * k);
-            }, (a, r) => new Vector2(a * 20, r), true);
-            Visuals.Mesh("Cenefa", ring, t, oval, Vector3.one, granite);
+            }, (a, r) => new Vector2(a * 26, r * .1f), true);
+            Visuals.Mesh("Cenefa", ring, t, oval, Vector3.one, edging);
         }
 
         private void BuildStage(Transform t, Decor.Batch batch)
@@ -255,49 +261,151 @@ namespace GangFight
             }
         }
 
-        // The travertine portal: a block one storey taller than its neighbours, a central volume that projects over the
-        // glass entrance and a recessed square panel with the ITAM letters in grey aluminum.
+        // The portal, "el mural": a block of golden travertine a little taller than its red neighbours, faced in big honed
+        // slabs on fine joints above a pale cantera plinth. A central volume projects 30 cm over the entrance under a
+        // dark red metal coping; in it a recessed panel carries the ITAM letters in brushed aluminum, all four the same
+        // height. Through the glass of the entrance, the lit hall: a white transom band, downlights, a cream column and
+        // the shop counter. Measured on the campus tour and photos: 7.2 m wide and 9.6 m tall; the central volume 4.34 m
+        // wide and 8.65 m tall; the entrance 4 by 3.25 m; the panel 2.46 by 2.28 m with letters 0.65 m tall, a little
+        // below its middle. The portal stands left of the plaza's axis, so the red building on its right is the wider one.
         private void BuildPortal(Transform t, Decor.Batch batch)
         {
-            Material travertine = Visuals.Surface(ItamKit.Travertine(), new Vector2(1, 1), null, 1, 1.1f);
-            Material recess = Visuals.Surface(ItamKit.Travertine(), new Vector2(1, 1), Visuals.Hex("D2C4A8"), .9f, 1.1f);
-            // The letters read as pale grey stone on the gold travertine.
-            Material aluminum = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("D3D2CD"), 17, .15f, 0, 1), new Vector2(1, 1), null, .8f);
-            Material frames = Visuals.Paint(Visuals.Hex("3A3C40"), .5f, .6f);
-            Material jamb = Visuals.Surface(Surfaces.Concrete(ItamKit.Cream, 16, .2f, .05f, 1.5f), new Vector2(1, 1));
-            Texture2D interior = ItamKit.ShopWindow();
-            Material shop = Visuals.Textured(interior, Visuals.Hex("2E2822"), .92f, 0, null, interior, Color.white * .9f);
-            float y0 = Lower, top = Lower + 9.6f, lintel = Lower + 3.4f;
-            const float half = 3.2f, center = 1.95f, door = 1.7f, back = PortalZ + .3f;
-            float tall = top - y0;
-            // Main block: piers either side of the entrance and the mass behind.
-            Box(t, "Pórtico", new Vector3(-(half + door) / 2, y0 + tall / 2, back + 1.5f), new Vector3(half - door, tall, 3), travertine, .02f, null, 3.6f, true, 1);
-            Box(t, "Pórtico", new Vector3((half + door) / 2, y0 + tall / 2, back + 1.5f), new Vector3(half - door, tall, 3), travertine, .02f, null, 3.6f, true, 1);
-            Box(t, "Pórtico", new Vector3(0, (lintel + top) / 2, back + 1.8f), new Vector3(door * 2, top - lintel, 2.4f), travertine, .02f, null, 3.6f, true, 1);
-            Box(t, "Remate", new Vector3(0, top + .05f, back + 1.5f), new Vector3(half * 2 + .1f, .1f, 3.1f), recess, .02f, null, 3.6f, true, 1);
-            // The central volume over the entrance, with a square recess for the letters.
-            float panelBottom = Lower + 5.0f, panelTop = Lower + 7.0f, panelHalf = 1.4f;
-            Box(t, "Volumen", new Vector3(0, (lintel + top) / 2, back - .07f), new Vector3(center * 2, top - lintel, .14f), recess, .01f, null, 3.6f, true, 1);
-            Box(t, "Marco", new Vector3(-(center + panelHalf) / 2, (lintel + top) / 2, PortalZ + .08f), new Vector3(center - panelHalf, top - lintel, .16f),
-                travertine, .01f, null, 3.6f, true, 1);
-            Box(t, "Marco", new Vector3((center + panelHalf) / 2, (lintel + top) / 2, PortalZ + .08f), new Vector3(center - panelHalf, top - lintel, .16f),
-                travertine, .01f, null, 3.6f, true, 1);
-            Box(t, "Marco", new Vector3(0, (lintel + panelBottom) / 2, PortalZ + .08f), new Vector3(panelHalf * 2, panelBottom - lintel, .16f),
-                travertine, .01f, null, 3.6f, true, 1);
-            Box(t, "Marco", new Vector3(0, (panelTop + top) / 2, PortalZ + .08f), new Vector3(panelHalf * 2, top - panelTop, .16f),
-                travertine, .01f, null, 3.6f, true, 1);
-            const float letterHeight = .7f;
-            float letters = ItamKit.LettersWidth(letterHeight);
-            ItamKit.Letters(batch, aluminum, new Vector3(-letters / 2, (panelBottom + panelTop) / 2 - letterHeight / 2 - .03f, back - .14f - .07f), letterHeight, .07f);
-            // The glass entrance: cream jambs, a transom, doors and the warm hall beyond.
-            Box(t, "Vidriera", new Vector3(0, y0 + 1.7f, back + .6f), new Vector3(door * 2, 3.4f, .04f), shop, .005f, null, 0, false, 1);
-            Box(t, "Jamba", new Vector3(-door - .06f, y0 + 1.7f, back + .25f), new Vector3(.12f, 3.4f, .7f), jamb, .01f, null, 0, true, 1);
-            Box(t, "Jamba", new Vector3(door + .06f, y0 + 1.7f, back + .25f), new Vector3(.12f, 3.4f, .7f), jamb, .01f, null, 0, true, 1);
-            Box(t, "Dintel", new Vector3(0, lintel - .06f, back + .25f), new Vector3(door * 2 + .24f, .12f, .7f), jamb, .01f, null, 0, true, 1);
-            foreach (float x in new[] { -door + .04f, -1.1f, 0, 1.1f, door - .04f })
-                batch.Add(MeshKit.RoundedBox(new Vector3(.07f, 3.4f, .08f), .01f), frames, new Vector3(x, y0 + 1.7f, back + .56f), Quaternion.identity, Vector3.one);
-            batch.Add(MeshKit.RoundedBox(new Vector3(door * 2, .14f, .08f), .01f), frames, new Vector3(0, y0 + 2.62f, back + .56f), Quaternion.identity, Vector3.one);
-            batch.Add(MeshKit.RoundedBox(new Vector3(door * 2, .06f, .08f), .01f), frames, new Vector3(0, y0 + .03f, back + .56f), Quaternion.identity, Vector3.one);
+            Material travertine = Visuals.Surface(ItamKit.TravertineStone(), Vector2.one, null, 1, 1.3f);
+            Material cantera = Visuals.Surface(ItamKit.Cantera(), Vector2.one, Visuals.Hex("C9C5BC"));
+            Material joint = Visuals.Paint(Visuals.Hex("3B3127"), .1f);
+            Material coping = Visuals.Surface(Surfaces.PaintedMetal(Visuals.Hex("6A2420"), 73, .12f, .05f), Vector2.one, null, .9f);
+            Material aluminum = Visuals.Surface(ItamKit.Brushed(), Vector2.one);
+            var random = new System.Random(1946);
+            float px = PortalX, y0 = Lower, z = PortalZ;
+            const float half = 3.6f, middle = 2.17f, door = 2f, top = 9.6f, crown = 8.65f, step = .3f, glassZ = .45f;
+            const float socle = 1.07f, lintel = 3.25f, panelBottom = 5.1f, panelTop = 7.38f, panelHalf = 1.23f, recess = .15f;
+            const float slab = .05f, gap = .008f;
+
+            Vector2 Patch(float metres) => new((float)random.NextDouble() * 4 / metres, (float)random.NextDouble() * 4 / metres);
+            // A slab facing the plaza (-Z): spans across the portal axis and up from the lower plaza, its face at depth zFace.
+            void Face(Material material, float xa, float xb, float ya, float yb, float zFace, float metres = 4) =>
+                batch.Add(ItamKit.Slab(new Vector3(xb - xa - gap, yb - ya - gap, slab), Patch(metres), metres), material,
+                    new Vector3(px + (xa + xb) / 2, y0 + (ya + yb) / 2, zFace + slab / 2), Quaternion.identity, Vector3.one);
+            // A slab facing +X (side 1) or -X (side -1) with its face at x, spanning za..zb in depth.
+            void Side(Material material, float x, int side, float za, float zb, float ya, float yb, float metres = 4) =>
+                batch.Add(ItamKit.Slab(new Vector3(zb - za - gap, yb - ya - gap, slab), Patch(metres), metres), material,
+                    new Vector3(px + x - side * slab / 2, y0 + (ya + yb) / 2, (za + zb) / 2), Quaternion.Euler(0, side > 0 ? -90 : 90, 0), Vector3.one);
+            // A slab facing up (side 1) or down (side -1) with its face at height y.
+            void Flat(Material material, float xa, float xb, float y, int side, float za, float zb, float metres = 4) =>
+                batch.Add(ItamKit.Slab(new Vector3(xb - xa - gap, zb - za - gap, slab), Patch(metres), metres), material,
+                    new Vector3(px + (xa + xb) / 2, y0 + y - side * slab / 2, (za + zb) / 2), Quaternion.Euler(side > 0 ? 90 : -90, 0, 0), Vector3.one);
+            void Core(float xa, float xb, float ya, float yb, float za, float zb) =>
+                batch.Add(MeshKit.RoundedBox(new Vector3(xb - xa, yb - ya, zb - za), .01f, 1), joint,
+                    new Vector3(px + (xa + xb) / 2, y0 + (ya + yb) / 2, (za + zb) / 2), Quaternion.identity, Vector3.one, false);
+
+            // Dark masonry behind the cladding, so the joints read; the hall stays hollow.
+            Core(-half, half, 3.5f, top, z + step + slab, z + 3.4f);
+            Core(-half, -2.45f, 0, 3.5f, z + step + slab, z + 3.4f);
+            Core(2.45f, half, 0, 3.5f, z + step + slab, z + 3.4f);
+            Core(-middle + slab, middle - slab, lintel + slab, crown, z + recess + slab, z + step + slab);
+            Core(-middle + slab, -door - slab, 0, lintel, z + slab, z + glassZ);
+            Core(door + slab, middle - slab, 0, lintel, z + slab, z + glassZ);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float outer = side * half, inner = side * middle;
+                float xa = Mathf.Min(outer, inner), xb = Mathf.Max(outer, inner);
+                // Piers: the plinth, then four courses up to the top.
+                Face(cantera, xa, xb, 0, socle, z + step - .02f, 2);
+                Face(travertine, xa, xb, socle, lintel, z + step);
+                Face(travertine, xa, xb, lintel, panelBottom, z + step);
+                Face(travertine, xa, xb, panelBottom, panelTop, z + step);
+                Face(travertine, xa, xb, panelTop, top, z + step);
+                // The central volume's flanks, the narrow jambs beside the entrance and its reveals.
+                float ya = 0;
+                foreach (float yb in new[] { socle, lintel, panelBottom, panelTop, crown })
+                {
+                    Side(ya < socle ? cantera : travertine, inner, side, z + slab, z + step + slab, ya, yb, ya < socle ? 2 : 4);
+                    ya = yb;
+                }
+                float jambA = Mathf.Min(side * door, inner), jambB = Mathf.Max(side * door, inner);
+                Face(cantera, jambA, jambB, 0, socle, z - .015f, 2);
+                Face(travertine, jambA, jambB, socle, lintel, z);
+                Side(cantera, side * door, -side, z + slab, z + glassZ, 0, socle, 2);
+                Side(travertine, side * door, -side, z + slab, z + glassZ, socle, lintel);
+            }
+            // The central volume: a course over the entrance, the panel course and the course under the coping.
+            foreach (var (ya, yb) in new[] { (lintel, panelBottom), (panelTop, crown) })
+            {
+                Face(travertine, -middle, -panelHalf, ya, yb, z);
+                Face(travertine, -panelHalf, panelHalf, ya, yb, z);
+                Face(travertine, panelHalf, middle, ya, yb, z);
+            }
+            Face(travertine, -middle, -panelHalf, panelBottom, panelTop, z);
+            Face(travertine, panelHalf, middle, panelBottom, panelTop, z);
+            Flat(travertine, -door, door, lintel, -1, z + slab, z + glassZ);
+            // The recessed panel and its reveals.
+            Face(travertine, -panelHalf, panelHalf, panelBottom, panelTop, z + recess);
+            Flat(travertine, -panelHalf, panelHalf, panelTop, -1, z + slab, z + recess);
+            Flat(travertine, -panelHalf, panelHalf, panelBottom, 1, z + slab, z + recess);
+            Side(travertine, -panelHalf, 1, z + slab, z + recess, panelBottom, panelTop);
+            Side(travertine, panelHalf, -1, z + slab, z + recess, panelBottom, panelTop);
+            // Above the coping, the main block rises another storey-height in three slabs.
+            Face(travertine, -middle, -panelHalf, crown, top, z + step);
+            Face(travertine, -panelHalf, panelHalf, crown, top, z + step);
+            Face(travertine, panelHalf, middle, crown, top, z + step);
+            batch.Add(MeshKit.RoundedBox(new Vector3(middle * 2 + .07f, .2f, step + slab + .035f), .006f, 2), coping,
+                new Vector3(px, y0 + crown + .1f, z + (step + slab - .035f) / 2), Quaternion.identity, Vector3.one);
+            batch.Add(MeshKit.RoundedBox(new Vector3(half * 2 + .06f, .08f, 3.45f), .01f, 2), cantera,
+                new Vector3(px, y0 + top + .04f, z + step + 1.7f), Quaternion.identity, Vector3.one);
+            // Threshold of the entrance.
+            batch.Add(MeshKit.RoundedBox(new Vector3(door * 2, .05f, glassZ + .3f), .008f, 2, 2), cantera,
+                new Vector3(px, y0 + .025f, z + (glassZ - .3f) / 2), Quaternion.identity, Vector3.one);
+
+            // The letters, 65 cm tall and 4.5 cm deep, standing on the back of the panel.
+            const float letterHeight = .65f, letterDepth = .045f;
+            ItamKit.Letters(batch, aluminum, new Vector3(px - ItamKit.LettersWidth(letterHeight) / 2, y0 + 6.18f - letterHeight / 2, z + recess - letterDepth),
+                letterHeight, letterDepth);
+
+            BuildHall(t, batch, new Vector3(px, y0, z + glassZ), door, lintel);
+        }
+
+        // Behind the portal glass: a dark bronze storefront with a white transom band and doors, and the warm hall of the
+        // shop with a cream column, downlights in a dark ceiling, the counter and lit shelves.
+        private void BuildHall(Transform t, Decor.Batch batch, Vector3 glass, float halfWidth, float height)
+        {
+            Material frame = Visuals.Paint(Visuals.Hex("2A2B2D"), .55f, .5f);
+            Material band = Visuals.Paint(Visuals.Hex("EDEBE5"), .4f);
+            Material pane = Visuals.Glass(new Color(.55f, .6f, .62f, .2f), .96f);
+            Material floor = Visuals.Paint(Visuals.Hex("CFC5B2"), .7f);
+            Material wall = Visuals.Paint(Visuals.Hex("E6DCCB"), .3f);
+            Material ceiling = Visuals.Paint(Visuals.Hex("2C2B2A"), .3f);
+            Material downlight = Visuals.Glow(Visuals.Hex("FFE2B8"), 3.2f);
+            Material counter = Visuals.Paint(Visuals.Hex("3A2C22"), .45f);
+            Texture2D shelves = ItamKit.ShopWindow();
+            Material display = Visuals.Textured(shelves, Visuals.Hex("3A3028"), .5f, 0, null, shelves, Color.white * 1.1f);
+            const float depth = 4.2f, wide = 2.45f, high = 3.5f;
+            Vector3 P(float x, float y, float z) => glass + new Vector3(x, y, z);
+            // The storefront: jambs, sill, head, mullions, the transom band and the doors' push bars.
+            batch.Add(MeshKit.RoundedBox(new Vector3(.08f, height, .1f), .01f), frame, P(-halfWidth + .04f, height / 2, 0), Quaternion.identity, Vector3.one);
+            batch.Add(MeshKit.RoundedBox(new Vector3(.08f, height, .1f), .01f), frame, P(halfWidth - .04f, height / 2, 0), Quaternion.identity, Vector3.one);
+            batch.Add(MeshKit.RoundedBox(new Vector3(halfWidth * 2, .08f, .1f), .01f), frame, P(0, height - .04f, 0), Quaternion.identity, Vector3.one);
+            batch.Add(MeshKit.RoundedBox(new Vector3(halfWidth * 2, .05f, .1f), .01f), frame, P(0, .025f, 0), Quaternion.identity, Vector3.one);
+            foreach (float x in new[] { -1.0f, 0, 1.0f })
+                batch.Add(MeshKit.RoundedBox(new Vector3(.06f, height, .09f), .01f), frame, P(x, height / 2, 0), Quaternion.identity, Vector3.one);
+            batch.Add(MeshKit.RoundedBox(new Vector3(halfWidth * 2 - .1f, .28f, .14f), .01f), band, P(0, 2.54f, -.01f), Quaternion.identity, Vector3.one);
+            foreach (float x in new[] { -.12f, .12f })
+                batch.Add(MeshKit.RoundedBox(new Vector3(.03f, .8f, .04f), .012f), Visuals.Paint(Visuals.Hex("B8B9BB"), .7f, .9f), P(x, 1.05f, -.07f),
+                    Quaternion.identity, Vector3.one);
+            Visuals.Mesh("Cristal", MeshKit.Quad(), t, P(0, height / 2, .01f), Quaternion.identity, new Vector3(halfWidth * 2 - .1f, height - .1f, 1), pane, false);
+            // The hall.
+            batch.Add(MeshKit.RoundedBox(new Vector3(wide * 2, .1f, depth), .01f, 1, 2), floor, P(0, -.05f, depth / 2), Quaternion.identity, Vector3.one, false);
+            batch.Add(MeshKit.RoundedBox(new Vector3(wide * 2, .1f, depth), .01f, 1), ceiling, P(0, high + .05f, depth / 2), Quaternion.identity, Vector3.one, false);
+            batch.Add(MeshKit.RoundedBox(new Vector3(.1f, high, depth), .01f, 1), wall, P(-wide - .05f, high / 2, depth / 2), Quaternion.identity, Vector3.one, false);
+            batch.Add(MeshKit.RoundedBox(new Vector3(.1f, high, depth), .01f, 1), wall, P(wide + .05f, high / 2, depth / 2), Quaternion.identity, Vector3.one, false);
+            Visuals.Mesh("Anaqueles", MeshKit.Quad(), t, P(0, high / 2, depth), Quaternion.identity, new Vector3(wide * 2, high, 1), display, false);
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    batch.Add(MeshKit.Cylinder(16), downlight, P(-1.5f + i * 1.5f, high - .005f, .7f + j * 1.25f), Quaternion.identity,
+                        new Vector3(.16f, .01f, .16f), false);
+            batch.Add(MeshKit.Cylinder(24), wall, P(-1.45f, high / 2, .75f), Quaternion.identity, new Vector3(.36f, high, .36f));
+            batch.Add(MeshKit.RoundedBox(new Vector3(2.6f, 1.02f, .62f), .02f), counter, P(.4f, .51f, depth - 1.3f), Quaternion.identity, Vector3.one);
+            batch.Add(MeshKit.RoundedBox(new Vector3(2.7f, .04f, .7f), .01f), band, P(.4f, 1.04f, depth - 1.3f), Quaternion.identity, Vector3.one);
+            Light(t, "Vestíbulo", P(0, high - .4f, 1.6f), Visuals.Hex("FFD9A6"), 2.2f, 6);
         }
 
         private void BuildFacades(Transform t, Decor.Batch batch)
@@ -307,25 +415,33 @@ namespace GangFight
             Material stone = Visuals.Surface(Surfaces.Concrete(ItamKit.Cream, 12, .35f, .15f, 2), new Vector2(1, 1));
             Material surround = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("BDB7AB"), 13, .3f, .1f, 1.5f), new Vector2(1, 1));
             Material frame = Visuals.Paint(Visuals.Hex("F2F1EC"), .5f);
-            Material glass = Visuals.Paint(Visuals.Hex("3C4652"), .92f, .25f);
+            Material glass = Visuals.Paint(Visuals.Hex("56606A"), .94f, .3f);
             Material curtain = Visuals.Paint(Visuals.Hex("E9C9C4"), .3f);
             Material lit = Visuals.Glow(Visuals.Hex("FFD9A8"), .42f, Visuals.Hex("3A322A"));
-            Material dark = Visuals.Paint(Visuals.Hex("2B2E33"), .5f, .5f);
+            Material graphite = Visuals.Paint(Visuals.Hex("3C3F42"), .5f, .35f);
             Material pipe = Visuals.Paint(Visuals.Hex("EDEBE6"), .45f);
+            Material conduit = Visuals.Paint(Visuals.Hex("8A2B2A"), .35f);
+            Material cantera = Visuals.Surface(ItamKit.Cantera(), Vector2.one, Visuals.Hex("C9C5BC"));
+            Material sky = Visuals.Paint(Visuals.Hex("7D8894"), .95f, .3f);
+            Texture2D shelves = ItamKit.ShopWindow();
+            Material interior = Visuals.Textured(shelves, Visuals.Hex("4A4038"), .9f, 0, null, shelves, Color.white * .75f);
             var random = new System.Random(77);
 
-            // A block of red or ochre stucco: a glazed ground floor between cream pilasters, floors of grey-framed
-            // casements above, a cornice over the ground floor and another at the roofline, and white downspouts.
-            void Building(Vector3 start, Vector3 along, float length, Material wall, int bays, int floors, float baseY, float windowWidth, float windowHeight)
+            // A block of red or ochre stucco on a pale cantera plinth: storefronts between cream pilasters (white frames,
+            // some lit from inside) or plain wall with a window, floors of casements in thick grey surrounds above, a
+            // cornice over the ground floor and another at the roofline, and white downspouts. shops picks which bays
+            // have a storefront; frames and columns set the casements (white, or graphite with four lights across).
+            void Building(Vector3 start, Vector3 along, float length, Material wall, int bays, int floors, float baseY, float windowWidth, float windowHeight,
+                float ground = 4.2f, float floor = 3.4f, float parapet = .9f, Material frames = null, int columns = 1, string shops = null)
             {
                 Vector3 inward = Vector3.Cross(Vector3.up, along).normalized;
                 Quaternion facing = Quaternion.LookRotation(inward);
-                const float ground = 4.2f, floor = 3.4f;
-                float roof = ground + floor * floors + .9f;
+                float roof = ground + floor * floors + parapet;
                 Vector3 middle = start + along * length / 2;
                 Vector3 Span(float thickness, float height) => new(Mathf.Abs(along.x) * length + Mathf.Abs(inward.x) * thickness, height,
                     Mathf.Abs(along.z) * length + Mathf.Abs(inward.z) * thickness);
                 Box(t, "Muro", middle + Vector3.up * (baseY + roof / 2) - inward * .3f, Span(.6f, roof), wall, .02f, null, 3);
+                batch.Add(MeshKit.RoundedBox(Span(.07f, .5f), .01f, 1, 2), cantera, middle + Vector3.up * (baseY + .25f) + inward * .03f, Quaternion.identity, Vector3.one);
                 float bay = length / bays;
                 for (int i = 0; i <= bays; i++)
                     batch.Add(MeshKit.RoundedBox(new Vector3(.5f, ground, .26f), .02f, 2, 1), stone, start + along * (bay * i) + Vector3.up * (baseY + ground / 2) + inward * .13f,
@@ -333,19 +449,34 @@ namespace GangFight
                 for (int i = 0; i < bays; i++)
                 {
                     Vector3 at = start + along * (bay * (i + .5f));
-                    // Storefront: glass with a transom bar and a middle mullion, some lit from inside.
-                    Material shopGlass = random.NextDouble() < .35 ? lit : glass;
-                    batch.Add(MeshKit.RoundedBox(new Vector3(bay - .5f, ground - .7f, .03f), .005f, 1), shopGlass,
-                        at + Vector3.up * (baseY + (ground - .7f) / 2) + inward * .012f, facing, Vector3.one, false);
-                    batch.Add(MeshKit.RoundedBox(new Vector3(.06f, ground - .7f, .07f), .01f), dark, at + Vector3.up * (baseY + (ground - .7f) / 2) + inward * .04f,
-                        facing, Vector3.one);
-                    batch.Add(MeshKit.RoundedBox(new Vector3(bay - .5f, .07f, .07f), .01f), dark, at + Vector3.up * (baseY + ground - 1.45f) + inward * .04f,
-                        facing, Vector3.one);
+                    char kind = shops == null ? 's' : shops[i % shops.Length];
+                    if (kind == 's')
+                    {
+                        // Storefront on a low sill: glass in white frames with a transom, some lit from inside.
+                        float high = ground - .95f, width = bay - .5f;
+                        Material shopGlass = random.NextDouble() < .5 ? interior : glass;
+                        batch.Add(MeshKit.RoundedBox(new Vector3(width, high, .03f), .005f, 1), shopGlass,
+                            at + Vector3.up * (baseY + .5f + high / 2) + inward * .012f, facing, Vector3.one, false);
+                        foreach (float k in new[] { -.5f, 0, .5f })
+                            batch.Add(MeshKit.RoundedBox(new Vector3(.07f, high, .08f), .01f), frame, at + along * (k * (width - .07f)) + Vector3.up * (baseY + .5f + high / 2) + inward * .04f,
+                                facing, Vector3.one);
+                        foreach (float y in new[] { .5f + .035f, .5f + high - .7f, .5f + high - .035f })
+                            batch.Add(MeshKit.RoundedBox(new Vector3(width, .07f, .08f), .01f), frame, at + Vector3.up * (baseY + y) + inward * .04f,
+                                facing, Vector3.one);
+                    }
+                    else if (kind == 'w')
+                    {
+                        // A plain bay: a window in the same grey surround as the floors above.
+                        double roll = random.NextDouble();
+                        ItamKit.Window(batch, surround, frames ?? frame, roll < .3 ? lit : glass, at + Vector3.up * (baseY + 2.1f), facing, windowWidth, windowHeight,
+                            columns);
+                    }
                     for (int f = 0; f < floors; f++)
                     {
                         float y = baseY + ground + floor * f + floor * .5f;
                         double roll = random.NextDouble();
-                        ItamKit.Window(batch, surround, frame, roll < .22 ? lit : roll < .38 ? curtain : glass, at + Vector3.up * y, facing, windowWidth, windowHeight);
+                        ItamKit.Window(batch, surround, frames ?? frame, roll < .2 ? lit : roll < .34 ? curtain : roll < .6 ? sky : glass, at + Vector3.up * y, facing,
+                            windowWidth, windowHeight, columns);
                     }
                 }
                 Box(t, "Cornisa", middle + Vector3.up * (baseY + ground + .05f) + inward * .12f, Span(.26f, .28f), surround, .03f, null, 2);
@@ -360,21 +491,50 @@ namespace GangFight
             }
 
             // Left side (facing +X): red toward Pastitos, the ochre block, then red down to the portal.
-            Building(new Vector3(-Wall, 0, FarZ), Vector3.forward, 26, red, 8, 2, Plaza, 1.2f, 1.65f);
-            Building(new Vector3(-Wall, 0, -14), Vector3.forward, 15, ochre, 5, 2, Plaza, 1.2f, 1.65f);
-            Building(new Vector3(-Wall, 0, 6.4f), Vector3.forward, 11.6f, red, 4, 2, Lower, 1.2f, 1.65f);
+            Building(new Vector3(-Wall, 0, FarZ), Vector3.forward, 26, red, 8, 2, Plaza, 1.2f, 1.65f, shops: "swws");
+            Building(new Vector3(-Wall, 0, -14), Vector3.forward, 15, ochre, 5, 2, Plaza, 1.2f, 1.65f, shops: "wsw");
+            Building(new Vector3(-Wall, 0, 6.4f), Vector3.forward, 11.6f, red, 4, 2, Lower, 1.2f, 1.65f, shops: "ss");
             // Right side (facing -X): red by the portal, a yellow block, red again.
-            Building(new Vector3(Wall, 0, PortalZ + 1), Vector3.back, 16, red, 5, 2, Lower, 1.2f, 1.65f);
-            Building(new Vector3(Wall, 0, 2), Vector3.back, 12, ochre, 4, 2, Plaza, 1.2f, 1.65f);
-            Building(new Vector3(Wall, 0, -10), Vector3.back, 30, red, 9, 2, Plaza, 1.2f, 1.65f);
-            // Two-storey red buildings either side of the portal, with square casements.
-            Building(new Vector3(-Wall, 0, PortalZ + 1), Vector3.right, Wall - 3.2f, red, 2, 1, Lower, 1.25f, 1.3f);
-            Building(new Vector3(3.2f, 0, PortalZ + 1), Vector3.right, Wall - 3.2f, red, 2, 1, Lower, 1.25f, 1.3f);
+            Building(new Vector3(Wall, 0, PortalZ + 1), Vector3.back, 16, red, 5, 2, Lower, 1.2f, 1.65f, shops: "sws");
+            Building(new Vector3(Wall, 0, 2), Vector3.back, 12, ochre, 4, 2, Plaza, 1.2f, 1.65f, shops: "ws");
+            Building(new Vector3(Wall, 0, -10), Vector3.back, 30, red, 9, 2, Plaza, 1.2f, 1.65f, shops: "sww");
+            // The two-storey red buildings either side of the portal, a little lower than it: a tall ground floor of
+            // storefronts, then square casements in thick grey surrounds with graphite frames, four lights by three.
+            float leftEnd = PortalX - 3.6f, rightStart = PortalX + 3.6f;
+            Building(new Vector3(-Wall, 0, PortalZ + .55f), Vector3.right, leftEnd + Wall, red, 1, 1, Lower, 1.3f, 1.3f, 4.6f, 3.9f, .4f, graphite, 2, "s");
+            Building(new Vector3(rightStart, 0, PortalZ + .55f), Vector3.right, Wall - rightStart, red, 2, 1, Lower, 1.3f, 1.3f, 4.6f, 3.9f, .4f, graphite, 2, "sp");
+            // Red-painted conduit on the right-hand building, as in the tour: up from the ground floor and along under the windows.
+            float cx = rightStart + (Wall - rightStart) * .62f, cz = PortalZ + .5f;
+            batch.Add(MeshKit.Cylinder(8), conduit, new Vector3(cx, Lower + 3.9f, cz), Quaternion.identity, new Vector3(.05f, 2.2f, .05f));
+            batch.Add(MeshKit.Cylinder(8), conduit, new Vector3((cx + Wall) / 2, Lower + 5.0f, cz), Quaternion.Euler(0, 0, 90), new Vector3(.05f, Wall - cx, .05f));
 
-            // The stone-clad tower on the left, stepping back as it rises.
-            Material travertine = Visuals.Surface(ItamKit.Travertine(), new Vector2(1, 1), null, 1, 1.1f);
-            Box(t, "Torre", new Vector3(-Wall + 1.35f, Plaza + 6.2f, 3.7f), new Vector3(2.7f, 12.4f, 5.4f), travertine, .02f, null, 3.6f, true, 1);
-            Box(t, "Torre", new Vector3(-Wall + 1.0f, Plaza + 13.4f, 3.9f), new Vector3(2, 2, 4.4f), travertine, .02f, null, 3.6f, true, 1);
+            // The stone-clad tower on the left, stepping back as it rises: honed travertine slabs on dark joints.
+            Material travertine = Visuals.Surface(ItamKit.TravertineStone(), Vector2.one, null, 1, 1.3f);
+            Material joint = Visuals.Paint(Visuals.Hex("3B3127"), .1f);
+            var slabs = new System.Random(1985);
+            void Clad(Vector3 corner, Vector3 right, float width, float height, float slabWidth)
+            {
+                Vector3 outward = Vector3.Cross(Vector3.up, right).normalized;
+                Quaternion turn = Quaternion.LookRotation(-outward);
+                int columns = Mathf.Max(1, Mathf.RoundToInt(width / slabWidth)), courses = Mathf.Max(1, Mathf.RoundToInt(height / 1.03f));
+                float w = width / columns, h = height / courses;
+                for (int i = 0; i < columns; i++)
+                    for (int j = 0; j < courses; j++)
+                    {
+                        Vector2 patch = new((float)slabs.NextDouble(), (float)slabs.NextDouble());
+                        batch.Add(ItamKit.Slab(new Vector3(w - .008f, h - .008f, .05f), patch, 4), travertine,
+                            corner + right * (w * (i + .5f)) + Vector3.up * (h * (j + .5f)) - outward * .025f, turn, Vector3.one);
+                    }
+            }
+            void Tower(Vector3 min, Vector3 max)
+            {
+                batch.Add(MeshKit.RoundedBox(max - min - new Vector3(.1f, 0, .1f), .01f, 1), joint, (min + max) / 2, Quaternion.identity, Vector3.one);
+                Clad(new Vector3(min.x, min.y, min.z), Vector3.right, max.x - min.x, max.y - min.y, 1.35f);
+                Clad(new Vector3(max.x, min.y, min.z), Vector3.forward, max.z - min.z, max.y - min.y, 1.35f);
+                Clad(new Vector3(max.x, min.y, max.z), Vector3.left, max.x - min.x, max.y - min.y, 1.35f);
+            }
+            Tower(new Vector3(-Wall, Plaza, 1.0f), new Vector3(-Wall + 2.7f, Plaza + 12.4f, 6.4f));
+            Tower(new Vector3(-Wall, Plaza + 12.4f, 1.7f), new Vector3(-Wall + 2.0f, Plaza + 14.4f, 6.1f));
             for (int floor = 0; floor < 3; floor++)
                 Box(t, "Ventana angosta", new Vector3(-Wall + 2.72f, Plaza + 5.2f + floor * 3.4f, 3.7f), new Vector3(.04f, 1.7f, .5f), glass, .01f);
         }
@@ -382,7 +542,8 @@ namespace GangFight
         private void BuildGreenery(Transform t, Decor.Batch batch)
         {
             Material bark = Visuals.Surface(Surfaces.Bark(Visuals.Hex("6E665C"), 41), new Vector2(1, 3));
-            Material ash = Visuals.Foliage(Surfaces.Leaves(Visuals.Hex("2E4A26"), Visuals.Hex("86A84E"), 64), Color.white);
+            // Fresno leaves as they look on the plaza: a soft olive green, lighter where the sky shows through.
+            Material ash = Visuals.Foliage(Surfaces.Leaves(Visuals.Hex("3B4E2B"), Visuals.Hex("9CAB5C"), 64), Color.white);
             Material cypress = Visuals.Foliage(Surfaces.Leaves(Visuals.Hex("16301E"), Visuals.Hex("3E6436"), 65), Color.white);
             Material hedge = Visuals.Foliage(Surfaces.Leaves(Visuals.Hex("22401F"), Visuals.Hex("5E8A3C"), 66), Color.white);
             Material concrete = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("C9BFA8"), 14, .4f, .15f, 1.5f), new Vector2(1, 1));
@@ -392,7 +553,7 @@ namespace GangFight
             // Slender ash trees in front of the portal, as in every photo of the plaza, and rows toward Pastitos.
             var trees = new List<(Vector3 foot, float height)>
             {
-                (new Vector3(-2.9f, Lower, 14.4f), 14.5f), (new Vector3(-5.3f, Lower, 13.4f), 13), (new Vector3(2.7f, Lower, 13.9f), 14),
+                (new Vector3(PortalX - 2.0f, Lower, 14.3f), 14.5f), (new Vector3(-5.7f, Lower, 13.3f), 13), (new Vector3(PortalX + 2.5f, Lower, 13.9f), 14),
                 (new Vector3(-6.6f, Plaza, -20.2f), 13), (new Vector3(6.6f, Plaza, -20.8f), 12.5f), (new Vector3(-6.6f, Plaza, -28.5f), 13.5f),
                 (new Vector3(6.6f, Plaza, -29f), 13), (new Vector3(-6.6f, Plaza, -36.5f), 12.5f), (new Vector3(6.6f, Plaza, -37f), 13.5f)
             };
@@ -415,7 +576,7 @@ namespace GangFight
         private void BuildFurniture(Transform t, Decor.Batch batch)
         {
             Material iron = Visuals.Surface(Surfaces.PaintedMetal(ItamKit.Iron, 61, .25f, .15f), new Vector2(1, 2), null, .9f);
-            Material lantern = Visuals.Glow(Visuals.Hex("FFE0B8"), 1.9f, Visuals.Hex("C9C2B4"));
+            Material lantern = Visuals.Glow(Visuals.Hex("FFE2BC"), .4f, Visuals.Hex("9EA19F"));
             Material[] bannerSet =
             {
                 Visuals.Textured(ItamKit.Banner("25", "MAESTRÍA", "ADMINISTRACIÓN"), Color.white, .22f),
@@ -425,8 +586,8 @@ namespace GangFight
             };
             var lamps = new List<(Vector3 foot, float yaw, bool light)>
             {
-                (new Vector3(-2.3f, Lower, 16.1f), 0, true), (new Vector3(2.3f, Lower, 16.1f), 180, true),
-                (new Vector3(-5.4f, Lower, 12.5f), 0, false), (new Vector3(5.4f, Lower, 12.5f), 180, false),
+                (new Vector3(PortalX - 2.7f, Lower, 14.9f), 0, true), (new Vector3(PortalX + 2.7f, Lower, 14.9f), 180, true),
+                (new Vector3(-5.6f, Lower, 12.3f), 0, false), (new Vector3(4.8f, Lower, 12.3f), 180, false),
                 (new Vector3(-4.4f, Plaza, 8.6f), 0, true), (new Vector3(4.4f, Plaza, 8.6f), 180, true),
                 (new Vector3(-4.6f, Plaza, -6.6f), 0, false), (new Vector3(4.6f, Plaza, -6.6f), 180, false),
                 (new Vector3(-4.6f, Plaza, -14.6f), 0, false), (new Vector3(4.6f, Plaza, -14.6f), 180, false),
@@ -452,9 +613,9 @@ namespace GangFight
                 }
             }
             // Green market umbrellas with red chairs, and recycling bins.
-            Texture2D valanceText = ItamKit.WordmarkStrip(ItamKit.Green, Color.white, 4);
-            Material canopy = Visuals.Foliage(Texture2D.whiteTexture, Visuals.Hex("214F3E"), .05f);
-            Material valance = Visuals.Foliage(valanceText, Color.white, .05f);
+            // Octagonal market umbrellas in teal green, as on the plaza: plain cloth, a slightly darker hem.
+            Material canopy = Visuals.Foliage(Texture2D.whiteTexture, Visuals.Hex("2C6A62"), .05f);
+            Material valance = Visuals.Foliage(Texture2D.whiteTexture, Visuals.Hex("245A53"), .05f);
             Material pole = Visuals.Paint(Visuals.Hex("D8D6D0"), .5f, .3f);
             Material table = Visuals.Paint(Visuals.Hex("1D1D20"), .45f, .4f);
             Material plastic = Visuals.Paint(Visuals.Hex("C8262A"), .55f);
@@ -494,8 +655,8 @@ namespace GangFight
             }
             // Graduates in gowns and green stoles posing at the portal, and a friend taking the photo.
             for (int i = 0; i < 5; i++)
-                ItamKit.Student(parts, random, new Vector3(-1.9f + i * .95f, Lower, 15.7f + (i % 2) * .3f), Vector3.back, 3);
-            ItamKit.Student(parts, random, new Vector3(.3f, Lower, 12.4f), Vector3.forward, 1);
+                ItamKit.Student(parts, random, new Vector3(PortalX - 1.9f + i * .95f, Lower, 15.7f + (i % 2) * .3f), Vector3.back, 3);
+            ItamKit.Student(parts, random, new Vector3(PortalX + .3f, Lower, 12.4f), Vector3.forward, 1);
             if (!Visuals.Enabled)
                 return;
             Material people = Visuals.Palette(Surfaces.Palette(ItamKit.StudentColors, "itam-estudiantes"), .35f);
