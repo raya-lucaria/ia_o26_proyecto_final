@@ -80,6 +80,36 @@ namespace GangFight
                 $"{(emission ? emission.GetInstanceID() : 0)}-{emissionColor}", Build);
         }
 
+        private static Material gummy, gummyMapped;
+
+        // Gummy candy (GangFight/Gummy) for the luchadores: physically based lighting plus light scattered through
+        // the jelly. scatter tints that inner light; translucency is the glow when lit from behind, wrap how far
+        // light reaches past the terminator, rim the fresnel sheen and inner the ambient glow from inside. With a
+        // map, smoothness comes from its alpha and normals add relief. Each call makes a new material, so a
+        // fighter can flash on its own. sparkle adds a tight wet glint where the surface is glossy.
+        public static Material Gummy(Color color, float smoothness, Color scatter, float translucency = .8f, float wrap = .5f,
+            float rim = .35f, float inner = .15f, Texture map = null, Texture normals = null, float sparkle = .8f)
+        {
+            if (!Enabled)
+                return null;
+            bool mapped = map || normals;
+            var material = new Material(mapped ? Template(ref gummyMapped, "GummyMapped") : Template(ref gummy, "Gummy"));
+            material.SetColor("_BaseColor", color);
+            if (map)
+                material.SetTexture("_BaseMap", map);
+            if (normals)
+                material.SetTexture("_BumpMap", normals);
+            material.SetFloat("_Smoothness", smoothness);
+            material.SetColor("_Scatter", scatter);
+            material.SetFloat("_Translucency", translucency);
+            material.SetFloat("_Wrap", wrap);
+            material.SetFloat("_Rim", rim);
+            material.SetFloat("_Inner", inner);
+            material.SetFloat("_Sparkle", sparkle);
+            material.SetColor("_EmissionColor", Color.black);
+            return material;
+        }
+
         // Emissive surface: HDR intensity above 1 blooms.
         public static Material Glow(Color color, float intensity = 2.5f, Color? surface = null, bool unique = false)
         {

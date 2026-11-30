@@ -124,6 +124,9 @@ namespace GangFight
                     // Canyon wind that swells every few seconds and a hawk crying over the gorge.
                     "barranca" => Loop("cañon", 10, t => Lowpass(t * .45f) * (.38f + .42f * Mathf.Pow(Mathf.Max(0, Mathf.Sin(2 * Mathf.PI * .1f * t)), 2)) +
                         Cry(t - 3.2f, 10)),
+                    // Plaza Roja after the rain: students chatting, sparrows in the ash trees and water dripping off the umbrellas.
+                    "itam" => Loop("plaza", 9, t => Lowpass(t * .9f) * .3f * (.7f + .3f * Mathf.Sin(2 * Mathf.PI * .37f * t) * Mathf.Sin(2 * Mathf.PI * 1.3f * t)) +
+                        Chirp(t, 5400, 1.1f) * .8f + Chirp(t - .23f, 6300, 1.9f) * .6f + Drip(t - .4f, 2.3f, 1700) * .6f + Drip(t - 1.3f, 3.7f, 2300) * .5f),
                     _ => Loop("viento", 8, t => Lowpass(t * .5f) * (.45f + .35f * Mathf.Sin(2 * Mathf.PI * .17f * t) * Mathf.Sin(2 * Mathf.PI * .06f * t)))
                 };
             ambience.Stop();

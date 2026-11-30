@@ -12,6 +12,8 @@ namespace GangFight
         private static Material sky;
         private static float lobePeak;
         public static Light Sun { get; private set; }
+        // When the last stage finished building (realtime seconds), so measurements can skip its loading hitch.
+        public static float StageReadyAt { get; private set; }
 
         public static void Apply(Ambience look, Transform parent)
         {
@@ -151,7 +153,10 @@ namespace GangFight
                 if (renderer.gameObject.layer == 0)
                     renderer.gameObject.layer = Visuals.SceneryLayer;
             if (look.Reflections <= 0)
+            {
+                StageReadyAt = Time.realtimeSinceStartup;
                 return;
+            }
             var host = new GameObject("Reflejos");
             host.transform.SetParent(parent, false);
             host.transform.localPosition = look.ProbeOffset;
@@ -214,6 +219,7 @@ namespace GangFight
                 probe.shadowDistance = 0;
                 probe.RenderProbe();
             }
+            StageReadyAt = Time.realtimeSinceStartup;
             Debug.Log($"GANGFIGHT_STAGE stage={stage.Id} build={(Time.realtimeSinceStartup - stage.AttachedAt) * 1000:F0}ms " +
                 $"textures={Surfaces.BakeSeconds * 1000:F0}ms " +
                 $"probe={captured} t={Time.realtimeSinceStartup:F2}s");

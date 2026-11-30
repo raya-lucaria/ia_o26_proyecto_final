@@ -6,8 +6,8 @@ namespace GangFight
 {
     internal enum Expression { Normal, Blink, Angry, Hurt, Knockout, Happy, Scared }
 
-    // Procedural textures: luchador masks with expressions, surfaces, signs and particle sprites.
-    internal static class TextureKit
+    // Procedural textures: luchador masks with expressions (TextureKit.Masks.cs), surfaces, signs and particle sprites.
+    internal static partial class TextureKit
     {
         private static readonly Color Ink = new(.05f, .04f, .07f);
         private static readonly Color Mouth = new(.24f, .04f, .07f);
@@ -15,7 +15,7 @@ namespace GangFight
         private static readonly Dictionary<string, Texture2D> cache = new();
 
         private static Texture2D Make(int width, int height, Color[] pixels, bool mipmaps = true,
-            TextureWrapMode wrap = TextureWrapMode.Repeat, string name = "Textura")
+            TextureWrapMode wrap = TextureWrapMode.Repeat, string name = "Textura", bool keepReadable = false)
         {
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, mipmaps, false)
             {
@@ -25,7 +25,7 @@ namespace GangFight
                 anisoLevel = 8
             };
             texture.SetPixels(pixels);
-            texture.Apply(mipmaps, true);
+            texture.Apply(mipmaps, !keepReadable);
             return texture;
         }
 
@@ -163,268 +163,6 @@ namespace GangFight
         {
             var mask = TextMask(text, scale, padding);
             return new Stamp { Width = mask.width, Height = mask.height, Alpha = mask.alpha };
-        }
-
-        // ---------- Masks ----------
-        private sealed class FaceCanvas
-        {
-            public readonly int Width, Height;
-            public readonly Color[] Pixels;
-            public readonly float Pixel;
-
-            public FaceCanvas(int width, int height)
-            {
-                Width = width;
-                Height = height;
-                Pixels = new Color[width * height];
-                Pixel = 2 * Mathf.PI / width;
-            }
-
-            public FaceCanvas(FaceCanvas source)
-            {
-                Width = source.Width;
-                Height = source.Height;
-                Pixel = source.Pixel;
-                Pixels = (Color[])source.Pixels.Clone();
-            }
-
-            // Face coordinates: x is arc length around the head at that latitude, y is latitude.
-            public Vector2 Face(int px, int py, out float latitude)
-            {
-                float u = (px + .5f) / Width, v = (py + .5f) / Height;
-                float phi = (u - .5f) * 2 * Mathf.PI;
-                latitude = (v - .5f) * Mathf.PI;
-                return new Vector2(phi * Mathf.Cos(latitude), latitude);
-            }
-
-            public void Fill(Func<Vector2, float> shape, Color color, Rect area)
-            {
-                // Face x is arc length, so widen the longitude range where the latitude circle is shorter.
-                float widest = Mathf.Max(Mathf.Abs(area.yMin), Mathf.Abs(area.yMax));
-                if (area.yMin < 0 && area.yMax > 0)
-                    widest = Mathf.Max(widest, 0);
-                float shortest = Mathf.Cos(Mathf.Min(widest, 1.45f));
-                int x0 = widest > 1.4f ? 0 : Mathf.Max(0, Mathf.FloorToInt((area.xMin / shortest / (2 * Mathf.PI) + .5f) * Width) - 2);
-                int x1 = widest > 1.4f ? Width - 1 : Mathf.Min(Width - 1, Mathf.CeilToInt((area.xMax / shortest / (2 * Mathf.PI) + .5f) * Width) + 2);
-                int y0 = Mathf.Max(0, Mathf.FloorToInt((area.yMin / Mathf.PI + .5f) * Height) - 2);
-                int y1 = Mathf.Min(Height - 1, Mathf.CeilToInt((area.yMax / Mathf.PI + .5f) * Height) + 2);
-                for (int y = y0; y <= y1; y++)
-                    for (int x = x0; x <= x1; x++)
-                    {
-                        Vector2 p = Face(x, y, out _);
-                        float a = Coverage(shape(p), Pixel) * color.a;
-                        if (a <= 0)
-                            continue;
-                        int index = y * Width + x;
-                        Pixels[index] = Color.Lerp(Pixels[index], new Color(color.r, color.g, color.b, 1), a);
-                    }
-            }
-        }
-
-        private static readonly Rect FaceArea = new(-1.2f, -.9f, 2.4f, 1.9f);
-
-        public static Texture2D[] MaskSet(int style, Color mask, Color trim, Color accent, Color skin)
-        {
-            const int width = 512, height = 256;
-            var canvas = new FaceCanvas(width, height);
-            Color shade = Color.Lerp(mask, Color.black, .18f);
-            for (int y = 0; y < height; y++)
-                for (int x = 0; x < width; x++)
-                {
-                    Vector2 p = canvas.Face(x, y, out float latitude);
-                    float u = (float)x / width, v = (float)y / height;
-                    float weave = TileFbm(u * 4, v * 2, 8, 11, 3) * .06f - .03f;
-                    Color c = mask * (1 + weave);
-                    // Subtle seam shading toward the neck.
-                    c = Color.Lerp(c, shade, Mathf.Clamp01((-latitude - .9f) * 2));
-                    canvas.Pixels[y * width + x] = new Color(c.r, c.g, c.b, 1);
-                }
-
-            // Crest stripe over the top and down the back.
-            canvas.Fill(p => Mathf.Abs(p.x) - .11f + Mathf.Max(0, .5f - p.y) * 10, trim, new Rect(-.4f, .3f, .8f, 1.4f));
-            Color laces = Color.Lerp(trim, Color.white, .5f);
-            // Laces at the back of the head (x near ±π·cos(latitude)).
-            for (int side = -1; side <= 1; side += 2)
-            {
-                int s = side;
-                canvas.Fill(p =>
-                {
-                    float back = Mathf.PI * Mathf.Cos(p.y);
-                    float x = p.x - s * back;
-                    float slit = Mathf.Abs(x) - .035f;
-                    float stripes = Mathf.Abs(Mathf.Repeat(x * 1.1f + p.y * 1.4f, .16f) - .08f) - .016f;
-                    float cross = Mathf.Abs(Mathf.Repeat(-x * 1.1f + p.y * 1.4f, .16f) - .08f) - .016f;
-                    float region = Mathf.Max(Mathf.Abs(x) - .16f, Mathf.Abs(p.y + .1f) - .45f);
-                    return Mathf.Max(Mathf.Min(slit, Mathf.Min(stripes, cross)), region);
-                }, laces, new Rect(s > 0 ? 2.3f : -3.2f, -.6f, .9f, 1));
-            }
-
-            switch (style % 4)
-            {
-                case 0: // Flames rising from the eyes.
-                    for (int side = -1; side <= 1; side += 2)
-                        for (int tongue = 0; tongue < 3; tongue++)
-                        {
-                            int s = side, t = tongue;
-                            Vector2 c = new(s * (.22f + t * .13f), .43f + (t == 1 ? .09f : 0));
-                            canvas.Fill(p => Ellipse(p, c, new Vector2(.07f, .2f + (t == 1 ? .06f : 0)), -s * (.25f + t * .2f)),
-                                trim, new Rect(c.x - .3f, c.y - .3f, .6f, .6f));
-                            canvas.Fill(p => Ellipse(p, c + new Vector2(0, -.03f), new Vector2(.035f, .11f), -s * (.25f + t * .2f)),
-                                accent, new Rect(c.x - .3f, c.y - .3f, .6f, .6f));
-                        }
-                    break;
-                case 1: // Forehead star and cheek bands.
-                    canvas.Fill(p => StarShape(p, new Vector2(0, .52f), .2f, .45f), trim, new Rect(-.3f, .25f, .6f, .55f));
-                    canvas.Fill(p => StarShape(p, new Vector2(0, .52f), .1f, .45f), accent, new Rect(-.3f, .25f, .6f, .55f));
-                    for (int side = -1; side <= 1; side += 2)
-                    {
-                        int s = side;
-                        canvas.Fill(p => Mathf.Max(Mathf.Abs(p.x - s * .74f) - .06f, Mathf.Abs(p.y + .05f) - .5f), trim,
-                            new Rect(s * .74f - .2f, -.6f, .4f, 1.1f));
-                    }
-                    break;
-                case 2: // Lightning bolt and chin zigzag.
-                    var bolt = new[] { new Vector2(.06f, .95f), new Vector2(-.07f, .62f), new Vector2(.06f, .55f), new Vector2(-.05f, .3f) };
-                    canvas.Fill(p => Polyline(p, bolt, .055f), trim, new Rect(-.3f, .2f, .6f, .9f));
-                    canvas.Fill(p => Polyline(p, bolt, .022f), accent, new Rect(-.3f, .2f, .6f, .9f));
-                    canvas.Fill(p =>
-                    {
-                        float zig = Mathf.Abs(Mathf.Repeat(p.x * 3.2f, 1) - .5f) * .12f;
-                        return Mathf.Max(Mathf.Abs(p.y + .62f - zig) - .04f, Mathf.Abs(p.x) - .75f);
-                    }, trim, new Rect(-.8f, -.8f, 1.6f, .4f));
-                    break;
-                default: // Sugar-skull flowers around the eyes and a chin heart.
-                    for (int side = -1; side <= 1; side += 2)
-                        for (int petal = 0; petal < 9; petal++)
-                        {
-                            float a = petal / 9f * 2 * Mathf.PI;
-                            Vector2 c = new Vector2(side * .34f, .1f) + new Vector2(Mathf.Cos(a) * .3f, Mathf.Sin(a) * .25f);
-                            canvas.Fill(p => Circle(p, c, .055f), petal % 2 == 0 ? trim : accent, new Rect(c.x - .1f, c.y - .1f, .2f, .2f));
-                        }
-                    canvas.Fill(p => Heart(p, new Vector2(0, -.6f), .14f), trim, new Rect(-.3f, -.85f, .6f, .5f));
-                    for (int dot = 0; dot < 5; dot++)
-                    {
-                        Vector2 c = new((dot - 2) * .12f, .55f + (dot % 2) * .06f);
-                        canvas.Fill(p => Circle(p, c, .035f), accent, new Rect(c.x - .1f, c.y - .1f, .2f, .2f));
-                    }
-                    break;
-            }
-
-            // Eye and mouth openings with thick outlines.
-            for (int side = -1; side <= 1; side += 2)
-            {
-                Vector2 eye = new(side * .34f, .1f);
-                float tilt = side * .2f;
-                canvas.Fill(p => Ellipse(p, eye, new Vector2(.25f, .2f), tilt), trim, FaceArea);
-                canvas.Fill(p => Ellipse(p, eye, new Vector2(.205f, .158f), tilt), Color.white, FaceArea);
-            }
-            canvas.Fill(p => Ellipse(p, new Vector2(0, -.34f), new Vector2(.25f, .14f)), trim, FaceArea);
-            canvas.Fill(p => Ellipse(p, new Vector2(0, -.34f), new Vector2(.205f, .1f)), skin, FaceArea);
-
-            var result = new Texture2D[Enum.GetValues(typeof(Expression)).Length];
-            foreach (Expression expression in Enum.GetValues(typeof(Expression)))
-            {
-                var face = new FaceCanvas(canvas);
-                DrawExpression(face, expression, skin);
-                Texture2D texture = Make(width, height, face.Pixels, true, TextureWrapMode.Clamp, $"Máscara {expression}");
-                texture.wrapModeU = TextureWrapMode.Repeat;
-                result[(int)expression] = texture;
-            }
-            return result;
-        }
-
-        private static void DrawExpression(FaceCanvas face, Expression expression, Color skin)
-        {
-            for (int side = -1; side <= 1; side += 2)
-            {
-                int s = side;
-                Vector2 eye = new(side * .34f, .1f);
-                float tilt = side * .2f;
-                Func<Vector2, float> opening = p => Ellipse(p, eye, new Vector2(.205f, .158f), tilt);
-                switch (expression)
-                {
-                    case Expression.Normal:
-                    case Expression.Angry:
-                    case Expression.Scared:
-                    {
-                        float pupil = expression == Expression.Scared ? .045f : expression == Expression.Angry ? .075f : .09f;
-                        Vector2 look = eye + new Vector2(-s * .03f, -.01f);
-                        face.Fill(p => Mathf.Max(Circle(p, look, pupil), opening(p)), Ink, FaceArea);
-                        face.Fill(p => Circle(p, look + new Vector2(.03f, .035f), pupil * .32f), Color.white, FaceArea);
-                        if (expression == Expression.Angry)
-                        {
-                            // Lowered lids and fierce brows.
-                            face.Fill(p => Mathf.Max(opening(p), -(p.y - (eye.y + .07f - (p.x - eye.x) * s * .45f))), skin, FaceArea);
-                            face.Fill(p => Segment(p, new Vector2(s * .13f, .25f), new Vector2(s * .55f, .37f), .05f), Ink, FaceArea);
-                        }
-                        if (expression == Expression.Scared)
-                        {
-                            var brow = new[] { new Vector2(s * .14f, .36f), new Vector2(s * .3f, .43f), new Vector2(s * .5f, .4f) };
-                            face.Fill(p => Polyline(p, brow, .035f), Ink, FaceArea);
-                        }
-                        break;
-                    }
-                    case Expression.Blink:
-                    case Expression.Happy:
-                    {
-                        face.Fill(opening, skin, FaceArea);
-                        float bend = expression == Expression.Happy ? .09f : -.04f;
-                        var lid = new[]
-                        {
-                            eye + new Vector2(-.17f, 0), eye + new Vector2(-.08f, bend), eye + new Vector2(0, bend * 1.3f),
-                            eye + new Vector2(.08f, bend), eye + new Vector2(.17f, 0)
-                        };
-                        face.Fill(p => Polyline(p, lid, .033f), Ink, FaceArea);
-                        break;
-                    }
-                    case Expression.Hurt:
-                    {
-                        face.Fill(opening, skin, FaceArea);
-                        var squeeze = new[] { eye + new Vector2(-s * .13f, .09f), eye + new Vector2(s * .1f, 0), eye + new Vector2(-s * .13f, -.09f) };
-                        face.Fill(p => Polyline(p, squeeze, .036f), Ink, FaceArea);
-                        break;
-                    }
-                    case Expression.Knockout:
-                        face.Fill(p => Mathf.Min(Segment(p, eye + new Vector2(-.12f, -.1f), eye + new Vector2(.12f, .1f), .035f),
-                            Segment(p, eye + new Vector2(-.12f, .1f), eye + new Vector2(.12f, -.1f), .035f)), Ink, FaceArea);
-                        break;
-                }
-            }
-
-            Vector2 mouth = new(0, -.34f);
-            Func<Vector2, float> lips = p => Ellipse(p, mouth, new Vector2(.205f, .1f));
-            switch (expression)
-            {
-                case Expression.Normal:
-                case Expression.Blink:
-                {
-                    // Confident grin: a crescent cut from the lower half with a row of teeth on top.
-                    Func<Vector2, float> grin = p => Mathf.Max(Ellipse(p, mouth + new Vector2(0, -.005f), new Vector2(.17f, .075f)),
-                        -Ellipse(p, mouth + new Vector2(0, .06f), new Vector2(.2f, .07f)));
-                    face.Fill(grin, Mouth, FaceArea);
-                    face.Fill(p => Mathf.Max(grin(p), -(p.y - (mouth.y - .028f))), Color.white, FaceArea);
-                    break;
-                }
-                case Expression.Angry:
-                    face.Fill(p => Ellipse(p, mouth, new Vector2(.17f, .065f)), Color.white, FaceArea);
-                    face.Fill(p => Mathf.Max(Ellipse(p, mouth, new Vector2(.17f, .065f)),
-                        Mathf.Min(Mathf.Abs(p.y - mouth.y) - .008f, Mathf.Abs(Mathf.Repeat(p.x + .02f, .07f) - .035f) - .007f)), Ink, FaceArea);
-                    face.Fill(p => Mathf.Abs(Ellipse(p, mouth, new Vector2(.17f, .065f))) - .012f, Ink, FaceArea);
-                    break;
-                case Expression.Hurt:
-                case Expression.Scared:
-                    face.Fill(p => Ellipse(p, mouth + new Vector2(0, -.01f), new Vector2(.07f, .075f)), Mouth, FaceArea);
-                    break;
-                case Expression.Knockout:
-                    face.Fill(p => Ellipse(p, mouth, new Vector2(.17f, .06f)), Mouth, FaceArea);
-                    face.Fill(p => Ellipse(p, mouth + new Vector2(.05f, -.07f), new Vector2(.065f, .085f)), Tongue, FaceArea);
-                    break;
-                case Expression.Happy:
-                    face.Fill(p => Mathf.Max(lips(p), p.y - (mouth.y + .05f)), Mouth, FaceArea);
-                    face.Fill(p => Mathf.Max(Mathf.Max(lips(p), p.y - (mouth.y + .05f)), -(p.y - (mouth.y + .015f))), Color.white, FaceArea);
-                    face.Fill(p => Mathf.Max(Ellipse(p, mouth + new Vector2(0, -.08f), new Vector2(.09f, .05f)), lips(p)), Tongue, FaceArea);
-                    break;
-            }
         }
 
         // ---------- Surfaces ----------

@@ -12,6 +12,22 @@ namespace GangFight
         private float distance, distanceVelocity, shake, orbit;
         private bool snapped;
 
+        // --gf-camera x,y,z,tx,ty,tz[,fov] pins the camera at a point looking at a target, both relative to the arena center,
+        // to compare a stage against reference photos.
+        private static readonly float[] pinned = ParsePinned();
+
+        private static float[] ParsePinned()
+        {
+            string value = RunOptions.Read(System.Environment.GetCommandLineArgs(), "--gf-camera");
+            if (value == null)
+                return null;
+            string[] parts = value.Split(',');
+            var numbers = new float[parts.Length];
+            for (int i = 0; i < parts.Length; i++)
+                numbers[i] = float.Parse(parts[i], System.Globalization.CultureInfo.InvariantCulture);
+            return numbers.Length >= 6 ? numbers : null;
+        }
+
         public bool Orbit { get; set; }
         // 1 at the start of a countdown: the camera swings in from wider and to the side.
         public float Intro { get; set; }
@@ -31,6 +47,14 @@ namespace GangFight
         {
             if (arena == null || !view)
                 return;
+            if (pinned != null)
+            {
+                view.transform.position = arena.Center + new Vector3(pinned[0], pinned[1], pinned[2]);
+                view.transform.LookAt(arena.Center + new Vector3(pinned[3], pinned[4], pinned[5]));
+                if (pinned.Length > 6)
+                    view.fieldOfView = pinned[6];
+                return;
+            }
             Vector3 min = Vector3.positiveInfinity, max = Vector3.negativeInfinity;
             Vector3 sum = Vector3.zero;
             int alive = 0;
@@ -91,7 +115,7 @@ namespace GangFight
                 targetDistance *= 1 + swing * .55f;
             }
             if (Orbit)
-                direction = Quaternion.Euler(0, Mathf.Sin(orbit * Mathf.Deg2Rad * 6) * 28, 0) * direction;
+                direction = Quaternion.Euler(0, Mathf.Sin(orbit * Mathf.Deg2Rad * 6) * arena.Stage.OrbitSwing, 0) * direction;
             if (!snapped)
             {
                 focus = targetFocus;

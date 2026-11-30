@@ -91,6 +91,7 @@ namespace GangFight
             "cenote" => new CenoteStage(),
             "volcan" => new VolcanoStage(),
             "barranca" => new CanyonStage(),
+            "itam" => new ItamStage(),
             _ => new PlatformStage()
         };
 
@@ -103,6 +104,7 @@ namespace GangFight
             "cenote" => "Cenote Sagrado",
             "volcan" => "Volcán de Paricutín",
             "barranca" => "Barranca del Cobre",
+            "itam" => "Plaza Roja · ITAM",
             _ => "Plataforma de Pruebas"
         };
 
@@ -115,6 +117,7 @@ namespace GangFight
             "cenote" => "Un muelle sobre agua turquesa bajo un rayo de sol. Salta a los columpios o a la repisa; si caes al agua, fuera.",
             "volcan" => "Ruinas de una iglesia en un mar de lava. Cuando el volcán retumba llueven piedras ardientes; agárralas y aviéntalas.",
             "barranca" => "Un puente colgante entre dos riscos sobre el cañón. El viento lo mece; avienta a tus rivales por debajo de la cuerda.",
+            "itam" => "Un templete en la Plaza Roja del ITAM después del aguacero. Si caes a los adoquines quedas fuera; agárrate del borde y vuelve a subir.",
             _ => "La arena donde entrena la IA: plataforma cuadrada, ventilador y bloque de práctica."
         };
 
@@ -139,6 +142,8 @@ namespace GangFight
         // Direction from the action toward the camera, before distance is applied.
         public virtual Vector3 CameraDirection => new Vector3(0, .62f, -1).normalized;
         public virtual float CameraDistanceScale => 1;
+        // How far, in degrees, the menu camera swings to each side while orbiting; narrow places swing less.
+        public virtual float OrbitSwing => 28;
         public Transform Root => root;
         internal Vector3 Center => arena.Center;
 
