@@ -17,10 +17,16 @@ namespace GangFight
             Fighter.AttackCount * AttackObservationCount;
         public const int ObservationCount = OverviewObservationCount + 4 * FighterDetailCount;
         internal const string ModelFolder = "Policies/V4";
+        internal const string ChampionRole = "model:Champion";
+        internal const string LstmRole = "model:Lstm128";
+        internal static readonly string[] SessionModelRoles = { ChampionRole, LstmRole };
         private Arena arena;
         private Fighter fighter;
         private ModelAsset activeModel;
         private readonly float[] observations = new float[ObservationCount];
+
+        internal static ModelAsset LoadModel(string role) =>
+            Resources.Load<ModelAsset>($"{ModelFolder}/{role.Substring(6)}");
 
         public static FighterAgent Create(Arena arena, Fighter fighter, int team, ModelAsset model = null)
         {

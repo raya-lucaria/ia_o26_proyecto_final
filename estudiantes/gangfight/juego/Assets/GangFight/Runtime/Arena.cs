@@ -55,7 +55,7 @@ namespace GangFight
         public int Round => round;
         public int Count => fighters.Length;
         public Fighter Get(int slot) => fighters[slot];
-        public bool HasPolicy => models.ContainsKey("model:Champion");
+        internal bool HasModel(string role) => models.ContainsKey(role);
         public string RivalRole => roles[1];
 
         internal Arena(Transform parent, Vector3 center, RunOptions options, int arenaIndex, Action<string> output,
@@ -119,15 +119,12 @@ namespace GangFight
             spawnOrder = new int[fighters.Length];
             rivals = new int[fighters.Length, fighters.Length - 1];
             foreach (string role in roles)
-                LoadRequiredModel(role);
+                LoadModel(role);
             foreach (string role in options.OpponentPool)
-                LoadRequiredModel(role);
-            if (keyboard != null && !HasPolicy)
-            {
-                var champion = Resources.Load<ModelAsset>(FighterAgent.ModelFolder + "/Champion");
-                if (champion)
-                    models.Add("model:Champion", champion);
-            }
+                LoadModel(role);
+            if (keyboard != null)
+                foreach (string role in FighterAgent.SessionModelRoles)
+                    LoadModel(role, required: false);
 
             for (int i = 0; i < fighters.Length; i++)
             {
@@ -140,7 +137,9 @@ namespace GangFight
                 {
                     models.TryGetValue(roles[i], out var model);
                     if (!model && i == 1 && keyboard != null)
-                        models.TryGetValue("model:Champion", out model);
+                        foreach (string role in FighterAgent.SessionModelRoles)
+                            if (models.TryGetValue(role, out model))
+                                break;
                     foreach (string candidate in options.OpponentPool)
                         if (!model && models.TryGetValue(candidate, out ModelAsset alternative))
                             model = alternative;
@@ -151,14 +150,15 @@ namespace GangFight
             Reset();
         }
 
-        private void LoadRequiredModel(string role)
+        private void LoadModel(string role, bool required = true)
         {
             if (!role.StartsWith("model:", StringComparison.Ordinal) || models.ContainsKey(role))
                 return;
-            var model = Resources.Load<ModelAsset>($"{FighterAgent.ModelFolder}/{role.Substring(6)}");
-            if (!model)
+            var model = FighterAgent.LoadModel(role);
+            if (model)
+                models.Add(role, model);
+            else if (required)
                 throw new InvalidOperationException($"Falta el modelo para {role} en Resources/{FighterAgent.ModelFolder}.");
-            models.Add(role, model);
         }
 
         private void AssignRole(int slot, string role)
@@ -216,7 +216,7 @@ namespace GangFight
                 for (int slot = 1; slot < fighters.Length; slot++)
                     AssignRole(slot, options.OpponentPool[(slot + offset + round / fighters.Length - 1) % options.OpponentPool.Length]);
             float baseAngle = options.Session || options.InteractiveLayout ? Mathf.PI / 3 : (float)random.NextDouble() * Mathf.PI;
-            float distance = Mathf.Min(1.85f, HalfSize * .48f);
+            float distance = Mathf.Min(options.SpawnRadius, HalfSize * .48f);
             // Detach every grip before moving any of the bodies it might be connected to.
             foreach (Fighter fighter in fighters)
                 fighter.PrepareForRoundReset();

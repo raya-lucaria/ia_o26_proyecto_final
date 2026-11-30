@@ -29,10 +29,17 @@ def main():
     cli.add_argument('--opponents', default='passive,chase,edge')
     cli.add_argument('--rounds', type=int, default=100)
     cli.add_argument('--seed', type=int, default=9001)
+    cli.add_argument('--base-port', type=int, default=5005)
+    cli.add_argument('--half-size', type=float, help='Arena half-size in metres.')
+    cli.add_argument('--spawn-radius', type=float, help='Initial radius in metres; duel separation is twice this value.')
     cli.add_argument('--output', type=Path, required=True)
     args = cli.parse_args()
     if args.rounds < 1:
         cli.error('--rounds must be positive')
+    if args.half_size is not None and not 2.7 <= args.half_size <= 8:
+        cli.error('--half-size must be between 2.7 and 8')
+    if args.spawn_radius is not None and not .5 <= args.spawn_radius <= 3.84:
+        cli.error('--spawn-radius must be between 0.5 and 3.84')
     args.output = args.output.resolve()
     if args.output.exists():
         cli.error('--output already exists')
@@ -47,8 +54,14 @@ def main():
         np.random.seed(args.seed)
         channel=EngineConfigurationChannel()
         channel.set_configuration_parameters(time_scale=100, quality_level=0, target_frame_rate=-1)
-        env=UnityEnvironment(file_name=str(Path(args.player).resolve()), seed=args.seed, no_graphics=True,
-            side_channels=[channel, StatsSideChannel()], additional_args=['--gf-mode',rival,'--gf-arenas','4','--gf-seed',str(args.seed), '--gf-events', str(args.output.with_suffix(''))+'-'+rival+'.jsonl'])
+        env_args = ['--gf-mode', rival, '--gf-arenas', '4', '--gf-seed', str(args.seed),
+                    '--gf-events', str(args.output.with_suffix('')) + '-' + rival + '.jsonl']
+        if args.half_size is not None:
+            env_args.extend(['--gf-half-size', str(args.half_size)])
+        if args.spawn_radius is not None:
+            env_args.extend(['--gf-spawn-radius', str(args.spawn_radius)])
+        env=UnityEnvironment(file_name=str(Path(args.player).resolve()), seed=args.seed, no_graphics=True, base_port=args.base_port,
+            side_channels=[channel, StatsSideChannel()], additional_args=env_args)
         started=time.perf_counter()
         try:
             env.reset()
@@ -83,7 +96,8 @@ def main():
                 env.step()
             counts=Counter(outcomes[:args.rounds])
             record=dict(policy=str(args.checkpoint) if args.checkpoint else 'uniform random actions', behavior=name, observation_count=observation_count, opponent=rival,rounds=args.rounds,seed=args.seed,arenas=4,sampling='seeded stochastic ML-Agents policy; frozen weights' if weights is not None else 'seeded uniform random discrete actions',outcomes=dict(counts),win_rate=counts['win']/args.rounds,wilson_95=wilson(counts['win'],args.rounds),seconds=time.perf_counter()-started)
-            record.update(memory_size=memory_size, memory_resets=memory_resets)
+            record.update(memory_size=memory_size, memory_resets=memory_resets,
+                          half_size=args.half_size, spawn_radius=args.spawn_radius)
             results.append(record)
             print(json.dumps(record),flush=True)
         finally:

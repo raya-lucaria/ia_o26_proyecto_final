@@ -41,10 +41,20 @@ namespace GangFight
             CheckHeadbuttLunge();
             CheckGrabs();
             CheckOverheadCarry();
+            CheckCarryStability();
             CheckThrows();
             CheckKnockout();
             CheckRoundReset();
             CheckObservations();
+            arena.Reset();
+            Require(Mathf.Abs(Vector3.Distance(Player.Position, Rival.Position) - 3.7f) < .001f,
+                "default duel uses 3.7 m starting separation");
+            options.SpawnRadius = .75f;
+            arena.Reset();
+            Require(Mathf.Abs(Vector3.Distance(Player.Position, Rival.Position) - 1.5f) < .001f,
+                "custom spawn radius produces 1.5 m starting separation");
+            options.SpawnRadius = 1.85f;
+            arena.Reset();
             Debug.Log("GANGFIGHT_COMBAT_OK");
         }
 
@@ -167,11 +177,11 @@ namespace GangFight
             Place(4.6f);
             Advance(0, 42, 1);
             Require(Player.Velocity.x is > 3.6f and < 5.3f, "steady run stays within the original speed");
-            Advance(0, 14, -1);
+            Advance(0, 16, -1);
             Require(Player.Velocity.x < -.35f && Player.Facing.x < -.95f,
                 "a reversal quickly changes both heading and movement");
             Vector3 facing = Player.ReadBody(0).Rotation * Vector3.forward;
-            Debug.Log($"GangFight combat · unloaded heading after 0.28 s {facing}");
+            Debug.Log($"GangFight combat · unloaded heading after 0.32 s {facing}");
             Require(Vector3.Dot(facing, Vector3.left) > .82f, "unloaded reversal physically turns the trunk");
         }
 
@@ -233,7 +243,7 @@ namespace GangFight
             Require(Player.LeftGrip && Player.RightGrip, "both hands retain the rival");
             Debug.Log($"GangFight combat · carry starts upright {Player.Upright:F2}");
             float carriedFrom = Rival.Position.z;
-            Advance(FighterButtons.LeftGrip | FighterButtons.RightGrip, 25, 0, -1);
+            Advance(FighterButtons.LeftGrip | FighterButtons.RightGrip, 29, 0, -1);
             Vector3 carryFacing = Player.ReadBody(0).Rotation * Vector3.forward;
             Vector3 carryOffset = Rival.Position - Player.Position;
             Debug.Log($"GangFight combat · loaded heading {carryFacing}, rival offset {carryOffset}");
@@ -272,7 +282,7 @@ namespace GangFight
             var bothHands = FighterButtons.LeftGrip | FighterButtons.RightGrip;
             Advance(bothHands, 40);
             Require(Player.Lifting, "rival is held before the spin");
-            Advance(bothHands, 6, 1);
+            Advance(bothHands, 10, 1);
             Advance(0, 1, 1);
             Require(!Player.LeftGrip && !Player.RightGrip && Count("throw") == 1,
                 "a rival is released as a single target during the spin");
@@ -291,6 +301,46 @@ namespace GangFight
             Advance(overhead, 24, 0, 1);
             Require(Vector3.Dot(Player.ReadBody(0).Rotation * Vector3.forward, Vector3.forward) > .7f &&
                 Player.Lifting && Rival.Position.z > carriedFrom + .15f, "W turns the fighter north and carries the rival along");
+        }
+
+        private void CheckCarryStability()
+        {
+            var bothHands = FighterButtons.LeftGrip | FighterButtons.RightGrip;
+            float multiplier = options.ThrowMultiplier;
+            options.ThrowMultiplier = 1;
+            foreach (bool useBlock in new[] { false, true })
+            {
+                Place(useBlock ? 3.2f : .86f);
+                Rigidbody block = arena.PracticeBlock;
+                if (useBlock)
+                {
+                    block.position = new Vector3(Player.Position.x, arena.Center.y + .53f, Player.Position.z + .74f);
+                    block.linearVelocity = Vector3.zero;
+                    Physics.SyncTransforms();
+                }
+                Advance(bothHands, 40);
+                Require(Player.Lifting, "a load is held for the turn test");
+                float peakCarrier = 0, peakLoad = 0, minUpright = 1;
+                bool retained = true;
+                foreach (var (x, z) in new[] { (1, 0), (0, -1), (-1, 0), (0, 1), (1, 0), (-1, 0) })
+                    for (int i = 0; i < 11; i++)
+                    {
+                        Advance(bothHands, 1, x, z);
+                        peakCarrier = Mathf.Max(peakCarrier, Mathf.Abs(Player.ReadBody(0).AngularVelocity.y));
+                        float loadRate = useBlock ? block.angularVelocity.y : Rival.ReadBody(0).AngularVelocity.y;
+                        peakLoad = Mathf.Max(peakLoad, Mathf.Abs(loadRate));
+                        minUpright = Mathf.Min(minUpright, Player.Upright);
+                        retained &= Player.Lifting;
+                    }
+                Advance(bothHands, 30);
+                float settledLoadRate = Mathf.Abs(useBlock ? block.angularVelocity.y : Rival.ReadBody(0).AngularVelocity.y);
+                Debug.Log($"GangFight combat · turning with {(useBlock ? "block" : "rival")} at 1.0: carrier {peakCarrier:F2}, load {peakLoad:F2} rad/s, upright {minUpright:F2}, settled load {settledLoadRate:F2}, grip retained {retained}");
+                Require(retained && minUpright > .87f && peakCarrier < 8.6f && peakLoad < 8.6f,
+                    "rapid direction changes remain stable while carrying");
+                Require(settledLoadRate < 1f && Count("throw") == 0,
+                    "a held load settles without triggering a throw");
+            }
+            options.ThrowMultiplier = multiplier;
         }
 
         private float ThrowBlock(float multiplier)

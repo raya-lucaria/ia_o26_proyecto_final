@@ -11,6 +11,7 @@ namespace GangFight
         public bool Session, SelfPlay, Evaluate, Smoke, Shaping, RecordCommands;
         public int Fighters = 2, Arenas = 1, Seed = 41;
         public float HalfSize = DefaultHalfSize, FanStrength, Timeout = 60;
+        public float SpawnRadius = 1.85f;
         public float ThrowMultiplier = DefaultThrowMultiplier;
         public string[] Roles = Array.Empty<string>();
         public string[] OpponentPool = Array.Empty<string>();
@@ -39,6 +40,7 @@ namespace GangFight
             options.Arenas = Integer(args, "--gf-arenas", 1, 1, 8);
             options.Timeout = Number(args, "--gf-timeout", 60, 1, 600);
             options.HalfSize = Number(args, "--gf-half-size", DefaultHalfSize, 2.7f, 8);
+            options.SpawnRadius = Number(args, "--gf-spawn-radius", options.SpawnRadius, .5f, 3.84f);
             options.ThrowMultiplier = Number(args, "--gf-throw-multiplier", DefaultThrowMultiplier, 1, 3);
             options.FanStrength = Number(args, "--gf-fan", options.Session || options.InteractiveLayout ? 6 : 0, 0, 18);
             if (options.Shaping && mode != "passive")

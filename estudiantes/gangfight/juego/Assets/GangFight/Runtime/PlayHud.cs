@@ -41,10 +41,15 @@ namespace GangFight
             GUI.Label(new Rect(40, bar + 6, width - 80, 23), "W A S D   Mover     Espacio   Saltar     I   Alzar brazos     K   Cabezazo     ,   Patada", label);
             GUI.Label(new Rect(40, bar + 27, width - 80, 23), "J / L   Toca para golpear · Mantén para agarrar · Sujeta con ambas para alzar", label);
             GUI.Label(new Rect(40, bar + 56, 110, 21), "R   Reiniciar", minor);
-            RivalButton(new Rect(160, bar + 53, 104, 26), "Muñeco", "passive");
-            RivalButton(new Rect(272, bar + 53, 104, 26), "Bot", "edge");
-            if (arena.HasPolicy)
-                RivalButton(new Rect(384, bar + 53, 104, 26), "Modelo", "model:Champion");
+            const float firstButton = 160, gap = 8;
+            float rivalWidth = Mathf.Clamp((width - firstButton - 40 - 3 * gap) / 4, 55, 104);
+            float stride = rivalWidth + gap;
+            RivalButton(new Rect(firstButton, bar + 53, rivalWidth, 26), "Muñeco", "passive");
+            RivalButton(new Rect(firstButton + stride, bar + 53, rivalWidth, 26), "Bot", "edge");
+            if (arena.HasModel(FighterAgent.ChampionRole))
+                RivalButton(new Rect(firstButton + 2 * stride, bar + 53, rivalWidth, 26), "IA V1", FighterAgent.ChampionRole);
+            if (arena.HasModel(FighterAgent.LstmRole))
+                RivalButton(new Rect(firstButton + 3 * stride, bar + 53, rivalWidth, 26), "LSTM", FighterAgent.LstmRole);
 
             if (arena.Finished)
             {

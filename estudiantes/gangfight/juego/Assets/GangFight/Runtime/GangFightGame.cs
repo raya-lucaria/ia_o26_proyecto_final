@@ -74,7 +74,7 @@ namespace GangFight
                         options.Seed = UnityEngine.Random.Range(0, int.MaxValue);
                 }
                 else if (options.Roles.Any(role => role.StartsWith("model:", StringComparison.Ordinal)) ||
-                    options.Session && Resources.Load<Unity.InferenceEngine.ModelAsset>(FighterAgent.ModelFolder + "/Champion"))
+                    options.Session && FighterAgent.SessionModelRoles.Any(role => FighterAgent.LoadModel(role) != null))
                 {
                     academy = Academy.Instance;
                     academy.InferenceSeed = options.Seed;

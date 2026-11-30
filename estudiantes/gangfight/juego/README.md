@@ -32,9 +32,11 @@ Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre 
 | , | Patear |
 | R | Reiniciar la ronda |
 
-El selector del primer rival permite jugar contra el muñeco o contra un bot. Para jugar con hasta tres rivales, inicia el ejecutable con `--gf-opponents edge,chase,passive`. Si importas una política de observaciones V4 como `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece la opción **Modelo**.
+El selector del primer rival ofrece **Muñeco**, **Bot** (rival de reglas `edge`), **IA V1** y **LSTM**. **IA V1** usa la política densa entrenada durante cinco millones de decisiones en el escenario mixto. **LSTM** permite probar el modelo recurrente de la validación técnica, que entrenó 32.834 decisiones. Ambos modelos están incluidos en el proyecto y juegan con inferencia local dentro de Unity.
 
-Mantén J y L para elevar al rival o al bloque de la arena tomándolo con ambas manos. WASD también orienta al luchador mientras lleva una presa. Para lanzarla, cambia de dirección con rapidez y suelta la última mano durante el giro. El multiplicador inicial es **1,2** sobre la velocidad que la presa lleva en la dirección tangencial del giro. Inicia el ejecutable con `--gf-throw-multiplier 1` para usar la suelta por inercia natural. En el Editor, el valor inicial se ajusta en `RunOptions.DefaultThrowMultiplier`.
+Para iniciar directamente contra una red desde el ejecutable, usa `--gf-opponents model:Champion` o `--gf-opponents model:Lstm128`. Para jugar con hasta tres rivales, usa por ejemplo `--gf-opponents model:Champion,edge,passive`.
+
+Mantén J y L para elevar al rival o al bloque de la arena tomándolo con ambas manos. WASD también orienta al luchador mientras lleva una presa. Durante el agarre, la carga acompaña el giro con fuerzas limitadas y una respuesta que depende de su masa. Para lanzarla, cambia de dirección con rapidez y suelta la última mano durante el giro. En ese momento se aplica el multiplicador **1,2** a la velocidad tangencial de la presa. Inicia el ejecutable con `--gf-throw-multiplier 1` para usar la suelta por inercia natural. En el Editor, el valor inicial se ajusta en `RunOptions.DefaultThrowMultiplier`.
 
 La arena cuadrada mide aproximadamente **12,25 m por lado**. Cada luchador pesa 8,6 kg y sus piernas son un 30 % más cortas que en la revisión anterior. El giro responde más rápido y la carrera tiene un objetivo de 5,2 m/s. K da un cabezazo con más alcance e inclinación. En el aire, WASD orienta los ataques y la primera acción aérea aporta un impulso horizontal. Prueba una patada voladora con **D + Espacio + coma**.
 
@@ -71,6 +73,8 @@ GF_TORCH_THREADS=1 .venv/bin/python training/benchmarks/train_native.py \
 ```
 
 Este perfil usa observaciones del estado, CPU y simulación acelerada. Mantiene la física a 50 Hz y las decisiones a 25 Hz por agente; no necesita imágenes. Para autojuego utiliza `autojuego.yaml` y `--gf-mode selfplay`. Guarda corridas distintas para cada arquitectura y semilla.
+
+Para practicar el duelo contra el muñeco en una arena de 7,6 m de lado, agrega `--gf-mode passive --gf-half-size 3.8 --gf-spawn-radius .75 --gf-fan 0` en los argumentos del juego. El radio indica la distancia al centro al iniciar la ronda. En un duelo, `.75` deja 1,5 m entre los dos luchadores. En el evaluador de checkpoints, usa `--half-size 3.8 --spawn-radius .75` para reproducir la misma geometría.
 
 Los perfiles `training/config/v1_512x2_control.yaml` y `training/config/v1_512x2_lstm128.yaml` comparan dos capas densas de 512 unidades con y sin memoria. La variante recurrente añade una LSTM de 128 unidades y entrena con secuencias de 32 decisiones. Para evaluar cualquiera, pasa `--units 512 --layers 2` a `training/evaluation/evaluate_policy.py`. El evaluador lee la memoria del checkpoint y la reinicia cuando termina la ronda de cada agente.
 
