@@ -20,50 +20,74 @@ Compila el jugador de entrenamiento desde el menú de Unity antes de ejecutar lo
 
 ## Jugar
 
-Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**. También puedes abrir directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** en la barra superior y haz clic dentro de la pestaña **Game**. La plataforma y los luchadores aparecen al iniciar la partida. La escena comparte el mismo generador de arena y luchadores que el simulador de entrenamiento.
+Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**, o abre directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** y haz clic dentro de la pestaña **Game**. También puedes compilar el juego con **GangFight → Compilar → macOS** y abrir `builds/macOS/GangFight.app`. La primera vez que abras el proyecto ejecuta **GangFight → Configurar gráficos y controles** si Unity no encuentra el pipeline URP.
 
-| Teclas | Acción |
-|---|---|
-| W / A / S / D | Arriba / izquierda / abajo / derecha |
-| Espacio | Saltar |
-| J / L | Tocar y soltar para golpear con la izquierda / derecha. Mantener para agarrar. |
-| I | Alzar los brazos por encima de la cabeza mientras mantienes la tecla |
-| K | Lanzar el cuerpo hacia delante para dar un cabezazo |
-| , | Patear |
-| R | Reiniciar la ronda |
+El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Si existe `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece además **IA entrenada**, que juega con la red del equipo. Con los pesos MiniZero del repositorio también aparecen **MiniZero**, **MiniZero red sola**, **MiniZero v2** y **MiniZero v3**, que solo juegan duelos 1 contra 1 en la plataforma. Hay ocho luchadores: Chile, Marea, Elote, Jacaranda, Nopal, Pitaya, Obsidiana y Cempasúchil, cada uno con su máscara y expresiones. Con un lugar seleccionado, **Enter** o **A** (o un clic en el retrato) cambia de luchador sin repetir. En la preparación, pulsa **A** en cualquier mando para tomar el primer lugar libre; los mandos vibran con los golpes y las caídas. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
+
+| Acción | Teclado | Teclado izq. | Teclado der. | Mando |
+|---|---|---|---|---|
+| Moverse | W A S D | W A S D | Flechas | Stick o cruceta |
+| Saltar | Espacio | Espacio | Shift der. o Enter | A |
+| Mano izquierda | J | Q | J | LT |
+| Mano derecha | L | E | L | RT |
+| Alzar brazos · trepar | I | R | I | Y |
+| Cabezazo | K | F | K | RB |
+| Patada | , | C | , | X |
+| Girar para lanzar (mantener) | E | X | . | B |
+
+**M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa. Cada escenario tiene su propio sonido ambiente: viento, ciudad, canal con grillos, selva, cueva con goteras, lava que truena y un cañón con halcones.
+
+Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el escenario. Con las dos manos sobre el mismo rival lo levantas; con los brazos arriba, suelta para lanzarlo lejos. Si te avientan, mantén las manos para colgarte del borde: mantén **I** para trepar o pulsa **Saltar** para impulsarte arriba. Los golpes llenan la barra de aturdimiento; al llenarse, el luchador queda KO unos segundos y otros pueden cargarlo hasta la orilla.
 
 ### Jugar con mando
 
-Conecta el mando por Bluetooth o USB antes de pulsar Play y enfoca la pestaña **Game**. Los botones se indican según la distribución Xbox:
+Conecta los mandos por Bluetooth o USB. En la preparación, pulsa **A** en un mando para tomar el primer lugar libre; los botones siguen la distribución Xbox de la tabla. **Start** pausa la pelea y desde la pausa se reinicia la ronda.
 
-| Mando | Acción |
+Para lanzar girando, agarra al rival con uno o ambos gatillos, mantén **B** y suelta los gatillos durante el giro. B recorre las ocho direcciones de movimiento en sentido horario, con el mismo giro físico que se usa al cambiar de dirección; al soltarlo vuelves a moverte con el stick. En el teclado se gira con **E**, **X** o **.** según la mitad. El giro se traduce en la misma secuencia de direcciones que puede emitir un agente, así que las ocho ramas de acciones y las grabaciones V3 no cambian.
+
+La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o sufrir un KO, suelta los botones y gatillos antes de volver a usarlos. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico. El proyecto usa **Input System 1.19** con ambos sistemas de entrada activos; Unity descarga el paquete al abrir el proyecto, y si estaba abierto durante el cambio hay que cerrarlo y volver a abrirlo.
+
+La comprobación **GangFight → Pruebas → Controles de mando** usa un mando virtual para revisar botones, toques rápidos, agarres independientes, zona muerta, giro, pausa y desconexión. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`. Después prueba el movimiento, los ataques y los lanzamientos con un mando físico.
+
+### Escenarios
+
+| Escenario | Qué tiene |
 |---|---|
-| Joystick izquierdo | Moverse por la arena en ocho direcciones |
-| A | Saltar |
-| X | Patada |
-| LT / RT | Mano izquierda / derecha: tocar y soltar para pegar; mantener para agarrar |
-| B (mantener) | Giro continuo para lanzar |
-| Y | Alzar los brazos |
-| RB | Cabezazo |
-| Start / Menú | Reiniciar la ronda |
+| Plataforma de Pruebas | La arena del entrenamiento de la IA (su física no cambia): cancha de hule con relieve y desgaste, turbinas con haces de luz, un mar de nubes al atardecer, islas flotantes y globos aerostáticos. |
+| Coliseo de Lucha | Ring sobre un foso rojo con humo, cuerdas a la altura del pecho que regresan al ring, gradas con miles de aficionados animados, pantallas LED, armazón de reflectores con haces y cabezas móviles. En muerte súbita las cuerdas se aflojan y caen al delantal. |
+| Azotea al Atardecer | Techo en la CDMX con impermeabilizante y charcos, varillas en los castillos, tinacos acanalados, tanque de gas, macetas, bugambilia, cables enredados, una iglesia con cúpula de talavera y espectaculares. Cada tanto llega una ráfaga de viento desde la calle. |
+| Trajineras de Noche | Tres trajineras con pintura desgastada, guirnaldas de cempasúchil y velas, que se mecen sobre el canal de Xochimilco. El agua refleja todo en tiempo real; hay lirios, neblina, trajineras amarradas y una de mariachis a lo lejos. Caer al agua elimina. |
+| Templo del Sol | Piedra del sol con relieve que gira sobre una pirámide cubierta de helechos, escalinata con cabezas de serpiente emplumada, braseros con brasas y una selva nocturna con ceibas, palmas, lianas y neblina. Sus pilares barren la arena y desde los escalones aún puedes trepar. |
+| Cenote Sagrado | Muelle de madera sobre agua turquesa transparente dentro de una caverna de Yucatán, con un rayo de sol por el hueco del techo, cáusticas, raíces colgantes, estalactitas, peces y golondrinas. Dos columpios de tablones se mecen a los lados y una repisa de piedra queda a un salto. Caer al agua elimina. |
+| Volcán de Paricutín | Ruinas de una iglesia de tezontle con su campanario en medio de un mar de lava que fluye. Cuando el volcán retumba (se oye, tiembla la cámara y vibran los mandos) aparecen círculos de aviso, brota lava alrededor y caen piedras ardientes que luego se enfrían y se pueden aventar. Caer a la lava elimina. |
+| Barranca del Cobre | Puente colgante de tablones entre dos riscos sobre un cañón profundo al amanecer. El viento mece el puente, más fuerte en las ráfagas; puedes aventar a los rivales por debajo de la cuerda o por la orilla de los riscos. |
 
-Para lanzar, mantén uno o ambos gatillos, mantén **B** y suelta los gatillos durante el giro. B recorre las ocho direcciones de movimiento en sentido horario; produce un pequeño recorrido circular con el mismo giro físico que se usa al cambiar de dirección. Al soltar B recuperas el movimiento con el joystick. En teclado también puedes mantener **E** para girar.
+### Físicas de pelea
 
-El mando y el teclado controlan al mismo luchador. La zona muerta evita movimiento por pequeñas desviaciones del joystick. Al reiniciar la ronda o sufrir un KO, suelta los botones y gatillos antes de volver a usarlos. La franja inferior muestra los controles del mando cuando Unity lo detecta. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico.
+Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse, trepar e impulsarse, tambaleo al estar aturdido, reacciones físicas a los golpes, lanzamiento por encima de la cabeza, KO de 3 s y un límite de aturdimiento por golpe para que hagan falta varios impactos. Al agarrar a un rival, la mano se desliza hasta su cuerpo y ahí se fija, así que el agarre aguanta hasta que alguien jala con fuerza. Un golpe a quien está colgado le suelta una mano, así que dos golpes lo tiran. Si quedas atorado en el aire contra una orilla, **Saltar** te sube a ella. Los golpes fuertes congelan la acción una fracción de segundo y el último en caer se ve en cámara lenta. El entrenamiento y la evaluación conservan la física original salvo que se añada `--gf-brawl`; así los modelos ya entrenados y los registros anteriores siguen siendo comparables. La interfaz de la IA (526 observaciones, ocho ramas de acciones y 25 Hz) no cambia en ningún caso.
 
-El proyecto incorpora **Input System 1.17.0** y mantiene ambos sistemas de entrada activos. Unity descargará el paquete al abrir el proyecto; si estaba abierto durante el cambio, ciérralo y vuelve a abrirlo. Los controles conservan las ocho ramas de acciones de IA y las grabaciones V3: el giro se transforma en la misma secuencia de direcciones que puede ejecutar un agente.
+| Opción | Uso |
+|---|---|
+| `--gf-stage plataforma\|coliseo\|azotea\|trajineras\|templo\|cenote\|volcan\|barranca` | Escenario inicial al jugar; también sirve para entrenar o evaluar en otro escenario. |
+| `--gf-brawl` | Activa la física de pelea fuera de las partidas jugables. |
+| `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]`, `model:Nombre` o los roles MiniZero). |
+| `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. |
+| `--gf-cast 4,5,6,7` | Luchador de cada lugar (0 a 7) para partidas directas o capturas. |
+| `--gf-demo` | Partida solo de CPUs que se repite, útil para exhibir el juego. |
+| `--gf-mode brawlsmoke` | Pruebas sin gráficos de la física de pelea; termina con `GANGFIGHT_BRAWL_OK`. |
+| `--gf-bench 12` | Mide el rendimiento sostenido durante esos segundos, dibujando a 1080p con MSAA 4x y esperando a la GPU cada 30 cuadros (`GANGFIGHT_BENCH`). `--gf-bench-size 2560x1664` mide a otra resolución. `--gf-bench-off ssao,post,msaa,sunshadow,shadows,lights,particles,mist,crowd,shafts,transparent,casters,fog,mirror` apaga partes del cuadro para ver cuánto cuestan. En un MacBook con M4 a su resolución nativa (2560×1664) los ocho escenarios van de 89 fps (coliseo) a 142 fps (plataforma). |
+| `--gf-perf` | Reporta cuadros por segundo (`GANGFIGHT_PERF`). En `-batchmode` dibuja cada cuadro a 1920×1080 con MSAA 4x y espera a la GPU. |
+| `--gf-profile` | Reporta cuánto tarda cada textura procedural (`GANGFIGHT_BAKE`) y cada malla combinada; `GANGFIGHT_STAGE` siempre dice cuánto tardó el escenario. |
+| `--gf-capture DIR --gf-capture-at 2,5` | Guarda capturas en esos segundos de juego. En `-batchmode` dibuja sin abrir ventana. Con `--gf-capture-every 0.033 --gf-capture-count 210` produce secuencias para video. |
+| `--gf-reel DIR` | Graba un clip para tráiler: el reloj avanza 1/60 s por cuadro (`--gf-reel-fps`), así el video sale fluido aunque cada cuadro tarde. Guarda `cuadro-00000.jpg…` a 2560×1440 con MSAA 4x (`--gf-reel-size`) y el sonido del juego en `sonido.wav`. `--gf-reel-from 0.4 --gf-reel-length 12.6` eligen el tramo; `--gf-reel-orbit 6` abre con una vuelta alrededor del escenario que baja a la cámara de juego; `--gf-reel-music off\|solo` quita la música o deja solo la música; `--gf-reel-audio-only` no dibuja cuadros. Junto con `--gf-capture DIR --gf-capture-at 999` incluye la interfaz (p. ej. la pantalla de título). |
 
-La comprobación **GangFight → Pruebas → Controles de mando** usa un mando virtual para revisar botones, toques rápidos, agarres independientes, zona muerta, giro, reinicio y desconexión. Desde un Editor funcional también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`. Después comprueba el movimiento, los ataques y los lanzamientos con tu mando físico en Play.
+Si una ronda pasa de 75 s empieza la **muerte súbita**: un viento creciente empuja a todos hacia afuera hasta que alguien cae.
 
-El selector del primer rival permite jugar contra el muñeco o contra un bot. Para jugar con hasta tres rivales, inicia el ejecutable con `--gf-opponents edge,chase,passive`. Si importas una política de observaciones V4 como `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece la opción **Modelo**.
-
-Mantén J y L para elevar al rival o al bloque de la arena tomándolo con ambas manos. WASD también orienta al luchador mientras lleva una presa. Para lanzarla, cambia de dirección con rapidez y suelta la última mano durante el giro. El multiplicador inicial es **1,2** sobre la velocidad que la presa lleva en la dirección tangencial del giro. Inicia el ejecutable con `--gf-throw-multiplier 1` para usar la suelta por inercia natural. En el Editor, el valor inicial se ajusta en `RunOptions.DefaultThrowMultiplier`.
-
-La arena cuadrada mide aproximadamente **12,25 m por lado**. Cada luchador pesa 8,6 kg y sus piernas son un 30 % más cortas que en la revisión anterior. El giro responde más rápido y la carrera tiene un objetivo de 5,2 m/s. K da un cabezazo con más alcance e inclinación. En el aire, WASD orienta los ataques y la primera acción aérea aporta un impulso horizontal. Prueba una patada voladora con **D + Espacio + coma**.
-
-La barra de cada luchador indica cuánto aturdimiento lleva acumulado. El primer KO de cada luchador dura 2 s. Cada KO siguiente suma 1 s y la cuenta vuelve a cero al empezar otra ronda. Cruzar el límite inferior elimina al luchador. Gana quien quede en la plataforma. Una caída simultánea de los últimos participantes produce un empate.
+La barra de cada luchador indica cuánto aturdimiento lleva acumulado. En el entrenamiento, el primer KO de cada luchador dura 2 s; al jugar dura 3 s. Cada KO siguiente suma 1 s y la cuenta vuelve a cero al empezar otra ronda. Caer por debajo del escenario, al agua o a la lava elimina al luchador. Gana quien quede en pie. Una caída simultánea de los últimos participantes produce un empate.
 
 El menú **GangFight → Compilar** genera jugadores locales. Para macOS se configura ARM64. El destino Windows es x86-64. Instala el módulo de compilación correspondiente en Unity Hub.
+
+Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
 
 ## Albatross adaptado: aprender cómo juega el rival
 
@@ -108,17 +132,17 @@ La v3 continúa los pesos v2 en tres corridas de 768 episodios, alternando pasiv
 
 En la prueba final, la seleccionada ganó 74/160 frente a 63/160 de v2 y cayó 38 frente a 46 veces. Frente al perseguidor mejoró de 8/40 a 18/40 victorias; frente al bot de borde retrocedió de 13/40 a 11/40. El intervalo de la diferencia global incluye cero y no mejoraron las expulsiones asociadas a agarres: sigue siendo una candidata experimental.
 
-[Diseño y límites](docs/MiniZero_v3_rivales_variados.md) · [Resultados](training/minizero/physx-v3-mixed/RESULTADOS.md). Menú **GangFight → Entrenamiento → Entrenar MiniZero v3 con rivales variados**; botón de juego **V3 (red)***, rol `minizero-v3-policy`. Los pesos anteriores se conservan. La selección se decide antes de la prueba final: publicar la candidata por separado no implica que sea superior a v2.
+[Diseño y límites](docs/MiniZero_v3_rivales_variados.md) · [Resultados](training/minizero/physx-v3-mixed/RESULTADOS.md). Menú **GangFight → Entrenamiento → Entrenar MiniZero v3 con rivales variados**; en la preparación de la pelea es **MiniZero v3** (rol `minizero-v3-policy`). Los pesos anteriores se conservan. La selección se decide antes de la prueba final: publicar la candidata por separado no implica que sea superior a v2.
 
 ## MiniZero v2: primera red entrenada en PhysX
 
-La candidata **V2 (red)*** ya está disponible en Play para duelos. Se entrenó desde cero durante 512 episodios con física real y se evaluó en 120 rondas separadas: ganó 16/20 contra el pasivo normal y 8/20 contra el perseguidor, frente a 0/20 y 3/20 de la v1 en las mismas condiciones. Es un calentamiento actor-critic con recompensa auxiliar; aún no entrena con MCTS ni autojuego AlphaZero.
+La candidata está disponible para duelos como **MiniZero v2** en la preparación de la pelea. Se entrenó desde cero durante 512 episodios con física real y se evaluó en 120 rondas separadas: ganó 16/20 contra el pasivo normal y 8/20 contra el perseguidor, frente a 0/20 y 3/20 de la v1 en las mismas condiciones. Es un calentamiento actor-critic con recompensa auxiliar; aún no entrena con MCTS ni autojuego AlphaZero.
 
-[Entrenamiento, método y límites](docs/MiniZero_v2_entrenamiento.md) · [Resultados completos](training/minizero/physx-v2-seed42/RESULTADOS.md). El menú **GangFight → Entrenamiento → Entrenar MiniZero v2 en fisica real** ejecuta la corrida; conserva los archivos existentes. Los pesos y botones v1 permanecen disponibles. La candidata usa el rol `minizero-v2-policy`.
+[Entrenamiento, método y límites](docs/MiniZero_v2_entrenamiento.md) · [Resultados completos](training/minizero/physx-v2-seed42/RESULTADOS.md). El menú **GangFight → Entrenamiento → Entrenar MiniZero v2 en fisica real** ejecuta la corrida; conserva los archivos existentes. Los pesos y las opciones v1 permanecen disponibles. La candidata usa el rol `minizero-v2-policy`.
 
 ## Minibenchmark AlphaZero adaptado (MiniZero v1)
 
-Se incluye una red pequeña de política y valor entrenada en 256 episodios de autojuego, búsqueda PUCT para acciones simultáneas y un modelo planar simplificado del duelo. En Play, con dos luchadores, **MiniZero*** selecciona el rival con búsqueda y **Red sola*** la misma red sin búsqueda. Es una referencia experimental inicial; no es el AlphaZero de DeepMind ni una simulación exacta de PhysX.
+Se incluye una red pequeña de política y valor entrenada en 256 episodios de autojuego, búsqueda PUCT para acciones simultáneas y un modelo planar simplificado del duelo. En la preparación de la pelea, para un duelo en la plataforma, **MiniZero** elige con búsqueda y **MiniZero red sola** usa la misma red sin búsqueda. Es una referencia experimental inicial; no es el AlphaZero de DeepMind ni una simulación exacta de PhysX.
 
 El [documento de justificación y protocolo](docs/AlphaZero_adaptado_benchmark.md) explica por qué usamos esta referencia, las adaptaciones, los límites y los comandos para entrenar y evaluar. Se conservan por separado los [resultados del modelo simplificado](training/minizero/measured-surrogate/RESULTADOS.md) y las [480 rondas medidas con física real en Play del Editor](training/minizero/measured-unity-editor-v1/RESULTADOS.md). En la matriz real la red sola ganó 50/160 rondas, la búsqueda 49/160 y las macros aleatorias 54/160. Las redes eligieron principalmente quedarse quietas; esta versión es una referencia débil, no un campeón.
 

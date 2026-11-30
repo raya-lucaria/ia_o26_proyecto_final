@@ -62,6 +62,27 @@ try
     throw new InvalidOperationException("Invalid opponent accepted.");
 }
 catch (ArgumentException) { }
+
+var ring = RunOptions.Parse(new[] { "--gf-stage", "coliseo" }, true);
+Check(ring.Stage == "coliseo" && ring.Brawl, "Play sessions use brawler physics on any stage.");
+var training = RunOptions.Parse(new[] { "--gf-mode", "chase" }, false);
+Check(!training.Brawl && training.Stage == "plataforma" && training.Learning, "Training keeps the original platform physics by default.");
+Check(RunOptions.Parse(new[] { "--gf-mode", "chase", "--gf-brawl" }, false).Brawl, "Brawler physics can be enabled for training.");
+var cpus = RunOptions.Parse(new[] { "--gf-opponents", "brawler:3,brawler" }, true);
+Check(cpus.Fighters == 3 && cpus.Roles[1] == "brawler:3" && cpus.Roles[2] == "brawler", "CPU brawlers are valid opponents.");
+var brawlSmoke = RunOptions.Parse(new[] { "--gf-mode", "brawlsmoke" }, false);
+Check(brawlSmoke.BrawlSmoke && brawlSmoke.Brawl && !brawlSmoke.Learning && brawlSmoke.Fighters == 2, "Brawl smoke runs headless checks.");
+foreach (string id in new[] { "plataforma", "coliseo", "azotea", "trajineras", "templo", "cenote", "volcan", "barranca" })
+    Check(RunOptions.Parse(new[] { "--gf-stage", id }, true).Stage == id, $"Stage {id} is selectable.");
+Check(RunOptions.StageIds.Length == RunOptions.StageIds.Distinct().Count(), "Stage ids are unique.");
+var cenote = RunOptions.Parse(new[] { "--gf-mode", "chase", "--gf-stage", "cenote", "--gf-brawl" }, false);
+Check(cenote.Stage == "cenote" && cenote.Brawl, "New stages work for training with brawler physics.");
+try
+{
+    RunOptions.Parse(new[] { "--gf-stage", "luna" }, true);
+    throw new InvalidOperationException("Unknown stage accepted.");
+}
+catch (ArgumentException) { }
 Console.WriteLine("GANGFIGHT_RULES_OK");
 
 var zero = RunOptions.Parse(new[] { "--gf-mode", "evaluate", "--gf-roles", "minizero,edge", "--gf-events", "zero.jsonl", "--gf-zero-simulations", "16" }, false);

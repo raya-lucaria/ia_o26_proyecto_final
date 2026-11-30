@@ -13,16 +13,22 @@ namespace GangFight.Editor
         public static void Run()
         {
             var pad = InputSystem.AddDevice<Gamepad>();
-            using var controls = new KeyboardCommands();
             try
             {
+                int index = -1;
+                for (int i = 0; i < Gamepad.all.Count; i++)
+                    if (Gamepad.all[i] == pad)
+                        index = i;
+                var controls = new GamepadCommands(index);
                 void Send(GamepadState state)
                 {
                     InputSystem.QueueStateEvent(pad, state);
                     InputSystem.Update();
+                    // The play session polls every source once per frame.
+                    controls.Poll();
                 }
                 Send(default);
-                Require(controls.GamepadConnected, "virtual gamepad detected");
+                Require(controls.Connected, "virtual gamepad detected");
                 Send(new GamepadState { leftStick = new Vector2(1, -1) });
                 var move = controls.Read();
                 Require(move.X == 1 && move.Z == -1, "left stick moves across arena");
@@ -69,13 +75,17 @@ namespace GangFight.Editor
                 Require(controls.Read().Buttons == (FighterButtons.RaiseArms | FighterButtons.Headbutt), "Y raises arms and RB headbutts");
                 Send(default);
                 controls.Read();
+                // In the game Start pauses (MenuInput.Pause) and the pause menu restarts the round. Outside Play
+                // the press-this-frame flag that MenuInput reads does not update, so only check Start stays free.
                 Send(new GamepadState().WithButton(GamepadButton.Start));
-                Require(controls.RestartPressed, "Start restarts round");
+                Require(pad.startButton.isPressed && controls.Read().Buttons == 0, "Start stays free for the pause menu");
+                Send(default);
                 Send(new GamepadState { leftTrigger = 1 });
-                controls.Read();
+                Require(controls.Read().Has(FighterButtons.LeftGrip), "LT grips before the disconnect");
                 InputSystem.RemoveDevice(pad);
                 InputSystem.Update();
-                Require(controls.Read().Buttons == 0, "disconnect releases held controls");
+                controls.Poll();
+                Require(!controls.Connected && controls.Read().Buttons == 0, "disconnect releases held controls");
                 Debug.Log("GANGFIGHT_CONTROLLER_OK");
             }
             finally
