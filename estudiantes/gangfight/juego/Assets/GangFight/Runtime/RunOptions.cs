@@ -8,6 +8,7 @@ namespace GangFight
     {
         internal static readonly float DefaultHalfSize = 5f * MathF.Sqrt(1.5f);
         internal const float DefaultThrowMultiplier = 1.2f;
+        internal const float DefaultBrawlThrowMultiplier = 1.1f;
         internal static readonly string[] StageIds = { "plataforma", "coliseo", "azotea", "trajineras", "templo", "cenote", "volcan", "barranca", "itam" };
         public bool Session, SelfPlay, Evaluate, Smoke, Shaping, RecordCommands;
         // Full brawler physics (scenery grips, hanging, climbing, wobble, overhead throws). Always on when playing.
@@ -20,7 +21,12 @@ namespace GangFight
         public int ZeroSimulations = 32;
         public float HalfSize = DefaultHalfSize, FanStrength, Timeout = 60;
         public float SpawnRadius = 1.85f;
-        public float ThrowMultiplier = DefaultThrowMultiplier;
+        private float? throwMultiplier;
+        public float ThrowMultiplier
+        {
+            get => throwMultiplier ?? (Brawl ? DefaultBrawlThrowMultiplier : DefaultThrowMultiplier);
+            set => throwMultiplier = value;
+        }
         public string[] Roles = Array.Empty<string>();
         public string[] OpponentPool = Array.Empty<string>();
         public string EventFile, ReplayFile;
@@ -51,12 +57,12 @@ namespace GangFight
             options.Timeout = Number(args, "--gf-timeout", 60, 1, 600);
             options.HalfSize = Number(args, "--gf-half-size", DefaultHalfSize, 2.7f, 8);
             options.SpawnRadius = Number(args, "--gf-spawn-radius", options.SpawnRadius, .5f, 3.84f);
-            options.ThrowMultiplier = Number(args, "--gf-throw-multiplier", DefaultThrowMultiplier, 1, 3);
             options.FanStrength = Number(args, "--gf-fan", options.Session || options.InteractiveLayout ? 6 : 0, 0, 18);
             options.Stage = Read(args, "--gf-stage", "plataforma");
             if (Array.IndexOf(StageIds, options.Stage) < 0)
                 throw new ArgumentException($"Escenario desconocido: {options.Stage}. Usa {string.Join(", ", StageIds)}.");
-            options.Brawl = options.Session || Array.IndexOf(args, "--gf-brawl") >= 0;
+            options.Brawl = options.Session || options.BrawlSmoke || Array.IndexOf(args, "--gf-brawl") >= 0;
+            options.ThrowMultiplier = Number(args, "--gf-throw-multiplier", options.ThrowMultiplier, 1, 3);
             if (options.Shaping && mode != "passive")
                 throw new ArgumentException("--gf-shaping requiere --gf-mode passive.");
 
@@ -72,7 +78,6 @@ namespace GangFight
                     break;
                 case "brawlsmoke":
                     options.Roles = new[] { "passive", "passive" };
-                    options.Brawl = true;
                     break;
                 case "selfplay":
                     options.Roles = new[] { "learn", "learn" };

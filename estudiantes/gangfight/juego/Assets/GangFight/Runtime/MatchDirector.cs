@@ -479,6 +479,7 @@ namespace GangFight
                     break;
                 case "kick_hit":
                 case "headbutt_hit":
+                case "prop_hit":
                     sound.Play(sound.Kick, .75f, e.Knockout ? .75f : .95f);
                     Hitstop(e.Knockout ? .14f : e.Impulse > 18 ? .06f : .03f);
                     break;

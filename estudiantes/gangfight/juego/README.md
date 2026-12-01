@@ -65,7 +65,9 @@ La comprobación **GangFight → Pruebas → Controles de mando** usa un mando v
 
 ### Físicas de pelea
 
-Se conserva el ajuste local de giro y agarres: la carga acompaña el giro con fuerzas y torque limitados que dependen de su movimiento real, en lugar de sumar rotación a cada cuerpo de la presa. La suelta mantiene el multiplicador tangencial inicial de 1,2 (`--gf-throw-multiplier 1` usa inercia natural).
+Un toque rápido de **J** o **L** da un puñetazo con la mano correspondiente. Mantener la tecla agarra. Mantén **J + L** con un rival u objeto sujeto y pulsa **I** para alzarlo por encima de la cabeza. Puedes orientar al luchador con **WASD** mientras carga. Suelta **J + L** con **I** pulsada para lanzar hacia delante. El lanzamiento aplica un multiplicador de 1,1 en las partidas y `--gf-throw-multiplier 1` quita ese extra.
+
+Los objetos lanzados llenan la misma barra de aturdimiento que los golpes. El daño depende del impacto y un objeto pesado puede causar KO de un solo golpe. Cada lanzamiento puede golpear una vez a cada rival y los contactos leves del escenario carecen de daño.
 
 Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse, trepar e impulsarse, tambaleo al estar aturdido, reacciones físicas a los golpes, lanzamiento por encima de la cabeza, KO de 3 s y un límite de aturdimiento por golpe para que hagan falta varios impactos. Al agarrar a un rival, la mano se desliza hasta su cuerpo y ahí se fija, así que el agarre aguanta hasta que alguien jala con fuerza. Un golpe a quien está colgado le suelta una mano, así que dos golpes lo tiran. Si quedas atorado en el aire contra una orilla, **Saltar** te sube a ella. Los golpes fuertes congelan la acción una fracción de segundo y el último en caer se ve en cámara lenta. El entrenamiento y la evaluación conservan la física original salvo que se añada `--gf-brawl`; así los modelos ya entrenados y los registros anteriores siguen siendo comparables. La interfaz de la IA (526 observaciones, ocho ramas de acciones y 25 Hz) no cambia en ningún caso.
 
