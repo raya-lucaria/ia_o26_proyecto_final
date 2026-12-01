@@ -1,0 +1,6 @@
+# Los datos de tu proyecto. Llena todo; el check del PR lo revisa.
+estado = "propuesta" 
+titulo = "Motor de ajedrez UCI en Rust"
+tema = "Búsqueda adversaria: negamax con poda alfa-beta, quiescencia y evaluación heurística; jugable desde un frontend propio"
+equipo = ["Lankonk", "JuliaRojasPe"]
+demo = ""
