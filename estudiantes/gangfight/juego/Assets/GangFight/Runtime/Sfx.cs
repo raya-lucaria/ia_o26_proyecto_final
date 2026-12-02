@@ -77,10 +77,20 @@ namespace GangFight
         {
             if (clip == null)
                 return;
+            // Changing the pitch of a voice that is still playing bends that sound too (a bell or a cheer would warble
+            // through a busy brawl), so take an idle voice and play one sound per voice.
+            for (int i = 0; i < voices.Length; i++)
+                if (!voices[(next + i) % voices.Length].isPlaying)
+                {
+                    next = (next + i) % voices.Length;
+                    break;
+                }
             AudioSource voice = voices[next];
             next = (next + 1) % voices.Length;
             voice.pitch = pitch * (1 + ((float)random.NextDouble() - .5f) * 2 * variation);
-            voice.PlayOneShot(clip, Mathf.Clamp01(volume));
+            voice.clip = clip;
+            voice.volume = Mathf.Clamp01(volume);
+            voice.Play();
         }
 
         public bool MusicOn { get; private set; }

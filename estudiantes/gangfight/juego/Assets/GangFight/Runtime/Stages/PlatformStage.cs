@@ -48,6 +48,13 @@ namespace GangFight
 
             fan = new GameObject("Ventilador").transform;
             fan.SetParent(root, false);
+            // Brawlers bump into the fan housing (duct and motor, see BuildFan) and can grab it. Training never brawls,
+            // so its layout stays the contract it learned on. Default layer: a body to collide with, not a floor.
+            if (options.Brawl)
+            {
+                Solid(fan, "Carcasa del ventilador", new Vector3(0, .69f, -1.61f), new Vector3(1.5f, 1.38f, .56f), layer: 0);
+                Solid(fan, "Motor del ventilador", new Vector3(0, .62f, -2.115f), new Vector3(.44f, .44f, .45f), layer: 0);
+            }
 
             if (options.Session || options.InteractiveLayout || options.Smoke)
             {
@@ -569,12 +576,14 @@ namespace GangFight
             for (int x = -1; x <= 1; x += 2)
                 for (int z = -1; z <= 1; z += 2)
                     Visuals.Mesh("Pata", MeshKit.Cylinder(12), fan, new Vector3(x * .44f, .016f, hub.z - .02f + z * .25f), new Vector3(.08f, .032f, .08f), rubber, false);
-            Visuals.Mesh("Cable", MeshKit.Tube("cable-ventilador", new[]
+            // The power cable drops behind the motor and runs to a floor socket beside the base, inside the fan's own
+            // footprint: the fan stands near the edge, so a longer run hung off the deck in mid-air.
+            Visuals.Mesh("Cable", MeshKit.Tube("cable-ventilador-toma", new[]
             {
-                new Vector3(0, .5f, hub.z - .6f), new Vector3(0, .25f, hub.z - .82f), new Vector3(.05f, .025f, hub.z - 1.05f), new Vector3(.35f, .02f, hub.z - 1.6f),
-                new Vector3(.95f, .02f, hub.z - 2f)
+                new Vector3(0, .48f, hub.z - .58f), new Vector3(0, .26f, hub.z - .74f), new Vector3(.08f, .03f, hub.z - .8f), new Vector3(.5f, .02f, hub.z - .76f),
+                new Vector3(.9f, .02f, hub.z - .48f)
             }, .022f, 6), fan, Vector3.zero, Vector3.one, rubber, false);
-            Visuals.Mesh("Toma", MeshKit.RoundedBox(new Vector3(.16f, .03f, .12f), .01f, 1), fan, new Vector3(1.02f, .015f, hub.z - 2.05f), Vector3.one, metal, false);
+            Visuals.Mesh("Toma", MeshKit.RoundedBox(new Vector3(.16f, .03f, .12f), .01f, 1), fan, new Vector3(.98f, .015f, hub.z - .38f), Vector3.one, metal, false);
             // Chevrons on the floor show the wind's lane.
             Material lane = Visuals.Glow(Hex("7FEFFF"), .9f, Hex("2C8C9C"));
             for (int i = 0; i < 3; i++)

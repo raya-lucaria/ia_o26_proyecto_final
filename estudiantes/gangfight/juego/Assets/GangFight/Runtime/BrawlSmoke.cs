@@ -19,7 +19,12 @@ namespace GangFight
         private void Use(string stage)
         {
             if (arena != null)
+            {
+                // Destroy waits for the end of the frame and every check runs inside one frame: deactivating
+                // takes the old stage and its fighters out of the physics scene before the next checks start.
+                arena.Root.SetActive(false);
                 UnityEngine.Object.Destroy(arena.Root);
+            }
             var options = new RunOptions
             {
                 Smoke = true,
@@ -38,11 +43,17 @@ namespace GangFight
             CheckHang();
             CheckClimb();
             CheckVault();
+            CheckOneHandClimb();
             CheckToss();
+            CheckClinch();
+            CheckSpinThrow();
+            CheckSplitToss();
+            CheckNoAirJump();
             Use("trajineras");
             CheckBoat();
             Use("coliseo");
             CheckRopes();
+            CheckSlackRopes();
             Debug.Log("GANGFIGHT_BRAWL_OK");
         }
 
@@ -116,6 +127,25 @@ namespace GangFight
             Require(landed, "Space vaults from the ledge back onto the platform");
         }
 
+        // Hanging by one hand, the way the CPU recovers (arms up, a vault every half second), still gets back up.
+        private void CheckOneHandClimb()
+        {
+            Require(HangFromEdge(), "hang before the one-hand climb");
+            Advance(FighterButtons.LeftGrip, 6);
+            Require(Player.Hanging && Player.LeftGrip && !Player.RightGrip, "hanging by the left hand only");
+            bool climbed = false;
+            int ticks = 0;
+            for (; ticks < 300 && !climbed; ticks += Arena.DecisionPeriod)
+            {
+                bool vault = ticks / Arena.DecisionPeriod % 14 == 0;
+                Advance(FighterButtons.LeftGrip | (vault ? FighterButtons.Jump : FighterButtons.RaiseArms), Arena.DecisionPeriod);
+                climbed = Player.Grounded && Player.Position.y > arena.Center.y + .4f && !Player.Eliminated;
+            }
+            Debug.Log($"GangFight brawl · one-hand climb: back up {climbed} after {ticks} ticks, trunk {Player.Position - arena.Center}, " +
+                $"out {Player.Eliminated}");
+            Require(climbed, "a fighter hanging by one hand climbs back up");
+        }
+
         private void CheckToss()
         {
             Place(arena.Center + Vector3.back * .43f, Vector3.forward);
@@ -131,6 +161,131 @@ namespace GangFight
             Debug.Log($"GangFight brawl · toss speed {relative.magnitude:F2} m/s, up {relative.y:F2}");
             Require(Count("throw") == 1 && Vector3.ProjectOnPlane(relative, Vector3.up).magnitude > 3.5f && relative.y > 1.5f,
                 "releasing a lifted rival with arms raised tosses them forward");
+        }
+
+        // Two fighters holding each other must not propel themselves. Turning while you hold someone swings them
+        // around you; when both hold each other and turn opposite ways, those swings used to push the pair along
+        // faster every step until it shot off the stage.
+        private void CheckClinch()
+        {
+            var cases = new (string name, int px, int pz, int rx, int rz, bool jump)[]
+            {
+                ("walk apart", 0, -1, 0, 1, false),
+                ("same way", 1, 0, 1, 0, false),
+                ("crossed", 1, 1, -1, 1, false),
+                ("airborne apart", 0, -1, 0, 1, true),
+                ("airborne crossed", 1, 1, -1, 1, true)
+            };
+            float worst = 0;
+            foreach (var test in cases)
+            {
+                Place(arena.Center + Vector3.back * .43f, Vector3.forward);
+                Rival.Reset(arena.Center + Vector3.forward * .43f, Vector3.back);
+                Physics.SyncTransforms();
+                Advance(0, 22);
+                // Player holds with the left hand, rival with the right: a clinch, not a lift.
+                for (int i = 0; i < 30 && !(Player.Holds(Rival, 0) && Rival.Holds(Player, 1)); i++)
+                    Both(new FighterCommand(0, 0, FighterButtons.LeftGrip), new FighterCommand(0, 0, FighterButtons.RightGrip), 1);
+                Require(Player.Holds(Rival, 0) && Rival.Holds(Player, 1), "two fighters grab each other");
+                Vector3 start = (Player.Position + Rival.Position) * .5f;
+                float fastest = 0;
+                for (int i = 0; i < 120; i++)
+                {
+                    FighterButtons extra = test.jump && i < 2 ? FighterButtons.Jump : 0;
+                    Both(new FighterCommand(test.px, test.pz, FighterButtons.LeftGrip | extra),
+                        new FighterCommand(test.rx, test.rz, FighterButtons.RightGrip | extra), 1);
+                    Vector3 pair = Vector3.ProjectOnPlane((Player.Velocity + Rival.Velocity) * .5f, Vector3.up);
+                    fastest = Mathf.Max(fastest, pair.magnitude);
+                    if (Player.Eliminated || Rival.Eliminated)
+                        break;
+                }
+                Vector3 moved = (Player.Position + Rival.Position) * .5f - start;
+                Debug.Log($"GangFight brawl · clinch {test.name}: fastest pair speed {fastest:F2} m/s, moved {Vector3.ProjectOnPlane(moved, Vector3.up).magnitude:F2} m, " +
+                    $"holds {Player.Holds(Rival, 0)}/{Rival.Holds(Player, 1)}, out {Player.Eliminated}/{Rival.Eliminated}");
+                worst = Mathf.Max(worst, fastest);
+            }
+            Require(worst < 6.5f, "a clinch cannot launch the pair across the stage");
+        }
+
+        // Spinning with a rival in one hand still swings them around and flings them when the hand lets go.
+        private void CheckSpinThrow()
+        {
+            Place(arena.Center + Vector3.back * .43f, Vector3.forward);
+            Rival.Reset(arena.Center + Vector3.forward * .43f, Vector3.back);
+            Physics.SyncTransforms();
+            Advance(0, 22);
+            for (int i = 0; i < 30 && !Player.Holds(Rival, 0); i++)
+                Advance(FighterButtons.LeftGrip, 1);
+            Require(Player.Holds(Rival, 0), "grab a rival with one hand before spinning");
+            // The spin button sweeps the eight directions clockwise, two decisions each.
+            var circle = new (int x, int z)[] { (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1) };
+            // Let go once the spin is fast, the way a player does: spinning too long tears the grip on its own.
+            float turn = 0;
+            int decisions = 0;
+            while (decisions < 40 && Player.Holds(Rival, 0) && (decisions < 8 || turn < 4))
+            {
+                var (x, z) = circle[decisions / 2 % circle.Length];
+                Advance(FighterButtons.LeftGrip, Arena.DecisionPeriod, x, z);
+                turn = Mathf.Abs(Player.BodyAt(0).angularVelocity.y);
+                decisions++;
+            }
+            Debug.Log($"GangFight brawl · spun {decisions} decisions, turn {turn:F1} rad/s, holding {Player.Holds(Rival, 0)}");
+            Require(Player.Holds(Rival, 0), "the rival stays in hand while the spin builds up");
+            events.Clear();
+            Advance(0, 3);
+            float speed = Vector3.ProjectOnPlane(Rival.Velocity - Player.Velocity, Vector3.up).magnitude;
+            Debug.Log($"GangFight brawl · spin throw: turn {turn:F1} rad/s, rival leaves at {speed:F2} m/s, throws {Count("throw")}");
+            Require(Count("throw") == 1 && speed > 3, "letting go during a spin throws the rival");
+        }
+
+        private void Both(FighterCommand player, FighterCommand rival, int steps)
+        {
+            for (int i = 0; i < steps; i++)
+            {
+                if (i == 0 || arena.Tick % Arena.DecisionPeriod == 0)
+                {
+                    arena.Command(0, player);
+                    arena.Command(1, rival);
+                }
+                arena.Apply(.02f);
+                Physics.Simulate(.02f);
+                arena.Resolve(.02f);
+            }
+        }
+
+        // People open the two hands a decision apart: the second hand still throws the rival held overhead.
+        private void CheckSplitToss()
+        {
+            Place(arena.Center + Vector3.back * .43f, Vector3.forward);
+            Rival.Reset(arena.Center + Vector3.forward * .43f, Vector3.back);
+            Physics.SyncTransforms();
+            Advance(0, 22);
+            Advance(FighterButtons.LeftGrip | FighterButtons.RightGrip | FighterButtons.RaiseArms, 44);
+            Require(Player.Lifting, "rival lifted overhead before the split release");
+            events.Clear();
+            Advance(FighterButtons.RightGrip | FighterButtons.RaiseArms, Arena.DecisionPeriod);
+            Advance(FighterButtons.RaiseArms, 2);
+            Vector3 relative = Rival.Velocity - Player.Velocity;
+            Debug.Log($"GangFight brawl · split toss speed {relative.magnitude:F2} m/s, up {relative.y:F2}, throws {Count("throw")}");
+            Require(Count("throw") == 1 && Vector3.ProjectOnPlane(relative, Vector3.up).magnitude > 3.5f && relative.y > 1.5f,
+                "letting go one hand at a time still tosses the lifted rival");
+        }
+
+        // Pressing Jump again at the top of a jump does nothing: only a fighter stuck in the air may scramble.
+        private void CheckNoAirJump()
+        {
+            Place(arena.Center, Vector3.forward);
+            Advance(0, 22);
+            float floor = Player.Position.y;
+            events.Clear();
+            float peak = floor;
+            for (int i = 0; i < 25; i++)
+            {
+                Advance(i % 2 == 0 ? FighterButtons.Jump : 0, Arena.DecisionPeriod);
+                peak = Mathf.Max(peak, Player.Position.y);
+            }
+            Debug.Log($"GangFight brawl · mashing jump: {Count("jump")} jumps, peak {peak - floor:F2} m");
+            Require(Count("jump") == 1 && peak - floor < 2.2f, "mashing jump in the air gives no extra jumps");
         }
 
         private void CheckBoat()
@@ -160,6 +315,26 @@ namespace GangFight
             Advance(0, 70, 1);
             Debug.Log($"GangFight brawl · rope test position {Player.Position - arena.Center}");
             Require(!Player.Eliminated && Player.Position.x - arena.Center.x < 3.75f, "the ropes keep a walking fighter in the ring");
+        }
+
+        // In sudden death the ropes go slack: whoever holds one lets go instead of hanging from thin air.
+        private void CheckSlackRopes()
+        {
+            Place(arena.Center + new Vector3(3.1f, 0, 0), Vector3.right);
+            Advance(0, 20);
+            var both = FighterButtons.LeftGrip | FighterButtons.RightGrip;
+            for (int i = 0; i < 60 && Player.HeldSurface(0) == null && Player.HeldSurface(1) == null; i++)
+                Advance(both, 1, 1);
+            Require(Player.HeldSurface(0) != null || Player.HeldSurface(1) != null, "a fighter grabs the ring ropes");
+            arena.Pressure = 1;
+            Advance(both, 6, 1);
+            bool holdsSlackRope = false;
+            for (int side = 0; side < 2; side++)
+                holdsSlackRope |= Player.HeldSurface(side) is { } held && !held.enabled;
+            arena.Pressure = 0;
+            Advance(0, 2);
+            Debug.Log($"GangFight brawl · slack ropes: still held {holdsSlackRope}");
+            Require(!holdsSlackRope, "slack ropes cannot be held");
         }
 
         private void Place(Vector3 position, Vector3 facing)
