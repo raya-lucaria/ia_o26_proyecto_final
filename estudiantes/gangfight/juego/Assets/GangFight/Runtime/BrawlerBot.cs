@@ -23,6 +23,11 @@ namespace GangFight
         private bool punchHeld;
         private int punchSide, stuckAir, stuckGround, detour, ledgeReach, gapDive;
         private Vector3 detourDirection;
+        // Hands that let go of a rival during the current hang and stay open until it ends.
+        private FighterButtons hangFree;
+        // The last decision with the feet on the ground, to give up a hang that never gets back up.
+        private int groundedAt;
+        private const int HangPatience = 300;
 
         internal string PlanName => plan.ToString();
 
@@ -45,7 +50,7 @@ namespace GangFight
         {
             target = null;
             plan = Plan.Approach;
-            decision = planStarted = retargetAt = 0;
+            decision = planStarted = retargetAt = groundedAt = 0;
             nextAttack = 6 + random.Next(10);
             comboStep = 0;
             edgeCheckedAt = -99;
@@ -72,12 +77,27 @@ namespace GangFight
                 return default;
             Vector3 position = self.Position;
             bool grounded = self.Grounded;
+            if (grounded)
+                groundedAt = decision;
+            // 12 s hanging and falling back without touching the ground (under the bridge rope, against a wall): let go
+            // instead of holding the round until sudden death.
+            bool giveUp = decision - groundedAt > HangPatience;
 
             // Hanging from a ledge: hold on, then vault or climb back.
             if (self.Hanging)
             {
+                if (plan != Plan.Hang)
+                    hangFree = 0;
                 Switch(Plan.Hang);
-                FighterButtons hold = FighterButtons.LeftGrip | FighterButtons.RightGrip;
+                // A rival held while hanging is dead weight: the climb never got up, and two CPUs holding each other
+                // hung from the same ledge until sudden death. Let go of rivals and keep that hand open.
+                if (self.GripsRival(0))
+                    hangFree |= FighterButtons.LeftGrip;
+                if (self.GripsRival(1))
+                    hangFree |= FighterButtons.RightGrip;
+                FighterButtons hold = (FighterButtons.LeftGrip | FighterButtons.RightGrip) & ~hangFree;
+                if (giveUp)
+                    return default;
                 if (InPlan > Reaction + 4)
                 {
                     if (level >= 2 && InPlan % 14 == 0)
@@ -102,6 +122,10 @@ namespace GangFight
             {
                 Switch(Plan.Recover);
                 Vector3 home = HomeDirection(position);
+                // Dangling from a rival who hangs from the scenery helps nobody: the one above cannot climb with the
+                // weight and two CPUs hung like that under the bridge until sudden death. After 3 s, let go.
+                if (giveUp || InPlan > 75 && DanglingFromHanger())
+                    return Move(home, 0);
                 return Move(home, FighterButtons.LeftGrip | FighterButtons.RightGrip);
             }
             if (plan is Plan.Hang or Plan.Recover)
@@ -125,7 +149,10 @@ namespace GangFight
             if (plan == Plan.Escape)
                 Switch(Plan.Approach);
 
-            if (decision >= retargetAt || target == null || target.Eliminated)
+            // Keep the rival being carried: switching targets mid-carry dropped them in the middle of the stage.
+            bool holdingTarget = plan is Plan.Carry or Plan.Toss && target != null &&
+                (self.Holds(target, 0) || self.Holds(target, 1));
+            if (!holdingTarget && (decision >= retargetAt || target == null || target.Eliminated))
                 ChooseTarget();
             if (target == null)
                 return Move(Wander(position), 0);
@@ -155,8 +182,10 @@ namespace GangFight
                     bool atEdge = edgeDistance < 1.7f || decision - stuckSince > 14 || InPlan > 110;
                     if (atEdge && InPlan > 6)
                     {
+                        // Straight into the toss: breaking out of the switch ran the fight code instead, which
+                        // grabbed the carried rival again and restarted the carry, so the toss never happened.
                         Switch(Plan.Toss);
-                        break;
+                        goto case Plan.Toss;
                     }
                     return Move(edgeDirection, FighterButtons.LeftGrip | FighterButtons.RightGrip |
                         (InPlan > 4 ? FighterButtons.RaiseArms : 0));
@@ -170,13 +199,15 @@ namespace GangFight
                     }
                     if (InPlan == 0)
                         UpdateEdge(position, true);
-                    // Raise the rival overhead, turn to face the drop, then let go of both hands.
+                    // Raise the rival overhead, turn to face the drop, then let go of both hands. Stop short of the
+                    // drop: walking on through the windup took the thrower over the edge with the rival.
+                    Vector3 step = Safe(position, edgeDirection) ? edgeDirection : Vector3.zero;
                     bool aimed = Vector3.Dot(self.Facing, edgeDirection) > .9f;
                     if (InPlan < 8 || !aimed && InPlan < 30)
-                        return Move(edgeDirection, FighterButtons.LeftGrip | FighterButtons.RightGrip | FighterButtons.RaiseArms);
+                        return Move(step, FighterButtons.LeftGrip | FighterButtons.RightGrip | FighterButtons.RaiseArms);
                     Switch(Plan.Approach);
                     nextAttack = decision + 10;
-                    return Move(edgeDirection, FighterButtons.RaiseArms);
+                    return Move(step, FighterButtons.RaiseArms);
                 }
                 case Plan.Grab:
                 {
@@ -235,6 +266,17 @@ namespace GangFight
         }
 
         private bool Roll(float chance) => random.NextDouble() < chance;
+
+        private bool DanglingFromHanger()
+        {
+            for (int i = 0; i < arena.Count; i++)
+            {
+                Fighter other = arena.Get(i);
+                if (other != self && !other.Eliminated && other.Hanging && (self.Holds(other, 0) || self.Holds(other, 1)))
+                    return true;
+            }
+            return false;
+        }
 
         private Fighter Holder()
         {
@@ -338,6 +380,11 @@ namespace GangFight
                                 bestDot = dot;
                             }
                         }
+                        // On top of something with a drop all around (a stairwell roof, a crate): step down anyway when
+                        // the ground below is part of the stage, instead of waiting there for sudden death.
+                        if (best == Vector3.zero && Ground(position + direction * .9f, 4, out float below) &&
+                            below > arena.Center.y + arena.Stage.KillHeight + 1)
+                            best = direction;
                         direction = best;
                     }
                 }

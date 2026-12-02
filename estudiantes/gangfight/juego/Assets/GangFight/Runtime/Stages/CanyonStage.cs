@@ -54,9 +54,12 @@ namespace GangFight
                 Solid(root, "Peñasco", new Vector3(side * (LedgeEnd + .3f), .6f, 0), new Vector3(.6f, 1.4f, LedgeHalf * 2 + 1.2f), layer: 0);
                 Solid(root, "Peñasco", new Vector3(middle, .55f, LedgeHalf + .3f), new Vector3(LedgeEnd - Span, 1.3f, .6f), layer: 0);
                 Solid(root, "Peñasco", new Vector3(middle, .55f, -LedgeHalf - .3f), new Vector3(LedgeEnd - Span, 1.3f, .6f), layer: 0);
-                // Posts anchoring the bridge on each ledge.
+                // Posts anchoring the bridge on each ledge, as tall as CanyonKit.BridgeRig draws them, and the portal
+                // beam joining their tops, so a thrown fighter hits what it sees.
                 for (int z = -1; z <= 1; z += 2)
-                    Solid(root, "Poste del puente", new Vector3(side * (Span + .3f), .8f, z * (Width / 2 + .15f)), new Vector3(.22f, 1.6f, .22f), layer: 0);
+                    Solid(root, "Poste del puente", new Vector3(side * (Span + .3f), (CanyonKit.PostTop + .05f) / 2, z * (Width / 2 + .15f)),
+                        new Vector3(.22f, CanyonKit.PostTop + .05f, .22f), layer: 0);
+                Solid(root, "Viga del portal", new Vector3(side * (Span + .3f), CanyonKit.PostTop - .05f, 0), new Vector3(.2f, .2f, Width + .8f), layer: 0);
             }
             bridge = Platform("Puente colgante", Vector3.zero, Quaternion.identity);
             motion = bridge.GetComponent<MovingPlatform>();

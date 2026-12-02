@@ -900,11 +900,12 @@ namespace GangFight
             Material dark = Visuals.Paint(Hex("2A2220"), .3f);
             model.Add(Hull(), hull, Vector3.zero, Quaternion.identity, Vector3.one);
             model.Add(MeshKit.RoundedBox(new Vector3(Length - .02f, .06f, Beam - .24f), .01f, 1), deck, new Vector3(0, -.03f, 0), Quaternion.identity, Vector3.one);
-            // Gunwales: the painted rail with a cap and a rub strake outside.
+            // Gunwales: the painted rail with a cap and a rub strake outside. The cap tops out at the collider's 0.24 m
+            // and sits over it, so feet and hands on the rail do not sink into the paint.
             for (int side = -1; side <= 1; side += 2)
             {
-                model.Add(MeshKit.RoundedBox(new Vector3(Length - .02f, .24f, .11f), .02f, 2, 1), band, new Vector3(0, .12f, side * (Beam / 2 - .065f)), Quaternion.identity, Vector3.one);
-                model.Add(MeshKit.RoundedBox(new Vector3(Length + .02f, .045f, .16f), .018f, 2, 1), coat, new Vector3(0, .262f, side * (Beam / 2 - .07f)), Quaternion.identity, Vector3.one);
+                model.Add(MeshKit.RoundedBox(new Vector3(Length - .02f, .195f, .11f), .02f, 2, 1), band, new Vector3(0, .0975f, side * (Beam / 2 - .065f)), Quaternion.identity, Vector3.one);
+                model.Add(MeshKit.RoundedBox(new Vector3(Length + .02f, .045f, .14f), .018f, 2, 1), coat, new Vector3(0, .2175f, side * (Beam / 2 - .06f)), Quaternion.identity, Vector3.one);
                 model.Add(MeshKit.RoundedBox(new Vector3(Length - .1f, .05f, .05f), .02f, 2, 1), dark, new Vector3(0, -.02f, side * (Beam / 2 + .012f)), Quaternion.identity, Vector3.one);
             }
             // The bow arch: posts wound with marigolds, the name board with molding and a scalloped crest on top.
@@ -965,13 +966,15 @@ namespace GangFight
             detail.Add(MeshKit.RoundedBox(new Vector3(3f, .05f, .05f), .012f, 2, 1), tableWood, new Vector3(.4f, .12f, 0), Quaternion.identity, Vector3.one);
             Material seatWeave = Visuals.Surface(Surfaces.Petate(Hex("A88A52"), 45), new Vector2(1, 1));
             Color[] chairColors = { Hex("C8322E"), Hex("E8A81E"), Hex("2E8A52"), Hex("2A5AB8") };
+            // Chairs are pushed in under the table, between the trestles: only their backs show at its edge, where the
+            // table's collider already keeps fighters' legs away, so the walkways along the gunwales stay clear.
             int chairs = hero ? 4 : 3;
             for (int i = 0; i < chairs; i++)
                 for (int side = -1; side <= 1; side += 2)
                 {
-                    float x = -1.05f + i * (2.9f / (chairs - 1)) + side * .06f;
+                    float x = -.7f + i * (2.3f / (chairs - 1)) + side * .06f;
                     Chair(detail, Painted(chairColors[(i + (side > 0 ? 1 : 0) + style.Seed) % chairColors.Length]), seatWeave,
-                        new Vector3(x, 0, side * .76f), side > 0 ? 180 : 0);
+                        new Vector3(x, 0, side * .32f), side > 0 ? 180 : 0);
                 }
             // Tissue-paper lanterns hang inside both arches, at the ends of the boat, away from the fighters' heads.
             Light archLight = Lantern(host, model, new Vector3(bow - .46f, 1.74f, 0), Hex("FF8A2E"), .28f, hero ? 2.5f : 0, 6.5f, hero ? .8f : .6f);

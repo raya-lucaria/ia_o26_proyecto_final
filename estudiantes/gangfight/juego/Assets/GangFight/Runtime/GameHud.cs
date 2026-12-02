@@ -162,7 +162,8 @@ namespace GangFight
                         break;
                     if (nav.y != 0)
                         pauseChoice = (pauseChoice - nav.y + PauseItems.Length) % PauseItems.Length;
-                    if (MenuInput.Confirm())
+                    // Start both confirms and pauses: here it only toggles the pause, never the highlighted item.
+                    if (MenuInput.Confirm() && !MenuInput.Pause())
                         ActivatePause();
                     break;
             }
@@ -672,7 +673,13 @@ namespace GangFight
                 card.Kind.color = empty ? Muted : TextColor;
                 card.Hint.text = selected && !empty ? "Enter o A: cambiar luchador" : seat.Kind switch
                 {
-                    MatchDirector.SeatKind.Keyboard => "WASD · J L I K , E · Espacio",
+                    // With two people on one keyboard a full-keyboard seat plays with the half left to it.
+                    MatchDirector.SeatKind.Keyboard => director.LayoutOf(i) switch
+                    {
+                        KeyboardLayout.Left => "WASD · Q E R F C X · Espacio",
+                        KeyboardLayout.Right => "Flechas · J L I K , . · Shift",
+                        _ => "WASD · J L I K , E · Espacio"
+                    },
                     MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
                     MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
                     MatchDirector.SeatKind.Gamepad => "Gatillos · A X Y B RB",

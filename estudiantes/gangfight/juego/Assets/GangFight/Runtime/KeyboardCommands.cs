@@ -135,6 +135,16 @@ namespace GangFight
                     rearm |= Buttons[i];
             }
         }
+
+        // Polling stops while the game is paused, so `physical` still holds what was down when it paused.
+        public void Resume()
+        {
+            if (!Connected)
+                return;
+            for (int i = 0; i < Buttons.Length; i++)
+                if (Held(i) && (physical & Buttons[i]) == 0)
+                    rearm |= Buttons[i];
+        }
     }
 
     internal enum KeyboardLayout { Full, Left, Right }
@@ -209,21 +219,37 @@ namespace GangFight
             return false;
         }
 
-        protected override bool Held(int index) => Any(keys[index], Input.GetKey);
-        protected override bool Pressed(int index) => Any(keys[index], Input.GetKeyDown);
-        protected override bool Released(int index) => Any(keys[index], Input.GetKeyUp);
-        protected override int AxisX() => (Any(right, Input.GetKey) ? 1 : 0) - (Any(left, Input.GetKey) ? 1 : 0);
-        protected override int AxisZ() => (Any(up, Input.GetKey) ? 1 : 0) - (Any(down, Input.GetKey) ? 1 : 0);
-        protected override bool SpinHeld() => Any(spin, Input.GetKey);
+        // Cached delegates: passing Input.GetKey as a method group allocated a new delegate on every call, about
+        // twenty per frame for each keyboard player.
+        private static readonly System.Func<KeyCode, bool> KeyHeld = Input.GetKey, KeyDown = Input.GetKeyDown, KeyUp = Input.GetKeyUp;
+
+        protected override bool Held(int index) => Any(keys[index], KeyHeld);
+        protected override bool Pressed(int index) => Any(keys[index], KeyDown);
+        protected override bool Released(int index) => Any(keys[index], KeyUp);
+        protected override int AxisX() => (Any(right, KeyHeld) ? 1 : 0) - (Any(left, KeyHeld) ? 1 : 0);
+        protected override int AxisZ() => (Any(up, KeyHeld) ? 1 : 0) - (Any(down, KeyHeld) ? 1 : 0);
+        protected override bool SpinHeld() => Any(spin, KeyHeld);
     }
 
     public sealed class GamepadCommands : CommandQueue
     {
         private readonly int index;
+        private Gamepad device;
 
         public GamepadCommands(int index) => this.index = index;
 
-        private Gamepad Pad => index >= 0 && index < Gamepad.all.Count ? Gamepad.all[index] : null;
+        // Bound to the pad itself, not to its place in Gamepad.all: that list closes up when a pad drops out, which
+        // handed one player's fighter to the other player's pad for the rest of the match. A reconnected pad comes
+        // back as the same device.
+        private Gamepad Pad
+        {
+            get
+            {
+                if (device == null && index >= 0 && index < Gamepad.all.Count)
+                    device = Gamepad.all[index];
+                return device != null && device.added ? device : null;
+            }
+        }
         public override bool Connected => Pad != null;
         public override string Label => $"Mando {index + 1}";
         private float rumbleUntil;
@@ -329,7 +355,9 @@ namespace GangFight
 
         public static bool Confirm()
         {
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.KeypadEnter))
+            // Alt+Enter toggles fullscreen and must not also pick the highlighted item.
+            bool alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+            if (!alt && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) || Input.GetKeyDown(KeyCode.Space))
                 return true;
             foreach (Gamepad pad in Gamepad.all)
                 if (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame)

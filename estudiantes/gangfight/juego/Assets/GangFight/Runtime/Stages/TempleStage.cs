@@ -62,6 +62,16 @@ namespace GangFight
                 float half = 5.2f + step * 1.25f, topY = -1.3f - step * 1f;
                 Solid(root, "Escalón", new Vector3(0, topY - .5f, 0), new Vector3(half * 2, 1, half * 2));
             }
+
+            // The braziers on the platform corners (TempleKit draws them there): a pedestal and its bowl, square to
+            // the disk so their inner faces stay clear of anyone riding its rim. Not floor, like the pillars.
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 at = TempleKit.BrazierAt(i);
+                Quaternion turn = TempleKit.BrazierTurn(i);
+                Solid(root, "Pedestal del brasero", at + Vector3.up * (TempleKit.BrazierRim / 2), new Vector3(.56f, TempleKit.BrazierRim, .56f), turn, 0);
+                Solid(root, "Cuenco del brasero", at + Vector3.up * (TempleKit.BrazierRim + .25f), new Vector3(.9f, .5f, .9f), turn, 0);
+            }
         }
 
         public override void ResetMotion()

@@ -7,7 +7,8 @@ namespace GangFight
     // with the deck), the lookouts' dry-stone parapets, Rarámuri baskets and blankets, signs and hawks.
     internal static partial class CanyonKit
     {
-        public const float Span = 5.5f, Width = 2.2f, RailHeight = 1.05f, PostTop = 2.2f;
+        // The portal beam is solid, so it sits above a rival carried overhead through the bridge mouth.
+        public const float Span = 5.5f, Width = 2.2f, RailHeight = 1.05f, PostTop = 3f;
 
         // A weathered deck board: grain along u, darker worn long edges, end splits and two nails at each end.
         public static Surface Board(int seed) => Surfaces.Bake($"barranca-tabla-{seed}", 512, 2.3f, (float u, float v, ref Texel t) =>
@@ -216,12 +217,13 @@ namespace GangFight
                     foreach (float h in new[] { .25f, 1.05f, 1.95f })
                         batch.Add(band, steel, foot + Vector3.up * h, Quaternion.Euler(0, 0, 90), Vector3.one);
                     batch.Add(MeshKit.RoundedBox(new Vector3(.32f, .05f, .32f), .01f, 1), steel, foot + Vector3.up * (PostTop + .08f), Quaternion.identity, Vector3.one);
-                    // Backstay to an anchor block behind the post.
+                    // Backstay to an anchor block set flush into the walkable ledge behind the post (it has no
+                    // collider), with the eye half sunk in its plate.
                     var anchor = new Vector3(side * (Span + 1.55f), 0, z * (Width / 2 + .45f));
-                    batch.Add(MeshKit.RoundedBox(new Vector3(.5f, .26f, .42f), .05f, 2), concrete, anchor + Vector3.up * .06f, Quaternion.Euler(0, side * 8, 0), Vector3.one);
-                    batch.Add(MeshKit.RoundedBox(new Vector3(.3f, .02f, .24f), .005f, 1), steel, anchor + Vector3.up * .2f, Quaternion.Euler(0, side * 8, 0), Vector3.one);
-                    batch.Add(MeshKit.Torus(.06f, .014f, 12, 6), steel, anchor + Vector3.up * .27f, Quaternion.Euler(0, 0, 90), Vector3.one, false);
-                    var stay = MeshKit.Cable(foot + Vector3.up * (PostTop - .05f), anchor + Vector3.up * .3f, .03f, 8);
+                    batch.Add(MeshKit.RoundedBox(new Vector3(.5f, .26f, .42f), .05f, 2), concrete, anchor + Vector3.down * .11f, Quaternion.Euler(0, side * 8, 0), Vector3.one);
+                    batch.Add(MeshKit.RoundedBox(new Vector3(.3f, .02f, .24f), .005f, 1), steel, anchor + Vector3.up * .03f, Quaternion.Euler(0, side * 8, 0), Vector3.one);
+                    batch.Add(MeshKit.Torus(.06f, .014f, 12, 6), steel, anchor + Vector3.up * .04f, Quaternion.Euler(0, 0, 90), Vector3.one, false);
+                    var stay = MeshKit.Cable(foot + Vector3.up * (PostTop - .05f), anchor + Vector3.up * .1f, .03f, 8);
                     batch.Add(MeshKit.Tube($"tirante-{side}{z}", stay, .02f, 6), cable, Vector3.zero, Quaternion.identity, Vector3.one);
                     // Deck cable anchors on the tower face under the boards.
                     batch.Add(MeshKit.RoundedBox(new Vector3(.04f, .26f, .2f), .01f, 1), steel, new Vector3(side * 5.55f, -.24f, z * 1.02f), Quaternion.identity, Vector3.one);
@@ -251,15 +253,20 @@ namespace GangFight
                     main[i] = p;
                 }
                 cables.Add(main, .022f, 6, .22f);
+                // The handrail rides with its collider (CanyonStage: a straight capsule on the deck out to x = ±Span),
+                // so a hand on the rope is on the rope; only the stub from there to each post stays with the posts.
                 var rail = new Vector3[29];
+                var railFollow = new float[rail.Length];
                 for (int i = 0; i < rail.Length; i++)
                 {
-                    float t = (float)i / (rail.Length - 1);
-                    float x = Mathf.Lerp(-Span - .3f, Span + .3f, t);
-                    rail[i] = new Vector3(x, RailHeight - .02f * Mathf.Sin(t * Mathf.PI),
-                        Mathf.Lerp(edge, z * (Width / 2 + .15f), StrataKit.Smooth(5.1f, 5.8f, Mathf.Abs(x))));
+                    bool atPost = i == 0 || i == rail.Length - 1;
+                    float t = (i - 1f) / (rail.Length - 3);
+                    rail[i] = atPost
+                        ? new Vector3((i == 0 ? -1 : 1) * (Span + .3f), RailHeight, z * (Width / 2 + .15f))
+                        : new Vector3(Mathf.Lerp(-Span, Span, t), RailHeight - .02f * Mathf.Sin(t * Mathf.PI), edge);
+                    railFollow[i] = atPost ? 0 : 1;
                 }
-                cables.Add(rail, .019f, 6, .14f);
+                cables.Add(rail, .019f, 6, railFollow);
                 var toe = new Vector3[17];
                 for (int i = 0; i < toe.Length; i++)
                 {

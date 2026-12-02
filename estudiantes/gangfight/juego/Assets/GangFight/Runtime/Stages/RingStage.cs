@@ -22,6 +22,8 @@ namespace GangFight
         private readonly List<(Transform head, Light light, float phase, float speed, float sweep)> movers = new();
         private readonly List<Collider> ropes = new();
         private readonly List<(Transform rope, float height)> ropeVisuals = new();
+        // The tie at the middle of each side, which follows its ropes down when they go slack.
+        private readonly List<Transform> ties = new();
         private bool legsFreed, slack;
         // In sudden death the ropes go slack and drop onto the apron, so a stalled round always ends.
         private const float SlackPressure = .05f;
@@ -222,7 +224,7 @@ namespace GangFight
                     ropeVisuals.Add((Visuals.Mesh("Cuerda", ropeMeshes[r], t, turn * new Vector3(0, RopeHeights[r], Ring), turn * Quaternion.Euler(0, 0, 90),
                         Vector3.one, rope).transform, RopeHeights[r]));
                 // Turnbuckle ties between the ropes at the middle of each side.
-                Visuals.Mesh("Amarre", MeshKit.Cylinder(8), t, turn * new Vector3(0, .69f, Ring), turn, new Vector3(.03f, .82f, .03f), pads[1]);
+                ties.Add(Visuals.Mesh("Amarre", MeshKit.Cylinder(8), t, turn * new Vector3(0, .69f, Ring), turn, new Vector3(.03f, .82f, .03f), pads[1]).transform);
             }
         }
 
@@ -547,6 +549,19 @@ namespace GangFight
                 Vector3 p = rope.localPosition;
                 p.y = Mathf.MoveTowards(p.y, slack ? .08f + height * .05f : height, Time.deltaTime * 2.5f);
                 rope.localPosition = p;
+            }
+            // Each tie spans its side's ropes (14 cm under the bottom one, 2 cm over the top one), so it drops onto the
+            // apron with them in sudden death and stands back up when the next round tightens them.
+            int count = RopeHeights.Length;
+            for (int side = 0; side < ties.Count; side++)
+            {
+                float low = Mathf.Max(.01f, ropeVisuals[side * count].rope.localPosition.y - .14f);
+                float high = ropeVisuals[side * count + count - 1].rope.localPosition.y + .02f;
+                Transform tie = ties[side];
+                Vector3 at = tie.localPosition;
+                at.y = (low + high) * .5f;
+                tie.localPosition = at;
+                tie.localScale = new Vector3(.03f, high - low, .03f);
             }
             if (ledBoard)
                 ledBoard.SetTextureOffset("_BaseMap", new Vector2(time * .02f, .5f));

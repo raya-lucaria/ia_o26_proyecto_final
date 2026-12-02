@@ -19,17 +19,23 @@ namespace GangFight
         private readonly ParticleSystem[] fumes = new ParticleSystem[Bombs];
         private System.Random random = new(7);
         private int eruptions, nextBomb;
-        private bool armed;
+        // armed: an eruption runs from its warning to the impact. announced: its warning went up, so the circles and
+        // the rumble only show for eruptions that really happen.
+        private bool armed, announced;
         private Material lavaMaterial, craterGlow, bocaGlow;
         private Light ventLight, boltLight, glowLight, bocaLight;
         private Renderer bolt;
-        private ParticleSystem burst, crater, fountain, splash, sparks, dust, bocaSpray, spatter, eruption;
+        private ParticleSystem crater, fountain, splash, sparks, dust, bocaSpray, spatter, eruption;
         private Vector3 craterTop;
         private bool erupting;
         private float skyLight;
         private readonly Renderer[] shadows = new Renderer[PerEruption];
         private readonly ParticleSystem[] trails = new ParticleSystem[Bombs];
+        private readonly Vector3[] trailAt = new Vector3[Bombs];
         private readonly Vector3[] lastSeen = new Vector3[Bombs];
+        // Animate runs every frame, so its colors are parsed once.
+        private static readonly Color CraterColor = Visuals.Hex("FF6A1A"), BocaColor = Visuals.Hex("FF7A22");
+        private static readonly List<ConfigurableJoint> holds = new();
         private readonly bool[] down = new bool[Bombs];
         private readonly Renderer[] scorches = new Renderer[Bombs];
         private readonly float[] scorchAge = new float[Bombs];
@@ -72,6 +78,15 @@ namespace GangFight
             Solid(root, "Basalto", new Vector3(-6.7f, -.35f, -1.1f), new Vector3(2.2f, .9f, 2.4f));
             Solid(root, "Basalto", new Vector3(.4f, -.32f, -5.3f), new Vector3(3, .9f, 1.5f));
             Solid(root, "Basalto", new Vector3(-3.4f, -.4f, 5.3f), new Vector3(2.6f, .9f, 1.7f));
+            // The church front (BuildFacade: 9 m wide, 1.2 m thick, its face at z 7.8, 1.65 m past the last outcrop) as a
+            // wall, so a rival thrown at it hits stone instead of flying through. The doorway stays open, as drawn.
+            // Brawls only: training and evaluation keep the original layout, so their runs stay comparable.
+            if (options.Brawl)
+            {
+                Solid(root, "Fachada", new Vector3(-4.45f, 1.52f, 8.4f), new Vector3(3.1f, 8.64f, 1.2f), layer: 0);
+                Solid(root, "Fachada", new Vector3(1.45f, .125f, 8.4f), new Vector3(3.1f, 5.85f, 1.2f), layer: 0);
+                Solid(root, "Fachada", new Vector3(-1f, 4.17f, 8.4f), new Vector3(3.8f, 3.34f, 1.2f), layer: 0);
+            }
             for (int i = 0; i < Bombs; i++)
             {
                 var host = new GameObject("Piedra volcánica");
@@ -93,28 +108,41 @@ namespace GangFight
         {
             random = new System.Random(arena.Round * 7919 + 3);
             eruptions = nextBomb = 0;
-            armed = false;
+            armed = announced = false;
             for (int i = 0; i < Bombs; i++)
             {
                 bombs[i].gameObject.SetActive(false);
                 heat[i] = 0;
+                // Burns belong to the round that made them.
+                if (scorches[i])
+                    scorches[i].enabled = false;
+                scorchAge[i] = 99;
             }
-            foreach (Renderer marker in markers)
-                if (marker)
-                    marker.enabled = false;
+            nextScorch = 0;
+            for (int i = 0; i < PerEruption; i++)
+            {
+                if (markers[i])
+                    markers[i].enabled = false;
+                if (shadows[i])
+                    shadows[i].enabled = false;
+            }
         }
 
         public override void Step(float dt)
         {
             base.Step(dt);
             float cycle = Cycle;
-            if (cycle >= 0 && cycle < Warning)
+            // A decided round gets no more eruptions: rocks would rain on the celebration and the quake would rumble the
+            // pads on the results screen. Training resets on the very next tick, so it never sees the difference.
+            if (arena.Finished)
+                armed = announced = false;
+            else if (cycle >= 0 && cycle < Warning)
             {
                 if (!armed)
                 {
-                    armed = true;
+                    armed = announced = true;
                     // The rumble's flash and lava spurts play from the event, so a joining computer shows them too.
-                    arena.Notify("retumbo", -1, -1, CraterTop);
+                    arena.Notify("retumbo", -1, -1, arena.Center + craterTop);
                     // Pick landing spots on the atrium, away from each other.
                     for (int i = 0; i < PerEruption; i++)
                     {
@@ -137,22 +165,58 @@ namespace GangFight
                 heat[i] = Mathf.Max(0, heat[i] - dt / 7);
         }
 
-        private Vector3 CraterTop => arena.Center + new Vector3(-30, 34, 95);
-
         private void Launch()
         {
+            int used = 0;
             for (int i = 0; i < PerEruption; i++)
             {
-                Rigidbody bomb = bombs[nextBomb];
-                heat[nextBomb] = 1;
-                arena.Notify("lanzamiento", nextBomb, -1, targets[i]);
-                nextBomb = (nextBomb + 1) % Bombs;
+                int index = NextBomb(used);
+                used |= 1 << index;
+                nextBomb = (index + 1) % Bombs;
+                Rigidbody bomb = bombs[index];
+                heat[index] = 1;
+                // The rock jumps to the sky: a hand still jointed to it would be yanked up after it.
+                for (int s = 0; s < arena.Count; s++)
+                    arena.Get(s).ReleaseBody(bomb);
+                arena.Notify("lanzamiento", index, -1, targets[i]);
                 bomb.gameObject.SetActive(true);
                 bomb.position = targets[i] + Vector3.up * 7 + new Vector3(.4f, 0, .6f);
                 bomb.rotation = Quaternion.Euler((float)random.NextDouble() * 360, (float)random.NextDouble() * 360, 0);
                 bomb.linearVelocity = new Vector3(-.4f, -2, -.6f);
                 bomb.angularVelocity = new Vector3((float)random.NextDouble() * 6 - 3, (float)random.NextDouble() * 6 - 3, 0);
             }
+        }
+
+        // Rocks are reused oldest first, as before, but one in a fighter's hands is skipped while another is free.
+        // Only when every candidate is held does the oldest go anyway (Launch makes its holders let go).
+        private int NextBomb(int used)
+        {
+            int fallback = -1;
+            for (int step = 0; step < Bombs; step++)
+            {
+                int index = (nextBomb + step) % Bombs;
+                if ((used & 1 << index) != 0)
+                    continue;
+                if (!bombs[index].gameObject.activeSelf || !Held(bombs[index]))
+                    return index;
+                if (fallback < 0)
+                    fallback = index;
+            }
+            return fallback;
+        }
+
+        // Grips are joints on the fighters' limbs whose connected body is what they hold.
+        private bool Held(Rigidbody bomb)
+        {
+            for (int s = 0; s < arena.Count; s++)
+                for (int k = 0; k < Fighter.BodyCount; k++)
+                {
+                    arena.Get(s).BodyAt(k).GetComponents(holds);
+                    foreach (ConfigurableJoint joint in holds)
+                        if (joint.connectedBody == bomb)
+                            return true;
+                }
+            return false;
         }
 
         public override (Vector3 position, Vector3 facing) Spawn(int order, int count, float baseAngle)
@@ -617,12 +681,13 @@ namespace GangFight
         private void Outcrop(Decor.Batch batch, Material tops, Material sides, Vector3 center, Vector3 size, int seed)
         {
             float top = center.y + size.y / 2;
-            // Inside the collider the column tops are level with it; outside they step down toward the lava.
+            // Inside the collider the column tops are level with it. Outside it only stumps break the lava, below the line
+            // where a fall ends the round: steps above the lava between the rocks would look solid but have no collider.
             for (int part = 1; part <= 2; part++)
             {
                 var random = new System.Random(seed);
-                float Top(Vector2 c, float outside) => outside <= 0 ? top + (R(random) - .5f) * .02f : top - .16f - outside * 1.1f - R(random) * .45f;
-                batch.Add(VolcanoKit.Columns($"basalto-{seed}", new Vector2(center.x, center.z), new Vector2(size.x, size.z), .54f, .7f, seed, Top, Lava - .45f, 1.8f, part),
+                float Top(Vector2 c, float outside) => outside <= 0 ? top + (R(random) - .5f) * .02f : Lava - .04f - outside * .3f + R(random) * .14f;
+                batch.Add(VolcanoKit.Columns($"basalto-{seed}", new Vector2(center.x, center.z), new Vector2(size.x, size.z), .54f, .35f, seed, Top, Lava - .45f, 1.8f, part),
                     part == 1 ? tops : sides, Vector3.zero, Quaternion.identity, Vector3.one);
             }
         }
@@ -700,7 +765,7 @@ namespace GangFight
                         return Mathf.Lerp(ConeProfile[k].x, ConeProfile[k + 1].x, Mathf.InverseLerp(ConeProfile[k].y, ConeProfile[k + 1].y, radius));
                 return 0;
             }
-            craterGlow = Visuals.Glow(Visuals.Hex("FF6A1A"), 6, null, true);
+            craterGlow = Visuals.Glow(CraterColor, 6, null, true);
             Visuals.Mesh("Cráter", MeshKit.Cylinder(32), t, foot + Vector3.up * 34.2f * scale, new Vector3(12.5f, .3f, 12.5f) * scale, craterGlow, false);
             // Lava runs down the flank in a few incandescent tongues.
             Material flow = Visuals.Glow(Visuals.Hex("FF5A12"), 3.2f, Visuals.Hex("2A0A04"));
@@ -779,7 +844,7 @@ namespace GangFight
                 new Vector2(2.3f, .95f)
             }, 40, .14f, 192, 3);
             Visuals.Mesh("Boca", spatterCone, t, boca, Vector3.one, Visuals.Surface(VolcanoKit.Scoria(), Vector2.one, Visuals.Hex("B08070"), 1, 1.4f), true);
-            bocaGlow = Visuals.Glow(Visuals.Hex("FF7A22"), 5, Visuals.Hex("3A0E04"), true);
+            bocaGlow = Visuals.Glow(BocaColor, 5, Visuals.Hex("3A0E04"), true);
             Visuals.Mesh("Boca encendida", MeshKit.Cylinder(20), t, boca + Vector3.up * 2.4f, new Vector3(2.4f, .15f, 2.4f), bocaGlow, false);
             bocaLight = StageEffects.Lamp(t, "Luz de la boca", boca + Vector3.up * 4.5f, Visuals.Hex("FF6A1E"), 60, 30);
             bocaSpray = StageEffects.Burst(t, "Chorro de la boca", TextureKit.SoftDot(), true, 2.2f, .55f, 12, 1);
@@ -913,18 +978,19 @@ namespace GangFight
         private void Animate(float time)
         {
             float cycle = Cycle;
-            bool warning = cycle >= 0 && cycle < Warning + .9f;
+            // Only an eruption that Step actually announced rumbles and shows its circles (none once the round is decided).
+            bool warning = announced && cycle >= 0 && cycle < Warning + .9f;
             float rumble = warning ? 1 + Mathf.Sin(cycle * 20) * .3f : 0;
             if (lavaMaterial)
                 lavaMaterial.SetFloat("_Pulse", 1 + Mathf.Sin(time * .9f) * .06f + rumble * .3f);
             if (craterGlow)
-                craterGlow.SetColor("_EmissionColor", Visuals.Hex("FF6A1A") * (6 + Mathf.PerlinNoise(time * 2, 3) * 3 + rumble * 4));
+                craterGlow.SetColor("_EmissionColor", CraterColor * (6 + Mathf.PerlinNoise(time * 2, 3) * 3 + rumble * 4));
             if (ventLight)
                 ventLight.intensity = 1000 + Mathf.PerlinNoise(time * 1.5f, 7) * 500 + rumble * 900;
             if (glowLight)
                 glowLight.intensity = 1600 + Mathf.PerlinNoise(time * .8f, 11) * 900 + rumble * 2600;
             if (bocaGlow)
-                bocaGlow.SetColor("_EmissionColor", Visuals.Hex("FF7A22") * (4 + Mathf.PerlinNoise(time * 2.3f, 5) * 3));
+                bocaGlow.SetColor("_EmissionColor", BocaColor * (4 + Mathf.PerlinNoise(time * 2.3f, 5) * 3));
             if (bocaLight)
                 bocaLight.intensity = 45 + Mathf.PerlinNoise(time * 2.1f, 9) * 35;
             if (crater)
@@ -932,10 +998,11 @@ namespace GangFight
                 var emission = crater.emission;
                 emission.rateOverTime = warning ? 120 : 30;
             }
-            if (cycle >= 0 && cycle < Warning && !erupting)
+            if (announced && cycle >= 0 && cycle < Warning && !erupting)
             {
                 erupting = true;
-                StageEffects.Emit(eruption, craterTop, 160, new Color(1, .55f, .2f, 1));
+                // craterTop is in the stage's frame; particles are emitted in world space.
+                StageEffects.Emit(eruption, arena.Center + craterTop, 160, new Color(1, .55f, .2f, 1));
             }
             else if (cycle < 0 || cycle >= Warning)
                 erupting = false;
@@ -955,11 +1022,11 @@ namespace GangFight
                 sky.intensity = skyLight * (flash ? 1.3f : 1);
             }
             // Warning circles shrink onto the landing spot while the rock's shadow darkens and tightens under it.
+            bool show = announced && cycle >= 0 && cycle < Warning + .2f;
             for (int i = 0; i < PerEruption; i++)
             {
                 if (!markers[i])
                     continue;
-                bool show = cycle >= 0 && cycle < Warning + .2f;
                 markers[i].enabled = show;
                 shadows[i].enabled = show;
                 if (!show)
@@ -988,8 +1055,16 @@ namespace GangFight
                 bool active = bomb && bomb.gameObject.activeInHierarchy;
                 if (trails[i])
                 {
+                    // A recycled rock jumps to the sky: first its body, a frame later its visual. A trail emitting over
+                    // that distance would draw a line of sparks along the jump, so it stays off both frames and drops
+                    // whatever it had.
+                    Vector3 at = trails[i].transform.position;
+                    bool jumped = (at - trailAt[i]).sqrMagnitude > 4 || active && (bomb.position - at).sqrMagnitude > 4;
+                    trailAt[i] = at;
+                    if (jumped)
+                        trails[i].Clear();
                     var emission = trails[i].emission;
-                    emission.rateOverDistance = active && heat[i] > .6f ? 16 * heat[i] : 0;
+                    emission.rateOverDistance = active && !jumped && heat[i] > .6f ? 16 * heat[i] : 0;
                 }
                 if (!active)
                 {
@@ -1046,14 +1121,18 @@ namespace GangFight
             base.FollowHost(hostClock, dt);
             for (int i = 0; i < Bombs; i++)
                 heat[i] = Mathf.Max(0, heat[i] - dt / 7);
+            // Once an eruption's effects are over, wait for the host's next "retumbo": a decided round has none.
+            float cycle = Cycle;
+            if (cycle < 0 || cycle >= Warning + .9f)
+                announced = false;
         }
 
         private void OnEvent(ArenaEvent e)
         {
             if (e.Type == "retumbo")
             {
-                if (burst)
-                    StageEffects.Emit(burst, CraterTop, 120, new Color(1, .55f, .2f, 1));
+                // The warning shows only for eruptions the host really starts; a joining computer learns it here.
+                announced = true;
                 // Lava spurts up around the ruins as the volcano rumbles.
                 if (fountain)
                     for (int k = 0; k < 3; k++)

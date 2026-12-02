@@ -181,7 +181,13 @@ namespace GangFight
                 Vector3 p = Vector3.Lerp(w, CenoteKit.Axis(y), .04f + R() * .12f);
                 p.y = Mathf.Min(y, 21) + .2f;
                 float s = .25f + R() * .5f;
-                batch.Add(CenoteKit.Stalactite(i % 3), dripstone, p, Quaternion.Euler(0, R() * 360, 0), new Vector3(s, s * (2.5f + R() * 3), s), false);
+                Quaternion turn = Quaternion.Euler(0, R() * 360, 0);
+                float length = 2.5f + R() * 3;
+                // None on the camera side (angle 0 is behind it): zoomed far out the camera reaches that wall and they
+                // would hang in front of the fight. The draws above still run so the rest of the cave stays the same.
+                if (Mathf.Abs(Mathf.DeltaAngle(0, a * Mathf.Rad2Deg)) < 50)
+                    continue;
+                batch.Add(CenoteKit.Stalactite(i % 3), dripstone, p, turn, new Vector3(s, s * length, s), false);
             }
             foreach (var (point, inward) in CenoteKit.Overhangs(70, .3f, 6.8f, a => Mathf.Abs(a - Mathf.PI) < 1.9f, 77))
             {
@@ -509,24 +515,43 @@ namespace GangFight
             {
                 var b = new CanalKit.MeshBuilder();
                 const int sides = 72;
+                const float hx = 2.7f, hz = 1.15f, bottom = -.4f;
                 float[] heights = { .6f, .57f, .5f, .38f, .2f, 0, -.3f, -.7f, -1.2f, -1.7f, -2.1f, -2.5f, -3.2f, -4.2f };
-                // Every ring only grows outward from the collider's footprint (2.7 by 1.15 m), so the visible rock always
-                // covers what can be stood on; ledges and lumps get bigger toward the water.
+                // The rings walk the collider's outline (half extents 2.7 by 1.15 m) with a vertex on every corner, so the
+                // cap covers exactly what can be stood on and the faces stay on the box down to its bottom: a fighter
+                // hanging from the edge stays in front of the rock. Below the box the faces lean out a little, and the
+                // ledges only flare toward the water under a hanging fighter's feet.
+                Vector2[] corners = { new(hx, 0), new(hx, hz), new(-hx, hz), new(-hx, -hz), new(hx, -hz), new(hx, 0) };
+                Vector2[] faces = { Vector2.right, Vector2.up, Vector2.left, Vector2.down, Vector2.right };
+                int[] steps = { 6, 25, 10, 25, 6 };
+                var outline = new Vector2[sides + 1];
+                var outward = new Vector2[sides + 1];
+                for (int s = 0, n = 0; s < steps.Length; s++)
+                    for (int j = 0; j < steps[s]; j++, n++)
+                    {
+                        outline[n] = Vector2.Lerp(corners[s], corners[s + 1], (float)j / steps[s]);
+                        outward[n] = j == 0 && s > 0 ? new Vector2(Mathf.Sign(outline[n].x), Mathf.Sign(outline[n].y)).normalized : faces[s];
+                    }
+                outline[sides] = outline[0];
+                outward[sides] = outward[0];
+                var along = new float[sides + 1];
+                for (int i = 1; i <= sides; i++)
+                    along[i] = along[i - 1] + Vector2.Distance(outline[i - 1], outline[i]);
                 for (int k = 0; k < heights.Length; k++)
                 {
-                    float y = heights[k];
-                    float grow = Mathf.Max(0, .58f - y) * .16f;
+                    float y = heights[k], drop = Mathf.Max(0, bottom - y);
                     for (int i = 0; i <= sides; i++)
                     {
-                        float a = 2 * Mathf.PI * (i % sides) / sides;
-                        float cx = Mathf.Cos(a), sz = Mathf.Sin(a);
-                        float ex = Mathf.Sign(cx) * Mathf.Pow(Mathf.Abs(cx), .45f), ez = Mathf.Sign(sz) * Mathf.Pow(Mathf.Abs(sz), .45f);
-                        var probe = new Vector3(cx * 2.2f, y * .9f, sz * 2.2f);
+                        Vector2 f = outline[i];
+                        float a = Mathf.Atan2(f.y, f.x);
+                        var probe = new Vector3(Mathf.Cos(a) * 2.2f, y * .9f, Mathf.Sin(a) * 2.2f);
                         float lump = MeshKit.Noise3(probe, 91) * .7f + MeshKit.Noise3(probe * 2.6f, 92) * .3f;
-                        float edge = k == 0 ? .06f + lump * .12f : .1f + lump * (k < 3 ? .22f : .55f);
-                        float bed = Mathf.Repeat(y / .85f + .2f + lump * .3f, 1) > .72f ? -.08f : 0;
-                        var p = new Vector3(ex * (2.71f + grow + edge + bed), y, center.z + ez * (1.16f + grow * .8f + edge * .8f + bed));
-                        b.Vertex(p, new Vector2(a * 3.2f / 8.8f, (y + 4.5f) / 12));
+                        float flare = drop * .1f + Surfaces.Smooth(.9f, 1.8f, drop) * (.3f + lump * .5f);
+                        float bed = drop > .9f && Mathf.Repeat(y / .85f + .2f + lump * .3f, 1) > .72f ? -.08f : 0;
+                        // Always outward: a thin rind of lumps over the box, more below it.
+                        Vector2 offset = outward[i] * (.008f + lump * .025f + flare + bed);
+                        var p = new Vector3(f.x + offset.x, y, center.z + f.y + offset.y * .8f);
+                        b.Vertex(p, new Vector2(along[i] / along[sides] * 2, (y + 4.5f) / 12));
                     }
                 }
                 for (int k = 0; k < heights.Length - 1; k++)
@@ -540,7 +565,7 @@ namespace GangFight
             });
             Mesh cap = CanalKit.Cached("cenote-repisa-tapa", () =>
             {
-                // The walkable top: a fan over the irregular top ring, flat at the collider's height.
+                // The walkable top: a fan over the top ring, flat at the collider's height.
                 var b = new CanalKit.MeshBuilder();
                 Vector3[] ring = shelf.vertices;
                 int middle = b.Vertex(new Vector3(0, .6f, center.z), new Vector2(0, center.z) / 2);

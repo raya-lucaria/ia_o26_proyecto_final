@@ -469,9 +469,10 @@ namespace GangFight
             if (!stalk)
                 return;
             float h = (2.6f + variant % 3 * .5f) * scale;
-            var path = new[] { foot + Vector3.up * .3f, foot + new Vector3(.05f, h * .5f, .03f), foot + new Vector3(.12f, h, .06f) };
-            batch.Add(MeshKit.Tube($"sotol-vara-{variant % 3}-{scale:F2}", path, .025f * scale, 5, .015f * scale), m.Bark, Vector3.zero, Quaternion.identity, Vector3.one);
-            batch.Add(MeshKit.Capsule(.09f, .7f, 6, 2), m.FarDry, path[2] - Vector3.up * .45f * scale, Quaternion.identity, Vector3.one * scale, false);
+            // Built around the origin and placed at the foot: the tube cache is keyed by shape, not position.
+            var path = new[] { Vector3.up * .3f, new Vector3(.05f, h * .5f, .03f), new Vector3(.12f, h, .06f) };
+            batch.Add(MeshKit.Tube($"sotol-vara-{variant % 3}-{scale:F2}", path, .025f * scale, 5, .015f * scale), m.Bark, foot, Quaternion.identity, Vector3.one);
+            batch.Add(MeshKit.Capsule(.09f, .7f, 6, 2), m.FarDry, foot + path[2] - Vector3.up * .45f * scale, Quaternion.identity, Vector3.one * scale, false);
         }
 
         public static void Grass(Decor.Batch batch, FloraMaterials m, Vector3 foot, float scale, float yaw, int variant) =>

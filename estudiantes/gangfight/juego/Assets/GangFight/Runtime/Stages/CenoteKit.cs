@@ -84,7 +84,20 @@ namespace GangFight
 
         // The cave as three meshes over one grid: the deep pit, the band around the waterline (its own texture with
         // the wet line, algae and moss) and the dome. Normals come from the whole grid so the seams do not show.
+        // Cached: the menu rebuilds the stage on every visit and the grid never changes.
         internal static (Mesh deep, Mesh band, Mesh dome) Cave()
+        {
+            (Mesh deep, Mesh band, Mesh dome) built = default;
+            Mesh Part(string key, int which) => CanalKit.Cached(key, () =>
+            {
+                if (!built.deep)
+                    built = BuildCave();
+                return which == 0 ? built.deep : which == 1 ? built.band : built.dome;
+            });
+            return (Part("cenote-pozo", 0), Part("cenote-banda", 1), Part("cenote-boveda", 2));
+        }
+
+        private static (Mesh deep, Mesh band, Mesh dome) BuildCave()
         {
             const int columns = 168;
             var rows = new List<float>();

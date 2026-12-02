@@ -101,6 +101,8 @@ namespace GangFight
 
         // Per-match stats shown on the champion screen.
         internal int[] Knockouts = new int[4], Ejections = new int[4];
+        // The stats as the current round began, so restarting it can take back what it added.
+        private int[] roundKnockouts = new int[4], roundEjections = new int[4];
         private string capture;
         private float[] captureTimes = Array.Empty<float>();
         private int captureIndex;
@@ -294,11 +296,20 @@ namespace GangFight
             humans = null;
             RunOptions options = Options(new[] { "brawler:2", "brawler:3", "brawler:2", "brawler:1" }, false);
             var cast = Enumerable.Range(0, Palette.All.Length).OrderBy(_ => UnityEngine.Random.value).Take(4).ToArray();
+            RetireArena();
             UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, null, null, cast));
             rig.Orbit = true;
             Arena.ControlsLocked = false;
             for (int i = 0; i < 4; i++)
                 SeatOfSlot[i] = i;
+        }
+
+        // Destroy only happens at the end of the frame, but the next arena captures its reflections as soon as
+        // it is built: switch the old one off first so its scenery and lights stay out of that capture.
+        private void RetireArena()
+        {
+            if (Arena != null)
+                Arena.Root.SetActive(false);
         }
 
         private void UseArena(Arena next)
@@ -307,6 +318,11 @@ namespace GangFight
             {
                 Destroy(Arena.Root);
                 effects.Connect(null);
+                // The meshes, materials and textures built for that stage outlive its objects: every stage change,
+                // rematch and demo loop kept about 75 MB more until they are unloaded.
+                unloadQueued = true;
+                if (!unloading)
+                    StartCoroutine(UnloadOldArenas());
             }
             Arena = next;
             game.UseArena(next);
@@ -319,6 +335,21 @@ namespace GangFight
                     $"impulse={e.Impulse:F2} pos={e.Position}");
             sound.Crowd(next.Stage is RingStage ? .32f : 0);
             sound.Ambience(next.Stage.Id);
+        }
+
+        private bool unloadQueued, unloading;
+
+        private IEnumerator UnloadOldArenas()
+        {
+            unloading = true;
+            while (unloadQueued)
+            {
+                unloadQueued = false;
+                // Destroy runs at the end of the frame; only then are the old stage's assets unreferenced.
+                yield return null;
+                yield return Resources.UnloadUnusedAssets();
+            }
+            unloading = false;
         }
 
         internal string NameOf(int slot)
@@ -344,17 +375,25 @@ namespace GangFight
         // Next luchador for a seat, skipping the ones other occupied seats already wear.
         internal void ChangeLook(int seat, int delta = 1)
         {
-            int look = Seats[seat].Look;
-            for (int i = 0; i < Palette.All.Length; i++)
-            {
-                look = (look + delta + Palette.All.Length) % Palette.All.Length;
-                int candidate = look;
-                if (!Seats.Where((s, index) => index != seat && s.Kind != SeatKind.Empty).Any(s => s.Look == candidate))
-                    break;
-            }
-            Seats[seat].Look = look;
+            Seats[seat].Look = FreeLook(seat, Seats[seat].Look + delta, delta);
             sound.Play(sound.Grab, .5f, 1.3f, 0);
         }
+
+        // The first luchador from `start` on, stepping by `delta`, that no other occupied seat wears.
+        private int FreeLook(int seat, int start, int delta)
+        {
+            int look = start;
+            for (int i = 0; i < Palette.All.Length; i++, look += delta)
+            {
+                int candidate = (look % Palette.All.Length + Palette.All.Length) % Palette.All.Length;
+                if (!Seats.Where((s, index) => index != seat && s.Kind != SeatKind.Empty).Any(s => s.Look == candidate))
+                    return candidate;
+            }
+            return (start % Palette.All.Length + Palette.All.Length) % Palette.All.Length;
+        }
+
+        // A seat that becomes occupied keeps its luchador unless another seat already wears it.
+        private void KeepLookUnique(int seat) => Seats[seat].Look = FreeLook(seat, Seats[seat].Look, 1);
 
         internal string ControllerOf(int slot)
         {
@@ -379,6 +418,35 @@ namespace GangFight
 
         internal int Players => Seats.Count(seat => seat.Kind != SeatKind.Empty);
 
+        // The keys a keyboard seat plays with. Two people on one keyboard split it in halves, and a full-keyboard
+        // seat takes the half that no other seat asked for, so the two never share keys.
+        internal KeyboardLayout LayoutOf(int seat)
+        {
+            int keyboards = 0;
+            bool leftTaken = false;
+            foreach (Seat other in Seats)
+            {
+                if (other.Kind is SeatKind.Keyboard or SeatKind.KeyboardLeft or SeatKind.KeyboardRight)
+                    keyboards++;
+                leftTaken |= other.Kind == SeatKind.KeyboardLeft;
+            }
+            for (int i = 0; i < Seats.Length; i++)
+            {
+                KeyboardLayout layout = Seats[i].Kind switch
+                {
+                    SeatKind.KeyboardLeft => KeyboardLayout.Left,
+                    SeatKind.KeyboardRight => KeyboardLayout.Right,
+                    SeatKind.Keyboard when keyboards > 1 => leftTaken ? KeyboardLayout.Right : KeyboardLayout.Left,
+                    _ => KeyboardLayout.Full
+                };
+                if (Seats[i].Kind == SeatKind.Keyboard && layout == KeyboardLayout.Left)
+                    leftTaken = true;
+                if (i == seat)
+                    return layout;
+            }
+            return KeyboardLayout.Full;
+        }
+
         internal bool PadSeated(int pad) => Seats.Any(seat => seat.Kind == SeatKind.Gamepad && seat.Pad == pad);
 
         // "Press A to join": the gamepad takes the first empty seat, or else the first CPU seat.
@@ -390,6 +458,7 @@ namespace GangFight
             if (seat < 0)
                 return;
             Seats[seat] = new Seat { Kind = SeatKind.Gamepad, Pad = pad, Level = 2, Look = Seats[seat].Look };
+            KeepLookUnique(seat);
             sound.Play(sound.Grab, .6f, 1.2f, 0);
         }
 
@@ -398,7 +467,6 @@ namespace GangFight
             var roles = new List<string>();
             var sources = new List<ICommandSource>();
             var cast = new List<int>();
-            int keyboards = Seats.Count(seat => seat.Kind is SeatKind.Keyboard or SeatKind.KeyboardLeft or SeatKind.KeyboardRight);
             var usedPads = new HashSet<int>(Seats.Where(seat => seat.Kind == SeatKind.Gamepad && seat.Pad < Gamepad.all.Count).Select(seat => seat.Pad));
             var claimed = new HashSet<int>();
             for (int i = 0; i < 4; i++)
@@ -439,15 +507,7 @@ namespace GangFight
                     }
                     default:
                         roles.Add("keyboard");
-                        // Two people on one keyboard split it in halves.
-                        KeyboardLayout layout = seat.Kind switch
-                        {
-                            SeatKind.KeyboardLeft => KeyboardLayout.Left,
-                            SeatKind.KeyboardRight => KeyboardLayout.Right,
-                            _ => keyboards > 1 ? (sources.OfType<KeyboardCommands>().Any() ? KeyboardLayout.Right : KeyboardLayout.Left)
-                                : KeyboardLayout.Full
-                        };
-                        sources.Add(new KeyboardCommands(layout));
+                        sources.Add(new KeyboardCommands(LayoutOf(i)));
                         break;
                 }
             }
@@ -463,6 +523,9 @@ namespace GangFight
                 if (cast.Take(i).Contains(cast[i]))
                     cast[i] = Enumerable.Range(0, Palette.All.Length).First(look => !cast.Contains(look));
             humans = sources.ToArray();
+            // A rematch replaces the pads' command sources: stop any rumble the old ones were still timing.
+            InputSystem.ResetHaptics();
+            RetireArena();
             RunOptions options = Options(roles.ToArray(), true);
             UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, humans, null, cast.ToArray()));
             host?.Watch(Arena, Describe(options, cast));
@@ -485,6 +548,8 @@ namespace GangFight
             State = Phase.Countdown;
             Timer = 0;
             SetSlowMotion(false);
+            roundKnockouts = (int[])Knockouts.Clone();
+            roundEjections = (int[])Ejections.Clone();
         }
 
         private void Rumble(int slot, float low, float high, float seconds)
@@ -550,7 +615,9 @@ namespace GangFight
                     if (State is Phase.Fight && e.Other >= 0 && e.Other < Ejections.Length)
                         Ejections[e.Other]++;
                     sound.Play(Arena.Stage.HasWater ? sound.Splash : Arena.Stage is VolcanoStage ? sound.Sizzle : sound.Fall, .6f);
-                    if (State == Phase.Fight && AliveCount() <= 1)
+                    // The fall that decides the round plays in slow motion. "fell" is raised before the fighter is
+                    // marked out, so count on the result rather than on who is still standing.
+                    if (State == Phase.Fight && Arena.Finished)
                         SetSlowMotion(true);
                     break;
                 // The volcano rumbles before its burning rocks land.
@@ -571,15 +638,6 @@ namespace GangFight
         {
             for (int slot = 0; humans != null && slot < humans.Length; slot++)
                 Rumble(slot, low, high, seconds);
-        }
-
-        private int AliveCount()
-        {
-            int alive = 0;
-            for (int i = 0; i < Arena.Count; i++)
-                if (!Arena.Get(i).Eliminated)
-                    alive++;
-            return alive;
         }
 
         private void SetSlowMotion(bool on)
@@ -613,6 +671,10 @@ namespace GangFight
             Paused = !Paused;
             if (Paused)
                 InputSystem.ResetHaptics();
+            else if (humans != null)
+                // Space, Enter or A that picked "CONTINUAR" must not make a fighter jump on the way back.
+                foreach (ICommandSource source in humans)
+                    source?.Resume();
             ApplyTimeScale();
             sound.Play(sound.Click, .5f, 1, 0);
         }
@@ -620,6 +682,13 @@ namespace GangFight
         internal void RestartRound() => Transition(() =>
         {
             Paused = false;
+            // The same round starts over: the point it may already have given and the knockouts it added are
+            // taken back, and the round number stays.
+            if (State == Phase.RoundOver && RoundWinner >= 0)
+                Scores[RoundWinner]--;
+            Array.Copy(roundKnockouts, Knockouts, Knockouts.Length);
+            Array.Copy(roundEjections, Ejections, Ejections.Length);
+            MatchRound--;
             Arena.Restart();
             BeginRound(false);
         });
@@ -737,6 +806,8 @@ namespace GangFight
             int keepLook = Seats[seat].Look;
             Seats[seat] = options[next];
             Seats[seat].Look = keepLook;
+            if (Seats[seat].Kind != SeatKind.Empty)
+                KeepLookUnique(seat);
             sound.Play(sound.Click, .5f, 1, 0);
         }
 
@@ -766,8 +837,9 @@ namespace GangFight
             if (humans != null)
                 foreach (ICommandSource source in humans)
                 {
-                    // A joining computer only rumbles its pads; its controls travel to the host instead.
-                    if (!Mirroring)
+                    // Menu keys pressed while paused are not fighter input (see Resume). A joining computer only
+                    // rumbles its pads; its controls travel to the host instead.
+                    if (!Paused && !Mirroring)
                         source?.Poll();
                     (source as GamepadCommands)?.Tick();
                 }

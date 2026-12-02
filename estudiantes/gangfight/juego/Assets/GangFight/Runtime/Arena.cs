@@ -31,6 +31,8 @@ namespace GangFight
         void Poll();
         FighterCommand Read();
         void Clear();
+        // After a pause: keys pressed to work the menu wait until they are let go; keys held through it still count.
+        void Resume();
     }
 
     public sealed class Arena
@@ -508,7 +510,8 @@ namespace GangFight
                 fighter.Step(dt);
                 if (!fighter.Eliminated && FanStrength > 0)
                     fighter.ApplyFan(FanCenter, FanDirection, FanStrength);
-                if (!fighter.Eliminated && Pressure > 0)
+                // Sudden death ends with the round: the winner keeps celebrating instead of being blown off.
+                if (!Finished && !fighter.Eliminated && Pressure > 0)
                 {
                     Vector3 outward = Vector3.ProjectOnPlane(fighter.Position - Center, Vector3.up);
                     outward = outward.sqrMagnitude > .01f ? outward.normalized : Vector3.right;
@@ -712,7 +715,9 @@ namespace GangFight
         {
             if (ControlsLocked)
                 command = default;
-            if (Finished && options.Session && slot == Winner)
+            // The victory pose opens both hands, so a winner hanging from the edge keeps playing instead of
+            // dropping off the stage during the celebration.
+            if (Finished && options.Session && slot == Winner && !fighters[slot].Hanging)
             {
                 // Victory pose: arms up and a little hop now and then.
                 int beat = (Tick - roundStart) % 60;
