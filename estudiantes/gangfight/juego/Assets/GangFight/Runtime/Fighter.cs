@@ -198,8 +198,8 @@ namespace GangFight
         internal bool HoldsRival(int slot) =>
             (grips[0].Joint && grips[0].Rival != null && grips[0].Rival.Slot == slot) ||
             (grips[1].Joint && grips[1].Rival != null && grips[1].Rival.Slot == slot);
-        public bool LeftGrip => grips[0].Joint;
-        public bool RightGrip => grips[1].Joint;
+        public bool LeftGrip => mirror != null ? mirror.Value.LeftGrip : (bool)grips[0].Joint;
+        public bool RightGrip => mirror != null ? mirror.Value.RightGrip : (bool)grips[1].Joint;
         public bool Lifting { get; private set; }
         public bool ArmsRaised => Ready && command.Has(FighterButtons.RaiseArms);
         public bool AirBoostAvailable => Ready && !airBoostSpent;
@@ -218,18 +218,41 @@ namespace GangFight
         internal Rigidbody BodyAt(int index) => limbs[index].Body;
         internal bool Gripping => LeftGrip || RightGrip;
         // Holding on to the scenery without standing on anything.
-        public bool Hanging => arena.Brawl && !Grounded && KoTime <= 0 && (Anchored(grips[0]) || Anchored(grips[1]));
+        public bool Hanging => mirror != null ? mirror.Value.Hanging :
+            arena.Brawl && !Grounded && KoTime <= 0 && (Anchored(grips[0]) || Anchored(grips[1]));
         internal bool Attacking
         {
             get
             {
+                if (mirror != null)
+                    return mirror.Value.Attacking;
                 foreach (Strike strike in strikes)
                     if (strike.Running(arena.Tick))
                         return true;
                 return false;
             }
         }
-        internal bool Reaching(int side) => hands[side].Reaching;
+        internal bool Reaching(int side) => mirror != null ? side == 0 ? mirror.Value.ReachLeft : mirror.Value.ReachRight : hands[side].Reaching;
+
+        // Network play: on the joining computer this fighter only shows what the host simulated. Its physics
+        // never run there, so the state that the visuals and the interface read comes from the host.
+        private NetFighter? mirror;
+
+        internal void Mirror(NetFighter state)
+        {
+            mirror = state;
+            if (state.Eliminated != Eliminated)
+            {
+                Eliminated = state.Eliminated;
+                Root.SetActive(!state.Eliminated);
+            }
+            KoTime = state.KoTime;
+            HitFlashTime = state.HitFlash;
+            Grounded = state.Grounded;
+            Lifting = state.Lifting;
+            stagger = state.Stagger * KnockoutThreshold;
+            core.Body.linearVelocity = state.Velocity;
+        }
 
         // Leg and boot shapes, so elastic stage ropes can let legs pass instead of snagging them.
         internal IEnumerable<Collider> LegColliders

@@ -106,6 +106,18 @@ namespace GangFight
         public override void Step(float dt)
         {
             base.Step(dt);
+            Animate();
+        }
+
+        internal override void FollowHost(float hostClock, float dt)
+        {
+            base.FollowHost(hostClock, dt);
+            Animate();
+        }
+
+        // Banners sway and the lanterns flicker with the stage clock.
+        private void Animate()
+        {
             foreach (var (banner, phase) in banners)
                 if (banner)
                     banner.localRotation = Quaternion.Euler(Mathf.Sin(clock * 1.3f + phase) * 4 + Mathf.Sin(clock * 3.1f + phase * 2) * 1.5f, 0, 0);

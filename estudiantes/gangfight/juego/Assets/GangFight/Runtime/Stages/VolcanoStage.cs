@@ -141,19 +141,15 @@ namespace GangFight
                 if (!armed)
                 {
                     armed = announced = true;
+                    // The rumble's flash and lava spurts play from the event, so a joining computer shows them too.
                     arena.Notify("retumbo", -1, -1, arena.Center + craterTop);
                     // Pick landing spots on the atrium, away from each other.
                     for (int i = 0; i < PerEruption; i++)
+                    {
                         targets[i] = arena.Center + new Vector3(((float)random.NextDouble() * 2 - 1) * (FloorX - .8f), .05f,
                             (i - 1) * 2.1f + ((float)random.NextDouble() - .5f) * 1.2f);
-                    // Lava spurts up around the ruins as the volcano rumbles.
-                    if (fountain)
-                        for (int k = 0; k < 3; k++)
-                        {
-                            float a = Random.value * Mathf.PI * 2, d = 7 + Random.value * 5;
-                            var at = arena.Center + new Vector3(Mathf.Cos(a) * d, Lava, Mathf.Sin(a) * d * .8f + 1);
-                            StageEffects.Emit(fountain, at, 70, new Color(1, .62f, .22f, 1));
-                        }
+                        arena.Notify("objetivo", i, -1, targets[i]);
+                    }
                 }
                 // The rocks are launched so they land as the warning ends.
                 if (cycle + dt >= Warning - 1.05f && cycle < Warning - 1.05f)
@@ -182,6 +178,7 @@ namespace GangFight
                 // The rock jumps to the sky: a hand still jointed to it would be yanked up after it.
                 for (int s = 0; s < arena.Count; s++)
                     arena.Get(s).ReleaseBody(bomb);
+                arena.Notify("lanzamiento", index, -1, targets[i]);
                 bomb.gameObject.SetActive(true);
                 bomb.position = targets[i] + Vector3.up * 7 + new Vector3(.4f, 0, .6f);
                 bomb.rotation = Quaternion.Euler((float)random.NextDouble() * 360, (float)random.NextDouble() * 360, 0);
@@ -1118,8 +1115,37 @@ namespace GangFight
             }
         }
 
+        // On a joining computer the rocks cool down here instead of in Step.
+        internal override void FollowHost(float hostClock, float dt)
+        {
+            base.FollowHost(hostClock, dt);
+            for (int i = 0; i < Bombs; i++)
+                heat[i] = Mathf.Max(0, heat[i] - dt / 7);
+            // Once an eruption's effects are over, wait for the host's next "retumbo": a decided round has none.
+            float cycle = Cycle;
+            if (cycle < 0 || cycle >= Warning + .9f)
+                announced = false;
+        }
+
         private void OnEvent(ArenaEvent e)
         {
+            if (e.Type == "retumbo")
+            {
+                // The warning shows only for eruptions the host really starts; a joining computer learns it here.
+                announced = true;
+                // Lava spurts up around the ruins as the volcano rumbles.
+                if (fountain)
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float a = Random.value * Mathf.PI * 2, d = 7 + Random.value * 5;
+                        var at = arena.Center + new Vector3(Mathf.Cos(a) * d, Lava, Mathf.Sin(a) * d * .8f + 1);
+                        StageEffects.Emit(fountain, at, 70, new Color(1, .62f, .22f, 1));
+                    }
+            }
+            else if (e.Type == "objetivo" && e.Slot >= 0 && e.Slot < PerEruption)
+                targets[e.Slot] = e.Position;
+            else if (e.Type == "lanzamiento" && e.Slot >= 0 && e.Slot < Bombs)
+                heat[e.Slot] = 1;
             if (e.Type == "fell" || e.Type == "prop_lost")
             {
                 var at = new Vector3(e.Position.x, arena.Center.y + Lava + .1f, e.Position.z);

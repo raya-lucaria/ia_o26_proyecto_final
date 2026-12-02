@@ -92,6 +92,13 @@ namespace GangFight
             block.angularVelocity = Vector3.zero;
         }
 
+        internal override void FollowHost(float hostClock, float dt)
+        {
+            base.FollowHost(hostClock, dt);
+            if (blades)
+                blades.localRotation = Quaternion.Euler(0, 0, -clock * 720 * Mathf.Clamp01(fanStrength / 6));
+        }
+
         public override void Step(float dt)
         {
             base.Step(dt);

@@ -101,6 +101,28 @@ namespace GangFight
             return new FighterCommand(x, z, sampled);
         }
 
+        // Network play: what the device reports this frame, without touching the queue. The host replays it
+        // through its own queue (RemoteCommands).
+        internal RemotePad Sample()
+        {
+            var pad = new RemotePad { Connected = Connected };
+            if (!pad.Connected)
+                return pad;
+            for (int i = 0; i < Buttons.Length; i++)
+            {
+                if (Held(i))
+                    pad.Held |= (byte)(1 << i);
+                if (Pressed(i))
+                    pad.Pressed |= (byte)(1 << i);
+                if (Released(i))
+                    pad.Released |= (byte)(1 << i);
+            }
+            pad.X = AxisX();
+            pad.Z = AxisZ();
+            pad.Spin = SpinHeld();
+            return pad;
+        }
+
         public void Clear()
         {
             physical = sampled = rearm = 0;
@@ -179,6 +201,8 @@ namespace GangFight
                     break;
             }
         }
+
+        internal KeyboardLayout Layout => layout;
 
         public override string Label => layout switch
         {
