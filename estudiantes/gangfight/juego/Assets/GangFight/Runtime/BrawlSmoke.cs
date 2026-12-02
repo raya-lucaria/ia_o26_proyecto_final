@@ -169,10 +169,16 @@ namespace GangFight
         {
             PlaceDuel(.86f);
             Advance(button, 2);
-            Advance(0, 28);
-            Require(Count(attack) == 1 && Count(attack + "_hit") == 1 && Rival.Stagger > 0,
+            // Stagger wears off at about 0.47 per second, so a light hit is gone before the window ends: keep the peak.
+            float peak = Rival.Stagger;
+            for (int i = 0; i < 28; i++)
+            {
+                Advance(0, 1);
+                peak = Mathf.Max(peak, Rival.Stagger);
+            }
+            Require(Count(attack) == 1 && Count(attack + "_hit") == 1 && peak > 0,
                 $"a short tap of {button} connects and damages the rival once");
-            Debug.Log($"GangFight brawl · {attack}: stagger {Rival.Stagger:F2}");
+            Debug.Log($"GangFight brawl · {attack}: peak stagger {peak:F2}");
         }
 
         private static float MaskTop(Fighter fighter)
@@ -184,6 +190,10 @@ namespace GangFight
 
         private static float LowFist(Fighter fighter) => fighter.Root.GetComponentsInChildren<SphereCollider>()
             .Where(shape => shape.name == "Puño").Min(shape => shape.bounds.center.y);
+
+        // The sole of the lower boot: above the floor only while both feet are off it.
+        private static float LowBoot(Fighter fighter) => fighter.Root.GetComponentsInChildren<BoxCollider>()
+            .Where(shape => shape.name == "Bota").Min(shape => shape.bounds.min.y);
 
         private void CheckRaisedArms()
         {
@@ -236,16 +246,28 @@ namespace GangFight
             events.Clear();
             Advance(FighterButtons.RaiseArms, 2, 1);
             Vector3 separation = Rival.Velocity - Player.Velocity;
-            Advance(0, 10, 1);
-            Debug.Log($"GangFight brawl · release mid-turn: relative velocity {separation}, carrier rise {Player.Position.y - groundHeight:F2} m");
-            Require(Count("throw") == 1 && separation.x > 4f && separation.y > 1.5f &&
-                Player.Grounded && Player.Position.y < groundHeight + .14f,
+            // Swinging the rival, the carrier leans far over and snaps back upright once it lets go. Watch the whole
+            // recovery: a single sample ten ticks in came just before that snap bounced it off the floor, and passed or
+            // failed with the solver order.
+            float highestTrunk = Player.Position.y, highestBoots = 0;
+            for (int i = 0; i < 40; i++)
+            {
+                Advance(0, 1, 1);
+                highestTrunk = Mathf.Max(highestTrunk, Player.Position.y);
+                highestBoots = Mathf.Max(highestBoots, LowBoot(Player) - arena.Center.y);
+            }
+            Debug.Log($"GangFight brawl · release mid-turn: relative velocity {separation}, carrier rise {highestTrunk - groundHeight:F2} m, " +
+                $"boots up to {highestBoots:F3} m, upright {Player.Upright:F2}");
+            Require(Count("throw") == 1 && separation.x > 4f && separation.y > 1.5f && highestBoots < .05f &&
+                highestTrunk < groundHeight + .14f && Player.Grounded && Player.Upright > .9f,
                 "releasing during a direction change sends the rival along the requested heading and leaves the carrier grounded");
         }
 
         private void CheckThrownBlock()
         {
-            PlaceDuel(2.5f);
+            // Throw from 3 m behind the centre: the toss comes down about 6 m away, still on the platform.
+            Place(arena.Center + Vector3.back * 3, Vector3.forward);
+            Advance(0, 22);
             Rigidbody block = arena.PracticeBlock;
             block.position = Player.Position + Vector3.forward * .76f + Vector3.up * .18f;
             block.rotation = Quaternion.identity;
@@ -255,20 +277,36 @@ namespace GangFight
             Advance(Overhead, 45);
             Require(Player.Lifting, "both hands can pick up the practice block");
             block.useGravity = true;
+            float trunkHeight = Rival.Position.y;
             events.Clear();
             Advance(FighterButtons.RaiseArms, 1);
             Require(Count("throw") == 1, "letting go of the block launches it once");
-            // Place the rival in the real throw's path before the block has reached the floor.
-            Rival.SetTestPosition(block.position + block.linearVelocity.normalized * .85f);
+            // The rival stands where the block's arc comes down to trunk height, facing the throw. The block clips the
+            // head and then strikes the chest over a few steps, like a real toss, and any of those contacts can score.
+            // Don't teleport the rival against the block instead: every limb touches it in the same step, and how the
+            // solver splits that blow among them (it shifts with unrelated bodies in the scene) decides whether any
+            // single limb reaches the prop-hit threshold.
+            Vector3 landing = ArcAtHeight(block.position, block.linearVelocity, trunkHeight);
+            Vector3 incoming = Vector3.ProjectOnPlane(block.linearVelocity, Vector3.up).normalized;
+            float distance = Vector3.ProjectOnPlane(landing - Player.Position, Vector3.up).magnitude;
+            Rival.Reset(new Vector3(landing.x, arena.Center.y, landing.z), -incoming);
             Physics.SyncTransforms();
             float peakDamage = 0;
-            for (int i = 0; i < 25; i++)
+            for (int i = 0; i < 75; i++)
             {
                 Advance(0, 1);
                 peakDamage = Mathf.Max(peakDamage, Rival.Stagger);
             }
-            Debug.Log($"GangFight brawl · practice block stagger {peakDamage:F2}, {PropHitDetails()}");
+            Debug.Log($"GangFight brawl · practice block comes down {distance:F2} m away, stagger {peakDamage:F2}, {PropHitDetails()}");
             Require(Count("prop_hit") == 1 && peakDamage > 0, "a block tossed by the controls damages the rival once");
+        }
+
+        // Where a body thrown from `start` at `velocity` comes down through `height`, ignoring drag.
+        private static Vector3 ArcAtHeight(Vector3 start, Vector3 velocity, float height)
+        {
+            float gravity = -Physics.gravity.y;
+            float time = (velocity.y + Mathf.Sqrt(velocity.y * velocity.y + 2 * gravity * (start.y - height))) / gravity;
+            return start + Vector3.ProjectOnPlane(velocity, Vector3.up) * time + Vector3.up * (height - start.y);
         }
 
         private void CheckPropKnockout()

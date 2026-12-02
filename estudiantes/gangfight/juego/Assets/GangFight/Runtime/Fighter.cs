@@ -183,6 +183,12 @@ namespace GangFight
         private Fighter tossRival;
         private Rigidbody tossBody;
         private const int TossWindowTicks = 6;
+        // A carrier turning with a lifted body leans far over against the swing. Letting go snaps it upright about its center
+        // of mass, which drives the planted boots into the floor, and the floor bounced it into a hop, often a stumble.
+        // Until this tick a grounded carrier rises no faster than StandUpSpeed (brawl only).
+        private int standUpUntil = -1;
+        private const int StandUpTicks = 30;
+        private const float StandUpSpeed = .9f;
 
         public GameObject Root { get; }
         public int Slot { get; }
@@ -445,6 +451,7 @@ namespace GangFight
             tossUntil = -1;
             tossRival = null;
             tossBody = null;
+            standUpUntil = -1;
             command = default;
             pending = 0;
             Array.Clear(hands, 0, hands.Length);
@@ -592,6 +599,9 @@ namespace GangFight
                 redirecting ? 60 : 20);
             if (Grounded || move.sqrMagnitude > 0)
                 core.Body.AddForce(drive * (Grounded ? 1 : .18f) * motor, ForceMode.Acceleration);
+            // Standing back up after a lift (see standUpUntil). Jumps and vaults clear Grounded, so they keep their speed.
+            if (arena.Tick < standUpUntil && Grounded && relative.y > StandUpSpeed)
+                ChangeVelocity(Vector3.down * (relative.y - StandUpSpeed));
             if (support && jumpTimer <= .10f)
             {
                 float spring = Mathf.Clamp(105 * (StanceHeight - clearance) - 16 * relative.y + 15, 0, 95);
@@ -853,6 +863,8 @@ namespace GangFight
                     }
                 arena.Record("lift_with_grip", Slot, rival?.Slot ?? -1);
             }
+            if (arena.Brawl && Lifting && !lift)
+                standUpUntil = arena.Tick + StandUpTicks;
             Lifting = lift;
             for (int side = 0; side < arms.Length; side++)
                 if (lift || (grips[side].Joint && !grips[side].World && RaisingHand(side, tick)))
