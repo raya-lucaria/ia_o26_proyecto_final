@@ -171,11 +171,12 @@ namespace GangFight
 
         private void UpdatePads()
         {
-            // A pad that drops out mid-fight pauses the game until it comes back or another pad takes its place.
+            // A pad that drops out mid-fight pauses the game until it comes back or another pad takes its place. On a
+            // joining computer the host owns the pause; that seat's fighter just lets go until a pad is back.
             if (padDropped)
             {
                 padDropped = false;
-                if (!Paused && pendingAction == null && State is Phase.Countdown or Phase.Fight or Phase.RoundOver)
+                if (!Paused && !Mirroring && pendingAction == null && State is Phase.Countdown or Phase.Fight or Phase.RoundOver)
                     TogglePause();
             }
             // Light bars wear the fighter's color and the player lights count the seat (J1 one light, J4 four).
@@ -212,7 +213,10 @@ namespace GangFight
 
         private void OnApplicationQuit() => PadFeedback.Release();
 
-        private void OnDestroy() => InputSystem.onDeviceChange -= OnDeviceChange;
+        // MatchDirector.Net.cs owns OnDestroy; OnEnable and OnDisable bracket the director's whole life as well.
+        private void OnEnable() => InputSystem.onDeviceChange += OnDeviceChange;
+
+        private void OnDisable() => InputSystem.onDeviceChange -= OnDeviceChange;
 
         // A capture on request, for scripted checks (needs --gf-capture).
         internal void Snapshot(string name)

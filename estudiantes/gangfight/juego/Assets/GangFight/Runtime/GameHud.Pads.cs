@@ -222,7 +222,10 @@ namespace GangFight
 
         private static string PauseSpec(Scheme s) => KeyOrPad(s, "[Enter] elegir      [Esc] continuar", "{South} elegir      {East} continuar");
 
-        private static string MatchSpec(Scheme s) => KeyOrPad(s, "[Esc] pausa", "{Start} pausa");
+        // A joining computer opens its own small menu instead of pausing the host's match.
+        private static string MatchSpec(Scheme s, bool mirroring) => mirroring
+            ? KeyOrPad(s, "[Esc] menú", "{Start} menú")
+            : KeyOrPad(s, "[Esc] pausa", "{Start} pausa");
 
         // The tips shown during the first round, for pads and for each keyboard layout (Full, Left, Right).
         private static readonly string[] PadTips =

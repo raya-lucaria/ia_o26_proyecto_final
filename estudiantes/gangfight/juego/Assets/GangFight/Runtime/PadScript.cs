@@ -9,7 +9,7 @@ using UnityEngine.InputSystem.XInput;
 namespace GangFight
 {
     // --gf-pad-script: the pad flow played by virtual pads, so it can be checked without hardware. A DualSense looks at
-    // CONTROLES, opens the menu and becomes J1, an Xbox pad joins, the DualSense walks, pauses and resumes without
+    // CONTROLES, opens the menu (JUGAR) and becomes J1, an Xbox pad joins, the DualSense walks, pauses and resumes without
     // jumping, the Xbox pad drops out (the match pauses) and a second Xbox pad takes its place. Prints GANGFIGHT_PADS_OK,
     // or GANGFIGHT_PADS_FAIL with the step that failed. With --gf-capture DIR --gf-capture-at 9999 it also saves a
     // screenshot of each screen.
@@ -75,7 +75,8 @@ namespace GangFight
             director.Snapshot("01-titulo-dualsense");
             yield return Seconds(.3f);
 
-            // CONTROLES with the stick, Cross to open, Circle to come back.
+            // CONTROLES (after JUGAR and EN RED) with the stick, Cross to open, Circle to come back.
+            yield return Push(sense, Vector2.down);
             yield return Push(sense, Vector2.down);
             yield return Tap(sense, sense.buttonSouth);
             Check(director.State == MatchDirector.Phase.Controls, "Cross opens CONTROLES");
@@ -88,6 +89,7 @@ namespace GangFight
             // JUGAR with Cross: the DualSense takes J1 from the keyboard seat the game starts with. The Xbox pad moves the
             // cursor up: the Input System cannot write a negative value into a virtual DualSense's normalized stick
             // bytes (it writes the center), while real pads send raw HID reports.
+            yield return Push(xbox, Vector2.up);
             yield return Push(xbox, Vector2.up);
             yield return Tap(sense, sense.buttonSouth);
             Check(director.State == MatchDirector.Phase.Setup, "Cross on JUGAR opens the setup");

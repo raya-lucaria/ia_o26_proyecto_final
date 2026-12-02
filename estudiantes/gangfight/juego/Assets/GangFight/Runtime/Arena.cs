@@ -804,5 +804,27 @@ namespace GangFight
         // Presentation-only events: they never reach the event log.
         internal void Notify(string type, int slot, int other, Vector3 position) =>
             Happened?.Invoke(new ArenaEvent(type, slot, other, position));
+
+        // ---------- Network play ----------
+        private Rigidbody[] netBodies;
+
+        // Every rigidbody of this arena in hierarchy order: the same list on two computers that built the same match.
+        internal Rigidbody[] NetBodies => netBodies ??= Root.GetComponentsInChildren<Rigidbody>(true);
+
+        // A fingerprint of that list, so two builds with different stages refuse to pair their bodies.
+        internal uint NetBodyHash()
+        {
+            uint hash = 2166136261;
+            foreach (Rigidbody body in NetBodies)
+                foreach (char c in body.name)
+                    hash = (hash ^ c) * 16777619;
+            return (hash ^ (uint)NetBodies.Length) * 16777619;
+        }
+
+        // An event the host saw, played on the joining computer for its sounds, sparks and camera shakes.
+        internal void Replay(ArenaEvent e) => Happened?.Invoke(e);
+
+        // The joining computer shows the host's result instead of resolving falls itself.
+        internal void MirrorRules(bool finished, int winner, int remaining) => rules.Restore(remaining, winner, finished);
     }
 }

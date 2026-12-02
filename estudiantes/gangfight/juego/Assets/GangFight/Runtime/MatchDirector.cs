@@ -12,13 +12,17 @@ namespace GangFight
     // screen and swaps it when the stage or the players change.
     internal sealed partial class MatchDirector : MonoBehaviour
     {
-        internal enum Phase { Title, Setup, Controls, Countdown, Fight, RoundOver, Results }
+        // Network is the screen for hosting or joining a match on another computer (MatchDirector.Net.cs).
+        internal enum Phase { Title, Setup, Controls, Countdown, Fight, RoundOver, Results, Network }
 
-        internal enum SeatKind { Empty, Cpu, Keyboard, KeyboardLeft, KeyboardRight, Gamepad }
+        // Remote seats are played from the other computer, with the device named in Seat.Remote.
+        internal enum SeatKind { Empty, Cpu, Keyboard, KeyboardLeft, KeyboardRight, Gamepad, Remote }
 
         internal struct Seat
         {
             public SeatKind Kind;
+            // For a remote seat: the keyboard, keyboard half or gamepad used on the other computer.
+            public SeatKind Remote;
             public int Level;
             // The pad that joined this seat; null takes the first free pad when the match starts.
             public Gamepad Device;
@@ -61,6 +65,7 @@ namespace GangFight
         internal string SetupProblem =>
             Players < 2 ? "FALTAN LUCHADORES"
             : MissingPads > 0 ? MissingPads == 1 ? "CONECTA UN MANDO" : $"CONECTA {MissingPads} MANDOS"
+            : Seats.Any(seat => seat.Kind == SeatKind.Remote) && !HostConnected ? "FALTA LA OTRA COMPU"
             : !Seats.Any(seat => seat.Kind == SeatKind.Cpu && MiniZeroName(seat.Role) != null) ? null
             : Players != 2 ? "SOLO 1 CONTRA 1"
             : StageId != "plataforma" ? "SOLO EN PLATAFORMA"
@@ -165,7 +170,6 @@ namespace GangFight
             }
             hud = gameObject.AddComponent<GameHud>();
             hud.Connect(this, captureTarget ? view : null);
-            InputSystem.onDeviceChange += OnDeviceChange;
 
             string zoom = RunOptions.Read(args, "--gf-zoom");
             if (zoom != null)
@@ -230,12 +234,13 @@ namespace GangFight
                 }
                 screen = "match";
             }
+            screen = BeginNetwork(screen);
             if (screen == "match")
                 StartMatch();
             else
             {
                 ShowAttract();
-                State = screen switch { "setup" => Phase.Setup, "controls" => Phase.Controls, _ => Phase.Title };
+                State = screen switch { "setup" => Phase.Setup, "controls" => Phase.Controls, "network" => Phase.Network, _ => Phase.Title };
             }
             // Scripted check with virtual pads; see PadScript.
             if (Array.IndexOf(args, "--gf-pad-script") >= 0)
@@ -257,6 +262,10 @@ namespace GangFight
                     "left" => new Seat { Kind = SeatKind.KeyboardLeft },
                     "right" => new Seat { Kind = SeatKind.KeyboardRight },
                     "pad" => new Seat { Kind = SeatKind.Gamepad },
+                    "net" => new Seat { Kind = SeatKind.Remote, Remote = SeatKind.Keyboard, Level = 2 },
+                    "net-left" => new Seat { Kind = SeatKind.Remote, Remote = SeatKind.KeyboardLeft, Level = 2 },
+                    "net-right" => new Seat { Kind = SeatKind.Remote, Remote = SeatKind.KeyboardRight, Level = 2 },
+                    "net-pad" => new Seat { Kind = SeatKind.Remote, Remote = SeatKind.Gamepad, Level = 2 },
                     "cpu1" => new Seat { Kind = SeatKind.Cpu, Level = 1 },
                     "cpu3" => new Seat { Kind = SeatKind.Cpu, Level = 3 },
                     "cpu" or "cpu2" => new Seat { Kind = SeatKind.Cpu, Level = 2 },
@@ -357,9 +366,11 @@ namespace GangFight
         {
             if (Arena == null || slot < 0 || slot >= Arena.Count)
                 return "";
-            if (State is Phase.Title or Phase.Setup or Phase.Controls)
+            if (InMenu)
                 return "CPU";
             Seat seat = Seats[SeatOfSlot[slot]];
+            if (seat.Kind == SeatKind.Remote)
+                return Mirroring ? $"J{SeatOfSlot[slot] + 1} · Tú" : $"J{SeatOfSlot[slot] + 1} · En red";
             if (seat.Kind == SeatKind.Cpu && seat.Role != null)
                 return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? $"CPU · {ModelName(seat.Role)}"
                     : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}"
@@ -393,7 +404,13 @@ namespace GangFight
                 cast.Add(seat.Look);
                 switch (seat.Kind)
                 {
+                    case SeatKind.Remote when host != null:
+                        // Played from the other computer: its controls arrive over the network.
+                        roles.Add("keyboard");
+                        sources.Add(host.Seat(i));
+                        break;
                     case SeatKind.Cpu:
+                    case SeatKind.Remote:
                         roles.Add(seat.Role != null && (!seat.Role.StartsWith("model:", StringComparison.Ordinal) || FighterAgent.LoadModel(seat.Role) != null)
                             ? seat.Role : $"brawler:{seat.Level}");
                         sources.Add(null);
@@ -434,7 +451,9 @@ namespace GangFight
                 if (cast.Take(i).Contains(cast[i]))
                     cast[i] = Enumerable.Range(0, Palette.All.Length).First(look => !cast.Contains(look));
             humans = sources.ToArray();
-            UseArena(new Arena(game.transform, Vector3.zero, Options(roles.ToArray(), true), 0, null, humans, null, cast.ToArray()));
+            RunOptions options = Options(roles.ToArray(), true);
+            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, humans, null, cast.ToArray()));
+            host?.Watch(Arena, Describe(options, cast));
             rig.Orbit = false;
             Scores = new int[roles.Count];
             Knockouts = new int[roles.Count];
@@ -568,13 +587,16 @@ namespace GangFight
 
         private void ApplyTimeScale()
         {
+            // A joining computer follows the host's time scale (pause, hitstop, slow motion) from its snapshots.
+            if (Mirroring)
+                return;
             float scale = Paused ? 0 : Time.unscaledTime < hitstopUntil ? .04f : slowMotion ? .35f : 1;
             Time.timeScale = scale * baseScale;
         }
 
         internal void TogglePause()
         {
-            if (State is Phase.Title or Phase.Setup or Phase.Controls or Phase.Results)
+            if (InMenu || State == Phase.Results)
                 return;
             Paused = !Paused;
             if (Paused)
@@ -629,7 +651,7 @@ namespace GangFight
             }
             else
                 transitionFade = 0;
-            if (Paused || State is Phase.Title or Phase.Setup or Phase.Controls or Phase.Results)
+            if (Paused || InMenu || State == Phase.Results)
                 Fade = transitionFade;
         }
 
@@ -674,7 +696,7 @@ namespace GangFight
             StageIndex = (StageIndex + delta + Stage.Ids.Length) % Stage.Ids.Length;
             Transition(() =>
             {
-                if (State is Phase.Title or Phase.Setup or Phase.Controls)
+                if (InMenu)
                     ShowAttract();
             });
             sound.Play(sound.Click, .5f, 1, 0);
@@ -690,6 +712,10 @@ namespace GangFight
             options.Add(new Seat { Kind = SeatKind.KeyboardLeft });
             options.Add(new Seat { Kind = SeatKind.KeyboardRight });
             options.Add(new Seat { Kind = SeatKind.Gamepad });
+            // While hosting, a seat can also be played from the other computer.
+            if (host != null)
+                foreach (SeatKind device in new[] { SeatKind.Keyboard, SeatKind.KeyboardLeft, SeatKind.KeyboardRight, SeatKind.Gamepad })
+                    options.Add(new Seat { Kind = SeatKind.Remote, Remote = device, Level = 2 });
             int modelIndex = 4;
             foreach (string role in FighterAgent.SessionModelRoles)
                 if (FighterAgent.LoadModel(role) != null)
@@ -702,7 +728,7 @@ namespace GangFight
                 if (MiniZeroAvailable(role))
                     options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             int current = options.FindIndex(o => o.Kind == Seats[seat].Kind && o.Role == Seats[seat].Role &&
-                (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level));
+                (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level) && (o.Kind != SeatKind.Remote || o.Remote == Seats[seat].Remote));
             int next = (Math.Max(0, current) + delta + options.Count) % options.Count;
             int keepLook = Seats[seat].Look;
             Seats[seat] = options[next];
@@ -733,29 +759,44 @@ namespace GangFight
 
         private void Update()
         {
+            UpdateNetwork();
             if (humans != null && !Paused)
             {
                 float yaw = ViewYaw();
                 foreach (ICommandSource source in humans)
                 {
+                    // A joining computer samples its pads for the host (NetClient), also relative to its camera.
                     if (source is GamepadCommands pad)
                         pad.ViewYaw = yaw;
-                    // Menu buttons pressed while paused are not fighter input (see Resume).
-                    source?.Poll();
+                    // A joining computer only rumbles its pads; its controls travel to the host instead. Menu buttons
+                    // pressed while paused are not fighter input (see Resume).
+                    if (!Mirroring)
+                        source?.Poll();
                 }
             }
             UpdatePads();
             UpdateTransition();
 
             if (MenuInput.Pause() && State is Phase.Countdown or Phase.Fight or Phase.RoundOver)
-                TogglePause();
-            if (Input.GetKeyDown(KeyCode.M))
+            {
+                // The host owns the pause; the joining computer opens its own small menu instead.
+                if (Mirroring)
+                    ClientMenu = !ClientMenu;
+                else
+                    TogglePause();
+            }
+            if (Input.GetKeyDown(KeyCode.M) && !TypingAddress)
                 ToggleMusic();
             bool alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
             bool command = Input.GetKey(KeyCode.LeftCommand) || Input.GetKey(KeyCode.RightCommand);
             if (alt && Input.GetKeyDown(KeyCode.Return) || command && Input.GetKeyDown(KeyCode.F))
                 ToggleFullscreen();
 
+            if (Mirroring)
+            {
+                UpdateMirror();
+                return;
+            }
             if (Paused)
                 return;
             if (hitstopUntil > 0 && Time.unscaledTime >= hitstopUntil)

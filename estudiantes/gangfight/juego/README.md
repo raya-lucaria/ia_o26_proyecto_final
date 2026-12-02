@@ -49,7 +49,7 @@ Funcionan los mandos de Xbox One y Series, de PS5 (DualSense y DualSense Edge) y
 - **Manos:** los gatillos agarran con menos de un tercio de su recorrido y sueltan un poco por debajo de donde agarraron, para que un dedo apoyado no abra y cierre la mano. Un toque rápido golpea.
 - **Cabezazo con cualquier bumper:** RB o LB (R1 o L1), para dar cabezazos con la mano que no está agarrando.
 - **Pausa:** Start/Options o Esc pausan; **B**/**○** o CONTINUAR regresan a la pelea. El botón con el que sales de la pausa no hace saltar ni girar al luchador.
-- **Si se desconecta un mando** a media pelea, el juego se pausa y dice qué jugador se quedó sin mando. Al reconectarlo vuelve solo a su luchador; también puedes pulsar **A**/**✕** en otro mando libre para tomar su lugar. La preparación no deja empezar si un lugar de mando no tiene mando conectado.
+- **Si se desconecta un mando** a media pelea, el juego se pausa y dice qué jugador se quedó sin mando. Al reconectarlo vuelve solo a su luchador; también puedes pulsar **A**/**✕** en otro mando libre para tomar su lugar. La preparación no deja empezar si un lugar de mando no tiene mando conectado. En una partida en red, la computadora que se une no pausa la pelea: ese luchador suelta todo hasta que su mando vuelve o se conecta otro, que lo toma solo.
 - **Vibración y luces:** los mandos vibran con los golpes, las caídas y el volcán. En los de PlayStation, la barra de luz toma el color de tu luchador, y las luces de jugador del DualSense marcan J1 a J4. Unity solo envía la vibración y la luz del DualSense por USB; por Bluetooth el juego manda él mismo el reporte Bluetooth del DualSense (0x31 con CRC32). En Mac, los mandos de Xbox por Bluetooth vibran con su reporte HID; por cable usan la vibración de Unity, que en Mac puede no funcionar.
 - **Diagnóstico:** la pantalla **Controles** lista los mandos que el juego detecta. Si un mando no aparece ahí, el problema está en la conexión (emparejamiento, cable o permisos del sistema), no en el juego.
 
@@ -60,6 +60,20 @@ La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o 
 La comprobación **GangFight → Pruebas → Controles de mando** usa mandos virtuales (genérico, DualSense, Xbox y Switch Pro) para revisar botones, toques rápidos, agarres independientes con su histéresis, zona muerta, las ocho direcciones con la cámara, el cabezazo con LB, el giro, el botón que sale de la pausa, la desconexión y que cada mando siga con su luchador cuando otro se va. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`.
 
 Para revisar el flujo completo sin hardware, `--gf-pad-script` (con `-batchmode`) juega con un DualSense y un Xbox virtuales: abre Controles, entra con ✕ como J1, se une el Xbox, camina, pausa y reanuda sin saltar, desconecta el Xbox y otro mando toma su lugar. Imprime `GANGFIGHT_PADS_OK`, y con `--gf-capture DIR --gf-capture-at 9999` guarda una captura de cada pantalla. `dotnet run --project tests/Rules.csproj` prueba además las direcciones del stick, la mezcla de vibración y los reportes HID (el CRC32 se compara con zlib). La vibración, la barra de luz y las luces de jugador solo se pueden comprobar con mandos físicos.
+
+### Jugar en red
+
+Dos computadoras en la misma red (el mismo Wi-Fi o el hotspot de un celular) pueden jugar la misma pelea. Una es la **anfitriona**: corre la física y la partida. La otra **se une**: manda los controles de sus jugadores y muestra la pelea de la anfitriona con todos los gráficos, pero no simula nada por su cuenta, así que las dos pantallas nunca se separan. Quien se une ve el efecto de sus controles con alrededor de una décima de segundo de retraso; en la anfitriona no hay retraso.
+
+1. Compila la misma versión en las dos computadoras; si no coinciden, el juego lo dice al conectarse.
+2. En la anfitriona: **EN RED → CREAR PARTIDA**. La pantalla muestra su IP.
+3. En la otra: **EN RED** y elige la partida que aparece sola, o escribe la IP de la anfitriona en **UNIRME A LA IP** y pulsa Enter.
+4. Al conectarse, la anfitriona le da el primer lugar de CPU o vacío. Los lugares **EN RED** de la preparación dicen qué usa la otra computadora: el teclado completo, una mitad o un mando, así que allá también pueden jugar dos o más personas.
+5. La anfitriona elige escenario, rondas y luchadores, y empieza la pelea. La otra computadora la sigue sola; con Esc, Start u Options abre su propio menú (música, pantalla completa o salir de la partida). La pausa, la revancha y el regreso al menú los decide la anfitriona.
+
+El juego usa UDP en el puerto 47777 (`--gf-port` lo cambia). Si la partida no aparece, revisa que las dos computadoras estén en la misma red: las redes de escuelas y oficinas suelen bloquear la conexión entre equipos, y el hotspot de un celular evita ese problema. La primera vez, macOS puede preguntar si GangFight puede buscar dispositivos en la red local o aceptar conexiones entrantes: acepta en las dos computadoras.
+
+Para pruebas sin nadie en el teclado, `--gf-host --gf-seats keyboard,net,cpu --gf-play` espera a la otra computadora y empieza en cuanto se conecta; `--gf-join 127.0.0.1 --gf-net-script` se une desde la misma Mac con controles automáticos. Con `--gf-trace`, las dos copias escriben `GANGFIGHT_NET` cada segundo y `GANGFIGHT_NET_POSE` cada 50 pasos de física, para comparar posiciones.
 
 ### Escenarios
 
@@ -90,6 +104,8 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 | `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]`, `model:Nombre` o los roles MiniZero). |
 | `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. `pad` toma el primer mando libre. |
 | `--gf-pad-script` | Recorre menús, pelea, pausa y desconexión con un DualSense y un Xbox virtuales; termina con `GANGFIGHT_PADS_OK`. |
+| `--gf-host` | Crea una partida en red al abrir el juego. Los lugares `net`, `net-left`, `net-right` y `net-pad` de `--gf-seats` se juegan desde la otra computadora. |
+| `--gf-join 192.168.1.8` | Se une a la partida en red de esa IP (también acepta `IP:puerto`). |
 | `--gf-cast 4,5,6,7` | Luchador de cada lugar (0 a 7) para partidas directas o capturas. |
 | `--gf-demo` | Partida solo de CPUs que se repite, útil para exhibir el juego. |
 | `--gf-mode brawlsmoke` | Pruebas sin gráficos de la física de pelea; termina con `GANGFIGHT_BRAWL_OK`. |

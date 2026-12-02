@@ -39,13 +39,13 @@ namespace GangFight
         protected abstract (int x, int z) Axes();
         protected abstract bool SpinHeld();
         // Reads analog controls once before Held, Pressed and Released are asked.
-        protected virtual void Sample() { }
+        protected virtual void Refresh() { }
 
         public void Poll()
         {
             if (!Connected)
                 return;
-            Sample();
+            Refresh();
             // A spin held through a round reset waits until it is let go.
             if (!SpinHeld())
                 rearmSpin = false;
@@ -103,13 +103,35 @@ namespace GangFight
             return new FighterCommand(x, z, sampled);
         }
 
+        // Network play: what the device reports this frame, without touching the queue. The host replays it
+        // through its own queue (RemoteCommands).
+        internal RemotePad Sample()
+        {
+            var pad = new RemotePad { Connected = Connected };
+            if (!pad.Connected)
+                return pad;
+            Refresh();
+            for (int i = 0; i < Buttons.Length; i++)
+            {
+                if (Held(i))
+                    pad.Held |= (byte)(1 << i);
+                if (Pressed(i))
+                    pad.Pressed |= (byte)(1 << i);
+                if (Released(i))
+                    pad.Released |= (byte)(1 << i);
+            }
+            (pad.X, pad.Z) = Axes();
+            pad.Spin = SpinHeld();
+            return pad;
+        }
+
         public void Clear()
         {
             physical = sampled = rearm = 0;
             spinning = false;
             bool connected = Connected;
             if (connected)
-                Sample();
+                Refresh();
             rearmSpin = connected && SpinHeld();
             for (int i = 0; i < Buttons.Length; i++)
             {
@@ -122,11 +144,11 @@ namespace GangFight
         // Polling stops while the game is paused, so `physical` still holds what was down when it paused. A button
         // pressed to leave the pause (A on "CONTINUAR", B to go back) waits for its release instead of jumping or
         // spinning the fighter.
-        public void Resume()
+        public virtual void Resume()
         {
             if (!Connected)
                 return;
-            Sample();
+            Refresh();
             for (int i = 0; i < Buttons.Length; i++)
                 if (Held(i) && (physical & Buttons[i]) == 0)
                     rearm |= Buttons[i];
@@ -190,14 +212,14 @@ namespace GangFight
             }
         }
 
+        internal KeyboardLayout Layout => layout;
+
         public override string Label => layout switch
         {
             KeyboardLayout.Left => "Teclado izq.",
             KeyboardLayout.Right => "Teclado der.",
             _ => "Teclado"
         };
-
-        internal KeyboardLayout Layout => layout;
 
         private static bool Any(KeyCode[] codes, System.Func<KeyCode, bool> test)
         {
@@ -253,7 +275,7 @@ namespace GangFight
             Clear();
         }
 
-        protected override void Sample()
+        protected override void Refresh()
         {
             leftGrip = pad.leftTrigger.ReadValue() >= (leftGrip ? TriggerRelease : TriggerPress);
             rightGrip = pad.rightTrigger.ReadValue() >= (rightGrip ? TriggerRelease : TriggerPress);
@@ -269,7 +291,7 @@ namespace GangFight
             _ => pad.buttonWest.isPressed
         };
 
-        // Triggers are read by level (Sample); a full press and release inside one frame is not possible on them.
+        // Triggers are read by level (Refresh); a full press and release inside one frame is not possible on them.
         protected override bool Pressed(int button) => button switch
         {
             0 => pad.buttonSouth.wasPressedThisFrame,
