@@ -246,6 +246,18 @@ Los hitos de esta familia se registran por episodio o actualización del optimiz
 | **Generación 400 de s41** | Embestida aprendida: avanzar mientras patea, da un cabezazo, alza los brazos y agarra, todo en una decisión, a 1,4–1,9 m del rival | `Duelo.json` | `genetico_s41_g400_embestida.mp4` · pendiente |
 | **Generación 750 de s44** | Margen al borde de 0,92 m (1,91 m cuando carga a alguien) y suelta los agarres tras 8 decisiones. Gana 43 % en peleas de 4 | `Grupo.json` | `genetico_s44_g750_grupo.mp4` · pendiente |
 
+## Rivales del selector de CPU
+
+El selector de partidas ofrece **10 opciones**. A los tres niveles de CPU se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
+
+| Rival | Modelo incluido en la compilación |
+| --- | --- |
+| NN 18,86 M | Política densa de **18.860.266 decisiones**. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN18860266.onnx) |
+| LSTM 10 M | Política recurrente de **10.000.050 decisiones** tras la transferencia de pesos. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx) |
+| NN V4 +10 M | Control de **10.000.153 decisiones nuevas** con 526 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx) |
+| NN V5 +10 M | Candidata de **10.000.242 decisiones nuevas** con 565 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx) |
+| MiniZero v3 | Política seleccionada de la familia MiniZero. [Pesos jugables](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt) |
+
 ## Cómo registrar el siguiente hito
 
 - Añade la fecha, el commit del juego, el modelo base, la semilla, el hardware, las decisiones nuevas y acumuladas, el tiempo de aprendizaje y la ruta al checkpoint o exportación. Si se dispone del hash del modelo, inclúyelo junto a la ruta.

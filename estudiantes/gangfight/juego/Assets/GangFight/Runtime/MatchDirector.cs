@@ -33,13 +33,31 @@ namespace GangFight
         }
 
         internal static bool HasChampion => FighterAgent.LoadModel(FighterAgent.OzyRole) != null;
-        internal static string ModelName(string role) => role == FighterAgent.LstmRole ? "LSTM" : "OZY_NN";
+        internal static string ModelName(string role) => role switch
+        {
+            FighterAgent.OzyRole or "model:Champion" => "OZY_NN 5 M",
+            FighterAgent.LstmRole => "LSTM piloto",
+            FighterAgent.DenseRole => "NN 18,86 M",
+            FighterAgent.RecurrentRole => "LSTM 10 M",
+            FighterAgent.ExperimentV4Role => "NN V4 +10 M",
+            FighterAgent.ExperimentV5Role => "NN V5 +10 M",
+            _ => role.Substring(FighterAgent.IsObjectModel(role) ? 7 : 6)
+        };
+
+        internal static string ModelHint(string role) => role switch
+        {
+            FighterAgent.LstmRole or FighterAgent.RecurrentRole => "Red recurrente",
+            FighterAgent.ExperimentV4Role => "Control · 526 entradas",
+            FighterAgent.ExperimentV5Role => "Objetos · 565 entradas",
+            _ => "Red densa"
+        };
 
         // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
+        private const string SessionMiniZeroRole = "minizero-v3-policy";
         internal static readonly (string Role, string Name)[] MiniZeroRivals =
         {
             ("minizero", "MiniZero"), ("minizero-policy", "MiniZero red sola"),
-            ("minizero-v2-policy", "MiniZero v2"), ("minizero-v3-policy", "MiniZero v3")
+            ("minizero-v2-policy", "MiniZero v2"), (SessionMiniZeroRole, "MiniZero v3")
         };
 
         internal static string MiniZeroName(string role) => Array.Find(MiniZeroRivals, rival => rival.Role == role).Name;
@@ -53,13 +71,6 @@ namespace GangFight
 
         internal static string GeneticName(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Name;
         internal static string GeneticHint(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Hint;
-
-        private static bool MiniZeroAvailable(string role) => role switch
-        {
-            "minizero-v2-policy" => MiniZero.MiniZeroBot.AvailableV2,
-            "minizero-v3-policy" => MiniZero.MiniZeroBot.AvailableV3,
-            _ => MiniZero.MiniZeroBot.Available
-        };
 
         // Why the setup cannot start a match yet, or null when it can.
         internal string SetupProblem =>
@@ -272,7 +283,7 @@ namespace GangFight
                     "cpu3" => new Seat { Kind = SeatKind.Cpu, Level = 3 },
                     "cpu" or "cpu2" => new Seat { Kind = SeatKind.Cpu, Level = 2 },
                     // Cualquier bot o modelo por su rol, p. ej. --gf-seats genetic:Duelo,cpu3,genetic:Grupo,cpu
-                    _ when part.StartsWith("genetic:", StringComparison.Ordinal) || part.StartsWith("model:", StringComparison.Ordinal)
+                    _ when part.StartsWith("genetic:", StringComparison.Ordinal) || FighterAgent.IsModelRole(part) || MiniZeroName(part) != null
                         => new Seat { Kind = SeatKind.Cpu, Level = 2, Role = part },
                     _ => new Seat { Kind = SeatKind.Empty, Level = 2 }
                 };
@@ -411,7 +422,7 @@ namespace GangFight
             if (seat.Kind == SeatKind.Remote)
                 return Mirroring ? $"J{SeatOfSlot[slot] + 1} · Tú" : $"J{SeatOfSlot[slot] + 1} · En red";
             if (seat.Kind == SeatKind.Cpu && seat.Role != null)
-                return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? $"CPU · {ModelName(seat.Role)}"
+                return FighterAgent.IsModelRole(seat.Role) ? $"CPU · {ModelName(seat.Role)}"
                     : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}"
                     : GeneticName(seat.Role) is { } genetic ? $"CPU · {genetic}" : $"CPU · bot {seat.Role}";
             return seat.Kind switch
@@ -475,7 +486,7 @@ namespace GangFight
                         break;
                     case SeatKind.Cpu:
                     case SeatKind.Remote:
-                        roles.Add(seat.Role != null && (!seat.Role.StartsWith("model:", StringComparison.Ordinal) || FighterAgent.LoadModel(seat.Role) != null)
+                        roles.Add(seat.Role != null && (!FighterAgent.IsModelRole(seat.Role) || FighterAgent.LoadModel(seat.Role) != null)
                             ? seat.Role : $"brawler:{seat.Level}");
                         sources.Add(null);
                         break;
@@ -786,9 +797,8 @@ namespace GangFight
             foreach (var (role, _, _) in GeneticRivals)
                 if (Genetic.GenomeLibrary.Exists(role.Substring(8)))
                     options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
-            foreach (var (role, _) in MiniZeroRivals)
-                if (MiniZeroAvailable(role))
-                    options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
+            if (MiniZero.MiniZeroBot.AvailableV3)
+                options.Insert(rivals, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = SessionMiniZeroRole });
             int current = options.FindIndex(o => o.Kind == Seats[seat].Kind && o.Role == Seats[seat].Role &&
                 (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level) && (o.Kind != SeatKind.Remote || o.Remote == Seats[seat].Remote));
             int next = (Math.Max(0, current) + delta + options.Count) % options.Count;
