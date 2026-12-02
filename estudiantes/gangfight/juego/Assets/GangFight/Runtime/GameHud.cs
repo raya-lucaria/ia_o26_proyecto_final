@@ -645,7 +645,8 @@ namespace GangFight
                 {
                     MatchDirector.SeatKind.Empty => "VACÍO",
                     MatchDirector.SeatKind.Cpu when seat.Role != null => seat.Role.StartsWith("model:") ? MatchDirector.ModelName(seat.Role).ToUpperInvariant()
-                        : MatchDirector.MiniZeroName(seat.Role) is { } zero ? zero.ToUpperInvariant() : "BOT " + seat.Role.ToUpperInvariant(),
+                        : MatchDirector.MiniZeroName(seat.Role) is { } zero ? zero.ToUpperInvariant()
+                        : MatchDirector.GeneticName(seat.Role) is { } genetic ? genetic.ToUpperInvariant() : "BOT " + seat.Role.ToUpperInvariant(),
                     MatchDirector.SeatKind.Cpu => seat.Level switch { 1 => "CPU FÁCIL", 3 => "CPU DIFÍCIL", _ => "CPU NORMAL" },
                     MatchDirector.SeatKind.Keyboard => "TECLADO",
                     MatchDirector.SeatKind.KeyboardLeft => "TECLADO IZQ.",
@@ -661,6 +662,7 @@ namespace GangFight
                     MatchDirector.SeatKind.Gamepad => "Gatillos · A X Y B RB",
                     MatchDirector.SeatKind.Cpu when seat.Role != null && seat.Role.StartsWith("model:") => seat.Role == FighterAgent.LstmRole ? "Red recurrente de validación" : "Red densa del equipo",
                     MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
+                    MatchDirector.SeatKind.Cpu when MatchDirector.GeneticHint(seat.Role) is { } genetic => genetic,
                     MatchDirector.SeatKind.Cpu => "Controlado por la máquina",
                     _ => "Nadie en este lugar"
                 };

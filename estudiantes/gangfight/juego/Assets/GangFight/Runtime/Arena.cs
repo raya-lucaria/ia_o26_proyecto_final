@@ -61,6 +61,8 @@ namespace GangFight
         private readonly FighterAgent[] agents;
         private readonly FighterLook[] looks;
         private readonly BrawlerBot[] brains;
+        // Bots genéticos (genetic:Nombre): reglas con genes y maniobras evolucionadas, una por asiento.
+        private readonly Genetic.GeneticController[] controllers;
         private readonly string[] roles;
         private readonly Dictionary<string, ModelAsset> models = new();
         private readonly int[,] rivals;
@@ -153,6 +155,7 @@ namespace GangFight
             fighters = new Fighter[options.Fighters];
             agents = new FighterAgent[fighters.Length];
             brains = new BrawlerBot[fighters.Length];
+            controllers = new Genetic.GeneticController[fighters.Length];
             roles = (string[])options.Roles.Clone();
             spawnOrder = new int[fighters.Length];
             rivals = new int[fighters.Length, fighters.Length - 1];
@@ -184,6 +187,7 @@ namespace GangFight
                 }
                 if (roles[i].StartsWith("brawler", StringComparison.Ordinal))
                     brains[i] = new BrawlerBot(this, fighters[i], BrawlerBot.LevelOf(roles[i]), options.Seed + i * 7919);
+                LoadGenome(i, roles[i]);
             }
             // Stage ropes (physics material "Cuerda") bounce bodies but let legs slip through, so nobody snags.
             if (options.Brawl)
@@ -236,6 +240,64 @@ namespace GangFight
                 agents[slot].UseModel(model);
             if (role.StartsWith("brawler", StringComparison.Ordinal))
                 brains[slot] ??= new BrawlerBot(this, fighters[slot], BrawlerBot.LevelOf(role), options.Seed + slot * 7919);
+            LoadGenome(slot, role);
+        }
+
+        private void LoadGenome(int slot, string role) =>
+            controllers[slot] = role.StartsWith("genetic:", StringComparison.Ordinal)
+                ? new Genetic.GeneticController(Genetic.GenomeLibrary.Load(role.Substring(8)), ControllerSeed(slot))
+                : null;
+
+        // Cada ronda y asiento sortean distinto las maniobras con probabilidad, de forma reproducible con --gf-seed.
+        private int ControllerSeed(int slot) => unchecked((options.Seed * 7919 + round) * 31 + slot);
+
+        // Lo que ve el bot genético: posiciones en metros respecto al centro, su rival más cercano y su propio estado.
+        internal Genetic.Perception BuildPerception(int slot)
+        {
+            Fighter me = fighters[slot];
+            Fighter target = null;
+            float best = float.PositiveInfinity;
+            foreach (Fighter rival in fighters)
+            {
+                if (rival == me || rival.Eliminated)
+                    continue;
+                float squared = (rival.Position - me.Position).sqrMagnitude;
+                if (squared < best)
+                {
+                    best = squared;
+                    target = rival;
+                }
+            }
+            Vector3 self = me.Position - Center;
+            var p = new Genetic.Perception
+            {
+                HasTarget = target != null,
+                SelfFromCenterX = self.x,
+                SelfFromCenterZ = self.z,
+                HalfSize = HalfSize,
+                Grounded = me.Grounded,
+                SelfKo = me.KoTime > 0,
+                LeftGrip = me.LeftGrip,
+                RightGrip = me.RightGrip,
+                Lifting = me.Lifting,
+                CanJump = me.CanJump,
+                CanKick = me.CanKick,
+                CanHeadbutt = me.CanHeadbutt,
+                CanPunchLeft = me.CanPunch(0),
+                CanPunchRight = me.CanPunch(1),
+            };
+            if (target != null)
+            {
+                Vector3 toRival = target.Position - me.Position, rivalOut = target.Position - Center;
+                p.ToRivalX = toRival.x;
+                p.ToRivalZ = toRival.z;
+                p.RivalFromCenterX = rivalOut.x;
+                p.RivalFromCenterZ = rivalOut.z;
+                p.RivalKo = target.KoTime > 0;
+                p.RivalAirborne = !target.Grounded;
+                p.RivalHoldsMe = target.Holds(me, 0) || target.Holds(me, 1);
+            }
+            return p;
         }
 
         public Fighter ObservationOpponent(int slot, int index) =>
@@ -400,6 +462,8 @@ namespace GangFight
                     source?.Clear();
             foreach (BrawlerBot brain in brains)
                 brain?.Reset();
+            for (int i = 0; i < controllers.Length; i++)
+                controllers[i]?.Reset(ControllerSeed(i));
             miniZero?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV2?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV3?.Reset(unchecked(options.Seed + round * 1087));
@@ -427,6 +491,8 @@ namespace GangFight
                     Command(i, replay.Read(Tick - roundStart, i, options.ReplayAgent));
                 else if (UsesAgent(i))
                     agents[i].RequestDecision();
+                else if (controllers[i] != null && !IsHuman(i))
+                    Command(i, controllers[i].Decide(BuildPerception(i), (Tick - roundStart) / DecisionPeriod));
                 else
                     Command(i, IsHuman(i) ? humans[i].Read() : Bot(i));
             }

@@ -95,6 +95,41 @@ El menú **GangFight → Compilar** genera jugadores locales. Para macOS se conf
 
 Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. Los luchadores usan un shader propio de gomita (`Resources/Shaders/GangFightGummy.shader`). Sobre la iluminación PBR de URP, la luz se cuela por la gelatina: envuelve el lado en sombra con un color más profundo, hace brillar las partes delgadas a contraluz y deja un brillo húmedo y un reflejo suave en la orilla. Las máscaras tienen mapa de normales para costuras, ribetes y ojos abombados, y guardan la rugosidad en el canal alfa para que los ojos brillen y la lycra no. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
 
+## Bot genético: reglas con genes evolucionados
+
+Los lugares de CPU incluyen dos bots entrenados con un algoritmo genético: **Genético duelo** (`genetic:Duelo`) y **Genético grupo** (`genetic:Grupo`). No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras.
+
+- **Genes base:** ajustan reglas parecidas a las de `chase` y `edge`, como a qué distancia agarrar o atacar, cuánto margen dejar al borde, el ritmo de patadas, cabezazos y puñetazos, y cuánto sostener un agarre.
+- **Maniobras:** cada una es una secuencia corta de controles con su condición de disparo (distancia, en el aire o en el suelo, rival en KO, cerca del borde, agarrando) y su probabilidad.
+
+Las maniobras permiten que el bot descubra combinaciones propias. **Genético duelo**, por ejemplo, encontró una embestida que avanza mientras patea, da un cabezazo, alza los brazos y agarra, todo en la misma decisión, a 1,4–1,9 m del rival.
+
+El bot juega con los mismos 10 controles que una persona y decide a 25 Hz. Para iniciar directamente contra ellos:
+
+```
+--gf-opponents genetic:Duelo,genetic:Grupo
+```
+
+Para verlos pelear sin jugar, `--gf-seats` acepta roles además de `cpu1`, `cpu3` y demás. Por ejemplo, `--gf-play --gf-seats genetic:Duelo,cpu3,genetic:Grupo,cpu` arma una pelea solo de CPUs con los dos bots genéticos. También acepta `model:OZY_NN`.
+
+Los genomas son JSON legibles en `Assets/GangFight/Resources/Genomes/`. Un archivo `Genomes/<Nombre>.json` junto al ejecutable tiene prioridad, y `genetic:<Nombre>` lo carga sin recompilar.
+
+Ambos se entrenaron en la plataforma con la física de entrenamiento (sin `--gf-brawl`). Usaron población 32, 16 rondas por individuo y generación, torneo con elitismo, cruce uniforme, mutación gaussiana y reparto de aptitud por nichos de comportamiento. El rival de cada ronda sale de un ciclo fijo de `chase`, `edge`, `random` y `passive`. **Grupo** además peleó rondas de 3 y 4 luchadores, y se le castigaba caer, mucho más si quedaban rivales arriba.
+
+Evaluación congelada: 200 rondas por rival, semilla 777001, plataforma estándar, sin ventilador, 60 s por ronda. Entre paréntesis va el intervalo de Wilson del 95 %.
+
+| Rival | Genético duelo | Genético grupo |
+| --- | --- | --- |
+| `chase` | **97,5 %** (94–99) | 81,5 % (76–86) |
+| `edge` | **87,0 %** (82–91) | 79,5 % (73–85) |
+| `random` | 88,5 % | **93,5 %** |
+| `passive` | **97,0 %** | 94,0 % |
+| `chase` + `edge` (3 luchadores; al azar 33 %) | 37,9 % (31–45) | **47,0 %** (40–54) |
+| `chase` + `edge` + `random` (4; al azar 25 %) | 29,5 % (24–36) | **43,0 %** (36–50) |
+| Duelo directo entre ambos | **73,5 %** | 25,5 % |
+
+En los escenarios distintos de la plataforma, el bot calcula la distancia al borde como si la arena fuera un cuadrado de `HalfSize`, así que sus reglas de borde son aproximadas. Al jugar, la física completa de pelea también es distinta de la que vio al entrenar. El detalle del entrenamiento está en [entrenamientos.md](entrenamientos.md#algoritmo-genético).
+
 ## Albatross adaptado: aprender cómo juega el rival
 
 Piloto de dos redes pequeñas: un proxy condicionado por temperatura inversa y una respuesta entrenada contra ese proxy congelado. Durante la evaluación, la variante adaptativa estima la temperatura a partir de las últimas acciones completas del rival. Se compara con la misma respuesta a temperatura fija y con MiniZero v3; los pesos originales se conservan.

@@ -129,7 +129,9 @@ namespace GangFight
             "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
             "minizero-v2-policy" or "minizero-v3-policy" ||
-            role.StartsWith("model:", StringComparison.Ordinal) && role.Length > 6;
+            role.StartsWith("model:", StringComparison.Ordinal) && role.Length > 6 ||
+            // Bot de reglas con genes evolucionados: carga Resources/Genomes/<Nombre>.json.
+            role.StartsWith("genetic:", StringComparison.Ordinal) && role.Length > 8;
 
         internal static string Read(string[] args, string key, string fallback = null)
         {

@@ -38,6 +38,16 @@ namespace GangFight
 
         internal static string MiniZeroName(string role) => Array.Find(MiniZeroRivals, rival => rival.Role == role).Name;
 
+        // Bots de reglas con genes evolucionados (algoritmo genético), cada uno con su genoma en Resources/Genomes.
+        internal static readonly (string Role, string Name, string Hint)[] GeneticRivals =
+        {
+            ("genetic:Duelo", "Genético duelo", "Genes evolucionados para el 1 vs 1"),
+            ("genetic:Grupo", "Genético grupo", "Genes evolucionados para 3 y 4"),
+        };
+
+        internal static string GeneticName(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Name;
+        internal static string GeneticHint(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Hint;
+
         private static bool MiniZeroAvailable(string role) => role switch
         {
             "minizero-v2-policy" => MiniZero.MiniZeroBot.AvailableV2,
@@ -243,6 +253,9 @@ namespace GangFight
                     "cpu1" => new Seat { Kind = SeatKind.Cpu, Level = 1 },
                     "cpu3" => new Seat { Kind = SeatKind.Cpu, Level = 3 },
                     "cpu" or "cpu2" => new Seat { Kind = SeatKind.Cpu, Level = 2 },
+                    // Cualquier bot o modelo por su rol, p. ej. --gf-seats genetic:Duelo,cpu3,genetic:Grupo,cpu
+                    _ when part.StartsWith("genetic:", StringComparison.Ordinal) || part.StartsWith("model:", StringComparison.Ordinal)
+                        => new Seat { Kind = SeatKind.Cpu, Level = 2, Role = part },
                     _ => new Seat { Kind = SeatKind.Empty, Level = 2 }
                 };
                 Seats[i].Look = look;
@@ -342,7 +355,8 @@ namespace GangFight
             Seat seat = Seats[SeatOfSlot[slot]];
             if (seat.Kind == SeatKind.Cpu && seat.Role != null)
                 return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? $"CPU · {ModelName(seat.Role)}"
-                    : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}" : $"CPU · bot {seat.Role}";
+                    : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}"
+                    : GeneticName(seat.Role) is { } genetic ? $"CPU · {genetic}" : $"CPU · bot {seat.Role}";
             return seat.Kind switch
             {
                 SeatKind.Cpu => seat.Level switch { 1 => "CPU fácil", 3 => "CPU difícil", _ => "CPU" },
@@ -684,6 +698,9 @@ namespace GangFight
                 if (FighterAgent.LoadModel(role) != null)
                     options.Insert(modelIndex++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             int rivals = options.FindLastIndex(o => o.Kind == SeatKind.Cpu) + 1;
+            foreach (var (role, _, _) in GeneticRivals)
+                if (Genetic.GenomeLibrary.Exists(role.Substring(8)))
+                    options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             foreach (var (role, _) in MiniZeroRivals)
                 if (MiniZeroAvailable(role))
                     options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });

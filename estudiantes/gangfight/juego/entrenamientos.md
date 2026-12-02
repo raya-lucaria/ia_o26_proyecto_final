@@ -7,6 +7,7 @@ Actualizado el 30 de noviembre de 2026.
 | **NN · PPO, 3×512 Swish** | **OZY_NN**, checkpoint de 5.000.011 decisiones, para la próxima continuación | [OZY_NN.onnx](Assets/GangFight/Resources/Policies/V4/OZY_NN.onnx) en Unity y [checkpoint.pt](results/v1-512x3-continuacion-68min-2026-11-25-s41/v1-512x3/GangFightFighterV4/checkpoint.pt) para reanudar | **1 h 31 min 06 s** y **5.000.011 decisiones** en la línea principal |
 | **NN + LSTM · PPO, 2×512 Swish + LSTM de 128** | **OZY_NN de 5 M** como referencia y maestro para la futura transferencia de comportamiento | [Lstm128.onnx](Assets/GangFight/Resources/Policies/V4/Lstm128.onnx) en Unity y [checkpoint.pt](results/v1-pasos-2-y-3-2026-11-26-s41/v1_512x2_lstm128/GangFightFighterV4/checkpoint.pt) del piloto | **1 min 05 s** y **32.834 decisiones** en la prueba técnica |
 | **MiniZero · familia AlphaZero adaptada** | Genealogía propia. La v3 continúa los pesos de MiniZero v2 | **MiniZero v3** en Unity, [V3Selected.txt](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt). El [piloto de planificación](training/minizero/planning-cooperative-evaluated/RESULTADOS.md) es la iteración experimental posterior de esta rama | **4 min 13 s** de trabajo medido para v3, incluido entrenamiento, validación y prueba. Se entrenaron **3 × 768 episodios** y se publicó el checkpoint de 512 episodios de la semilla 43 |
+| **Algoritmo genético · reglas con genes y maniobras** | Semillas de `chase` y `edge`, más maniobras al azar. La próxima corrida parte de **Genético duelo** y **Genético grupo** | [Duelo.json](Assets/GangFight/Resources/Genomes/Duelo.json) y [Grupo.json](Assets/GangFight/Resources/Genomes/Grupo.json) en Unity. Cada genoma es el estado completo: no hay checkpoint aparte | **4 h 51 min** de evolución en dos corridas, **588.800 rondas** simuladas |
 
 En PPO contamos **decisiones del entrenador**, una observación y una acción por muestra. Los tiempos PPO corresponden al bucle de aprendizaje. En MiniZero se registran **episodios** y el tipo de tiempo informado. Algunas cifras incluyen evaluación, por lo que se etiquetan por separado. Las versiones jugables son archivos de inferencia. Los checkpoints de entrenamiento conservan el estado necesario para continuar en su arquitectura.
 
@@ -57,6 +58,44 @@ Para la próxima corrida, la base será **OZY_NN de 5 M**. La arquitectura recur
 | **Piloto de planificación en PhysX** | Desde MiniZero v3. Búsqueda conjunta corta y ajuste de política y valor | **4 intentos**, **3 aceptados**, **240 ejemplos**. **60,5 s** de entrenamiento registrados en el piloto previo y **5,8 s** en su evaluación cooperativa posterior | Los tres episodios aceptados acabaron por tiempo. El candidato se conserva como experimento | [candidate-frozen.txt](training/minizero/planning-cooperative-evaluated/candidate-frozen.txt) · `minizero_plan_0003ep_duelo.mp4` · pendiente |
 
 Los hitos de esta familia se registran por episodio o actualización del optimizador. Hasta ahora los informes usan esas unidades, así que un corte de un millón de decisiones PPO no tiene un equivalente directo aquí. [Protocolo inicial](docs/AlphaZero_adaptado_benchmark.md) · [Resultados de v2](training/minizero/physx-v2-seed42/RESULTADOS.md) · [Resultados de v3](training/minizero/physx-v3-mixed/RESULTADOS.md)
+
+## Algoritmo genético
+
+**Cómo funciona.** Cada individuo es un genoma JSON de 15 genes base y 8 maniobras. Los genes base ajustan reglas sembradas desde `chase` y `edge`. Las maniobras son secuencias de 1 a 10 pasos de controles, cada una con su condición de disparo. El bot usa los mismos 10 controles que una persona y decide a 25 Hz.
+
+**Cómo se entrenó:**
+- **Ronda:** se evalúa cada individuo con las mismas semillas y rivales que el resto de su generación.
+- **Fitness por ronda:** victoria +1, más un bono por ganar rápido; derrota −1; tiempo agotado −0,3; caída sin contacto −0,5; golpes hasta +0,2. Contra el muñeco solo cuenta ganar.
+- **Selección:** torneo de 3 con 2 élites, cruce uniforme (las maniobras se heredan completas) y mutación gaussiana. El reparto de aptitud por nichos de comportamiento mantiene estilos distintos.
+- **Fases:** la fase 1 afina cerca de las semillas y la fase 2 explora rangos amplios.
+
+**Dónde se entrenó.** El simulador es el jugador de Windows sin gráficos, con 8 arenas en paralelo, en un Ryzen 5 7535HS (solo CPU). La física es la de entrenamiento (sin `--gf-brawl`), en la plataforma, sobre el juego del commit `32f5884`.
+
+| Corrida | Punto de partida | Generaciones | Rondas simuladas | Tiempo de evolución | Cambios de reglas |
+| --- | --- | ---: | ---: | ---: | --- |
+| `principal-s41` → **Genético duelo** | Semillas `chase`/`edge`, semilla 41 | 400 (fase 2 desde la 30) | 204.800 | 1 h 21 min | Solo duelos |
+| `principal-s44` → **Genético grupo** | Semillas `chase`/`edge`, semilla 44 | 750 (fase 2 desde la 33) | 384.000 | 3 h 30 min | Caer cuesta −0,25 más, y −0,75 extra si queda algún rival arriba. Una de cada 8 rondas es de 3 luchadores y otra de 4 |
+
+**Cómo se eligió a cada campeón.** De cada corrida se tomaron tres candidatos: el mejor de una generación (`best.json`) y las dos élites finales. Una criba de 50 rondas contra `chase` y `edge` (semilla 777001) eligió en ambas el `best.json`. Ganaron **92/100** (duelo) y **83/100** (grupo); las élites quedaron entre 65/100 y 88/100.
+
+**Evaluación congelada.** 200 rondas por prueba, semilla 777001, sin ventilador, 60 s por ronda, con el jugador del bot genético:
+
+| Prueba | Genético duelo | Genético grupo |
+| --- | ---: | ---: |
+| `chase` | 195/200 | 163/200 |
+| `edge` | 174/200 | 159/200 |
+| `random` | 177/200 | 187/200 |
+| `passive` | 194/200 | 188/200 |
+| 3 luchadores, `chase` + `edge` | 75/198 | 93/198 |
+| 4 luchadores, `chase` + `edge` + `random` | 59/200 | 86/200 |
+| Duelo directo | 147/200 | 51/200 |
+
+**Siguiente corrida.** Partirá de ambos genomas: se conservan intactos y el resto de la población son variantes mutadas. El objetivo es combinar el ataque de **duelo** con la supervivencia en grupo de **grupo**.
+
+| Hito | Qué se observó | Genoma | Clip previsto en `trainig_record/genetico/` |
+| --- | --- | --- | --- |
+| **Generación 400 de s41** | Embestida aprendida: avanzar mientras patea, da un cabezazo, alza los brazos y agarra, todo en una decisión, a 1,4–1,9 m del rival | `Duelo.json` | `genetico_s41_g400_embestida.mp4` · pendiente |
+| **Generación 750 de s44** | Margen al borde de 0,92 m (1,91 m cuando carga a alguien) y suelta los agarres tras 8 decisiones. Gana 43 % en peleas de 4 | `Grupo.json` | `genetico_s44_g750_grupo.mp4` · pendiente |
 
 ## Cómo registrar el siguiente hito
 
