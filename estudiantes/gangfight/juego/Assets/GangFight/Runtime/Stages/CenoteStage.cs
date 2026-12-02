@@ -12,6 +12,7 @@ namespace GangFight
         private const float DeckX = 4.1f, DeckZ = 3.4f, Water = -2.2f, SwingHeight = 13f, SwingAngle = 4.2f, SwingPeriod = 6.5f;
         private readonly Rigidbody[] swings = new Rigidbody[2];
         private readonly MovingPlatform[] swingMotion = new MovingPlatform[2];
+        private readonly Vector2[] propPlacements = new Vector2[3];
         private ParticleSystem splash, ripples;
         // High on the right and behind: the beam leans across the shot and lands on the deck.
         private static readonly Vector3 SunRay = CenoteKit.SunRay;
@@ -79,6 +80,56 @@ namespace GangFight
                 if (Visuals.Enabled)
                     Smoothing.Snap(swings[i]);
             }
+        }
+
+        public override void ResetProps()
+        {
+            if (!options.PlacementSeed.HasValue)
+                return;
+
+            // Keep the layout RNG independent of spawning and opponents.
+            int seed = unchecked((options.PlacementSeed.Value * 16777619 ^ arena.ArenaIndex) * 16777619 ^ arena.Round);
+            var placement = new System.Random(seed);
+            for (int i = 0; i < propPlacements.Length; i++)
+                if (!TryPlace(placement, i, i, 0f, out propPlacements[i]))
+                    throw new System.InvalidOperationException("No se pudo colocar un objeto de Cenote.");
+
+            int moved = options.PerturbedProp;
+            if (moved >= 0 && !TryPlace(placement, moved, propPlacements.Length, 1.4f, out propPlacements[moved]))
+                throw new System.InvalidOperationException("No se pudo cambiar la posición del objeto de Cenote.");
+
+            for (int i = 0; i < propPlacements.Length; i++)
+            {
+                Rigidbody body = Props[i];
+                Vector2 point = propPlacements[i];
+                body.position = new Vector3(arena.Center.x + point.x, body.position.y, arena.Center.z + point.y);
+                if (Visuals.Enabled)
+                    Smoothing.Snap(body);
+            }
+        }
+
+        private bool TryPlace(System.Random random, int prop, int installed, float minChange, out Vector2 point)
+        {
+            Vector2 original = propPlacements[prop];
+            for (int attempt = 0; attempt < 128; attempt++)
+            {
+                point = new Vector2((float)(2 * random.NextDouble() - 1) * (DeckX - .65f),
+                    (float)(2 * random.NextDouble() - 1) * (DeckZ - .55f));
+                if (minChange > 0 && (point - original).sqrMagnitude < minChange * minChange)
+                    continue;
+                bool clear = true;
+                for (int slot = 0; slot < arena.Count && clear; slot++)
+                {
+                    Vector3 p = arena.Get(slot).Position - arena.Center;
+                    clear = (point - new Vector2(p.x, p.z)).sqrMagnitude >= 1.10f * 1.10f;
+                }
+                for (int i = 0; i < installed && clear; i++)
+                    clear = i == prop || (point - propPlacements[i]).sqrMagnitude >= 1.05f * 1.05f;
+                if (clear)
+                    return true;
+            }
+            point = default;
+            return false;
         }
 
         public override void Step(float dt)

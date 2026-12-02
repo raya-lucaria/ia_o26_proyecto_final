@@ -146,6 +146,57 @@ En Plataforma la mejora del inicio al final fue de **9 puntos porcentuales**. El
 3. **Conservar la LSTM para el estudio de maniobras.** Guardar los hitos de **2 M, 6 M, 8 M y 10 M** para ilustrar la primera secuencia, su repetición, su primer remate y el resultado final. Si se quiere medir qué aporta la memoria, comparar con una NN usando las mismas observaciones, rivales, presupuesto y semillas de entrenamiento. Medir combos que terminan en expulsión además de victorias.
 4. **Dar a la política información de los objetos antes de invertir en ese comportamiento.** Una primera prueba puede añadir posición y velocidad relativas de los objetos cercanos, variar sus posiciones de inicio y medir por separado levantar, lanzar, impactar y ganar la ronda. Esto permite distinguir encuentros ocasionales del uso repetido de objetos en posiciones nuevas.
 
+## NN_V4 frente a NN_V5 · Observación de objetos
+
+Las dos ramas parten de **18.860.266 decisiones** de la NN densa del PR #9. Mantienen PPO, tres capas de 512 unidades y las ocho ramas discretas de acción. Se transfieren actor y crítico y se reinician el contador de la continuación y el optimizador en ambas ramas.
+
+| Rama | Entradas | Diferencia | Decisiones nuevas | Tiempo de ejecución | Artefactos finales |
+| --- | ---: | --- | ---: | ---: | --- |
+| `NN_V4` | 526 | Observaciones originales en el mismo orden | 10.000.153 | 4 h 12 min 13 s | [Checkpoint](results/nn-v4-v5-objetos-2026-12-01/nn-v4/run/GangFightFighterV4/checkpoint.pt) · [ONNX](results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/10M-10000153.onnx) |
+| `NN_V5` | 565 | Las 526 originales más 13 valores por cada uno de los tres objetos cercanos | 10.000.242 | 4 h 11 min 33 s | [Checkpoint](results/nn-v4-v5-objetos-2026-12-01/nn-v5/run/GangFightFighterV5/checkpoint.pt) · [ONNX](results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/10M-10000242.onnx) |
+
+Cada bloque de objeto incluye presencia, posición y velocidad relativas en los ejes del luchador, tipo (`caja`, `cántaro`, `otro`) y agarre (`libre`, `propio`, `rival`). Un agarre compartido activa `propio` y `rival`. Los objetos se ordenan por distancia e identificador de registro para desempatar. Las entradas vacías se rellenan con ceros. Las columnas nuevas del actor y el crítico empiezan en cero. En la prueba previa de 128 observaciones, la diferencia máxima inicial en los logits, las probabilidades de acción y el valor fue **0**.
+
+Cada rama alternó los rivales congelados de **18.860.266** y **16.860.129** en Plataforma y Cenote. Se usó un simulador por mapa, dos arenas por simulador y un hilo de PyTorch. Cenote varió las posiciones de sus objetos en cada ronda con una semilla propia. V4 y V5 completaron **20.000.395 decisiones nuevas** en **8 h 23 min 46 s** de ejecución registrada. La secuencia terminó el 2 de diciembre a las **07:40**, hora de Ciudad de México. El reloj de pared también incluyó la suspensión del Mac al cerrar la tapa. El mismo proceso retomó V5 al despertar. En V5 se registraron cinco pausas del supervisor y una muestra pico de CPU de 100 %. [Resumen de la corrida](results/nn-v4-v5-objetos-2026-12-01/resumen-entrenamiento.json) · [Supervisor](training/benchmarks/object_input_run.py)
+
+Las cifras por bloque promedian 100 intervalos de TensorBoard contra los rivales de entrenamiento. El diagnóstico a 2 M se guardó sin cambiar la configuración de la corrida. [Curva de entrenamiento](results/nn-v4-v5-objetos-2026-12-01/curva-entrenamiento.csv) · [Diagnóstico V4](results/nn-v4-v5-objetos-2026-12-01/nn-v4/diagnostico-02M.json) · [Diagnóstico V5](results/nn-v4-v5-objetos-2026-12-01/nn-v5/diagnostico-02M.json)
+
+| Millón nuevo | Hito V4 · decisiones | Victorias V4 | Hito V5 · decisiones | Victorias V5 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.000.106 | 56,72 % | 1.000.239 | 55,06 % |
+| 2 | 2.000.030 | 58,46 % | 2.000.099 | 59,92 % |
+| 3 | 3.000.119 | 61,91 % | 3.000.070 | 61,78 % |
+| 4 | 4.000.149 | 61,76 % | 4.000.239 | 62,35 % |
+| 5 | 5.000.070 | 62,44 % | 5.000.094 | 64,97 % |
+| 6 | 6.000.015 | 64,35 % | 6.000.064 | 65,85 % |
+| 7 | 7.000.093 | 65,43 % | 7.000.015 | 64,76 % |
+| 8 | 8.000.211 | 65,53 % | 8.000.007 | 66,04 % |
+| 9 | 9.000.065 | 67,73 % | 9.000.228 | 67,50 % |
+| 10 | 10.000.153 | 67,94 % | 10.000.242 | 66,43 % |
+
+Durante el último millón, la duración media de ronda fue de **15,67 s** en V4 y **14,47 s** en V5. Los finales por tiempo promediaron **7,98 %** y **7,26 %**, respectivamente. En el diagnóstico de las últimas 100.000 decisiones del hito de 2 M, las victorias promediaron **66,22 %** en V4 y **64,70 %** en V5. Las dos ventanas describen la mezcla de rivales usada durante el aprendizaje.
+
+La evaluación empareja los hitos 0, 2, 5 y 10 M con **50 semillas y dos lados** por comparación. Los rivales de evaluación son la CPU difícil y Genético duelo. En Cenote se incluye la NN de 16,86 M como referencia y una prueba que cambia la posición inicial de la caja. El protocolo fijó las colocaciones, la definición de oportunidad y la ronda del vídeo de 5 M antes de observar resultados. [Protocolo](results/nn-v4-v5-objetos-2026-12-01/evaluation/plan.json) · [Evaluador](training/evaluation/object_input.py)
+
+Se completaron **3.600 rondas** en la compilación nativa de Unity ARM64, preparada desde `392545b` con los cambios del experimento. A 0 M, V4 y V5 coincidieron en desenlace y duración en **400 de 400** pares. La referencia de 16,86 M ganó **39 de 100** frente a la CPU difícil y **49 de 100** frente a Genético duelo en Cenote con estas colocaciones. La tabla muestra las políticas finales. Cada celda de resultado contiene victorias, derrotas, empates y finales por tiempo, en ese orden. [Resumen de los cuatro hitos](results/nn-v4-v5-objetos-2026-12-01/evaluation/resultados/resumen.json) · [Datos por ronda](results/nn-v4-v5-objetos-2026-12-01/evaluation/resultados/rondas.csv) · [Huellas de los modelos](results/nn-v4-v5-objetos-2026-12-01/evaluation/models.json)
+
+| Mapa | Rival | V4 a 10 M | V5 a 10 M | Diferencia de victorias V5 − V4 | Intervalo del 95 % |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Plataforma | CPU difícil | 72 / 24 / 2 / 2 | 59 / 41 / 0 / 0 | −13 pp | −25 a −1 pp |
+| Plataforma | Genético duelo | 60 / 33 / 1 / 6 | 58 / 35 / 2 / 5 | −2 pp | −16 a +12 pp |
+| Cenote | CPU difícil | 68 / 31 / 0 / 1 | 73 / 26 / 0 / 1 | +5 pp | −8 a +18 pp |
+| Cenote | Genético duelo | 79 / 17 / 1 / 3 | 83 / 17 / 0 / 0 | +4 pp | −7 a +15 pp |
+
+En Cenote, los intervalos incluyen tanto una pérdida como una ganancia superior a **5 puntos**. En Plataforma, ambos intervalos incluyen pérdidas superiores a 5 puntos y el de la CPU difícil queda por debajo de cero. Los intervalos se calcularon remuestreando semillas de evaluación completas. El experimento usó una semilla de entrenamiento por rama.
+
+Frente a la CPU difícil en Cenote, a 2 M V5 aprovechó **61 de 143** oportunidades de agarre y V4 **36 de 119**. La diferencia fue **+12,4 puntos porcentuales** a favor de V5, con intervalo del 95 % de **+0,5 a +24,7**. A 10 M quedó en **60 de 124** frente a **64 de 137**, una diferencia de **+1,7 puntos** con intervalo de **−10,1 a +13,8**. En ese último hito se registraron **93 lanzamientos de V5** y **69 de V4**, con **0 y 1** impactos, respectivamente. La muestra quedó por debajo del mínimo previsto para juzgar puntería.
+
+Contra Genético duelo en Cenote, al final V5 aprovechó **37 de 121** oportunidades de agarre frente a **35 de 120** de V4, con intervalo de **−8,9 a +12,1 puntos** para la diferencia. V5 lanzó **45** veces y V4 **32**. Ambas registraron cero impactos. Al reubicar solo la caja en Cenote frente a la CPU difícil, V5 desplazó su trayectoria **0,20 m** más que V4 hacia la nueva posición a los 2 s. El intervalo del 95 % fue de **−0,16 a +0,58 m**, sobre 100 pares observados. El intervalo deja abierta la pregunta de si V5 cambia de ruta para buscar el objeto.
+
+Conviene conservar **V4 como referencia de combate**. V5 registró más lanzamientos en Cenote contra ambos rivales, con un efecto de agarre temprano que se redujo al final. Para decidir sobre la utilidad de las observaciones nuevas, se puede repetir con otra semilla de entrenamiento y medir si el aumento de agarres o lanzamientos se convierte en impactos y victorias.
+
+La comparativa grabada en Unity está en `trainig_record/nn-v4-v5_05M_cenote_comparativa.mp4`. La captura reprodujo la colocación, el desenlace, la duración y los conteos de agarre, lanzamiento, impacto y KO de las rondas con la semilla reservada. El clip `trainig_record/nn-v5_02M_cenote_ejemplo_impacto.mp4` ilustra un impacto de caja de V5 a los **0,54 s**, en la semilla `265630` y el lado `1`. V5 perdió esa ronda. [Ficha de la comparativa](results/nn-v4-v5-objetos-2026-12-01/evaluation/video-captura.json) · [Ficha del impacto](results/nn-v4-v5-objetos-2026-12-01/evaluation/video-impacto.json)
+
 ## MiniZero · familia AlphaZero adaptada
 
 | Versión | Método y modelo base | Trabajo registrado | Qué se observó | Pesos y clip previsto en `trainig_record/minizero/` |

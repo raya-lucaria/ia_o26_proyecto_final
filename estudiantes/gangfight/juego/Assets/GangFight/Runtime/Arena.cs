@@ -45,6 +45,7 @@ namespace GangFight
         private const float MinPropImpactSpeed = 2.5f;
         private const float MinPropImpulse = 4f;
         private const float PropImpactScale = .16f;
+        internal enum PropKind { Box, Jug, Other }
 
         private sealed class PropFlight
         {
@@ -70,7 +71,7 @@ namespace GangFight
         private readonly int[,] rivals;
         private readonly int[] spawnOrder;
         private readonly Stage stage;
-        private readonly List<(Rigidbody body, Vector3 position, Quaternion rotation, bool managed)> props = new();
+        private readonly List<(Rigidbody body, Vector3 position, Quaternion rotation, bool managed, PropKind kind)> props = new();
         private readonly System.Random random;
         private readonly RunOptions options;
         private readonly Action<string> output;
@@ -89,6 +90,7 @@ namespace GangFight
 
         public GameObject Root { get; }
         public Vector3 Center { get; }
+        internal int ArenaIndex { get; }
         internal Transform VisualRoot { get; }
         internal Stage Stage => stage;
         internal Rigidbody PracticeBlock => stage.Block;
@@ -138,6 +140,7 @@ namespace GangFight
             this.replay = replay;
             this.output = output;
             Center = center;
+            ArenaIndex = arenaIndex;
             random = new System.Random(unchecked(options.Seed + arenaIndex * 1087));
             Root = new GameObject($"Arena {arenaIndex + 1}");
             Root.transform.SetParent(parent, false);
@@ -173,19 +176,27 @@ namespace GangFight
             {
                 fighters[i] = new Fighter(this, i);
                 if (roles[i] == "learn")
-                    agents[i] = FighterAgent.Create(this, fighters[i], options.SelfPlay ? i : 0);
+                    agents[i] = FighterAgent.Create(this, fighters[i], options.SelfPlay ? i : 0,
+                        observesObjects: options.ObservationVersion == 5);
                 else
                 {
-                    models.TryGetValue(roles[i], out var model);
+                    string modelRole = roles[i];
+                    models.TryGetValue(modelRole, out var model);
                     if (!model && i == 1 && humans != null)
                         foreach (string role in FighterAgent.SessionModelRoles)
                             if (models.TryGetValue(role, out model))
+                            {
+                                modelRole = role;
                                 break;
+                            }
                     foreach (string candidate in options.OpponentPool)
                         if (!model && models.TryGetValue(candidate, out ModelAsset alternative))
+                        {
                             model = alternative;
+                            modelRole = candidate;
+                        }
                     if (model)
-                        agents[i] = FighterAgent.Create(this, fighters[i], i, model);
+                        agents[i] = FighterAgent.Create(this, fighters[i], i, model, FighterAgent.IsObjectModel(modelRole));
                 }
                 if (roles[i].StartsWith("brawler", StringComparison.Ordinal))
                     brains[i] = new BrawlerBot(this, fighters[i], BrawlerBot.LevelOf(roles[i]), options.Seed + i * 7919);
@@ -224,13 +235,13 @@ namespace GangFight
                 miniZero ??= new MiniZero.MiniZeroBot();
                 return;
             }
-            if (!role.StartsWith("model:", StringComparison.Ordinal) || models.ContainsKey(role))
+            if (!FighterAgent.IsModelRole(role) || models.ContainsKey(role))
                 return;
             var model = FighterAgent.LoadModel(role);
             if (model)
                 models.Add(role, model);
             else if (required)
-                throw new InvalidOperationException($"Falta el modelo para {role} en Resources/{FighterAgent.ModelFolder}.");
+                throw new InvalidOperationException($"Falta el modelo para el rol {role} en Resources.");
         }
 
         private void AssignRole(int slot, string role)
@@ -239,7 +250,11 @@ namespace GangFight
                 return;
             roles[slot] = role;
             if (models.TryGetValue(role, out ModelAsset model))
+            {
+                if (!agents[slot] || agents[slot].ObservesObjects != FighterAgent.IsObjectModel(role))
+                    throw new InvalidOperationException("Un asiento debe conservar su versión de observaciones al rotar modelos.");
                 agents[slot].UseModel(model);
+            }
             if (role.StartsWith("brawler", StringComparison.Ordinal))
                 brains[slot] ??= new BrawlerBot(this, fighters[slot], BrawlerBot.LevelOf(role), options.Seed + slot * 7919);
             LoadGenome(slot, role);
@@ -332,16 +347,23 @@ namespace GangFight
 
         internal void RegisterProp(Rigidbody body, Vector3 localPosition, Quaternion localRotation, bool managedByStage = false)
         {
-            props.Add((body, body.position, body.rotation, managedByStage));
+            PropKind kind = body.name switch { "Caja" => PropKind.Box, "Cántaro" => PropKind.Jug, _ => PropKind.Other };
+            props.Add((body, body.position, body.rotation, managedByStage, kind));
         }
 
-        internal bool IsProp(Rigidbody body)
+        internal int ObjectCount => props.Count;
+        internal Rigidbody ObjectAt(int index) => props[index].body;
+        internal PropKind ObjectKindAt(int index) => props[index].kind;
+
+        private int PropIndex(Rigidbody body)
         {
-            foreach (var prop in props)
-                if (prop.body == body)
-                    return true;
-            return false;
+            for (int i = 0; i < props.Count; i++)
+                if (props[i].body == body)
+                    return i;
+            return -1;
         }
+
+        internal bool IsProp(Rigidbody body) => PropIndex(body) >= 0;
 
         internal bool HeldByAnother(Rigidbody body, Fighter holder)
         {
@@ -353,7 +375,10 @@ namespace GangFight
 
         internal void ArmPropThrow(Rigidbody body, Fighter thrower, Vector3 boost)
         {
-            if (!Brawl || Finished || !IsProp(body))
+            if (!Brawl || Finished)
+                return;
+            int prop = PropIndex(body);
+            if (prop < 0)
                 return;
             thrownProps[body] = new PropFlight
             {
@@ -361,6 +386,11 @@ namespace GangFight
                 ReleaseTick = Tick,
                 Velocity = body.linearVelocity + boost
             };
+            if (options.TrackProps)
+            {
+                string details = FormattableString.Invariant($"\"throw_id\":{ElapsedTicks},\"speed\":{thrownProps[body].Velocity.magnitude:R},\"boost\":{boost.magnitude:R}");
+                RecordProp("prop_throw", prop, thrower.Slot, -1, details);
+            }
         }
 
         internal void CancelPropThrow(Rigidbody body)
@@ -474,6 +504,7 @@ namespace GangFight
             wonPreviousRound = false;
             Record("round_start", -1);
             RecordLayout();
+            RecordPropSamples();
         }
 
         public void Prepare(int manualSlot = -1)
@@ -548,7 +579,7 @@ namespace GangFight
             {
                 if (hit.prop && thrownProps.TryGetValue(hit.prop, out PropFlight flight))
                     flight.HitSlots |= 1 << hit.rival.Slot;
-                hit.rival.ApplyHit(hit.attacker, hit.type, hit.direction, hit.airborne, hit.impulse, hit.stagger);
+                hit.rival.ApplyHit(hit.attacker, hit.type, hit.direction, hit.airborne, hit.impulse, hit.stagger, hit.prop);
             }
             impacts.Clear();
             Tick++;
@@ -563,6 +594,8 @@ namespace GangFight
                 prop.body.gameObject.SetActive(false);
                 Notify("prop_lost", -1, -1, prop.body.position);
             }
+            if (options.TrackProps && ElapsedTicks % 5 == 0)
+                RecordPropSamples();
 
             int fallen = 0;
             foreach (Fighter fighter in fighters)
@@ -689,7 +722,7 @@ namespace GangFight
         }
 
         private bool UsesAgent(int i) =>
-            agents[i] && (roles[i] == "learn" || roles[i].StartsWith("model:", StringComparison.Ordinal));
+            agents[i] && (roles[i] == "learn" || FighterAgent.IsModelRole(roles[i]));
 
         private float Parameter(string key, float defaultValue) =>
             options.Learning ? Academy.Instance.EnvironmentParameters.GetWithDefault(key, defaultValue) : defaultValue;
@@ -771,13 +804,65 @@ namespace GangFight
         }
 
         internal void RecordImpact(string type, int slot, int other, bool airborne, float impulse,
-            float before, float after, bool knockout)
+            float before, float after, bool knockout, Rigidbody prop = null)
         {
+            string propDetails = "";
+            if (options.TrackProps && prop && thrownProps.TryGetValue(prop, out var flight))
+            {
+                int index = PropIndex(prop);
+                propDetails = $",{PropFields(index)},\"throw_id\":{flight.ReleaseTick - roundStart}";
+            }
             output?.Invoke(FormattableString.Invariant(
-                $"{{\"type\":\"{type}\",\"arena\":{Root.GetInstanceID()},\"round\":{round},\"tick\":{Tick},\"elapsed_ticks\":{Tick - roundStart},\"slot\":{slot},\"other\":{other},\"airborne\":{(airborne ? "true" : "false")},\"impulse\":{impulse:R},\"stagger_before\":{before:R},\"stagger_after\":{after:R},\"ko\":{(knockout ? "true" : "false")}}}"));
+                $"{{\"type\":\"{type}\",\"arena\":{Root.GetInstanceID()},\"round\":{round},\"tick\":{Tick},\"elapsed_ticks\":{Tick - roundStart},\"slot\":{slot},\"other\":{other},\"airborne\":{(airborne ? "true" : "false")},\"impulse\":{impulse:R},\"stagger_before\":{before:R},\"stagger_after\":{after:R},\"ko\":{(knockout ? "true" : "false")}{propDetails}}}"));
             if (Happened != null)
                 Happened(new ArenaEvent(type, slot, other, PositionOf(other >= 0 ? other : slot), impulse, knockout));
         }
+
+        internal void RecordPropGrab(Rigidbody body, int slot, int hand, bool alreadyHeld)
+        {
+            if (!options.TrackProps)
+                return;
+            int prop = PropIndex(body);
+            if (prop < 0)
+                return;
+            int mask = PropHeldMask(body);
+            int previous = alreadyHeld ? mask : mask & ~(1 << slot);
+            RecordProp("prop_grab", prop, slot, -1, $"\"hand\":{hand},\"held_mask_before\":{previous}");
+        }
+
+        private int PropHeldMask(Rigidbody body)
+        {
+            int mask = 0;
+            foreach (Fighter fighter in fighters)
+                if (fighter.HoldsBody(body))
+                    mask |= 1 << fighter.Slot;
+            return mask;
+        }
+
+        private string PropFields(int index)
+        {
+            string kind = props[index].kind switch { PropKind.Box => "box", PropKind.Jug => "jug", _ => "other" };
+            return $"\"prop_id\":{index},\"prop_kind\":\"{kind}\"";
+        }
+
+        private void RecordPropSamples()
+        {
+            if (!options.TrackProps)
+                return;
+            for (int i = 0; i < props.Count; i++)
+            {
+                Rigidbody body = props[i].body;
+                if (!body || !body.gameObject.activeInHierarchy)
+                    continue;
+                Vector3 point = body.worldCenterOfMass - Center;
+                string details = FormattableString.Invariant($"\"position\":[{point.x:R},{point.y:R},{point.z:R}],\"held_mask\":{PropHeldMask(body)}");
+                RecordProp("prop_sample", i, -1, -1, details);
+            }
+        }
+
+        private void RecordProp(string type, int prop, int slot, int other, string details) =>
+            output?.Invoke($"{{\"type\":\"{type}\",\"arena\":{Root.GetInstanceID()},\"round\":{round},\"tick\":{Tick}," +
+                $"\"elapsed_ticks\":{ElapsedTicks},\"slot\":{slot},\"other\":{other},{PropFields(prop)},{details}}}");
 
         internal int TakeLearnerDecisions()
         {

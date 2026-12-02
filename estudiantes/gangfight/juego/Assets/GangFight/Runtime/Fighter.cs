@@ -1114,7 +1114,11 @@ namespace GangFight
                 ledgeFound = ledge;
             }
             if (rival == null && !world)
+            {
                 arena.CancelPropThrow(target);
+                Grip otherHand = grips[1 - side];
+                arena.RecordPropGrab(target, Slot, side, otherHand.Joint && otherHand.Body == target);
+            }
             rival?.Touch(this);
             arena.Record(side == 0 ? "grab_left" : "grab_right", Slot, rival?.Slot ?? -1);
         }
@@ -1310,7 +1314,7 @@ namespace GangFight
         }
 
         internal void ApplyHit(Fighter attacker, string type, Vector3 direction, bool airborne,
-            float impulse, float impact)
+            float impulse, float impact, Rigidbody prop = null)
         {
             if (Eliminated)
                 return;
@@ -1342,7 +1346,7 @@ namespace GangFight
             }
             bool knockedOut = ReceiveImpact(impact);
             arena.RecordImpact(type + "_hit", attacker.Slot, Slot, airborne, impulse, before,
-                knockedOut ? 1f : Stagger, knockedOut);
+                knockedOut ? 1f : Stagger, knockedOut, prop);
             if (knockedOut)
                 arena.Record("ko", Slot, attacker.Slot);
         }

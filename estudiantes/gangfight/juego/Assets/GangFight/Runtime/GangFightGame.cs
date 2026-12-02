@@ -15,6 +15,7 @@ namespace GangFight
         private MatchDirector director;
         private Academy academy;
         private StreamWriter events;
+        private EvaluationFrames frames;
         private int smokeStep;
         private Vector3 smokeOrigin;
         private int sentDecisions, physicsTicks;
@@ -71,7 +72,7 @@ namespace GangFight
                     if (Array.IndexOf(args, "--gf-seed") < 0)
                         options.Seed = UnityEngine.Random.Range(0, int.MaxValue);
                 }
-                else if (options.Roles.Any(role => role.StartsWith("model:", StringComparison.Ordinal)) ||
+                else if (options.Roles.Any(FighterAgent.IsModelRole) ||
                     options.Session && FighterAgent.SessionModelRoles.Any(role => FighterAgent.LoadModel(role) != null))
                 {
                     academy = Academy.Instance;
@@ -82,7 +83,10 @@ namespace GangFight
                 if (!options.Session)
                     for (int i = 0; i < arenas.Length; i++)
                         arenas[i] = new Arena(transform, new Vector3(i * 42, 0, 0), options, i, Sink(), null, replay);
-                Debug.Log($"GANGFIGHT_INTERFACE {FighterAgent.Behavior} observations={FighterAgent.ObservationCount}");
+                bool v5 = options.Learning && options.ObservationVersion == 5;
+                Debug.Log(v5
+                    ? $"GANGFIGHT_INTERFACE {FighterAgent.ObjectBehavior} observations={FighterAgent.ObjectObservationCount}"
+                    : $"GANGFIGHT_INTERFACE {FighterAgent.Behavior} observations={FighterAgent.ObservationCount}");
                 if (options.Session)
                 {
                     // The play session builds its own arenas for menus, stages and matches.
@@ -100,6 +104,8 @@ namespace GangFight
                     if (options.Learning)
                         academy.OnEnvironmentReset += ResetArenas;
                 }
+                if (options.FrameDirectory != null)
+                    frames = new EvaluationFrames(transform, arenas[0], options);
                 benchmarkStart = Time.realtimeSinceStartup;
                 nextBenchmark = benchmarkStart + 60;
                 return true;
@@ -159,10 +165,12 @@ namespace GangFight
                 foreach (Arena arena in arenas)
                     arena.Resolve(StepSeconds);
                 director?.AfterPhysicsStep();
+                frames?.Capture(arenas[0]);
 
                 if (options.Evaluate && arenas[0].Finished)
                 {
                     events?.Flush();
+                    frames?.Report(arenas[0].ElapsedTicks);
                     enabled = false;
                     Application.Quit();
                 }
@@ -303,6 +311,7 @@ namespace GangFight
                 Time.timeScale = 1;
             }
             events?.Dispose();
+            frames?.Dispose();
         }
     }
 }
