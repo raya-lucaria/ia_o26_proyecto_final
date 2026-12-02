@@ -1,30 +1,34 @@
 # Registro de entrenamiento de GangFight
 
-Actualizado el 30 de noviembre de 2026.
+Actualizado el 1 de diciembre de 2026.
 
 | Línea | Base acordada | Última versión disponible | Presupuesto medido |
 | --- | --- | --- | --- |
-| **NN · PPO, 3×512 Swish** | **OZY_NN**, checkpoint de 5.000.011 decisiones, para la próxima continuación | [OZY_NN.onnx](Assets/GangFight/Resources/Policies/V4/OZY_NN.onnx) en Unity y [checkpoint.pt](results/v1-512x3-continuacion-68min-2026-11-25-s41/v1-512x3/GangFightFighterV4/checkpoint.pt) para reanudar | **1 h 31 min 06 s** y **5.000.011 decisiones** en la línea principal |
-| **NN + LSTM · PPO, 2×512 Swish + LSTM de 128** | **OZY_NN de 5 M** como referencia y maestro para la futura transferencia de comportamiento | [Lstm128.onnx](Assets/GangFight/Resources/Policies/V4/Lstm128.onnx) en Unity y [checkpoint.pt](results/v1-pasos-2-y-3-2026-11-26-s41/v1_512x2_lstm128/GangFightFighterV4/checkpoint.pt) del piloto | **1 min 05 s** y **32.834 decisiones** en la prueba técnica |
+| **NN · PPO, 3×512 Swish** | Checkpoint denso de **8.860.119 decisiones** derivado de OZY_NN de 5 M | **NN 18,86 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4/checkpoint.pt) | **10.000.147 decisiones nuevas** en **2 h 53 min 52 s** de proceso durante la corrida nocturna |
+| **NN + LSTM · PPO, 2×512 Swish + LSTM de 128** | Transferencia de las dos primeras capas de **OZY_NN de 5 M** al actor y al crítico recurrentes | **NN + LSTM 10 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4/checkpoint.pt) | **10.000.050 decisiones nuevas** en **2 h 58 min 35 s** de proceso durante la corrida nocturna |
 | **MiniZero · familia AlphaZero adaptada** | Genealogía propia. La v3 continúa los pesos de MiniZero v2 | **MiniZero v3** en Unity, [V3Selected.txt](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt). El [piloto de planificación](training/minizero/planning-cooperative-evaluated/RESULTADOS.md) es la iteración experimental posterior de esta rama | **4 min 13 s** de trabajo medido para v3, incluido entrenamiento, validación y prueba. Se entrenaron **3 × 768 episodios** y se publicó el checkpoint de 512 episodios de la semilla 43 |
 
-En PPO contamos **decisiones del entrenador**, una observación y una acción por muestra. Los tiempos PPO corresponden al bucle de aprendizaje. En MiniZero se registran **episodios** y el tipo de tiempo informado. Algunas cifras incluyen evaluación, por lo que se etiquetan por separado. Las versiones jugables son archivos de inferencia. Los checkpoints de entrenamiento conservan el estado necesario para continuar en su arquitectura.
+En PPO contamos **decisiones del entrenador**, una observación y una acción por muestra. Los tiempos de la corrida nocturna suman los procesos de entrenamiento, incluidos arranque, pausas y exportación. El trabajo de la noche sumó **5 h 52 min 27 s** para **20.000.197 decisiones nuevas**. Ambas corridas usaron el mismo jugador V4 del 25 de noviembre en un Mac ARM64 de 32 GB, semilla 41, dos simuladores con cuatro arenas cada uno y un hilo de PyTorch. Las configuraciones están guardadas con los modelos. [NN](results/overnight-2026-11-30-10m-10m/nn/config.yaml) · [NN + LSTM](results/overnight-2026-11-30-10m-10m/nn-lstm/config.yaml)
+
+En MiniZero se registran **episodios** y el tipo de tiempo informado. Algunas cifras incluyen evaluación, por lo que se etiquetan por separado. Las versiones jugables son archivos de inferencia. Los checkpoints de entrenamiento conservan el estado necesario para continuar en su arquitectura.
 
 ## NN · OZY_NN
 
-La línea principal arrancó con pesos aleatorios, 526 observaciones V4, ocho ramas discretas de acción y semilla 41. El simulador usó CPU, dos procesos y cuatro arenas por proceso. Las evaluaciones congeladas y las curvas están en el [resumen de la corrida](results/v1-512x3-continuacion-68min-2026-11-25-s41/summary.json) y en el [CSV de TensorBoard](results/v1-512x3-continuacion-68min-2026-11-25-s41/training-curves.csv).
+La línea principal arrancó con pesos aleatorios, 526 observaciones V4, ocho ramas discretas de acción y semilla 41. El simulador usó CPU, dos procesos y cuatro arenas por proceso. Las evaluaciones congeladas y las curvas hasta 5 M están en el [resumen de la corrida](results/v1-512x3-continuacion-68min-2026-11-25-s41/summary.json) y en el [CSV de TensorBoard](results/v1-512x3-continuacion-68min-2026-11-25-s41/training-curves.csv). El rival jugable sigue siendo [OZY_NN de 5 M](Assets/GangFight/Resources/Policies/V4/OZY_NN.onnx).
 
-| Corrida | Punto de partida | Decisiones nuevas | Total del checkpoint | Tiempo de aprendizaje |
+| Corrida | Punto de partida | Decisiones nuevas | Total del checkpoint | Tiempo medido |
 | --- | --- | ---: | ---: | ---: |
 | Primer tramo mixto | Inicialización aleatoria | 1.343.182 | 1.343.182 | 25 min 00 s |
 | Continuación mixta | Primer tramo de 25 min | 3.656.829 | 5.000.011 | 1 h 06 min 06 s |
 | Rama especializada contra el muñeco, arena pequeña | Primer tramo de 25 min | 956.817 | 2.299.999 | 15 min 41 s |
+| Continuación mixta hasta 8,86 M | OZY_NN de 5.000.011 | 3.860.108 | 8.860.119 | 1 h 05 min 50 s de proceso |
+| Continuación nocturna | Checkpoint de 8.860.119 | 10.000.147 | 18.860.266 | 2 h 53 min 52 s de proceso |
 
-El cómputo adicional de la rama especializada lleva el tiempo invertido en estas corridas densas a **1 h 46 min 48 s**, contando el tramo que comparten una sola vez. Su [checkpoint](results/v1-pasos-2-y-3-2026-11-26-s41/easy/v1-512x3/GangFightFighterV4/checkpoint.pt) ganó **84/100** contra el muñeco en su arena fácil y **56/100** contra `edge` en la arena normal. A igual presupuesto, la rama mixta ganó **27/100** y **26/100**, respectivamente. Es una comparación de una semilla. [Resultados por escenario](results/v1-pasos-2-y-3-2026-11-26-s41/easy-results.csv)
+La rama especializada añadió **15 min 41 s** a la ruta que partió del checkpoint de 25 minutos. Su [checkpoint](results/v1-pasos-2-y-3-2026-11-26-s41/easy/v1-512x3/GangFightFighterV4/checkpoint.pt) ganó **84/100** contra el muñeco en su arena fácil y **56/100** contra `edge` en la arena normal. A igual presupuesto, la rama mixta ganó **27/100** y **26/100**, respectivamente. Es una comparación de una semilla. [Resultados por escenario](results/v1-pasos-2-y-3-2026-11-26-s41/easy-results.csv)
 
 ### Hitos por millón de decisiones
 
-Los porcentajes son medias de los intervalos registrados durante cada millón en la corrida mixta. Sirven para describir cambios de rendimiento. Para atribuir una habilidad a un hito hace falta una evaluación congelada con eventos o vídeo. Los nombres de pesos corresponden al checkpoint más cercano que existe en esta máquina. Para el hito de 5 M hay también un checkpoint final versionado, enlazado arriba.
+Los porcentajes son medias de los intervalos registrados durante cada millón en la corrida mixta. Sirven para describir cambios de rendimiento. Para atribuir una habilidad a un hito hace falta una evaluación congelada con eventos o vídeo. Los nombres de pesos corresponden al checkpoint más cercano que existe en esta máquina. [Checkpoint final de 5 M](results/v1-512x3-continuacion-68min-2026-11-25-s41/v1-512x3/GangFightFighterV4/checkpoint.pt)
 
 | Hito | Qué se observó | Checkpoint de ese hito | Clip previsto en `trainig_record/nn/` |
 | --- | --- | --- | --- |
@@ -36,16 +40,110 @@ Los porcentajes son medias de los intervalos registrados durante cada millón en
 
 La carpeta local ya contiene `nn_0000000-a-1343182_curva.png`, `nn_0000000-a-5000011_curva.png` y `nn_5000011_duelos.png`. Son gráficas de las corridas guardadas. El [reporte de 1.048 duelos](results/duelos-ozy-nn-2026-11-30/resumen-parcial.json) corresponde a otra prueba del modelo congelado con la compilación `45054ad` y sus mapas.
 
+### Hitos de la continuación desde 8,86 M
+
+La corrida nocturna reanudó pesos y optimizador, incluida una parada intermedia en 9.305.018 decisiones. Se usó PPO con tasa constante de `0,00005` y la misma mezcla de `chase`, `edge`, `random` y `passive`. Los porcentajes y segundos de la tabla son promedios de 100 resúmenes de TensorBoard por cada millón adicional. Los pesos locales están en `results/overnight-2026-11-30-10m-10m/nn/hitos/`, con nombres como `01M-9860359.pt` y `01M-9860359.onnx`.
+
+| Millón adicional | Paso guardado | Victorias en entrenamiento | Duración media en entrenamiento | Victorias en Plataforma | Combos (con expulsión) | Clip previsto en `trainig_record/nn/` |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 9.860.359 | 91,89 % | 4,75 s | 21/40 | 1 (0) | `nn_cont_01M_duelo.mp4` |
+| 2 | 10.860.126 | 92,59 % | 4,30 s | 16/40 | 0 (0) | `nn_cont_02M_duelo.mp4` |
+| 3 | 11.860.171 | 93,24 % | 4,40 s | 28/40 | 2 (0) | `nn_cont_03M_duelo.mp4` |
+| 4 | 12.860.218 | 94,53 % | 4,21 s | 18/40 | 3 (1) | `nn_cont_04M_duelo.mp4` |
+| 5 | 13.860.302 | 94,82 % | 4,17 s | 24/40 | 1 (1) | `nn_cont_05M_duelo.mp4` |
+| 6 | 14.860.188 | 95,41 % | 3,90 s | 17/40 | 0 (0) | `nn_cont_06M_duelo.mp4` |
+| 7 | 15.860.127 | 95,71 % | 3,97 s | 20/40 | 0 (0) | `nn_cont_07M_duelo.mp4` |
+| 8 | 16.860.129 | 96,10 % | 3,82 s | 29/40 | 2 (1) | `nn_cont_08M_duelo.mp4` |
+| 9 | 17.860.154 | 96,48 % | 3,78 s | 22/40 | 1 (1) | `nn_cont_09M_duelo.mp4` |
+| 10 | 18.860.266 | 96,47 % | 3,66 s | 25/40 | 0 (0) | `nn_cont_10M_duelo.mp4` |
+
+La NN llegó al último bloque con **4,58 puntos porcentuales** más de victorias y rondas **1,09 s** más cortas que en el primero contra la mezcla de entrenamiento. En Plataforma, el máximo de esta muestra fue **29/40** a 16,86 M. El último checkpoint ganó **25/40**. Los clips de esta tabla están pendientes.
+
 ## NN + LSTM
 
 El piloto existente **arrancó con pesos aleatorios**. Su red tiene dos capas densas de 512 unidades y una LSTM de 128. El historial se entrena en secuencias de 32 decisiones. La evaluación verificó la exportación ONNX, inferencia local en Unity y 12 reinicios de memoria al terminar episodios. Su control de las mismas capas densas entrenó **32.801 decisiones en 55 s**. El cómputo de ambas variantes sumó **2 min 00 s**. [Validación del piloto](results/v1-pasos-2-y-3-2026-11-26-s41/architecture-validation.json)
 
-Para la próxima corrida, la base será **OZY_NN de 5 M**. La arquitectura recurrente requiere un checkpoint propio. La forma propuesta de partir de OZY_NN es usarlo como maestro para transferir su comportamiento y después continuar con PPO. El contador de decisiones de la nueva corrida se registrará aparte del entrenamiento del maestro.
+La corrida nocturna inició desde un checkpoint recurrente nuevo con las primeras dos capas densas de OZY_NN de 5.000.011 decisiones copiadas al actor y al crítico. Se inicializaron la memoria, las cabezas de acción y valor y el optimizador. El aprendizaje PPO empezó en el paso cero con tasa inicial de `0,0003` y descenso lineal. El rival jugable [Lstm128.onnx](Assets/GangFight/Resources/Policies/V4/Lstm128.onnx) corresponde al piloto de 32.834 decisiones.
 
-| Hito | Estado | Peso y medio |
-| --- | --- | --- |
-| **32.834 decisiones** | Prueba técnica completada. El marcador de habilidad y su evolución quedan por medir. | `Lstm128.onnx`. Clip previsto `trainig_record/nn-lstm/nn-lstm_0032834_prueba.mp4` · pendiente |
-| **1 M** | Pendiente. Primer corte previsto para la corrida recurrente basada en OZY_NN de 5 M. | Checkpoint por registrar. Clip previsto `trainig_record/nn-lstm/nn-lstm_01M_duelo.mp4` · pendiente |
+### Hitos de la corrida recurrente
+
+Las métricas usan el mismo criterio de bloques que la tabla de la NN. Los archivos siguen el mismo patrón en `results/overnight-2026-11-30-10m-10m/nn-lstm/hitos/` en local, por ejemplo `01M-1000038.onnx`.
+
+| Millón adicional | Paso guardado | Victorias en entrenamiento | Duración media en entrenamiento | Victorias en Plataforma | Combos (con expulsión) | Clip previsto en `trainig_record/nn-lstm/` |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 1.000.038 | 31,55 % | 17,94 s | 14/40 | 0 (0) | `nn-lstm_01M_duelo.mp4` |
+| 2 | 2.000.165 | 32,77 % | 21,33 s | 13/40 | 1 (0) | `nn-lstm_02M_duelo.mp4` |
+| 3 | 3.000.051 | 33,41 % | 23,92 s | 13/40 | 0 (0) | `nn-lstm_03M_duelo.mp4` |
+| 4 | 4.000.142 | 35,49 % | 23,11 s | 10/40 | 1 (0) | `nn-lstm_04M_duelo.mp4` |
+| 5 | 5.000.115 | 38,99 % | 22,83 s | 14/40 | 1 (0) | `nn-lstm_05M_duelo.mp4` |
+| 6 | 6.000.147 | 41,57 % | 23,00 s | 7/40 | 4 (0) | `nn-lstm_06M_duelo.mp4` |
+| 7 | 7.000.155 | 51,48 % | 21,31 s | 13/40 | 7 (0) | `nn-lstm_07M_duelo.mp4` |
+| 8 | 8.000.168 | 63,77 % | 16,36 s | 10/40 | 6 (1) | `nn-lstm_08M_duelo.mp4` |
+| 9 | 9.000.123 | 69,96 % | 13,40 s | 9/40 | 7 (1) | `nn-lstm_09M_duelo.mp4` |
+| 10 | 10.000.050 | 73,80 % | 11,69 s | 15/40 | 5 (0) | `nn-lstm_10M_duelo.mp4` |
+
+El séptimo bloque fue el primero con mayoría de victorias en la mezcla. Del sexto al décimo bloque, los finales por tiempo bajaron de **21,78 % a 5,36 %** en entrenamiento. Contra la CPU difícil en Plataforma ganó **14/40** a 1 M y **15/40** a 10 M. La mejora más clara fuera del entrenamiento está en la frecuencia de las maniobras con agarre. Los clips están pendientes, incluida la evidencia del piloto `nn-lstm_0032834_prueba.mp4`.
+
+## Duelos de los checkpoints finales · 1 de diciembre de 2026
+
+Se jugaron **300 rondas** en el ejecutable nativo de Unity 6000.3.18f1 para macOS ARM64, compilado desde `fc3f909` con la física actual del juego. Las tres comparaciones usaron Plataforma en modo Brawl, ventilador apagado, multiplicador de lanzamiento `1,2` y límite de **45 s simulados** por ronda. Se reutilizaron las 50 semillas `94001` a `94050` en cada cruce, con una ronda desde cada lado por semilla. La CPU difícil es el bot integrado de nivel 3 (`brawler:3`). [Resumen y huellas SHA-256](results/overnight-2026-11-30-10m-10m/evaluacion-final/resumen.json) · [CSV de las 300 rondas](results/overnight-2026-11-30-10m-10m/evaluacion-final/rondas.csv)
+
+| Primer rival | Segundo rival | Gana el primero | Gana el segundo | Por tiempo | Empates | Mediana de duración |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| NN 18.860.266 | NN + LSTM 10.000.050 | **33** | 27 | 40 | 0 | 37,18 s |
+| NN 18.860.266 | CPU difícil | **59** | 40 | 1 | 0 | 6,58 s |
+| NN + LSTM 10.000.050 | CPU difícil | 35 | **61** | 4 | 0 | 11,36 s |
+
+La NN tuvo **24 puntos porcentuales** más de victorias que la LSTM contra la CPU difícil. Entre las dos redes hubo seis victorias de diferencia y 40 rondas llegaron al límite. Las políticas tuvieron distintos presupuestos acumulados, inicialización y ajustes de PPO. El resultado caracteriza a los dos checkpoints en este escenario.
+
+Contra la CPU difícil, la LSTM lanzó en **63/100** rondas, levantó al rival en **28/100** y encadenó el combo de agarre, levantamiento y lanzamiento en **13/100**. La NN registró **43/100**, **5/100** y **3/100**, respectivamente. La NN logró **58** expulsiones atribuidas y **23** ocurrieron en los 3 s siguientes a un KO que ella provocó. La LSTM logró **34** expulsiones y **2** siguieron a uno de sus KO en ese intervalo. Las dos políticas peleaban de manera distinta incluso en el mismo mapa. [Eventos de los duelos finales](results/overnight-2026-11-30-10m-10m/evaluacion-final/resumen.json)
+
+## Qué cambió durante la corrida nocturna
+
+La evaluación por hitos suma **1.132 rondas** con los pesos congelados y la misma física Brawl de los duelos finales. En **Plataforma** se prueban los veinte hitos nocturnos, la OZY_NN jugable de 5 M y el checkpoint de 8,86 M que inició la continuación. Son 40 rondas por checkpoint contra la CPU difícil con las semillas `95001` a `95020` y ambos lados de salida. En **Cenote** se prueban inicialmente siete checkpoints con las semillas `95001` a `95018` y ambos lados. Ese mapa tiene una caja y dos cántaros agarrables. El modo de evaluación en Plataforma se ejecuta sin el bloque de práctica. [Resultados por checkpoint](results/overnight-2026-11-30-10m-10m/evaluacion-hitos/resumen.json) · [Rondas y segundos de los eventos](results/overnight-2026-11-30-10m-10m/evaluacion-hitos/rondas.csv)
+
+Un **combo** requiere que la política agarre al rival, active el levantamiento con dos manos y lo lance dentro de los 2 s siguientes, manteniendo al menos un agarre entre el levantamiento y el lanzamiento. Se registra una **expulsión tras combo** si el juego atribuye la eliminación a la misma política en los 2 s siguientes al lanzamiento. Las tablas cuentan rondas con al menos un evento. La primera aparición es la más temprana entre los pesos muestreados para ese escenario y esos rivales.
+
+Para los objetos se cuenta el levantamiento, el lanzamiento y el impacto por separado. La observación V4 incluye el estado de ambos luchadores, las extremidades y las fases de ataque, además de información de los bordes y el ventilador. Los objetos móviles carecen de coordenadas, velocidades e identidad propias en ese vector. Un contacto registrado permite documentar lo que hizo el bot en la ronda. Para probar que busca objetos, hace falta variar su posición y medir si vuelve a elegirlos. [Observaciones V4](Assets/GangFight/Runtime/FighterAgent.cs)
+
+### Cambios de conducta observados en Plataforma
+
+- **NN.** OZY_NN de 5 M ganó **9/40** y ya ejecutaba el combo completo en **5/40**. En la semilla `95020`, salida `0`, encadenó el lanzamiento a los **17,52 s** y la expulsión a los **19,10 s**. La continuación había subido a **19/40** antes de arrancar la noche. En el primer hito nocturno con expulsión tras combo, a **12,86 M**, la semilla `95003`, salida `1`, registró el lanzamiento a los **12,56 s** y la expulsión a los **13,54 s**. Las victorias de la NN pueden subir aunque baje la frecuencia del combo.
+- **NN + LSTM.** La primera aparición de la secuencia fue a **2 M**, en **1/40** rondas. En la semilla `95016`, salida `0`, levantó a los **1,02 s**, lanzó a los **1,08 s** y acabó perdiendo. Entre **6 M y 10 M** apareció en **4 a 7 de cada 40** rondas por hito. La primera expulsión tras combo de la muestra llegó a **8 M**, en la semilla `95014`, salida `0`. Hubo levantamiento a los **21,04 s**, lanzamiento a los **21,72 s** y expulsión a los **23,32 s**. La frecuencia de la maniobra subió antes de que apareciera un remate.
+
+### Rendimiento en Cenote y objetos
+
+| Checkpoint | Victorias | Rondas con levantamiento de objeto | Rondas con lanzamiento de objeto | Rondas con impacto de objeto |
+| --- | ---: | ---: | ---: | ---: |
+| NN 5 M | 15/36 | 0 | 3 | 0 |
+| NN 8,86 M | 18/36 | 1 | 4 | 0 |
+| NN 13,86 M | 16/36 | 0 | 4 | 0 |
+| NN 16,86 M | **25/36** | 0 | 0 | 0 |
+| NN 18,86 M | 15/36 | 1 | 2 | 0 |
+| NN + LSTM 6 M | 14/36 | 0 | 2 | 0 |
+| NN + LSTM 8 M | 11/36 | 1 | 5 | 1 |
+| NN + LSTM 10 M | 16/36 | 4 | 8 | 0 |
+
+Los dos modelos finales quedaron cerca en Cenote, **15/36** para la NN y **16/36** para la LSTM. La NN de **16,86 M** se añadió al corte de Cenote en la confirmación y ganó **25/36**, con una expulsión atribuida en cada victoria. En las **288 rondas** de Cenote hubo **28** con un lanzamiento de objeto y **una** con impacto. El impacto lo registró la LSTM de **8 M** a los **4,44 s** en la semilla `95002`, salida `1`. El golpe no causó KO y la CPU ganó esa ronda. OZY_NN ya podía lanzar objetos a 5 M. La LSTM de 10 M los lanzó en ocho rondas y no registró impactos.
+
+La gráfica local `trainig_record/duelos_hitos_plataforma_cenote_2026-12-01.png` reúne las victorias y los combos en Plataforma y las victorias en Cenote. Las rondas citadas se pueden localizar por mapa, modelo, semilla y lado en el CSV. Los vídeos están pendientes de grabación.
+
+### Confirmación de la NN y decisión de entrenamiento
+
+La NN de **16,86 M** lideró el primer corte de Plataforma con **29/40**. Para comprobar ese resultado frente al checkpoint inicial y al final, se usaron 50 semillas distintas del corte exploratorio (`94001` a `94050`) y ambos lados. Se repitieron los 100 duelos de la NN final con sus semillas originales. [Resumen de la confirmación](results/overnight-2026-11-30-10m-10m/evaluacion-hitos/validacion.json) · [Rondas de confirmación](results/overnight-2026-11-30-10m-10m/evaluacion-hitos/validacion.csv)
+
+| Checkpoint de la NN | Plataforma, confirmación | Cenote, mismas 18 semillas para los tres |
+| --- | ---: | ---: |
+| 8,86 M, inicio nocturno | 50/100 | 18/36 |
+| 16,86 M, seleccionado en el primer corte | 49/100 | **25/36** |
+| 18,86 M, final | **59/100** | 15/36 |
+
+En Plataforma la mejora del inicio al final fue de **9 puntos porcentuales**. El intervalo del 95 % por remuestreo de semillas completas fue **−5 a +23 puntos**. En Cenote, el intermedio aventajó al final en **27,8 puntos** en la muestra. La estabilidad cerca de **96,5 %** en la mezcla de entrenamiento y la incertidumbre ante la CPU difícil indican rendimientos decrecientes con la receta actual. El límite de la arquitectura sigue abierto.
+
+1. **Seguir con la NN densa.** Usar **18.860.266** como referencia de Plataforma y conservar **16.860.129** como candidata de Cenote y control de generalización. Sus pesos intermedios están en `nn/hitos/08M-16860129.pt` y `nn/hitos/08M-16860129.onnx` dentro de la corrida local.
+2. **Probar un bloque de dos millones de decisiones con la física actual.** Empezar desde la NN de 18,86 M y comparar la mezcla habitual con una variante que incluya a la CPU difícil, con presupuesto y ajustes iguales. Reservar semillas para evaluar ambos mapas. Usar **+5 puntos** como mejora mínima de interés y estimar el intervalo por semilla. Si dos bloques seguidos dejan el límite superior del intervalo debajo de ese margen y tampoco aparecen maniobras reproducibles, cambiar la mezcla o las observaciones. Evaluar el rendimiento en cada mapa antes de elegir un único modelo jugable.
+3. **Conservar la LSTM para el estudio de maniobras.** Guardar los hitos de **2 M, 6 M, 8 M y 10 M** para ilustrar la primera secuencia, su repetición, su primer remate y el resultado final. Si se quiere medir qué aporta la memoria, comparar con una NN usando las mismas observaciones, rivales, presupuesto y semillas de entrenamiento. Medir combos que terminan en expulsión además de victorias.
+4. **Dar a la política información de los objetos antes de invertir en ese comportamiento.** Una primera prueba puede añadir posición y velocidad relativas de los objetos cercanos, variar sus posiciones de inicio y medir por separado levantar, lanzar, impactar y ganar la ronda. Esto permite distinguir encuentros ocasionales del uso repetido de objetos en posiciones nuevas.
 
 ## MiniZero · familia AlphaZero adaptada
 
