@@ -737,7 +737,7 @@ namespace GangFight
                     MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
                     MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
                     MatchDirector.SeatKind.Remote => RemoteHint(seat),
-                    MatchDirector.SeatKind.Cpu when seat.Role != null && seat.Role.StartsWith("model:") => seat.Role == FighterAgent.LstmRole ? "Red recurrente de validación" : "Red densa del equipo",
+                    MatchDirector.SeatKind.Cpu when seat.Role != null && FighterAgent.IsModelRole(seat.Role) => MatchDirector.ModelHint(seat.Role),
                     MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
                     MatchDirector.SeatKind.Cpu when MatchDirector.GeneticHint(seat.Role) is { } genetic => genetic,
                     MatchDirector.SeatKind.Cpu => "Controlado por la máquina",

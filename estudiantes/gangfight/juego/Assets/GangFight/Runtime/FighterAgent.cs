@@ -26,7 +26,11 @@ namespace GangFight
         internal const string OzyRole = "model:OZY_NN";
         private const string LegacyOzyRole = "model:Champion";
         internal const string LstmRole = "model:Lstm128";
-        internal static readonly string[] SessionModelRoles = { OzyRole, LstmRole };
+        internal const string DenseRole = "model:NN18860266";
+        internal const string RecurrentRole = "model:LSTM10000050";
+        internal const string ExperimentV4Role = "model:NN_V4_10M";
+        internal const string ExperimentV5Role = "model5:NN_V5_10M";
+        internal static readonly string[] SessionModelRoles = { DenseRole, RecurrentRole, ExperimentV4Role, ExperimentV5Role };
         private Arena arena;
         private Fighter fighter;
         private ModelAsset activeModel;
