@@ -22,7 +22,7 @@ Compila el jugador de entrenamiento desde el menú de Unity antes de ejecutar lo
 
 Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**, o abre directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** y haz clic dentro de la pestaña **Game**. También puedes compilar el juego con **GangFight → Compilar → macOS** y abrir `builds/macOS/GangFight.app`. La primera vez que abras el proyecto ejecuta **GangFight → Configurar gráficos y controles** si Unity no encuentra el pipeline URP.
 
-El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Si existe `Assets/GangFight/Resources/Policies/V4/Champion.onnx`, aparece además **IA entrenada**, que juega con la red del equipo. Con los pesos MiniZero del repositorio también aparecen **MiniZero**, **MiniZero red sola**, **MiniZero v2** y **MiniZero v3**, que solo juegan duelos 1 contra 1 en la plataforma. Hay ocho luchadores de gomita: Chile, Marea, Elote, Jacaranda, Nopal, Pitaya, Obsidiana y Cempasúchil. Cada uno es un dulce translúcido de su color, con máscara de lycra, ojos grandes y brillantes, cachetes chapeados, botas, calzón y cinturón de campeón. Además lleva su propio adorno en la cabeza: flamas de dulce, una ola que revienta, hojas de elote, corona de jacarandas, pencas de nopal, escamas de pitaya, astillas de obsidiana con brasas y un cempasúchil. Las expresiones cambian con lo que pasa en la pelea. Con un lugar seleccionado, **Enter** o **A** (o un clic en el retrato) cambia de luchador sin repetir. En la preparación, pulsa **A** en cualquier mando para tomar el primer lugar libre; los mandos vibran con los golpes y las caídas. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
+El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Se incluyen **OZY_NN** (`model:OZY_NN`, red densa entrenada durante cinco millones de decisiones) y **LSTM** (`model:Lstm128`, modelo recurrente de validación técnica de 32.834 decisiones). Ambas se ejecutan localmente en Unity y se eligen en los lugares de CPU. Para iniciar directamente contra una red, usa `--gf-opponents model:OZY_NN` o `--gf-opponents model:Lstm128`. Con los pesos MiniZero del repositorio también aparecen **MiniZero**, **MiniZero red sola**, **MiniZero v2** y **MiniZero v3**, que solo juegan duelos 1 contra 1 en la plataforma. Hay ocho luchadores de gomita: Chile, Marea, Elote, Jacaranda, Nopal, Pitaya, Obsidiana y Cempasúchil. Cada uno es un dulce translúcido de su color, con máscara de lycra, ojos grandes y brillantes, cachetes chapeados, botas, calzón y cinturón de campeón. Además lleva su propio adorno en la cabeza: flamas de dulce, una ola que revienta, hojas de elote, corona de jacarandas, pencas de nopal, escamas de pitaya, astillas de obsidiana con brasas y un cempasúchil. Las expresiones cambian con lo que pasa en la pelea. Con un lugar seleccionado, **Enter** o **A** (o un clic en el retrato) cambia de luchador sin repetir. En la preparación, pulsa **A** en cualquier mando para tomar el primer lugar libre; los mandos vibran con los golpes y las caídas. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
 
 | Acción | Teclado | Teclado izq. | Teclado der. | Mando |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Ju
 
 **M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa. Cada escenario tiene su propio sonido ambiente: viento, ciudad, canal con grillos, selva, cueva con goteras, lava que truena, un cañón con halcones y la Plaza Roja con estudiantes platicando, gorriones y goteo después de la lluvia.
 
-Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el escenario. Con las dos manos sobre el mismo rival lo levantas; con los brazos arriba, suelta para lanzarlo lejos. Si te avientan, mantén las manos para colgarte del borde: mantén **I** para trepar o pulsa **Saltar** para impulsarte arriba. Los golpes llenan la barra de aturdimiento; al llenarse, el luchador queda KO unos segundos y otros pueden cargarlo hasta la orilla.
+Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el escenario. Con las dos manos sobre el mismo rival lo levantas. Puedes caminar y cambiar de dirección durante el agarre. Suelta la última mano con los brazos arriba para lanzarlo hacia donde miras. El multiplicador de lanzamiento vale 1,2 por defecto y escala el impulso al soltar a un rival levantado. Si estás girando y la presa ya se mueve en la dirección del giro, también refuerza su impulso tangencial. Usa `--gf-throw-multiplier 1` para comparar con la fuerza base y el giro por inercia. Si te avientan, mantén las manos para colgarte del borde: mantén **I** para trepar o pulsa **Saltar** para impulsarte arriba. Los golpes llenan la barra de aturdimiento; al llenarse, el luchador queda KO unos segundos y otros pueden cargarlo hasta la orilla.
 
 ### Jugar con mando
 
@@ -61,9 +61,13 @@ La comprobación **GangFight → Pruebas → Controles de mando** usa un mando v
 | Cenote Sagrado | Muelle de tablas grises curtidas, con clavos, cuerdas y bordes mojados, sobre agua turquesa tan clara que se ve el fondo, dentro de un cenote de piedra caliza en capas con musgo, helechos, estalactitas y raíces que cuelgan hasta el agua. Un haz de sol entra por la boca entre enredaderas que salpican de sombras el muelle; hay cáusticas, peces, golondrinas y una ofrenda con copal en la repisa. Dos columpios de tablones se mecen a los lados y caer al agua elimina. |
 | Volcán de Paricutín | Ruinas de San Juan Parangaricutiro: fachada de tezontle con pilastras, arco de dovelas, ventana coral y cruz de hierro, campanario con sillares de cantera, reloj detenido y campana de bronce, y un atrio de lajas con la base de la cruz atrial, en un mar de lava con costra de placas y ríos incandescentes entre bloques de malpaís y columnas de basalto, ceniza, humo y una boca que escupe lava. Cuando el volcán retumba aparecen círculos de aviso con la sombra de la piedra, brota lava y caen bombas de corteza agrietada que dejan quemaduras, se enfrían y se pueden aventar. Caer a la lava elimina. |
 | Barranca del Cobre | Puente colgante de tablones y cables de acero entre dos peñones con miradores de piedra seca, sobre un cañón de paredes estratificadas al amanecer: bosque de pino y encino, magueyes y sotoles, el río Urique con rápidos y neblina al fondo, gavilanes, canastos rarámuri y el teleférico cruzando la barranca. El viento mece el puente, más fuerte en las ráfagas; puedes aventar a los rivales por debajo de la cuerda o por la orilla de los miradores. |
-| Plaza Roja · ITAM | La Plaza Roja del campus Río Hondo una tarde nublada después del aguacero, hecha a partir del recorrido oficial del campus y de fotos. Al fondo está el pórtico de travertino dorado con las letras ITam en un nicho, entre edificios rojos de dos pisos con ventanas de marco gris. A los lados hay edificios rojos y amarillos de tres pisos, una torre de cantera, fresnos, cipreses, faroles con estandartes de aniversario y sombrillas verdes con sillas rojas. El adoquín de barro mojado brilla con charcos, y hay un círculo de piedra bola y cuatro escalones hacia la plaza baja. La pelea es en un templete de "ITAM 80 años", con estudiantes grabando y graduados con estola verde posando frente al pórtico. Caer a los adoquines te saca; puedes colgarte del borde y volver a subir. |
+| Plaza Roja · ITAM | La Plaza Roja del campus Río Hondo una tarde nublada después del aguacero, medida sobre el recorrido oficial del campus y fotos. Al fondo está "el mural": el pórtico de losas de travertino dorado sobre un zócalo de cantera gris, con un volumen central rematado en lámina roja y un nicho cuadrado con las letras ITAM en aluminio, las cuatro de la misma altura y con la forma del logotipo. Por el vidrio de la entrada se ve el vestíbulo iluminado. Lo flanquean edificios rojos de dos pisos con ventanas cuadradas de marco grafito y escaparates; a los lados hay edificios rojos y amarillos de tres pisos, una torre de travertino, fresnos, cipreses, faroles con estandartes de aniversario y sombrillas verde azulado con sillas rojas. El adoquín de barro mojado brilla con charcos, y hay un círculo de piedra bola y cuatro escalones con rejilla de desagüe hacia la plaza baja. La pelea es en un templete de "ITAM 80 años", con estudiantes grabando y graduados de toga negra y estola verde posando frente al pórtico. Caer a los adoquines te saca; puedes colgarte del borde y volver a subir. |
 
 ### Físicas de pelea
+
+Un toque rápido de **J** o **L** da un puñetazo con la mano correspondiente. Mantener la tecla agarra. Mantén **J + L** con un rival u objeto sujeto y pulsa **I** para alzarlo por encima de la cabeza. Puedes orientar al luchador con **WASD** mientras carga. Suelta **J + L** con **I** pulsada para lanzar hacia delante. El lanzamiento aplica un multiplicador de 1,1 en las partidas y `--gf-throw-multiplier 1` quita ese extra.
+
+Los objetos lanzados llenan la misma barra de aturdimiento que los golpes. El daño depende del impacto y un objeto pesado puede causar KO de un solo golpe. Cada lanzamiento puede golpear una vez a cada rival y los contactos leves del escenario carecen de daño.
 
 Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse, trepar e impulsarse, tambaleo al estar aturdido, reacciones físicas a los golpes, lanzamiento por encima de la cabeza, KO de 3 s y un límite de aturdimiento por golpe para que hagan falta varios impactos. Al agarrar a un rival, la mano se desliza hasta su cuerpo y ahí se fija, así que el agarre aguanta hasta que alguien jala con fuerza. Un golpe a quien está colgado le suelta una mano, así que dos golpes lo tiran. Si quedas atorado en el aire contra una orilla, **Saltar** te sube a ella. Los golpes fuertes congelan la acción una fracción de segundo y el último en caer se ve en cámara lenta. El entrenamiento y la evaluación conservan la física original salvo que se añada `--gf-brawl`; así los modelos ya entrenados y los registros anteriores siguen siendo comparables. La interfaz de la IA (526 observaciones, ocho ramas de acciones y 25 Hz) no cambia en ningún caso.
 
@@ -90,6 +94,41 @@ La barra de cada luchador indica cuánto aturdimiento lleva acumulado. En el ent
 El menú **GangFight → Compilar** genera jugadores locales. Para macOS se configura ARM64. El destino Windows es x86-64. Instala el módulo de compilación correspondiente en Unity Hub.
 
 Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. Los luchadores usan un shader propio de gomita (`Resources/Shaders/GangFightGummy.shader`). Sobre la iluminación PBR de URP, la luz se cuela por la gelatina: envuelve el lado en sombra con un color más profundo, hace brillar las partes delgadas a contraluz y deja un brillo húmedo y un reflejo suave en la orilla. Las máscaras tienen mapa de normales para costuras, ribetes y ojos abombados, y guardan la rugosidad en el canal alfa para que los ojos brillen y la lycra no. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
+
+## Bot genético: reglas con genes evolucionados
+
+Los lugares de CPU incluyen dos bots entrenados con un algoritmo genético: **Genético duelo** (`genetic:Duelo`) y **Genético grupo** (`genetic:Grupo`). No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras.
+
+- **Genes base:** ajustan reglas parecidas a las de `chase` y `edge`, como a qué distancia agarrar o atacar, cuánto margen dejar al borde, el ritmo de patadas, cabezazos y puñetazos, y cuánto sostener un agarre.
+- **Maniobras:** cada una es una secuencia corta de controles con su condición de disparo (distancia, en el aire o en el suelo, rival en KO, cerca del borde, agarrando) y su probabilidad.
+
+Las maniobras permiten que el bot descubra combinaciones propias. **Genético duelo**, por ejemplo, encontró una embestida que avanza mientras patea, da un cabezazo, alza los brazos y agarra, todo en la misma decisión, a 1,4–1,9 m del rival.
+
+El bot juega con los mismos 10 controles que una persona y decide a 25 Hz. Para iniciar directamente contra ellos:
+
+```
+--gf-opponents genetic:Duelo,genetic:Grupo
+```
+
+Para verlos pelear sin jugar, `--gf-seats` acepta roles además de `cpu1`, `cpu3` y demás. Por ejemplo, `--gf-play --gf-seats genetic:Duelo,cpu3,genetic:Grupo,cpu` arma una pelea solo de CPUs con los dos bots genéticos. También acepta `model:OZY_NN`.
+
+Los genomas son JSON legibles en `Assets/GangFight/Resources/Genomes/`. Un archivo `Genomes/<Nombre>.json` junto al ejecutable tiene prioridad, y `genetic:<Nombre>` lo carga sin recompilar.
+
+Ambos se entrenaron en la plataforma con la física de entrenamiento (sin `--gf-brawl`). Usaron población 32, 16 rondas por individuo y generación, torneo con elitismo, cruce uniforme, mutación gaussiana y reparto de aptitud por nichos de comportamiento. El rival de cada ronda sale de un ciclo fijo de `chase`, `edge`, `random` y `passive`. **Grupo** además peleó rondas de 3 y 4 luchadores, y se le castigaba caer, mucho más si quedaban rivales arriba.
+
+Evaluación congelada: 200 rondas por rival, semilla 777001, plataforma estándar, sin ventilador, 60 s por ronda. Entre paréntesis va el intervalo de Wilson del 95 %.
+
+| Rival | Genético duelo | Genético grupo |
+| --- | --- | --- |
+| `chase` | **97,5 %** (94–99) | 81,5 % (76–86) |
+| `edge` | **87,0 %** (82–91) | 79,5 % (73–85) |
+| `random` | 88,5 % | **93,5 %** |
+| `passive` | **97,0 %** | 94,0 % |
+| `chase` + `edge` (3 luchadores; al azar 33 %) | 37,9 % (31–45) | **47,0 %** (40–54) |
+| `chase` + `edge` + `random` (4; al azar 25 %) | 29,5 % (24–36) | **43,0 %** (36–50) |
+| Duelo directo entre ambos | **73,5 %** | 25,5 % |
+
+En los escenarios distintos de la plataforma, el bot calcula la distancia al borde como si la arena fuera un cuadrado de `HalfSize`, así que sus reglas de borde son aproximadas. Al jugar, la física completa de pelea también es distinta de la que vio al entrenar. El detalle del entrenamiento está en [entrenamientos.md](entrenamientos.md#algoritmo-genético).
 
 ## Albatross adaptado: aprender cómo juega el rival
 
@@ -187,6 +226,10 @@ GF_TORCH_THREADS=1 .venv/bin/python training/benchmarks/train_native.py \
 
 Este perfil usa observaciones del estado, CPU y simulación acelerada. Mantiene la física a 50 Hz y las decisiones a 25 Hz por agente; no necesita imágenes. Para autojuego utiliza `autojuego.yaml` y `--gf-mode selfplay`. Guarda corridas distintas para cada arquitectura y semilla.
 
+Para practicar el duelo contra el muñeco en una arena de 7,6 m de lado, agrega `--gf-mode passive --gf-half-size 3.8 --gf-spawn-radius .75 --gf-fan 0` en los argumentos del juego. El radio indica la distancia al centro al iniciar la ronda. En un duelo, `.75` deja 1,5 m entre los dos luchadores. En el evaluador de checkpoints, usa `--half-size 3.8 --spawn-radius .75` para reproducir la misma geometría.
+
+Los perfiles `training/config/v1_512x2_control.yaml` y `training/config/v1_512x2_lstm128.yaml` comparan dos capas densas de 512 unidades con y sin memoria. La variante recurrente añade una LSTM de 128 unidades y entrena con secuencias de 32 decisiones. Para evaluar cualquiera, pasa `--units 512 --layers 2` a `training/evaluation/evaluate_policy.py`. El evaluador lee la memoria del checkpoint y la reinicia cuando termina la ronda de cada agente.
+
 Consulta el [procedimiento reproducible](training/benchmarks/PROCEDIMIENTO.md) y el [análisis del primer experimento](training/benchmarks/informe.md). La [prueba de 1000 segundos](training/benchmarks/comparacion_1000s.md) compara las victorias y la supervivencia después de ampliar el entrenamiento. Los checkpoints y modelos quedan en `results/`; las redes del barrido son pruebas de rendimiento, no campeonas listas para jugar.
 
 ## Compilar y entrenar en Docker
@@ -229,10 +272,10 @@ Los comandos están escritos para una shell POSIX. En PowerShell usa `New-Item -
 | Experimentar con recompensa auxiliar | `duelo.yaml` | `--gf-mode passive --gf-shaping` |
 | Duelo contra bot | `duelo.yaml` | `--gf-mode chase` o `--gf-mode edge` |
 | Autojuego 1v1 | `autojuego.yaml` | `--gf-mode selfplay` |
-| Todos contra todos | `duelo.yaml` | `--gf-mode ffa --gf-opponents edge,model:Champion,random` |
+| Todos contra todos | `duelo.yaml` | `--gf-mode ffa --gf-opponents edge,model:OZY_NN,random` |
 | Tamaño y ventilador variables | `arena_variable.yaml` | `--gf-mode ffa --gf-opponents edge,chase` |
 
-`--env-args` va al final. Añade `--gf-arenas 2` a los argumentos del simulador para probar dos arenas por proceso. En un todos contra todos puedes alternar oponentes cada ronda con `--gf-opponent-pool edge,chase,model:Champion`. El entrenador inicia sus propios procesos con `--num-envs`. Pon `--resume` antes de `--env-args` con el mismo identificador para retomar un punto de control. Para cambiar de etapa, usa un identificador nuevo e indica `--initialize-from ID_ANTERIOR`. Las ramas, dimensiones y frecuencia de la interfaz deben coincidir. Para comprobar la reanudación, revisa que el contador supere el último paso guardado.
+`--env-args` va al final. Añade `--gf-arenas 2` a los argumentos del simulador para probar dos arenas por proceso. En un todos contra todos puedes alternar oponentes cada ronda con `--gf-opponent-pool edge,chase,model:OZY_NN`. El entrenador inicia sus propios procesos con `--num-envs`. Pon `--resume` antes de `--env-args` con el mismo identificador para retomar un punto de control. Para cambiar de etapa, usa un identificador nuevo e indica `--initialize-from ID_ANTERIOR`. Las ramas, dimensiones y frecuencia de la interfaz deben coincidir. Para comprobar la reanudación, revisa que el contador supere el último paso guardado.
 
 El ONNX final queda en `results/ID/GangFightFighterV4.onnx`. Copia los modelos de esta versión a `Assets/GangFight/Resources/Policies/V4/`. Reconstruye el ejecutable para usarlos en Docker como `model:Nombre`. Inicia una corrida nueva para observaciones V4: los checkpoints V3 de 86 entradas no se pueden reanudar con 526 entradas. Los controles y las repeticiones de combate conservan la versión 3.
 
@@ -247,7 +290,7 @@ docker run --rm --platform linux/amd64 \
   --mount "type=bind,source=$PWD/results,target=/results" \
   --entrypoint python gangfight:local /opt/gangfight/evaluation/evaluate.py \
   --player /opt/gangfight/build/GangFight.x86_64 \
-  --roles model:Champion,edge --rounds 200 --seed 9001 \
+  --roles model:OZY_NN,edge --rounds 200 --seed 9001 \
   --jobs 2 --output /results/eval-duelo
 ```
 

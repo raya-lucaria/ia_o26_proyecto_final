@@ -26,9 +26,8 @@ namespace GangFight
             public string Role;
         }
 
-        private static bool? champion;
-        // True when a trained V4 policy is bundled as Resources/Policies/V4/Champion.
-        internal static bool HasChampion => champion ??= Resources.Load<Unity.InferenceEngine.ModelAsset>(FighterAgent.ModelFolder + "/Champion");
+        internal static bool HasChampion => FighterAgent.LoadModel(FighterAgent.OzyRole) != null;
+        internal static string ModelName(string role) => role == FighterAgent.LstmRole ? "LSTM" : "OZY_NN";
 
         // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
         internal static readonly (string Role, string Name)[] MiniZeroRivals =
@@ -38,6 +37,16 @@ namespace GangFight
         };
 
         internal static string MiniZeroName(string role) => Array.Find(MiniZeroRivals, rival => rival.Role == role).Name;
+
+        // Bots de reglas con genes evolucionados (algoritmo genético), cada uno con su genoma en Resources/Genomes.
+        internal static readonly (string Role, string Name, string Hint)[] GeneticRivals =
+        {
+            ("genetic:Duelo", "Genético duelo", "Genes evolucionados para el 1 vs 1"),
+            ("genetic:Grupo", "Genético grupo", "Genes evolucionados para 3 y 4"),
+        };
+
+        internal static string GeneticName(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Name;
+        internal static string GeneticHint(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Hint;
 
         private static bool MiniZeroAvailable(string role) => role switch
         {
@@ -246,6 +255,9 @@ namespace GangFight
                     "cpu1" => new Seat { Kind = SeatKind.Cpu, Level = 1 },
                     "cpu3" => new Seat { Kind = SeatKind.Cpu, Level = 3 },
                     "cpu" or "cpu2" => new Seat { Kind = SeatKind.Cpu, Level = 2 },
+                    // Cualquier bot o modelo por su rol, p. ej. --gf-seats genetic:Duelo,cpu3,genetic:Grupo,cpu
+                    _ when part.StartsWith("genetic:", StringComparison.Ordinal) || part.StartsWith("model:", StringComparison.Ordinal)
+                        => new Seat { Kind = SeatKind.Cpu, Level = 2, Role = part },
                     _ => new Seat { Kind = SeatKind.Empty, Level = 2 }
                 };
                 Seats[i].Look = look;
@@ -381,8 +393,9 @@ namespace GangFight
                 return "CPU";
             Seat seat = Seats[SeatOfSlot[slot]];
             if (seat.Kind == SeatKind.Cpu && seat.Role != null)
-                return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? "CPU · IA entrenada"
-                    : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}" : $"CPU · bot {seat.Role}";
+                return seat.Role.StartsWith("model:", StringComparison.Ordinal) ? $"CPU · {ModelName(seat.Role)}"
+                    : MiniZeroName(seat.Role) is { } zero ? $"CPU · {zero}"
+                    : GeneticName(seat.Role) is { } genetic ? $"CPU · {genetic}" : $"CPU · bot {seat.Role}";
             return seat.Kind switch
             {
                 SeatKind.Cpu => seat.Level switch { 1 => "CPU fácil", 3 => "CPU difícil", _ => "CPU" },
@@ -454,7 +467,7 @@ namespace GangFight
                 switch (seat.Kind)
                 {
                     case SeatKind.Cpu:
-                        roles.Add(seat.Role != null && (!seat.Role.StartsWith("model:", StringComparison.Ordinal) || HasChampion)
+                        roles.Add(seat.Role != null && (!seat.Role.StartsWith("model:", StringComparison.Ordinal) || FighterAgent.LoadModel(seat.Role) != null)
                             ? seat.Role : $"brawler:{seat.Level}");
                         sources.Add(null);
                         break;
@@ -545,6 +558,7 @@ namespace GangFight
                     break;
                 case "kick_hit":
                 case "headbutt_hit":
+                case "prop_hit":
                     sound.Play(sound.Kick, .75f, e.Knockout ? .75f : .95f);
                     Hitstop(e.Knockout ? .14f : e.Impulse > 18 ? .06f : .03f);
                     break;
@@ -748,9 +762,14 @@ namespace GangFight
             options.Add(new Seat { Kind = SeatKind.KeyboardLeft });
             options.Add(new Seat { Kind = SeatKind.KeyboardRight });
             options.Add(new Seat { Kind = SeatKind.Gamepad });
-            if (HasChampion)
-                options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = "model:Champion" });
+            int modelIndex = 4;
+            foreach (string role in FighterAgent.SessionModelRoles)
+                if (FighterAgent.LoadModel(role) != null)
+                    options.Insert(modelIndex++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             int rivals = options.FindLastIndex(o => o.Kind == SeatKind.Cpu) + 1;
+            foreach (var (role, _, _) in GeneticRivals)
+                if (Genetic.GenomeLibrary.Exists(role.Substring(8)))
+                    options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             foreach (var (role, _) in MiniZeroRivals)
                 if (MiniZeroAvailable(role))
                     options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
