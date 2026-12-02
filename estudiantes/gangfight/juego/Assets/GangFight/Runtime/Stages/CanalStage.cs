@@ -39,7 +39,9 @@ namespace GangFight
         {
             float phase = index * 2.1f;
             float drift = Mathf.Sin(time * (2 * Mathf.PI / (19 + index * 3)) + phase) * 1.45f;
-            float sway = Mathf.Sin(time * .37f + phase * 1.7f) * .3f;
+            // Neighbours sway out of phase; with the yaw swinging their ends, more than .13 m lets the hulls
+            // (and the fighters between them) cut into each other.
+            float sway = Mathf.Sin(time * .37f + phase * 1.7f) * .13f;
             float bob = Mathf.Sin(time * (2 * Mathf.PI / (2.8f + index * .35f)) + phase) * .055f;
             float roll = Mathf.Sin(time * 1.9f + phase) * 2.1f;
             float pitch = Mathf.Sin(time * 1.3f + phase * .6f) * 1.1f;
@@ -67,6 +69,11 @@ namespace GangFight
                 for (int side = -1; side <= 1; side += 2)
                     Solid(b, "Poste del arco", new Vector3(Length / 2 - .35f, 1.05f, side * (Beam / 2 - .15f)), new Vector3(.12f, 2.1f, .12f), layer: 0);
                 Solid(b, "Arco", new Vector3(Length / 2 - .35f, 2.2f, 0), new Vector3(.18f, .5f, Beam), layer: 0);
+                // The stern arch looks the same, so it can be grabbed the same way.
+                const float stern = -Length / 2 + .25f;
+                for (int side = -1; side <= 1; side += 2)
+                    Solid(b, "Poste de popa", new Vector3(stern, 1.06f, side * (Beam / 2 - .15f)), new Vector3(.1f, 2.12f, .1f), layer: 0);
+                Solid(b, "Arco de popa", new Vector3(stern, 2.04f, 0), new Vector3(.12f, .35f, Beam - .14f), layer: 0);
             }
             Material cooler = Visuals.Paint(Visuals.Hex("E8452C"), .5f);
             for (int i = 0; i < 2; i++)
@@ -98,7 +105,9 @@ namespace GangFight
 
         public override (Vector3 position, Vector3 facing) Spawn(int order, int count, float baseAngle)
         {
-            Vector3[] seats = { new(-2.3f, 0, 0), new(2.1f, 0, 0), new(-1.2f, 0, -Spacing), new(-1.2f, 0, Spacing) };
+            // Clear of the table (x -1.4 to 2.2), the coolers on the outer boats (x near -2.4), the bow posts and the
+            // bow lantern at head height.
+            Vector3[] seats = { new(-2.3f, 0, 0), new(2.65f, 0, 0), new(2.65f, 0, -Spacing), new(2.65f, 0, Spacing) };
             Vector3 seat = seats[order % seats.Length];
             var (boat, rotation) = Pose(order switch { 2 => 0, 3 => 2, _ => 1 }, 0);
             Vector3 world = boat + rotation * new Vector3(seat.x, .02f, 0) - arena.Center;

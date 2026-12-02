@@ -129,11 +129,12 @@ namespace GangFight
 
         // Profile of a tier's face from the top edge down, as (inset from the edge in metres, depth below the top
         // as a fraction of the tier height): the tablero's upper frame, the recessed band where the niches open,
-        // the lower frame, the tablero's underside and the sloping talud down to the tier below.
-        private const float NicheDepth = .18f;
+        // the lower frame, the tablero's underside and the sloping talud down to the tier below. The tiers collide
+        // as full boxes, so no inset goes deeper than 8 cm: whoever hangs or slides on a face touches the stone.
+        private const float NicheDepth = .08f;
         private static readonly Vector2[] Profile =
         {
-            new(0, 0), new(0, .14f), new(NicheDepth, .14f), new(NicheDepth, .46f), new(0, .46f), new(0, .6f), new(.3f, .6f), new(.04f, 1)
+            new(0, 0), new(0, .14f), new(NicheDepth, .14f), new(NicheDepth, .46f), new(0, .46f), new(0, .6f), new(.08f, .6f), new(0, 1)
         };
         // Per profile segment: baked occlusion and ground bias.
         private static readonly Vector2[] SegmentLook =
@@ -239,9 +240,10 @@ namespace GangFight
         {
             var batch = new Decor.Batch();
             Mesh cube = Cube();
-            float topZ = -Half(-1), topY = Top(-1), bottomZ = -Half(Tiers - 1) - .6f, bottomY = Plaza;
-            // Two treads per tier, a quarter of the rise above and below the tier's walkable top, so whoever lands
-            // on the stair stands within a hand of the stone.
+            float bottomZ = -Half(Tiers - 1) - .6f, bottomY = Plaza;
+            // One tread per tier, its top flush with the tier's walkable top (2 cm proud so the two faces do not
+            // fight), so whoever lands on the stair stands on the stone they see. The last, low tread is below the
+            // kill height and only meets the plaza.
             int i = 0;
             void Tread(float near, float far, float y, float bottom)
             {
@@ -249,18 +251,18 @@ namespace GangFight
                     true, -1, new Vector4(0, -.25f, (i++ % 3 - 1) * .04f, 0));
             }
             for (int k = 0; k < Tiers; k++)
-            {
-                float rise = Top(k - 1) - Top(k), inner = Half(k - 1), outer = Half(k), middle = (inner + outer) / 2;
-                Tread(inner - .02f, middle, Top(k) + rise / 4, Top(k) - 1);
-                Tread(middle, outer + .02f, Top(k) - rise / 4, Top(k) - 1.2f);
-            }
+                Tread(Half(k - 1) - .02f, Half(k) + .02f, Top(k) + .02f, Top(k) - 1.2f);
             Tread(Half(Tiers - 1), -bottomZ, Top(Tiers - 1) - .5f, Plaza - .4f);
-            float slope = Mathf.Atan2(topY - bottomY, topZ - bottomZ) * Mathf.Rad2Deg;
-            float length = new Vector2(topZ - bottomZ, topY - bottomY).magnitude;
+            // Balustrades (alfardas) beside the stair. The upper end starts on tier 0 in front of the disk's rim
+            // (radius 4.6), so the turning stone never cuts through it; the lower end runs into the serpent heads.
+            Vector3 upper = new(0, Top(0) + .3f, -Half(-1) - .75f), lower = new(0, bottomY + .08f, bottomZ - .15f);
+            float slope = Mathf.Atan2(upper.y - lower.y, upper.z - lower.z) * Mathf.Rad2Deg;
+            float length = Vector3.Distance(upper, lower);
             for (int side = -1; side <= 1; side += 2)
             {
-                var mid = new Vector3(side * 1.55f, (topY + bottomY) / 2 + .2f, (topZ + bottomZ) / 2);
-                batch.Add(cube, stone, mid, Quaternion.Euler(slope, 0, 0), new Vector3(.62f, .9f, length + .4f), true, -1, new Vector4(.05f, -.4f, -.04f, 0));
+                // A negative pitch tilts the slab's +z end up, so it rises toward the pyramid with the stair.
+                Vector3 mid = (upper + lower) / 2 + Vector3.right * (side * 1.55f);
+                batch.Add(cube, stone, mid, Quaternion.Euler(-slope, 0, 0), new Vector3(.62f, .9f, length), true, -1, new Vector4(.05f, -.4f, -.04f, 0));
                 Serpent(batch, stone, jade, new Vector3(side * 1.55f, bottomY + .55f, bottomZ - .55f));
             }
             batch.Build(parent, "Escalinata");
@@ -294,6 +296,12 @@ namespace GangFight
             }
         }
 
+        // The braziers stand on the corners of the top platform, outside the disk, where a fighter swept off it
+        // lands; TempleStage gives them colliders from these numbers. BrazierRim is the pedestal height (1.05 x 1.2).
+        public const float BrazierRim = 1.26f;
+        public static Quaternion BrazierTurn(int i) => Quaternion.Euler(0, i * 90 + 45, 0);
+        public static Vector3 BrazierAt(int i) => BrazierTurn(i) * new Vector3(0, Top(-1), 5.55f);
+
         // Spiked ceramic braziers on carved pedestals at the corners of the top platform.
         public static List<Vector3> Braziers(Transform parent, Material stone)
         {
@@ -313,10 +321,9 @@ namespace GangFight
             var fires = new List<Vector3>();
             for (int i = 0; i < 4; i++)
             {
-                float angle = i * 90 + 45;
-                Vector3 at = Quaternion.Euler(0, angle, 0) * new Vector3(0, -.5f, 5.55f);
+                Vector3 at = BrazierAt(i);
                 batch.Add(pedestal, stone, at, Quaternion.identity, new Vector3(1, 1.2f, 1), true, -1, new Vector4(.1f, -.6f, 0, 0));
-                Vector3 rim = at + Vector3.up * 1.26f;
+                Vector3 rim = at + Vector3.up * BrazierRim;
                 batch.Add(bowl, clay, rim, Quaternion.identity, Vector3.one * 1.05f);
                 for (int s = 0; s < 10; s++)
                 {

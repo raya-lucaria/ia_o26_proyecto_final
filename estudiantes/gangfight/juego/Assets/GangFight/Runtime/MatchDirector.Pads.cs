@@ -73,6 +73,7 @@ namespace GangFight
             if (seat < 0)
                 return;
             Seats[seat] = new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2, Look = Seats[seat].Look };
+            KeepLookUnique(seat);
             sound.Play(sound.Grab, .6f, 1.2f, 0);
         }
 

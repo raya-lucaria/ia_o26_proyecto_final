@@ -8,6 +8,12 @@ namespace GangFight
     internal sealed class RooftopStage : Stage
     {
         private const float Width = 13, Depth = 10, Parapet = .45f;
+        // The taco sign's board: 3.2 m wide at the 7.9:1 aspect of its pixel-font text. Its collider wraps the board and
+        // the steel frame around it, so hands grip what you see.
+        private const float SignBoard = .405f;
+        // Scale of AzoteaCity's tinaco mesh on the stand and on the lower roof, shared by the visuals and the colliders.
+        private static readonly Vector3 TankScale = new(1.02f, .8f, 1.02f);
+        private const float LowerTankScale = .82f;
         private readonly List<(Transform cloth, float phase)> clothes = new();
         private readonly List<Renderer> beacons = new();
         private const float GustPeriod = 13, GustWarning = 1.4f, GustLength = 2.6f, GustStrength = 7.5f;
@@ -51,22 +57,17 @@ namespace GangFight
             Solid(root, "Pretil", new Vector3(Width / 2 - .125f, Parapet / 2, gap + segment / 2), new Vector3(.25f, Parapet, segment));
             Solid(root, "Pretil", new Vector3(Width / 2 - .125f, Parapet / 2, -gap - segment / 2), new Vector3(.25f, Parapet, segment));
 
-            // Stairwell box to climb, with a billboard frame you can hang from.
+            // Stairwell box to climb, with a billboard frame you can hang from and the two posts that hold it up.
             Solid(root, "Cubo de escalera", new Vector3(-4.3f, 1.15f, 2.9f), new Vector3(2.8f, 2.3f, 2.6f));
-            Solid(root, "Letrero", new Vector3(-4.3f, 3.45f, 3.6f), new Vector3(3.2f, .9f, .12f), layer: 0);
+            Solid(root, "Letrero", new Vector3(-4.3f, 3.45f, 3.6f), new Vector3(3.3f, SignBoard + .12f, .16f), layer: 0);
+            foreach (float side in new[] { -1.4f, 1.4f })
+                Solid(root, "Poste del letrero", new Vector3(-4.3f + side, 2.95f, 3.6f), new Vector3(.1f, 1.3f, .1f), layer: 0);
 
-            // Water tank stand.
+            // Water tank stand. The tanks are solid in their visible shape, straight ribbed sides under a domed lid, so
+            // hands and feet don't sink into them and the lid can be stood on.
             Solid(root, "Base de tinacos", new Vector3(4.4f, 1f, 3.3f), new Vector3(2.6f, .12f, 1.4f));
             for (int i = 0; i < 2; i++)
-            {
-                var tank = new GameObject("Tinaco");
-                tank.transform.SetParent(root, false);
-                tank.transform.localPosition = new Vector3(3.75f + i * 1.3f, 1.64f, 3.3f);
-                tank.layer = Arena.FloorLayer;
-                var capsule = tank.AddComponent<CapsuleCollider>();
-                capsule.radius = .56f;
-                capsule.height = 1.18f;
-            }
+                Hull("Tinaco", new Vector3(3.75f + i * 1.3f, 1.06f, 3.3f), TankHull(), TankScale);
             Solid(root, "Pata", new Vector3(3.25f, .47f, 2.75f), new Vector3(.12f, .94f, .12f), layer: 0);
             Solid(root, "Pata", new Vector3(5.55f, .47f, 2.75f), new Vector3(.12f, .94f, .12f), layer: 0);
 
@@ -83,6 +84,10 @@ namespace GangFight
             Solid(root, "Pretil bajo", new Vector3(11.7f, -1, -2.88f), new Vector3(6, .4f, .25f));
             float slope = Mathf.Atan2(1.2f, 2.2f) * Mathf.Rad2Deg;
             Solid(root, "Tablón", new Vector3(7.6f, -.55f, 0), new Vector3(3.2f, .1f, .56f), Quaternion.Euler(0, 0, -slope));
+            // The tank, drum and gas cylinder dressing the lower roof are as solid as the ones up top.
+            Hull("Tinaco bajo", new Vector3(13.6f, -1.2f, 2), TankHull(), Vector3.one * LowerTankScale);
+            Hull("Tambo fijo", new Vector3(14.1f, -.76f, -1.4f), MeshKit.Cylinder(12), new Vector3(.58f, .88f, .58f));
+            Hull("Cilindro de gas", new Vector3(14.1f, -1.2f, .6f), GasHull(), Vector3.one, 0);
 
             // Blue plastic water drums and a wooden crate (visuals only differ from the original look).
             Material drum = Visuals.Enabled ? Visuals.Surface(Surfaces.PaintedMetal(Visuals.Hex("2A5FC4"), 25, 0, .05f), new Vector2(1, 1), null, .9f) : null;
@@ -123,6 +128,31 @@ namespace GangFight
             foreach (float x in new[] { -.13f, .13f })
                 Visuals.Mesh("Tapón", MeshKit.Cylinder(10), visual, new Vector3(x, .425f, .05f), new Vector3(.07f, .03f, .07f), lid);
         }
+
+        // A static convex solid in the shape of a round decor mesh, which boxes and capsules fit badly.
+        private void Hull(string name, Vector3 position, Mesh shape, Vector3 scale, int layer = Arena.FloorLayer)
+        {
+            var host = new GameObject(name);
+            host.transform.SetParent(root, false);
+            host.transform.localPosition = position;
+            host.transform.localScale = scale;
+            host.layer = layer;
+            var hull = host.AddComponent<MeshCollider>();
+            hull.sharedMesh = shape;
+            hull.convex = true;
+        }
+
+        // Outlines (height, radius) of AzoteaCity's tinaco and gas cylinder, coarse enough for a convex collider.
+        private static Mesh TankHull() => MeshKit.Lathe("tinaco-solido", new[]
+        {
+            new Vector2(0, 0), new Vector2(0, .556f), new Vector2(1.22f, .556f), new Vector2(1.3f, .5f), new Vector2(1.37f, .41f),
+            new Vector2(1.42f, .28f), new Vector2(1.5f, .24f), new Vector2(1.5f, 0)
+        }, 16);
+
+        private static Mesh GasHull() => MeshKit.Lathe("cilindro-gas-solido", new[]
+        {
+            new Vector2(0, 0), new Vector2(0, .18f), new Vector2(1.05f, .18f), new Vector2(1.2f, .12f), new Vector2(1.31f, .03f), new Vector2(1.31f, 0)
+        }, 12);
 
         public override (Vector3 position, Vector3 facing) Spawn(int order, int count, float baseAngle)
         {
@@ -274,9 +304,10 @@ namespace GangFight
                     var path = new[] { Vector3.zero, Vector3.up * .5f, Vector3.up * .9f + offset * .6f, Vector3.up * 1.1f + offset * 1.6f };
                     geo[rust].Add(MeshKit.Tube($"varilla{r}", path, .009f, 5), corner + offset + Vector3.up * .64f, Quaternion.identity, Vector3.one);
                 }
-                // An upturned bottle on one of the rods, against the rain.
+                // An upturned bottle on one of the rods, against the rain. Its mesh key is its own: the trajineras build
+                // a "botella" of another size, and whichever stage loads first would set the shape for both.
                 if (corner.x < 0 && corner.z > 0)
-                    geo[props2].Add(MeshKit.Lathe("botella", MeshKit.SmoothProfile(new[] { new Vector2(0, 0), new Vector2(.02f, .035f), new Vector2(.14f, .035f),
+                    geo[props2].Add(MeshKit.Lathe("botella-azotea", MeshKit.SmoothProfile(new[] { new Vector2(0, 0), new Vector2(.02f, .035f), new Vector2(.14f, .035f),
                         new Vector2(.19f, .015f), new Vector2(.24f, .012f), new Vector2(.25f, 0) }), 10), Matrix4x4.TRS(corner + new Vector3(-.08f, 1.12f, .08f), Quaternion.Euler(180, 0, 0),
                         Vector3.one), Vector2.zero, Bit(2));
             }
@@ -300,12 +331,12 @@ namespace GangFight
             Visuals.Mesh("Manija", MeshKit.Sphere(8, 6), t, new Vector3(-3.95f, .98f, 1.54f), Vector3.one * .06f, Visuals.Paint(Visuals.Hex("C8B26A"), .7f, .9f));
             Visuals.Mesh("Foco de puerta", MeshKit.Sphere(12, 8), t, new Vector3(-4.3f, 2.1f, 1.5f), Vector3.one * .12f, Visuals.Glow(Visuals.Hex("FFD9A0"), 5), false);
             Light(t, "Luz de puerta", new Vector3(-4.3f, 1.95f, 1.2f), Visuals.Hex("FFC27A"), 1.6f, 5);
-            // Electric meter box and conduit, and a yellow gas pipe from the cylinder.
+            // Electric meter box and conduit, and a yellow gas pipe from the cylinder to the boiler behind the stairwell.
             geo[white].Box(new Vector3(-3.25f, 1.35f, 1.575f), new Vector3(.3f, .4f, .1f), Quaternion.identity, 0, Vector2.zero);
             geo[props2].Add(MeshKit.Tube("tubo-luz", new[] { new Vector3(-3.25f, 1.55f, 1.56f), new Vector3(-3.25f, 2.2f, 1.56f), new Vector3(-3.25f, 2.24f, 1.7f) }, .015f, 5),
                 Matrix4x4.identity, Vector2.zero, Bit(10));
-            geo[props2].Add(MeshKit.Tube("tubo-gas", new[] { new Vector3(-2.75f, 1.32f, 4.55f), new Vector3(-2.75f, 1.45f, 4.4f), new Vector3(-2.88f, 1.45f, 4.2f),
-                new Vector3(-2.88f, 1.45f, 3.4f) }, .016f, 5), Matrix4x4.identity, Vector2.zero, Bit(4));
+            geo[props2].Add(MeshKit.Tube("tubo-gas-calentador", new[] { new Vector3(-2.75f, 1.32f, 4.55f), new Vector3(-2.75f, 1.45f, 4.42f),
+                new Vector3(-3.13f, 1.45f, 4.42f) }, .016f, 5), Matrix4x4.identity, Vector2.zero, Bit(4));
             // A small barred window on the side.
             Box(t, "Ventana", new Vector3(-5.71f, 1.5f, 2.9f), new Vector3(.04f, .6f, .8f), Visuals.Glass(new Color(.12f, .14f, .18f, .85f)), .01f);
             for (int i = 0; i < 4; i++)
@@ -320,18 +351,20 @@ namespace GangFight
                 geo[steel].Box(new Vector3(-4.3f + side * 1.4f, 2.95f, 3.6f), new Vector3(.1f, 1.3f, .1f), Quaternion.identity, 0, Vector2.zero);
             var neon = TextureKit.Sign("TACOS EL GÜERO", Visuals.Hex("1C1420"), Visuals.Hex("FF4FA3"), true, 12);
             Material sign = Visuals.Textured(neon.albedo, Color.white, .3f, 0, null, neon.emission, Color.white * 4f);
-            Box(t, "Letrero", new Vector3(-4.3f, 3.45f, 3.6f), new Vector3(3.2f, 3.2f / neon.aspect, .12f), sign, .03f, null, 0, true, 2);
-            geo[steel].Box(new Vector3(-4.3f, 3.45f + 1.6f / neon.aspect + .03f, 3.6f), new Vector3(3.3f, .06f, .16f), Quaternion.identity, 0, Vector2.zero);
-            geo[steel].Box(new Vector3(-4.3f, 3.45f - 1.6f / neon.aspect - .03f, 3.6f), new Vector3(3.3f, .06f, .16f), Quaternion.identity, 0, Vector2.zero);
+            // Board and frame use the same height as the collider built headless in Build.
+            Box(t, "Letrero", new Vector3(-4.3f, 3.45f, 3.6f), new Vector3(3.2f, SignBoard, .12f), sign, .03f, null, 0, true, 2);
+            geo[steel].Box(new Vector3(-4.3f, 3.45f + SignBoard / 2 + .03f, 3.6f), new Vector3(3.3f, .06f, .16f), Quaternion.identity, 0, Vector2.zero);
+            geo[steel].Box(new Vector3(-4.3f, 3.45f - SignBoard / 2 - .03f, 3.6f), new Vector3(3.3f, .06f, .16f), Quaternion.identity, 0, Vector2.zero);
             Light(t, "Neón", new Vector3(-4.3f, 3.45f, 3.1f), Visuals.Hex("FF4FA3"), .5f, 3);
             // Bougainvillea spilling over the stairwell.
             Material flowers = Visuals.Foliage(Surfaces.Leaves(Visuals.Hex("8E1A5C"), Visuals.Hex("F04AA8"), 64), Color.white);
             Material leaves = Decor.Leaves(0);
-            // It climbs from a big pot at the back corner, over the slab edge and down the front.
+            // It climbs from a big pot at the back corner and over the slab edge; at the front it hangs above head height
+            // instead of out over the roof where people fight.
             Vector3[] spots =
             {
-                new(-5.55f, 2.45f, 3.9f), new(-5.45f, 2.5f, 3.2f), new(-5.5f, 2.45f, 2.5f), new(-5.4f, 2.42f, 1.85f), new(-5.45f, 1.85f, 1.45f),
-                new(-5.5f, 1.25f, 1.42f), new(-4.85f, 2.48f, 3.95f), new(-5.85f, 1.6f, 4.35f), new(-5.9f, .8f, 4.4f)
+                new(-5.55f, 2.45f, 3.9f), new(-5.45f, 2.5f, 3.2f), new(-5.5f, 2.45f, 2.5f), new(-5.4f, 2.42f, 1.85f), new(-5.45f, 2.25f, 1.52f),
+                new(-5.1f, 2.3f, 1.58f), new(-4.85f, 2.48f, 3.95f), new(-5.85f, 1.6f, 4.35f), new(-5.9f, .8f, 4.4f)
             };
             for (int i = 0; i < spots.Length; i++)
                 batch.Add(MeshKit.Foliage($"bugambilia{i % 4}", 700 + i % 4, 24, .5f, .9f, .5f, 3, .6f), i % 4 == 3 ? leaves : flowers, spots[i],
@@ -361,7 +394,7 @@ namespace GangFight
             for (int i = 0; i < 2; i++)
             {
                 var foot = new Vector3(3.75f + i * 1.3f, 1.06f, 3.3f);
-                geo[tank].Add(tinaco, foot, Quaternion.Euler(0, i * 70 + 20, 0), new Vector3(1.02f, .8f, 1.02f));
+                geo[tank].Add(tinaco, foot, Quaternion.Euler(0, i * 70 + 20, 0), TankScale);
                 geo[props2].Add(MeshKit.Cylinder(8), Matrix4x4.TRS(foot + new Vector3(.4f, .95f, -.25f), Quaternion.identity, new Vector3(.05f, .5f, .05f)), Vector2.zero, Bit(0));
             }
             // Plumbing down to the roof and into the stairwell.
@@ -373,14 +406,18 @@ namespace GangFight
             }, .04f, 8), Vector3.zero, Quaternion.identity, Vector3.one);
             geo[copper].Add(MeshKit.Tube("tubo-cobre", new[] { new Vector3(5.05f, 1.15f, 3.3f), new Vector3(5.05f, .1f, 3.6f), new Vector3(6.2f, .1f, 3.6f) }, .025f, 6),
                 Vector3.zero, Quaternion.identity, Vector3.one);
-            // A white gas cylinder chained by the stairwell, and the boiler with its flue.
+            // A white gas cylinder chained by the stairwell, and the boiler with its flue on the stairwell's back wall:
+            // in the gap behind it there is nothing to walk into, out on the roof there was.
             Material gas = Visuals.Paint(Visuals.Hex("CFCDC6"), .42f, .1f);
             geo[gas].Add(AzoteaCity.GasCylinder(), new Vector3(-2.75f, 0, 4.55f), Quaternion.identity, Vector3.one);
             geo[copper].Add(MeshKit.Cylinder(10), new Vector3(-2.75f, 1.34f, 4.55f), Quaternion.identity, new Vector3(.08f, .1f, .08f));
-            geo[white].Box(new Vector3(-2.72f, 1.3f, 3.6f), new Vector3(.35f, .7f, .3f), Quaternion.identity, 0, Vector2.zero);
-            geo[props2].Add(AzoteaKit.SimpleBox(), Matrix4x4.TRS(new Vector3(-2.54f, 1.12f, 3.6f), Quaternion.identity, new Vector3(.01f, .12f, .16f)), Vector2.zero, Bit(1));
-            geo[steel].Add(MeshKit.Cylinder(8), new Vector3(-2.72f, 2.0f, 3.6f), Quaternion.identity, new Vector3(.1f, .7f, .1f));
-            geo[steel].Add(MeshKit.Cylinder(8, true, 1.6f), new Vector3(-2.72f, 2.4f, 3.6f), Quaternion.identity, new Vector3(.16f, .1f, .16f));
+            var boiler = new Vector3(-3.3f, 1.3f, 4.35f);
+            geo[white].Box(boiler, new Vector3(.35f, .7f, .3f), Quaternion.identity, 0, Vector2.zero);
+            geo[props2].Add(AzoteaKit.SimpleBox(), Matrix4x4.TRS(boiler + new Vector3(0, -.18f, .155f), Quaternion.identity, new Vector3(.16f, .12f, .01f)), Vector2.zero,
+                Bit(1));
+            // The flue clears the stairwell's slab, which overhangs the back wall by 10 cm.
+            geo[steel].Add(MeshKit.Cylinder(8), boiler + new Vector3(0, .7f, .03f), Quaternion.identity, new Vector3(.1f, .7f, .1f));
+            geo[steel].Add(MeshKit.Cylinder(8, true, 1.6f), boiler + new Vector3(0, 1.1f, .03f), Quaternion.identity, new Vector3(.16f, .1f, .16f));
         }
 
         private void BuildClutter(Transform t, AzoteaGeoSet geo, Decor.Batch batch)
@@ -397,8 +434,10 @@ namespace GangFight
                 geo[steel].Add(MeshKit.Cylinder(5), new Vector3(5.5f, 4.5f, -3.9f) + Quaternion.Euler(0, 20, 0) * new Vector3(0, 0, -.66f + i * .22f), Quaternion.Euler(0, 20, 90),
                     new Vector3(.018f, .85f - i * .07f, .018f));
             Material wire = Visuals.Paint(Visuals.Hex("141416"), .3f);
-            foreach (Vector3 anchor in new[] { new Vector3(4.2f, .05f, -4.6f), new Vector3(6.2f, .05f, -2.4f), new Vector3(3.9f, .05f, -2.9f) })
-                Decor.Cable(batch, wire, $"viento{anchor.x}", new Vector3(5.5f, 3.6f, -3.9f), anchor, .02f, .005f);
+            // The guy wires are anchored at the foot of the parapets, so none of them cuts across the roof.
+            Vector3[] anchors = { new(4.2f, .05f, -4.6f), new(6.2f, .05f, -2.4f), new(6.2f, .05f, -4.6f) };
+            for (int i = 0; i < anchors.Length; i++)
+                Decor.Cable(batch, wire, $"viento-antena{i}", new Vector3(5.5f, 3.6f, -3.9f), anchors[i], .02f, .005f);
             geo[wire].Add(MeshKit.Tube("cable-antena", new[] { new Vector3(5.56f, 4.4f, -3.86f), new Vector3(5.56f, .03f, -3.86f), new Vector3(4.5f, .03f, -4.62f),
                 new Vector3(.5f, .03f, -4.62f) }, .008f, 4), Vector3.zero, Quaternion.identity, Vector3.one);
             // The laundry sink (lavadero) where the air conditioner used to be: a ribbed washboard, a basin of water,
@@ -450,9 +489,10 @@ namespace GangFight
             for (int i = 0; i < 9; i++)
                 batch.Add(MeshKit.RoundedBox(new Vector3(.24f, .07f, .12f), .01f, 1), brick, new Vector3(4.2f + (i % 3) * .25f, .04f + (i / 3) * .07f, -4.5f),
                     Quaternion.Euler(0, (i % 2) * 6, 0), Vector3.one);
+            // The blocks are stacked under the tank stand, between its pipes, where nobody walks.
             Material block = Visuals.Surface(AzoteaKit.Block(), Vector2.one);
             for (int i = 0; i < 6; i++)
-                geo[block].Box(new Vector3(-6.02f, .1f + (i / 2) * .2f, 1.0f + (i % 2) * .42f), new Vector3(.2f, .2f, .4f), Quaternion.Euler(0, (i % 3) * 3, 0), 2.4f,
+                geo[block].Box(new Vector3(4.2f + (i % 2) * .42f, .1f + (i / 2) * .2f, 3.3f), new Vector3(.4f, .2f, .2f), Quaternion.Euler(0, (i % 3) * 3, 0), 2.4f,
                     new Vector2(i * .1f, 0));
             // The tangle of power and phone cables from the pole at the corner.
             var pole = new Vector3(8.6f, -2, -6.5f);
@@ -468,7 +508,9 @@ namespace GangFight
             }
             Decor.Cable(batch, wire, "cable-lejos", pole + Vector3.up * 8.8f, new Vector3(-30, 6, -40), 3, .012f);
             Decor.Cable(batch, wire, "cable-calle", pole + Vector3.up * 8.7f, new Vector3(9, -6, 30), 2.5f, .012f);
-            Decor.Cable(batch, wire, "cable-calle2", pole + Vector3.up * 8.9f, new Vector3(-12, -5, 30), 3, .012f);
+            // Both street cables run down the alley, 1.5 m clear of our roof and about 2 m over the head of anyone on the
+            // plank, never across the roof where people fight.
+            Decor.Cable(batch, wire, "cable-calle2", pole + Vector3.up * 8.9f, new Vector3(6.8f, -4.5f, 30), 3, .012f);
         }
 
         // Five garments on pegs that the gusts flap.
@@ -538,7 +580,7 @@ namespace GangFight
             Visuals.Mesh("Tablón", MeshKit.RoundedBox(new Vector3(3.2f, .1f, .56f), .02f, 2, 2), t, new Vector3(7.6f, -.55f, 0), Quaternion.Euler(0, 0, -slope),
                 Vector3.one, plank);
             Material black = Visuals.Surface(Surfaces.Concrete(Visuals.Hex("232327"), 61, .35f, 0, 1.2f), new Vector2(1, 1), null, .9f);
-            geo[black].Add(AzoteaCity.TinacoMesh(true), new Vector3(13.6f, -1.2f, 2), Quaternion.Euler(0, 40, 0), Vector3.one * .82f);
+            geo[black].Add(AzoteaCity.TinacoMesh(true), new Vector3(13.6f, -1.2f, 2), Quaternion.Euler(0, 40, 0), Vector3.one * LowerTankScale);
             Decor.PottedPlant(batch, Visuals.Surface(Surfaces.Concrete(Visuals.Hex("B4603A"), 92, .3f, .2f, 1), new Vector2(1, 1), null, .7f), Decor.Leaves(1),
                 new Vector3(13.9f, -1.2f, -2.4f), .7f, 11);
             geo[props2].Add(MeshKit.Cylinder(12), Matrix4x4.TRS(new Vector3(14.1f, -.76f, -1.4f), Quaternion.identity, new Vector3(.58f, .88f, .58f)), Vector2.zero, Bit(3));

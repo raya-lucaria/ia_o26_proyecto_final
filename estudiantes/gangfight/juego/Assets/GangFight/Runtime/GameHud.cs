@@ -727,7 +727,13 @@ namespace GangFight
                 card.Kind.color = empty ? Muted : padGone ? Pink : TextColor;
                 string spec = SeatSpec(seat, selected, scheme) ?? seat.Kind switch
                 {
-                    MatchDirector.SeatKind.Keyboard => "WASD · J L I K , E · Espacio",
+                    // With two people on one keyboard a full-keyboard seat plays with the half left to it.
+                    MatchDirector.SeatKind.Keyboard => director.LayoutOf(i) switch
+                    {
+                        KeyboardLayout.Left => "WASD · Q E R F C X · Espacio",
+                        KeyboardLayout.Right => "Flechas · J L I K , . · Shift",
+                        _ => "WASD · J L I K , E · Espacio"
+                    },
                     MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
                     MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
                     MatchDirector.SeatKind.Remote => RemoteHint(seat),

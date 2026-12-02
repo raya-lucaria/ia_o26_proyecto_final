@@ -81,6 +81,8 @@ namespace GangFight
             public Fighter Rival;
             // Anchored to the scenery: a static collider or a moving platform.
             public bool World;
+            // The scenery collider held; a grip on one that gets switched off (slack ring ropes) lets go.
+            public Collider Surface;
             // Brawl body grabs pull the hand on with a capped spring until this tick, then lock (-1: locked).
             public int SettleUntil = -1;
         }
@@ -169,6 +171,18 @@ namespace GangFight
         private float fallSpeed, ledgeTop, climbTime, mantleTime;
         private Vector3 mantleDirection;
         private int sceneryGripAfter, hangHand;
+        // Ticks spent nearly still in the air: free flight never stays under 1.2 m/s this long, being stuck does.
+        private int airStill;
+        private const int StuckAirTicks = 15;
+        // Whether the last scenery grab has a walkable top at about hand height, and the walls vaulted off without
+        // one: those cannot be caught again until the feet touch the ground.
+        private bool ledgeFound;
+        private readonly Collider[] vaultedFrom = new Collider[2];
+        // The first hand off a lifted body ends the lift; the other hand's release still tosses it for a moment.
+        private int tossUntil = -1;
+        private Fighter tossRival;
+        private Rigidbody tossBody;
+        private const int TossWindowTicks = 6;
 
         public GameObject Root { get; }
         public int Slot { get; }
@@ -251,6 +265,8 @@ namespace GangFight
             }
         }
         internal bool HoldsScenery(int side) => Anchored(grips[side]);
+        internal bool GripsRival(int side) => grips[side].Joint && grips[side].Rival != null;
+        internal Collider HeldSurface(int side) => grips[side].Joint && grips[side].World ? grips[side].Surface : null;
         internal string GripName(int side)
         {
             Grip grip = grips[side];
@@ -394,7 +410,9 @@ namespace GangFight
             Array.Fill(touchTicks, int.MinValue);
             Array.Clear(grabBlockedUntil, 0, grabBlockedUntil.Length);
             kickSide = 0;
-            sceneryGripAfter = 0;
+            sceneryGripAfter = airStill = 0;
+            ledgeFound = false;
+            vaultedFrom[0] = vaultedFrom[1] = null;
             airBoostSpent = false;
             wasGrounded = climbing = false;
             fallSpeed = climbTime = mantleTime = 0;
@@ -424,6 +442,9 @@ namespace GangFight
             Release(0);
             Release(1);
             Lifting = false;
+            tossUntil = -1;
+            tossRival = null;
+            tossBody = null;
             command = default;
             pending = 0;
             Array.Clear(hands, 0, hands.Length);
@@ -585,6 +606,9 @@ namespace GangFight
         // Ledge play: hold I to pull up onto what you grip, or press Space to vault over it.
         private void Hang(FighterButtons pressed, Vector3 relative)
         {
+            airStill = !Grounded && relative.magnitude < 1.2f ? airStill + 1 : 0;
+            if (Grounded)
+                vaultedFrom[0] = vaultedFrom[1] = null;
             bool anchored = Anchored(grips[0]) || Anchored(grips[1]);
             if (climbing && (Grounded || !anchored))
             {
@@ -598,8 +622,9 @@ namespace GangFight
             {
                 climbTime = 0;
                 // Stuck against an edge without gripping the scenery (perched on the arms, tangled with a
-                // rival): Space scrambles up onto the nearest ledge.
-                if ((pressed & FighterButtons.Jump) != 0 && !Grounded && jumpTimer <= 0 && relative.magnitude < 1.2f)
+                // rival): Space scrambles up onto the nearest ledge. The top of an ordinary jump is slow for a
+                // moment too, so it must last longer than that or every jump became a double jump.
+                if ((pressed & FighterButtons.Jump) != 0 && !Grounded && jumpTimer <= 0 && airStill >= StuckAirTicks)
                 {
                     Release(0);
                     Release(1);
@@ -672,7 +697,12 @@ namespace GangFight
         {
             for (int side = 0; side < 2; side++)
                 if (Anchored(grips[side]))
+                {
+                    // Off a wall with no walkable top (a tower, a sign) the vault must not end in catching that wall
+                    // again higher up: hand over hand, fighters climbed out of reach and the round could not end.
+                    vaultedFrom[side] = ledgeFound ? null : grips[side].Surface;
                     Release(side);
+                }
             float rise = Mathf.Max(.3f, top + StanceHeight + clearance - Position.y);
             float speed = Mathf.Clamp(Mathf.Sqrt(2 * 9.81f * rise), 2.5f, 8.5f);
             ChangeVelocity(Vector3.up * (speed - relative.y) + toward * .6f);
@@ -919,6 +949,10 @@ namespace GangFight
                 bool twoHands = SharesTarget(grip, grips[1 - side]);
                 if (!DynamicGrip(grip) || (side == 1 && twoHands))
                     continue;
+                // Only what you carry alone: two fighters guiding each other, or the same body, pushed it with nothing
+                // pushing back and a clinch could shoot the pair off the stage.
+                if (arena.Brawl && !SwingsAlone(grip))
+                    continue;
                 Rigidbody load = grip.Joint.connectedBody;
                 if (!load || load.isKinematic)
                     continue;
@@ -936,6 +970,27 @@ namespace GangFight
                 }
             }
         }
+
+        // A turn swings only what you carry alone. The swing is a push with nothing pushing back, so two fighters
+        // swinging each other, or the same body, sped it up every step until a clinch shot off the stage.
+        private bool SwingsAlone(Grip grip)
+        {
+            for (int i = 0; i < arena.Count; i++)
+            {
+                Fighter other = arena.Get(i);
+                if (other == this || other == grip.Rival || other.Eliminated)
+                    continue;
+                if (grip.Rival != null ? other.HoldsFighter(grip.Rival) : other.HoldsBody(grip.Body))
+                    return false;
+            }
+            // A rival who holds you back and can still turn would swing you in return.
+            return grip.Rival == null || !grip.Rival.HoldsFighter(this) || !grip.Rival.CanSteer;
+        }
+
+        private bool HoldsFighter(Fighter other) => Holds(other, 0) || Holds(other, 1);
+
+        // Same rule Balance uses: a lifted fighter with no floor under it cannot turn.
+        private bool CanSteer => Grounded || !arena.IsCarried(this);
 
         private static Vector3 AngularError(Quaternion target, Quaternion current)
         {
@@ -962,6 +1017,9 @@ namespace GangFight
             Grip grip = grips[side];
             if (!grip.Joint && (grip.Body || grip.World))
                 Release(side);
+            // Scenery that disappears (ring ropes going slack in sudden death) cannot hold anyone up.
+            if (grip.Joint && grip.World && (!grip.Surface || !grip.Surface.enabled || !grip.Surface.gameObject.activeInHierarchy))
+                Release(side);
             if (!reaching)
                 return;
             if (grip.Joint)
@@ -983,12 +1041,15 @@ namespace GangFight
             Fighter rival = null;
             Vector3 anchor = default;
             bool world = false;
+            Collider surface = null;
             for (int i = 0; i < count; i++)
             {
                 Collider candidate = nearby[i];
                 Rigidbody body = candidate.attachedRigidbody;
                 Fighter owner = body ? OwnerOf(body) : null;
                 bool scenery = !body || body.isKinematic && owner == null && !arena.IsProp(body);
+                if (scenery && (candidate == vaultedFrom[0] || candidate == vaultedFrom[1]))
+                    continue;
                 if (scenery)
                 {
                     // Static or moving scenery is only grippable with the full brawler physics.
@@ -1012,6 +1073,7 @@ namespace GangFight
                 anchor = point;
                 distance = squared;
                 world = scenery;
+                surface = candidate;
             }
             if (!target && !world)
                 return;
@@ -1040,13 +1102,16 @@ namespace GangFight
             grip.Body = target;
             grip.Rival = rival;
             grip.World = world;
+            grip.Surface = world ? surface : null;
             if (world)
             {
                 // Find the walkable top of what we grabbed, to know how high a climb must go.
                 Vector3 inward = Vector3.ProjectOnPlane(anchor - Position, Vector3.up);
                 inward = inward.sqrMagnitude > .0025f ? inward.normalized : Facing;
-                ledgeTop = arena.Root.scene.GetPhysicsScene().Raycast(anchor + Vector3.up * 2.5f + inward * .3f, Vector3.down, out RaycastHit top, 3.2f,
-                    1 << Arena.FloorLayer, QueryTriggerInteraction.Ignore) ? top.point.y : anchor.y;
+                bool ledge = arena.Root.scene.GetPhysicsScene().Raycast(anchor + Vector3.up * 2.5f + inward * .3f, Vector3.down, out RaycastHit top, 3.2f,
+                    1 << Arena.FloorLayer, QueryTriggerInteraction.Ignore);
+                ledgeTop = ledge ? top.point.y : anchor.y;
+                ledgeFound = ledge;
             }
             if (rival == null && !world)
                 arena.CancelPropThrow(target);
@@ -1149,20 +1214,34 @@ namespace GangFight
             grip.Body = null;
             grip.Rival = null;
             grip.World = false;
+            grip.Surface = null;
             grip.SettleUntil = -1;
         }
 
         private void AddThrowImpulse(Grip released, Grip otherHand)
         {
-            if (SharesTarget(released, otherHand) ||
-                arena.Brawl && released.Rival == null && arena.HeldByAnother(released.Body, this))
+            if (SharesTarget(released, otherHand))
+            {
+                // People rarely open both hands in the same 40 ms decision. The first hand ends the lift, so remember
+                // it: the other hand's release a moment later still tosses what was overhead.
+                if (arena.Brawl && Lifting)
+                {
+                    tossUntil = arena.Tick + TossWindowTicks;
+                    tossRival = released.Rival;
+                    tossBody = released.Body;
+                }
+                return;
+            }
+            if (arena.Brawl && released.Rival == null && arena.HeldByAnother(released.Body, this))
                 return;
 
             Fighter rival = released.Rival;
             float multiplier = arena.ThrowMultiplier;
             Vector3 impulse = Vector3.zero;
-            if (arena.Brawl && Lifting)
+            bool lifted = Lifting || arena.Tick <= tossUntil && (rival != null ? rival == tossRival : released.Body == tossBody);
+            if (arena.Brawl && lifted)
             {
+                tossUntil = -1;
                 // Release a lifted body to toss it forward; higher and further with arms raised.
                 float power = command.Has(FighterButtons.RaiseArms) ? 1 : .6f;
                 impulse = (Facing * TossForward + Vector3.up * TossUp) * (power * multiplier);
@@ -1254,6 +1333,9 @@ namespace GangFight
                 if (Anchored(grips[side]))
                 {
                     Release(side);
+                    // The loose hand stays open until its button is pressed again: still held, it caught the
+                    // ledge again 18 ticks later, so hits spaced further apart never dropped anyone.
+                    hands[side] = default;
                     sceneryGripAfter = arena.Tick + 18;
                     arena.Notify("grip_lost", Slot, attacker.Slot, arms[side].Contact.bounds.center);
                 }
