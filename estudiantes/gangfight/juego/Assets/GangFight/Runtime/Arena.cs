@@ -31,6 +31,8 @@ namespace GangFight
         void Poll();
         FighterCommand Read();
         void Clear();
+        // After a pause: buttons pressed during it wait for their release.
+        void Resume();
     }
 
     public sealed class Arena

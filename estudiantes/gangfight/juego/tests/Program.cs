@@ -101,3 +101,4 @@ foreach (var invalid in new[] {
 Console.WriteLine("GANGFIGHT_MINIZERO_OPTIONS_OK");
 
 GeneticTests.Run();
+PadTests.Run();

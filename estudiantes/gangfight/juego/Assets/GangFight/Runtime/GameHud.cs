@@ -9,7 +9,7 @@ namespace GangFight
 {
     // Game interface built with uGUI: title, fight setup, controls, player cards, name tags, banners,
     // pause and results. Keyboard and gamepad navigation run in Update; buttons also take the mouse.
-    internal sealed class GameHud : MonoBehaviour
+    internal sealed partial class GameHud : MonoBehaviour
     {
         private static readonly Color Panel = new(.07f, .06f, .12f, .84f);
         private static readonly Color PanelSoft = new(1, 1, 1, .1f);
@@ -26,7 +26,7 @@ namespace GangFight
         private sealed class SeatCard
         {
             public Image Back, Underline, Bar, Frame;
-            public Text Kind, Hint, Number, Name;
+            public Text Kind, Number, Name;
             public RawImage Face;
         }
 
@@ -58,15 +58,8 @@ namespace GangFight
         private Text stageName, stageBlurb, roundsValue;
         private (Image back, Text label) startButton;
         private SeatCard[] seats;
-        private Text stageLabel, roundLabel, banner, hint, tip;
-        private static readonly string[] Tips =
-        {
-            "Toca J o L para golpear · mantenlas para agarrar",
-            "Agarra con las dos manos y alza los brazos (I) para levantar",
-            "Suelta con los brazos arriba para lanzar lejos",
-            "¿Te avientan? Mantén las manos: te cuelgas del borde",
-            "Colgado: mantén I para trepar o Espacio para impulsarte"
-        };
+        private Text stageLabel, roundLabel, banner;
+        private const int TipCount = 5;
         private Image bannerBack;
         private PlayerCard[] cards;
         private NameTag[] tags;
@@ -78,12 +71,15 @@ namespace GangFight
         // Texts that only change with the arena or the round are rebuilt only then, to keep frames allocation-free.
         private Arena textArena;
         private int textRound = -1;
-        private string[] names = new string[4], controllers = new string[4], tagTexts = new string[4];
+        private string[] names = new string[4], controllers = new string[4], tagTexts = new string[4], padless = new string[4];
         private readonly int[] koTenths = new int[4];
+        // The pad each card was labeled with, so a pad that takes over a seat relabels it.
+        private readonly Gamepad[] cardPads = new Gamepad[4];
 
         public void Connect(MatchDirector owner, Camera captureCamera)
         {
             director = owner;
+            seated = director.PadSeated;
             Build(captureCamera);
         }
 
@@ -99,19 +95,18 @@ namespace GangFight
                     if (nav.y != 0)
                         titleChoice = (titleChoice - nav.y + TitleItems.Length) % TitleItems.Length;
                     if (MenuInput.Confirm())
-                        ActivateTitle();
+                        // The pad that picks "JUGAR" plays as J1.
+                        ActivateTitle(MenuInput.Pressing());
                     break;
                 case MatchDirector.Phase.Setup:
                 {
-                    bool joined = false;
-                    for (int pad = 0; pad < Gamepad.all.Count; pad++)
-                        if (Gamepad.all[pad].buttonSouth.wasPressedThisFrame && !director.PadSeated(pad))
-                        {
-                            director.JoinPad(pad);
-                            joined = true;
-                        }
-                    if (joined)
+                    // A on a pad that has no seat yet joins instead of acting on the menu.
+                    Gamepad joining = MenuInput.Joining(seated);
+                    if (joining != null)
+                    {
+                        director.JoinPad(joining);
                         break;
+                    }
                     if (nav.y != 0)
                         setupRow = Mathf.Clamp(setupRow - nav.y, 0, 6);
                     if (nav.x != 0)
@@ -144,13 +139,24 @@ namespace GangFight
                         ActivateResult();
                     break;
                 default:
+                {
                     if (!director.Paused)
+                        break;
+                    // After a pad dropped out, A on a free pad takes over its fighter (and does nothing else).
+                    if (director.AnyPadMissing && director.ClaimPad(MenuInput.Joining(seated)))
                         break;
                     if (nav.y != 0)
                         pauseChoice = (pauseChoice - nav.y + PauseItems.Length) % PauseItems.Length;
-                    if (MenuInput.Confirm())
+                    // B/Circle leaves the pause like CONTINUAR. Esc and Start toggle it in the director.
+                    if (MenuInput.Back(escape: false))
+                    {
+                        pauseChoice = 0;
+                        director.TogglePause();
+                    }
+                    else if (MenuInput.Confirm(start: false))
                         ActivatePause();
                     break;
+                }
             }
         }
 
@@ -162,9 +168,9 @@ namespace GangFight
             director.Transition(director.StartMatch);
         }
 
-        private void ActivateTitle()
+        private void ActivateTitle(Gamepad pad = null)
         {
-            if (titleChoice == 0) director.OpenSetup();
+            if (titleChoice == 0) director.OpenSetupWith(pad);
             else if (titleChoice == 1) director.OpenControls();
             else director.Quit();
         }
@@ -208,6 +214,7 @@ namespace GangFight
             rounded = RoundedSprite(64, 22);
             pill = RoundedSprite(32, 10);
             dot = RoundedSprite(32, 16);
+            BuildGlyphSprites();
 
             var host = new GameObject("Interfaz");
             host.transform.SetParent(transform, false);
@@ -378,8 +385,7 @@ namespace GangFight
                     ActivateTitle();
                 });
             }
-            Label(t, new Vector2(.5f, 0), new Vector2(0, 50), new Vector2(1600, 40), "Enter o A para elegir · Flechas o stick para moverte", 24, Muted,
-                TextAnchor.MiddleCenter, 1.5f);
+            titleHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 50), 24, Muted);
         }
 
         private void BuildSetup()
@@ -397,6 +403,7 @@ namespace GangFight
             Button(stageCard.transform, new Vector2(1, .5f), new Vector2(-65, 0), new Vector2(70, 70), ">", 42, () => director.ChangeStage(1));
 
             seats = new SeatCard[4];
+            seatHints = new HintBar[4];
             float cardWidth = 260, gap = 26;
             for (int i = 0; i < 4; i++)
             {
@@ -420,7 +427,10 @@ namespace GangFight
                 pick.navigation = new Navigation { mode = Navigation.Mode.None };
                 pick.onClick.AddListener(() => director.ChangeLook(seat));
                 card.Kind = Label(c, new Vector2(.5f, 1), new Vector2(0, -282), new Vector2(cardWidth, 44), "", 30, TextColor);
-                card.Hint = Label(c, new Vector2(.5f, 1), new Vector2(0, -318), new Vector2(cardWidth - 16, 34), "", 18, Muted, TextAnchor.MiddleCenter, 1);
+                card.Kind.resizeTextForBestFit = true;
+                card.Kind.resizeTextMinSize = 20;
+                card.Kind.resizeTextMaxSize = 30;
+                seatHints[i] = Hints(c, new Vector2(.5f, 1), new Vector2(0, -318), 19, Muted);
                 Button(c, new Vector2(0, 0), new Vector2(50, 30), new Vector2(60, 40), "<", 28, () => director.ChangeSeat(seat, -1));
                 Button(c, new Vector2(1, 0), new Vector2(-50, 30), new Vector2(60, 40), ">", 28, () => director.ChangeSeat(seat, 1));
                 card.Underline = Box(t, new Vector2(.5f, 1), new Vector2(x, -730), new Vector2(cardWidth + 8, 8), Gold, pill);
@@ -433,8 +443,7 @@ namespace GangFight
             Button(roundsCard.transform, new Vector2(1, .5f), new Vector2(-88, 0), new Vector2(44, 52), "-", 34, () => director.ChangeRounds(-1));
             Button(roundsCard.transform, new Vector2(1, .5f), new Vector2(-38, 0), new Vector2(44, 52), "+", 34, () => director.ChangeRounds(1));
             startButton = Button(t, new Vector2(.5f, 1), new Vector2(290, -805), new Vector2(540, 90), "¡A PELEAR!", 44, BeginFight);
-            Label(t, new Vector2(.5f, 0), new Vector2(0, 50), new Vector2(1700, 40), "Flechas: elegir y cambiar · Enter: pelear · Esc: volver · Pulsa A en un mando para unirte", 24, Muted,
-                TextAnchor.MiddleCenter, 1.5f);
+            setupHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 50), 24, Muted);
         }
 
         private void BuildControls()
@@ -443,37 +452,46 @@ namespace GangFight
             Transform t = controlsScreen.transform;
             Label(t, new Vector2(.5f, 1), new Vector2(0, -80), new Vector2(1600, 90), "CONTROLES", 66, TextColor, TextAnchor.MiddleCenter, 4);
             string[] actions = { "Moverse", "Saltar", "Mano izquierda", "Mano derecha", "Alzar brazos · trepar", "Cabezazo", "Patada", "Girar (mantener)" };
-            string[][] columns =
+            string[][] keyboards =
             {
                 new[] { "TECLADO", "W A S D", "Espacio", "J", "L", "I", "K", ", (coma)", "E" },
                 new[] { "TECLADO IZQ.", "W A S D", "Espacio", "Q", "E", "R", "F", "C", "X" },
-                new[] { "TECLADO DER.", "Flechas", "Shift der.", "J", "L", "I", "K", ", (coma)", ". (punto)" },
-                new[] { "MANDO", "Stick / cruz", "A", "LT", "RT", "Y", "RB", "X", "B" }
+                new[] { "TECLADO DER.", "Flechas", "Shift der.", "J", "L", "I", "K", ", (coma)", ". (punto)" }
             };
-            Image table = Box(t, new Vector2(.5f, 1), new Vector2(0, -450), new Vector2(1520, 600), Panel);
+            // Both pads by position: the same thumb does the same thing on Xbox and PlayStation.
+            string[] pad = { "{LeftStick} {Dpad}", "{South}", "{LeftTrigger}", "{RightTrigger}", "{North}", "{RightShoulder} {LeftShoulder}", "{West}", "{East}" };
+            (string title, PadFamily family)[] pads = { ("XBOX", PadFamily.Xbox), ("PLAYSTATION", PadFamily.PlayStation) };
+            Image table = Box(t, new Vector2(.5f, 1), new Vector2(0, -440), new Vector2(1760, 600), Panel);
             for (int row = 0; row < actions.Length; row++)
-                Label(table.transform, new Vector2(0, 1), new Vector2(230, -130 - row * 60), new Vector2(380, 56), actions[row], 28, TextColor, TextAnchor.MiddleLeft, 1.5f);
-            for (int c = 0; c < columns.Length; c++)
+                Label(table.transform, new Vector2(0, 1), new Vector2(220, -130 - row * 60), new Vector2(360, 56), actions[row], 28, TextColor, TextAnchor.MiddleLeft, 1.5f);
+            controlsHeaders = new Text[keyboards.Length + pads.Length];
+            for (int c = 0; c < controlsHeaders.Length; c++)
             {
-                float x = 560 + c * 270;
-                Label(table.transform, new Vector2(0, 1), new Vector2(x, -55), new Vector2(260, 60), columns[c][0], 24, Visuals.ColorFor(c));
-                for (int row = 1; row < columns[c].Length; row++)
+                float x = 545 + c * 252;
+                bool isPad = c >= keyboards.Length;
+                string header = isPad ? pads[c - keyboards.Length].title : keyboards[c][0];
+                controlsHeaders[c] = Label(table.transform, new Vector2(0, 1), new Vector2(x, -55), new Vector2(240, 60), header, 24, Muted);
+                for (int row = 0; row < actions.Length; row++)
                 {
-                    Image cell = Box(table.transform, new Vector2(0, 1), new Vector2(x, -130 - (row - 1) * 60), new Vector2(230, 48), PanelSoft, pill);
-                    Label(cell.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(230, 48), columns[c][row], 24, TextColor, TextAnchor.MiddleCenter, 1.2f);
+                    Image cell = Box(table.transform, new Vector2(0, 1), new Vector2(x, -130 - row * 60), new Vector2(228, 50), PanelSoft, pill);
+                    if (!isPad)
+                        Label(cell.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(228, 50), keyboards[c][row + 1], 24, TextColor, TextAnchor.MiddleCenter, 1.2f);
+                    else
+                        SetHints(Hints(cell.transform, new Vector2(.5f, .5f), Vector2.zero, 26, TextColor), pad[row], pads[c - keyboards.Length].family);
                 }
             }
+            padsLine = Label(t, new Vector2(.5f, 1), new Vector2(0, -775), new Vector2(1600, 40), "", 24, Gold, TextAnchor.MiddleCenter, 1.4f);
             string[] tips =
             {
                 "Toca una mano para golpear. Mantenla para agarrar a un rival, un objeto o el escenario.",
                 "Agarra con las dos manos para levantar. Con los brazos arriba o girando, suelta para lanzar lejos.",
-                "Si te avientan, mantén las manos para colgarte del borde: I para trepar o Saltar para impulsarte.",
+                "Si te avientan, mantén las manos para colgarte del borde: alza los brazos para trepar o salta para impulsarte.",
                 "Los golpes acumulan aturdimiento. Al llenarse quedas KO unos segundos y te pueden sacar."
             };
             for (int i = 0; i < tips.Length; i++)
-                Label(t, new Vector2(.5f, 1), new Vector2(0, -800 - i * 50), new Vector2(1520, 46), "•  " + tips[i], 25, i % 2 == 0 ? TextColor : Muted,
+                Label(t, new Vector2(.5f, 1), new Vector2(0, -830 - i * 48), new Vector2(1600, 44), "•  " + tips[i], 24, i % 2 == 0 ? TextColor : Muted,
                     TextAnchor.MiddleLeft, 1.4f);
-            Label(t, new Vector2(.5f, 0), new Vector2(0, 44), new Vector2(1600, 40), "Esc o Enter para volver  ·  M: música  ·  Alt+Enter o Cmd+F: pantalla completa", 24, Muted, TextAnchor.MiddleCenter, 1.5f);
+            controlsHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 40), 24, Muted);
         }
 
         private void BuildMatch()
@@ -482,8 +500,9 @@ namespace GangFight
             Transform t = matchScreen.transform;
             stageLabel = Label(t, new Vector2(0, 1), new Vector2(330, -40), new Vector2(600, 40), "", 24, Muted, TextAnchor.MiddleLeft, 1.5f);
             roundLabel = Label(t, new Vector2(0, 1), new Vector2(330, -76), new Vector2(600, 44), "", 32, TextColor, TextAnchor.MiddleLeft, 2);
-            hint = Label(t, new Vector2(1, 0), new Vector2(-180, 36), new Vector2(320, 40), "Esc · pausa", 20, Muted, TextAnchor.MiddleRight, 1.2f);
-            tip = Label(t, new Vector2(.5f, 1), new Vector2(0, -46), new Vector2(1200, 40), "", 26, Gold, TextAnchor.MiddleCenter, 2);
+            matchHints = Hints(t, new Vector2(1, 0), new Vector2(-24, 36), 20, Muted, 1);
+            tipHints = Hints(t, new Vector2(.5f, 1), new Vector2(0, -46), 26, Gold);
+            tipHints.Group = tipHints.Rect.gameObject.AddComponent<CanvasGroup>();
             tags = new NameTag[4];
             for (int i = 0; i < 4; i++)
             {
@@ -503,17 +522,25 @@ namespace GangFight
             pauseLayer = Stretch("Pausa", t).gameObject;
             var dim = pauseLayer.AddComponent<Image>();
             dim.color = new Color(.03f, .02f, .06f, .6f);
-            Label(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -230), new Vector2(1200, 120), "PAUSA", 100, TextColor, TextAnchor.MiddleCenter, 5);
+            // Laid out to leave room above the player cards for the pad prompts and the disconnected-pad notice.
+            Label(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -150), new Vector2(1200, 120), "PAUSA", 100, TextColor, TextAnchor.MiddleCenter, 5);
             pauseButtons = new (Image, Text)[PauseItems.Length];
             for (int i = 0; i < PauseItems.Length; i++)
             {
                 int index = i;
-                pauseButtons[i] = Button(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -370 - i * 86), new Vector2(460, 72), PauseItems[i], 30, () =>
+                pauseButtons[i] = Button(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -280 - i * 80), new Vector2(460, 66), PauseItems[i], 30, () =>
                 {
                     pauseChoice = index;
                     ActivatePause();
                 });
             }
+            pauseHints = Hints(pauseLayer.transform, new Vector2(.5f, 0), new Vector2(0, 182), 24, Muted);
+            // Shown while a fighter's pad is disconnected.
+            Image missing = Box(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -798), new Vector2(1180, 108), new Color(.32f, .06f, .14f, .92f));
+            missingLayer = missing.gameObject;
+            missingTitle = Label(missing.transform, new Vector2(.5f, 1), new Vector2(0, -31), new Vector2(1160, 44), "", 32, Pink, TextAnchor.MiddleCenter, 2);
+            missingHints = Hints(missing.transform, new Vector2(.5f, 1), new Vector2(0, -76), 22, TextColor);
+            missingLayer.SetActive(false);
 
             resultsLayer = Stretch("Resultados", t).gameObject;
             Box(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -485), new Vector2(1280, 680), new Color(.05f, .03f, .1f, .8f));
@@ -589,12 +616,42 @@ namespace GangFight
             Show(setupScreen, phase == MatchDirector.Phase.Setup);
             Show(controlsScreen, phase == MatchDirector.Phase.Controls);
             Show(matchScreen, inMatch);
+            Scheme scheme = MenuInput.Scheme;
             if (phase == MatchDirector.Phase.Title)
+            {
                 RefreshTitle();
+                SetHints(titleHints, TitleSpec(scheme), scheme.Family);
+            }
             else if (phase == MatchDirector.Phase.Setup)
-                RefreshSetup();
+            {
+                RefreshSetup(scheme);
+                SetHints(setupHints, SetupSpec(scheme), scheme.Family);
+            }
+            else if (phase == MatchDirector.Phase.Controls)
+                RefreshControls(scheme);
             else if (inMatch)
-                RefreshMatch();
+                RefreshMatch(scheme);
+        }
+
+        private int padsShown = -1;
+
+        private void RefreshControls(Scheme scheme)
+        {
+            SetHints(controlsHints, ControlsSpec(scheme), scheme.Family);
+            // The column for the device in use stands out: the keyboard, or the pad family that was touched last.
+            int active = !scheme.Pad ? 0 : scheme.Family == PadFamily.PlayStation ? 4 : scheme.Family == PadFamily.Nintendo ? -1 : 3;
+            for (int c = 0; c < controlsHeaders.Length; c++)
+                controlsHeaders[c].color = c == active ? Gold : c >= 3 ? TextColor : Muted;
+            // Which pads the game sees, so a pad that does not show up here is a connection problem, not a game one.
+            if (padsShown != Gamepad.all.Count)
+            {
+                padsShown = Gamepad.all.Count;
+                string list = "";
+                foreach (Gamepad pad in Gamepad.all)
+                    list += (list.Length > 0 ? ", " : "") + Pads.NameOf(pad);
+                padsLine.text = padsShown == 0 ? "Ningún mando conectado · conecta uno por USB o Bluetooth"
+                    : $"Mandos conectados: {list}";
+            }
         }
 
         private static void Show(GameObject target, bool visible)
@@ -618,7 +675,7 @@ namespace GangFight
                 titleButtons[i].back.color = Highlight(i == titleChoice);
         }
 
-        private void RefreshSetup()
+        private void RefreshSetup(Scheme scheme)
         {
             stageCard.color = setupRow == 0 ? new Color(.2f, .11f, .33f, .92f) : Panel;
             stageMark.enabled = setupRow == 0;
@@ -651,21 +708,22 @@ namespace GangFight
                     MatchDirector.SeatKind.Keyboard => "TECLADO",
                     MatchDirector.SeatKind.KeyboardLeft => "TECLADO IZQ.",
                     MatchDirector.SeatKind.KeyboardRight => "TECLADO DER.",
-                    _ => "MANDO"
+                    _ => seat.Device != null ? Pads.NameOf(seat.Device).ToUpperInvariant() : "MANDO"
                 };
-                card.Kind.color = empty ? Muted : TextColor;
-                card.Hint.text = selected && !empty ? "Enter o A: cambiar luchador" : seat.Kind switch
+                bool padGone = seat.Kind == MatchDirector.SeatKind.Gamepad && (seat.Device == null || !seat.Device.added);
+                card.Kind.color = empty ? Muted : padGone ? Pink : TextColor;
+                string spec = SeatSpec(seat, selected, scheme) ?? seat.Kind switch
                 {
                     MatchDirector.SeatKind.Keyboard => "WASD · J L I K , E · Espacio",
                     MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
                     MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
-                    MatchDirector.SeatKind.Gamepad => "Gatillos · A X Y B RB",
                     MatchDirector.SeatKind.Cpu when seat.Role != null && seat.Role.StartsWith("model:") => seat.Role == FighterAgent.LstmRole ? "Red recurrente de validación" : "Red densa del equipo",
                     MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
                     MatchDirector.SeatKind.Cpu when MatchDirector.GeneticHint(seat.Role) is { } genetic => genetic,
                     MatchDirector.SeatKind.Cpu => "Controlado por la máquina",
                     _ => "Nadie en este lugar"
                 };
+                SetHints(seatHints[i], spec, scheme.Family);
             }
             roundsCard.color = setupRow == 5 ? new Color(.2f, .11f, .33f, .92f) : Panel;
             roundsValue.text = director.RoundsToWin.ToString();
@@ -673,7 +731,7 @@ namespace GangFight
             startButton.back.color = Highlight(setupRow == 6);
         }
 
-        private void RefreshMatch()
+        private void RefreshMatch(Scheme scheme)
         {
             Arena arena = director.Arena;
             if (arena == null)
@@ -689,6 +747,8 @@ namespace GangFight
                     names[slot] = director.NameOf(slot).ToUpperInvariant();
                     controllers[slot] = director.ControllerOf(slot);
                     tagTexts[slot] = controllers[slot].StartsWith("CPU", StringComparison.Ordinal) ? "CPU" : controllers[slot].Split(' ')[0];
+                    padless[slot] = $"{tagTexts[slot]} · SIN MANDO";
+                    cardPads[slot] = director.PadOfSlot(slot);
                     koTenths[slot] = -1;
                 }
             }
@@ -697,17 +757,21 @@ namespace GangFight
                 textRound = director.MatchRound;
                 roundLabel.text = $"RONDA {director.MatchRound}";
             }
-            hint.enabled = !director.Paused && director.State != MatchDirector.Phase.Results;
-            // A rotating tip during the first round of a match.
+            bool showHint = !director.Paused && director.State != MatchDirector.Phase.Results;
+            Show(matchHints.Rect.gameObject, showHint);
+            if (showHint)
+                SetHints(matchHints, MatchSpec(scheme), scheme.Family);
+            // A rotating tip during the first round of a match, with the buttons of the first human player.
             bool showTip = director.MatchRound == 1 && director.State == MatchDirector.Phase.Fight && director.Timer > 1 && director.Timer < 26 &&
                 !director.Paused;
-            tip.enabled = showTip;
+            Show(tipHints.Rect.gameObject, showTip);
             if (showTip)
             {
-                int index = Mathf.FloorToInt((director.Timer - 1) / 5) % Tips.Length;
+                int index = Mathf.FloorToInt((director.Timer - 1) / 5) % TipCount;
                 float phase = Mathf.Repeat(director.Timer - 1, 5);
-                tip.text = Tips[index];
-                tip.color = new Color(Gold.r, Gold.g, Gold.b, Mathf.Clamp01(Mathf.Min(phase * 3, (5 - phase) * 3)));
+                Scheme tipScheme = director.TipScheme;
+                SetHints(tipHints, TipSpec(index, tipScheme), tipScheme.Family);
+                tipHints.Group.alpha = Mathf.Clamp01(Mathf.Min(phase * 3, (5 - phase) * 3));
             }
 
             for (int slot = 0; slot < arena.Count; slot++)
@@ -722,7 +786,16 @@ namespace GangFight
                 card.Face.color = out_ ? new Color(1, 1, 1, .45f) : Color.white;
                 card.Name.text = names[slot];
                 card.Name.color = out_ ? Muted : TextColor;
-                card.Controller.text = controllers[slot];
+                Gamepad pad = director.PadOfSlot(slot);
+                if (pad != cardPads[slot])
+                {
+                    // Another pad took over this fighter: relabel the card with its name.
+                    cardPads[slot] = pad;
+                    controllers[slot] = director.ControllerOf(slot);
+                }
+                bool noPad = director.PadMissing(slot);
+                card.Controller.text = noPad ? padless[slot] : controllers[slot];
+                card.Controller.color = noPad ? Pink : director.AccentOf(slot);
                 bool won = arena.Finished && arena.Winner == slot;
                 string status;
                 if (won) status = "¡GANÓ!";
@@ -757,6 +830,8 @@ namespace GangFight
                 pauseButtons[3].label.text = UnityEngine.Screen.fullScreen ? "VENTANA" : "PANTALLA COMPLETA";
                 for (int i = 0; i < pauseButtons.Length; i++)
                     pauseButtons[i].back.color = Highlight(i == pauseChoice);
+                SetHints(pauseHints, PauseSpec(scheme), scheme.Family);
+                RefreshMissingPads(scheme);
             }
             Show(resultsLayer, director.State == MatchDirector.Phase.Results);
             if (director.State == MatchDirector.Phase.Results)
