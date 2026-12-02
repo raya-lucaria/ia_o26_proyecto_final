@@ -22,18 +22,19 @@ Compila el jugador de entrenamiento desde el menú de Unity antes de ejecutar lo
 
 Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**, o abre directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** y haz clic dentro de la pestaña **Game**. También puedes compilar el juego con **GangFight → Compilar → macOS** y abrir `builds/macOS/GangFight.app`. La primera vez que abras el proyecto ejecuta **GangFight → Configurar gráficos y controles** si Unity no encuentra el pipeline URP.
 
-El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Se incluyen **OZY_NN** (`model:OZY_NN`, red densa entrenada durante cinco millones de decisiones) y **LSTM** (`model:Lstm128`, modelo recurrente de validación técnica de 32.834 decisiones). Ambas se ejecutan localmente en Unity y se eligen en los lugares de CPU. Para iniciar directamente contra una red, usa `--gf-opponents model:OZY_NN` o `--gf-opponents model:Lstm128`. Con los pesos MiniZero del repositorio también aparecen **MiniZero**, **MiniZero red sola**, **MiniZero v2** y **MiniZero v3**, que solo juegan duelos 1 contra 1 en la plataforma. Hay ocho luchadores de gomita: Chile, Marea, Elote, Jacaranda, Nopal, Pitaya, Obsidiana y Cempasúchil. Cada uno es un dulce translúcido de su color, con máscara de lycra, ojos grandes y brillantes, cachetes chapeados, botas, calzón y cinturón de campeón. Además lleva su propio adorno en la cabeza: flamas de dulce, una ola que revienta, hojas de elote, corona de jacarandas, pencas de nopal, escamas de pitaya, astillas de obsidiana con brasas y un cempasúchil. Las expresiones cambian con lo que pasa en la pelea. Con un lugar seleccionado, **Enter** o **A** (o un clic en el retrato) cambia de luchador sin repetir. En la preparación, pulsa **A** en cualquier mando para tomar el primer lugar libre; los mandos vibran con los golpes y las caídas. Esc pausa la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
+El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Se incluyen **OZY_NN** (`model:OZY_NN`, red densa entrenada durante cinco millones de decisiones) y **LSTM** (`model:Lstm128`, modelo recurrente de validación técnica de 32.834 decisiones). Ambas se ejecutan localmente en Unity y se eligen en los lugares de CPU. Para iniciar directamente contra una red, usa `--gf-opponents model:OZY_NN` o `--gf-opponents model:Lstm128`. Con los pesos MiniZero del repositorio también aparecen **MiniZero**, **MiniZero red sola**, **MiniZero v2** y **MiniZero v3**, que solo juegan duelos 1 contra 1 en la plataforma. Hay ocho luchadores de gomita: Chile, Marea, Elote, Jacaranda, Nopal, Pitaya, Obsidiana y Cempasúchil. Cada uno es un dulce translúcido de su color, con máscara de lycra, ojos grandes y brillantes, cachetes chapeados, botas, calzón y cinturón de campeón. Además lleva su propio adorno en la cabeza: flamas de dulce, una ola que revienta, hojas de elote, corona de jacarandas, pencas de nopal, escamas de pitaya, astillas de obsidiana con brasas y un cempasúchil. Las expresiones cambian con lo que pasa en la pelea. Con un lugar seleccionado, **Enter** o **A**/**✕** (o un clic en el retrato) cambia de luchador sin repetir. Si eliges **Jugar** con un mando, ese mando es J1; en la preparación, cualquier otro mando entra con **A**/**✕** en el primer lugar libre. Esc, Start u Options pausan la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
 
-| Acción | Teclado | Teclado izq. | Teclado der. | Mando |
-|---|---|---|---|---|
-| Moverse | W A S D | W A S D | Flechas | Stick o cruceta |
-| Saltar | Espacio | Espacio | Shift der. o Enter | A |
-| Mano izquierda | J | Q | J | LT |
-| Mano derecha | L | E | L | RT |
-| Alzar brazos · trepar | I | R | I | Y |
-| Cabezazo | K | F | K | RB |
-| Patada | , | C | , | X |
-| Girar para lanzar (mantener) | E | X | . | B |
+| Acción | Teclado | Teclado izq. | Teclado der. | Xbox | PlayStation |
+|---|---|---|---|---|---|
+| Moverse | W A S D | W A S D | Flechas | Stick izq. o cruceta | Stick izq. o cruceta |
+| Saltar | Espacio | Espacio | Shift der. o Enter | A | ✕ |
+| Mano izquierda | J | Q | J | LT | L2 |
+| Mano derecha | L | E | L | RT | R2 |
+| Alzar brazos · trepar | I | R | I | Y | △ |
+| Cabezazo | K | F | K | RB o LB | R1 o L1 |
+| Patada | , | C | , | X | □ |
+| Girar para lanzar (mantener) | E | X | . | B | ○ |
+| Pausa | Esc o P | Esc o P | Esc o P | Menú (Start) | Options |
 
 **M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa. Cada escenario tiene su propio sonido ambiente: viento, ciudad, canal con grillos, selva, cueva con goteras, lava que truena, un cañón con halcones y la Plaza Roja con estudiantes platicando, gorriones y goteo después de la lluvia.
 
@@ -41,13 +42,24 @@ Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el es
 
 ### Jugar con mando
 
-Conecta los mandos por Bluetooth o USB. En la preparación, pulsa **A** en un mando para tomar el primer lugar libre; los botones siguen la distribución Xbox de la tabla. **Start** pausa la pelea y desde la pausa se reinicia la ronda.
+Funcionan los mandos de Xbox One y Series, de PS5 (DualSense y DualSense Edge) y de PS4 (DualShock 4), por USB o Bluetooth, en macOS y Windows; el Switch Pro y otros mandos que Unity reconoce como gamepad también sirven. Los botones van por posición, así que el mismo pulgar hace lo mismo en cualquier mando: A en Xbox es ✕ en PlayStation. La interfaz dibuja los botones del último mando que tocaste (A B X Y con sus colores en Xbox, ✕ ○ □ △ en PlayStation) y teclas si usas el teclado.
 
-Para lanzar girando, agarra al rival con uno o ambos gatillos, mantén **B** y suelta los gatillos durante el giro. B recorre las ocho direcciones de movimiento en sentido horario, con el mismo giro físico que se usa al cambiar de dirección; al soltarlo vuelves a moverte con el stick. En el teclado se gira con **E**, **X** o **.** según la mitad. El giro se traduce en la misma secuencia de direcciones que puede emitir un agente, así que las ocho ramas de acciones y las grabaciones V3 no cambian.
+- **Quién juega:** si eliges **Jugar** con un mando, ese mando es J1 y toma el lugar del teclado. En la preparación, otro mando entra con **A**/**✕** en un lugar libre o en el de una CPU. Cada lugar queda ligado a su mando, aunque otros se conecten o desconecten.
+- **Movimiento:** el stick y la cruceta mueven en ocho direcciones medidas respecto a la cámara, así que arriba en el stick es arriba en la pantalla aunque la cámara del escenario esté girada. Si sostienes el stick justo entre dos direcciones, el luchador no titubea entre ellas.
+- **Manos:** los gatillos agarran con menos de un tercio de su recorrido y sueltan un poco por debajo de donde agarraron, para que un dedo apoyado no abra y cierre la mano. Un toque rápido golpea.
+- **Cabezazo con cualquier bumper:** RB o LB (R1 o L1), para dar cabezazos con la mano que no está agarrando.
+- **Pausa:** Start/Options o Esc pausan; **B**/**○** o CONTINUAR regresan a la pelea. El botón con el que sales de la pausa no hace saltar ni girar al luchador.
+- **Si se desconecta un mando** a media pelea, el juego se pausa y dice qué jugador se quedó sin mando. Al reconectarlo vuelve solo a su luchador; también puedes pulsar **A**/**✕** en otro mando libre para tomar su lugar. La preparación no deja empezar si un lugar de mando no tiene mando conectado. En una partida en red, la computadora que se une no pausa la pelea: ese luchador suelta todo hasta que su mando vuelve o se conecta otro, que lo toma solo.
+- **Vibración y luces:** los mandos vibran con los golpes, las caídas y el volcán. En los de PlayStation, la barra de luz toma el color de tu luchador, y las luces de jugador del DualSense marcan J1 a J4. Unity solo envía la vibración y la luz del DualSense por USB; por Bluetooth el juego manda él mismo el reporte Bluetooth del DualSense (0x31 con CRC32). En Mac, los mandos de Xbox por Bluetooth vibran con su reporte HID; por cable usan la vibración de Unity, que en Mac puede no funcionar.
+- **Diagnóstico:** la pantalla **Controles** lista los mandos que el juego detecta. Si un mando no aparece ahí, el problema está en la conexión (emparejamiento, cable o permisos del sistema), no en el juego.
+
+Para lanzar girando, agarra al rival con uno o ambos gatillos, mantén **B** (**○**) y suelta los gatillos durante el giro. B recorre las ocho direcciones de movimiento en sentido horario, con el mismo giro físico que se usa al cambiar de dirección; al soltarlo vuelves a moverte con el stick. En el teclado se gira con **E**, **X** o **.** según la mitad. El giro se traduce en la misma secuencia de direcciones que puede emitir un agente, así que las ocho ramas de acciones y las grabaciones V3 no cambian.
 
 La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o sufrir un KO, suelta los botones y gatillos antes de volver a usarlos. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico. El proyecto usa **Input System 1.19** con ambos sistemas de entrada activos; Unity descarga el paquete al abrir el proyecto, y si estaba abierto durante el cambio hay que cerrarlo y volver a abrirlo.
 
-La comprobación **GangFight → Pruebas → Controles de mando** usa un mando virtual para revisar botones, toques rápidos, agarres independientes, zona muerta, giro, pausa y desconexión. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`. Después prueba el movimiento, los ataques y los lanzamientos con un mando físico.
+La comprobación **GangFight → Pruebas → Controles de mando** usa mandos virtuales (genérico, DualSense, Xbox y Switch Pro) para revisar botones, toques rápidos, agarres independientes con su histéresis, zona muerta, las ocho direcciones con la cámara, el cabezazo con LB, el giro, el botón que sale de la pausa, la desconexión y que cada mando siga con su luchador cuando otro se va. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`.
+
+Para revisar el flujo completo sin hardware, `--gf-pad-script` (con `-batchmode`) juega con un DualSense y un Xbox virtuales: abre Controles, entra con ✕ como J1, se une el Xbox, camina, pausa y reanuda sin saltar, desconecta el Xbox y otro mando toma su lugar. Imprime `GANGFIGHT_PADS_OK`, y con `--gf-capture DIR --gf-capture-at 9999` guarda una captura de cada pantalla. `dotnet run --project tests/Rules.csproj` prueba además las direcciones del stick, la mezcla de vibración y los reportes HID (el CRC32 se compara con zlib). La vibración, la barra de luz y las luces de jugador solo se pueden comprobar con mandos físicos.
 
 ### Jugar en red
 
@@ -57,7 +69,7 @@ Dos computadoras en la misma red (el mismo Wi-Fi o el hotspot de un celular) pue
 2. En la anfitriona: **EN RED → CREAR PARTIDA**. La pantalla muestra su IP.
 3. En la otra: **EN RED** y elige la partida que aparece sola, o escribe la IP de la anfitriona en **UNIRME A LA IP** y pulsa Enter.
 4. Al conectarse, la anfitriona le da el primer lugar de CPU o vacío. Los lugares **EN RED** de la preparación dicen qué usa la otra computadora: el teclado completo, una mitad o un mando, así que allá también pueden jugar dos o más personas.
-5. La anfitriona elige escenario, rondas y luchadores, y empieza la pelea. La otra computadora la sigue sola; con Esc abre su propio menú (música, pantalla completa o salir de la partida). La pausa, la revancha y el regreso al menú los decide la anfitriona.
+5. La anfitriona elige escenario, rondas y luchadores, y empieza la pelea. La otra computadora la sigue sola; con Esc, Start u Options abre su propio menú (música, pantalla completa o salir de la partida). La pausa, la revancha y el regreso al menú los decide la anfitriona.
 
 El juego usa UDP en el puerto 47777 (`--gf-port` lo cambia). Si la partida no aparece, revisa que las dos computadoras estén en la misma red: las redes de escuelas y oficinas suelen bloquear la conexión entre equipos, y el hotspot de un celular evita ese problema. La primera vez, macOS puede preguntar si GangFight puede buscar dispositivos en la red local o aceptar conexiones entrantes: acepta en las dos computadoras.
 
@@ -90,7 +102,8 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 | `--gf-stage plataforma\|coliseo\|azotea\|trajineras\|templo\|cenote\|volcan\|barranca\|itam` | Escenario inicial al jugar; también sirve para entrenar o evaluar en otro escenario. |
 | `--gf-brawl` | Activa la física de pelea fuera de las partidas jugables. |
 | `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]`, `model:Nombre` o los roles MiniZero). |
-| `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. |
+| `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. `pad` toma el primer mando libre. |
+| `--gf-pad-script` | Recorre menús, pelea, pausa y desconexión con un DualSense y un Xbox virtuales; termina con `GANGFIGHT_PADS_OK`. |
 | `--gf-host` | Crea una partida en red al abrir el juego. Los lugares `net`, `net-left`, `net-right` y `net-pad` de `--gf-seats` se juegan desde la otra computadora. |
 | `--gf-join 192.168.1.8` | Se une a la partida en red de esa IP (también acepta `IP:puerto`). |
 | `--gf-cast 4,5,6,7` | Luchador de cada lugar (0 a 7) para partidas directas o capturas. |

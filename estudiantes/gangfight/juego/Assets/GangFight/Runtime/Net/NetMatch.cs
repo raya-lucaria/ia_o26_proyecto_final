@@ -66,7 +66,8 @@ namespace GangFight
             w.Byte((byte)seat.Remote);
             w.Byte((byte)seat.Level);
             w.Byte((byte)seat.Look);
-            w.Byte((byte)seat.Pad);
+            // Reserved: was the host's pad index. Pads stay bound to the computer they are plugged into.
+            w.Byte(0);
             w.String(seat.Role ?? "");
         }
 
@@ -77,9 +78,9 @@ namespace GangFight
                 Kind = (MatchDirector.SeatKind)r.Byte(),
                 Remote = (MatchDirector.SeatKind)r.Byte(),
                 Level = r.Byte(),
-                Look = Mathf.Clamp(r.Byte(), 0, Palette.All.Length - 1),
-                Pad = r.Byte()
+                Look = Mathf.Clamp(r.Byte(), 0, Palette.All.Length - 1)
             };
+            r.Byte(); // reserved
             string role = r.String();
             seat.Role = role.Length > 0 ? role : null;
             if (!Enum.IsDefined(typeof(MatchDirector.SeatKind), seat.Kind))

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace GangFight
 {
@@ -321,12 +322,37 @@ namespace GangFight
                 {
                     MatchDirector.SeatKind.KeyboardLeft => new KeyboardCommands(KeyboardLayout.Left),
                     MatchDirector.SeatKind.KeyboardRight => new KeyboardCommands(KeyboardLayout.Right),
-                    MatchDirector.SeatKind.Gamepad => new GamepadCommands(pads++),
+                    MatchDirector.SeatKind.Gamepad => new GamepadCommands(pads < Gamepad.all.Count ? Gamepad.all[pads++] : null),
                     // Two people on this keyboard split it in halves, as on the host.
                     _ => new KeyboardCommands(keyboards > 1 ? splitKeyboards++ == 0 ? KeyboardLayout.Left : KeyboardLayout.Right : KeyboardLayout.Full)
                 };
                 senders.Add(new RemoteSender(seat, source));
             }
+        }
+
+        // A pad seat whose pad is not connected (it was plugged in late, or dropped out) takes a pad that no other
+        // seat on this computer uses. A pad that comes back as the same device needs nothing: its seat still has it.
+        private void BindPads()
+        {
+            foreach (RemoteSender sender in senders)
+            {
+                if (sender.Source is not GamepadCommands { Connected: false } commands)
+                    continue;
+                foreach (Gamepad pad in Gamepad.all)
+                    if (!PadInUse(pad))
+                    {
+                        commands.Rebind(pad);
+                        break;
+                    }
+            }
+        }
+
+        private bool PadInUse(Gamepad pad)
+        {
+            foreach (RemoteSender sender in senders)
+                if (sender.Source is GamepadCommands commands && commands.Device == pad)
+                    return true;
+            return false;
         }
 
         // The local device for a seat, so the director can rumble this computer's gamepads.
@@ -343,6 +369,7 @@ namespace GangFight
 
         private void SendInput(float now)
         {
+            BindPads();
             // Sample every frame so no tap is missed; send at most 120 times a second (10 in the menus).
             foreach (RemoteSender sender in senders)
             {

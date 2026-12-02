@@ -23,7 +23,9 @@ namespace GangFight
             public SeatKind Kind;
             // For a remote seat: the keyboard, keyboard half or gamepad used on the other computer.
             public SeatKind Remote;
-            public int Level, Pad;
+            public int Level;
+            // The pad that joined this seat; null takes the first free pad when the match starts.
+            public Gamepad Device;
             // The luchador this seat plays (an index into Palette.All).
             public int Look;
             // A training bot or trained policy role instead of the stage-aware CPU brawler.
@@ -62,6 +64,7 @@ namespace GangFight
         // Why the setup cannot start a match yet, or null when it can.
         internal string SetupProblem =>
             Players < 2 ? "FALTAN LUCHADORES"
+            : MissingPads > 0 ? MissingPads == 1 ? "CONECTA UN MANDO" : $"CONECTA {MissingPads} MANDOS"
             : Seats.Any(seat => seat.Kind == SeatKind.Remote) && !HostConnected ? "FALTA LA OTRA COMPU"
             : !Seats.Any(seat => seat.Kind == SeatKind.Cpu && MiniZeroName(seat.Role) != null) ? null
             : Players != 2 ? "SOLO 1 CONTRA 1"
@@ -241,6 +244,9 @@ namespace GangFight
                 ShowAttract();
                 State = screen switch { "setup" => Phase.Setup, "controls" => Phase.Controls, "network" => Phase.Network, _ => Phase.Title };
             }
+            // Scripted check with virtual pads; see PadScript.
+            if (Array.IndexOf(args, "--gf-pad-script") >= 0)
+                gameObject.AddComponent<PadScript>().Run(this);
             sound.PlayMusic(true);
             Debug.Log($"GANGFIGHT_READY {Time.realtimeSinceStartup:F2}s");
         }
@@ -411,7 +417,7 @@ namespace GangFight
             return seat.Kind switch
             {
                 SeatKind.Cpu => seat.Level switch { 1 => "CPU fácil", 3 => "CPU difícil", _ => "CPU" },
-                SeatKind.Gamepad => $"J{SeatOfSlot[slot] + 1} · Mando {seat.Pad + 1}",
+                SeatKind.Gamepad => $"J{SeatOfSlot[slot] + 1} · {Pads.NameOf(PadOfSlot(slot) ?? seat.Device)}",
                 _ => $"J{SeatOfSlot[slot] + 1}"
             };
         }
@@ -447,28 +453,12 @@ namespace GangFight
             return KeyboardLayout.Full;
         }
 
-        internal bool PadSeated(int pad) => Seats.Any(seat => seat.Kind == SeatKind.Gamepad && seat.Pad == pad);
-
-        // "Press A to join": the gamepad takes the first empty seat, or else the first CPU seat.
-        internal void JoinPad(int pad)
-        {
-            int seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Empty);
-            if (seat < 0)
-                seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Cpu);
-            if (seat < 0)
-                return;
-            Seats[seat] = new Seat { Kind = SeatKind.Gamepad, Pad = pad, Level = 2, Look = Seats[seat].Look };
-            KeepLookUnique(seat);
-            sound.Play(sound.Grab, .6f, 1.2f, 0);
-        }
-
         internal void StartMatch()
         {
             var roles = new List<string>();
             var sources = new List<ICommandSource>();
             var cast = new List<int>();
-            var usedPads = new HashSet<int>(Seats.Where(seat => seat.Kind == SeatKind.Gamepad && seat.Pad < Gamepad.all.Count).Select(seat => seat.Pad));
-            var claimed = new HashSet<int>();
+            var claimed = new HashSet<Gamepad>();
             for (int i = 0; i < 4; i++)
             {
                 Seat seat = Seats[i];
@@ -492,16 +482,10 @@ namespace GangFight
                     case SeatKind.Gamepad:
                     {
                         roles.Add("keyboard");
-                        // Keep the pad that joined this seat; otherwise take the next pad nobody claimed.
-                        int pad = seat.Pad;
-                        if (pad >= Gamepad.all.Count || claimed.Contains(pad))
-                        {
-                            pad = 0;
-                            while (claimed.Contains(pad) || usedPads.Contains(pad) && pad != seat.Pad)
-                                pad++;
-                        }
-                        claimed.Add(pad);
-                        Seats[i].Pad = pad;
+                        Gamepad pad = PadForSeat(i, claimed);
+                        if (pad != null)
+                            claimed.Add(pad);
+                        Seats[i].Device = pad;
                         sources.Add(new GamepadCommands(pad));
                         break;
                     }
@@ -523,7 +507,8 @@ namespace GangFight
                 if (cast.Take(i).Contains(cast[i]))
                     cast[i] = Enumerable.Range(0, Palette.All.Length).First(look => !cast.Contains(look));
             humans = sources.ToArray();
-            // A rematch replaces the pads' command sources: stop any rumble the old ones were still timing.
+            // A rematch replaces the pads' command sources: stop any rumble the old ones were still playing.
+            PadFeedback.SilenceAll();
             InputSystem.ResetHaptics();
             RetireArena();
             RunOptions options = Options(roles.ToArray(), true);
@@ -554,8 +539,8 @@ namespace GangFight
 
         private void Rumble(int slot, float low, float high, float seconds)
         {
-            if (humans != null && slot >= 0 && slot < humans.Length && humans[slot] is GamepadCommands pad)
-                pad.Rumble(low, high, seconds);
+            if (humans != null && slot >= 0 && slot < humans.Length && humans[slot] is GamepadCommands { Connected: true } pad)
+                PadFeedback.For(pad.Device).Rumble(low, high, seconds);
         }
 
         private void OnArenaEvent(ArenaEvent e)
@@ -670,9 +655,12 @@ namespace GangFight
                 return;
             Paused = !Paused;
             if (Paused)
+            {
+                PadFeedback.SilenceAll();
                 InputSystem.ResetHaptics();
+            }
             else if (humans != null)
-                // Space, Enter or A that picked "CONTINUAR" must not make a fighter jump on the way back.
+                // A, Space, Enter or B that left the pause must not make a fighter jump or spin on the way back.
                 foreach (ICommandSource source in humans)
                     source?.Resume();
             ApplyTimeScale();
@@ -731,6 +719,7 @@ namespace GangFight
 
         internal void ToMenu()
         {
+            PadFeedback.SilenceAll();
             InputSystem.ResetHaptics();
             Paused = false;
             slowMotion = false;
@@ -806,6 +795,7 @@ namespace GangFight
             int keepLook = Seats[seat].Look;
             Seats[seat] = options[next];
             Seats[seat].Look = keepLook;
+            BindFreePad(seat);
             if (Seats[seat].Kind != SeatKind.Empty)
                 KeepLookUnique(seat);
             sound.Play(sound.Click, .5f, 1, 0);
@@ -834,15 +824,21 @@ namespace GangFight
         private void Update()
         {
             UpdateNetwork();
-            if (humans != null)
+            if (humans != null && !Paused)
+            {
+                float yaw = ViewYaw();
                 foreach (ICommandSource source in humans)
                 {
-                    // Menu keys pressed while paused are not fighter input (see Resume). A joining computer only
-                    // rumbles its pads; its controls travel to the host instead.
-                    if (!Paused && !Mirroring)
+                    // A joining computer samples its pads for the host (NetClient), also relative to its camera.
+                    if (source is GamepadCommands pad)
+                        pad.ViewYaw = yaw;
+                    // A joining computer only rumbles its pads; its controls travel to the host instead. Menu buttons
+                    // pressed while paused are not fighter input (see Resume).
+                    if (!Mirroring)
                         source?.Poll();
-                    (source as GamepadCommands)?.Tick();
                 }
+            }
+            UpdatePads();
             UpdateTransition();
 
             if (MenuInput.Pause() && State is Phase.Countdown or Phase.Fight or Phase.RoundOver)

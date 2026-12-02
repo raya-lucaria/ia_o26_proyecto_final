@@ -272,7 +272,7 @@ namespace GangFight
         private static string Keys(NetClient client, int seat, MatchDirector.SeatKind device)
         {
             if (device == MatchDirector.SeatKind.Gamepad)
-                return "gatillos · A X Y B RB";
+                return "gatillos · A X Y B · RB o LB";
             return client.KeyboardOf(seat) switch
             {
                 KeyboardLayout.Left => "WASD · Q E R F C X · Espacio",
@@ -299,7 +299,8 @@ namespace GangFight
                 MatchDirector.SeatKind.Gamepad => "EN RED · MANDO",
                 _ => "EN RED · TECLADO"
             },
-            _ => "MANDO"
+            // A pad seat names its pad (DUALSENSE, XBOX) once one has joined it.
+            _ => seat.Device != null ? Pads.NameOf(seat.Device).ToUpperInvariant() : "MANDO"
         };
 
         private static string RemoteHint(MatchDirector.Seat seat) => seat.Remote switch
@@ -335,7 +336,11 @@ namespace GangFight
             }
             if (nav.y != 0)
                 clientChoice = (clientChoice - nav.y + ClientItems.Length) % ClientItems.Length;
-            if (MenuInput.Confirm())
+            // B/Circle closes the menu. Start/Options and Esc toggle it in the director, so they do not also pick the
+            // highlighted item.
+            if (MenuInput.Back(escape: false))
+                director.ClientMenu = false;
+            else if (MenuInput.Confirm(start: false))
                 ActivateClient();
         }
 
@@ -362,7 +367,6 @@ namespace GangFight
         private void RefreshMatchNetwork()
         {
             bool mirroring = director.Mirroring;
-            hint.text = mirroring ? "Esc · menú" : "Esc · pausa";
             string news = director.Hosting || mirroring ? director.Notice : null;
             matchNotice.enabled = news != null;
             if (news != null)

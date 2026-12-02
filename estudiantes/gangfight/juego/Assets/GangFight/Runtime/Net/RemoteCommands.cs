@@ -83,9 +83,17 @@ namespace GangFight
             return released;
         }
 
-        protected override int AxisX() => x;
-        protected override int AxisZ() => z;
+        protected override (int x, int z) Axes() => (x, z);
         protected override bool SpinHeld() => spin;
+
+        // The host stops polling while paused. Presses the other computer made meanwhile were for its own menu, so
+        // they are forgotten instead of reaching the fighter after the pause.
+        public override void Resume()
+        {
+            Array.Copy(presses, seenPresses, presses.Length);
+            Array.Copy(releases, seenReleases, releases.Length);
+            base.Resume();
+        }
     }
 
     // On the joining computer: counts presses and releases of one local device between datagrams.

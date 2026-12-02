@@ -36,14 +36,16 @@ namespace GangFight
         protected abstract bool Held(int index);
         protected abstract bool Pressed(int index);
         protected abstract bool Released(int index);
-        protected abstract int AxisX();
-        protected abstract int AxisZ();
+        protected abstract (int x, int z) Axes();
         protected abstract bool SpinHeld();
+        // Reads analog controls once before Held, Pressed and Released are asked.
+        protected virtual void Refresh() { }
 
         public void Poll()
         {
             if (!Connected)
                 return;
+            Refresh();
             // A spin held through a round reset waits until it is let go.
             if (!SpinHeld())
                 rearmSpin = false;
@@ -83,7 +85,7 @@ namespace GangFight
                 }
             if (!Connected)
                 return default;
-            int x = AxisX(), z = AxisZ();
+            (int x, int z) = Axes();
             if (SpinHeld() && !rearmSpin)
             {
                 // The turn starts from the direction being held, if any.
@@ -108,6 +110,7 @@ namespace GangFight
             var pad = new RemotePad { Connected = Connected };
             if (!pad.Connected)
                 return pad;
+            Refresh();
             for (int i = 0; i < Buttons.Length; i++)
             {
                 if (Held(i))
@@ -117,8 +120,7 @@ namespace GangFight
                 if (Released(i))
                     pad.Released |= (byte)(1 << i);
             }
-            pad.X = AxisX();
-            pad.Z = AxisZ();
+            (pad.X, pad.Z) = Axes();
             pad.Spin = SpinHeld();
             return pad;
         }
@@ -127,23 +129,31 @@ namespace GangFight
         {
             physical = sampled = rearm = 0;
             spinning = false;
-            rearmSpin = Connected && SpinHeld();
+            bool connected = Connected;
+            if (connected)
+                Refresh();
+            rearmSpin = connected && SpinHeld();
             for (int i = 0; i < Buttons.Length; i++)
             {
                 transitions[i].Clear();
-                if (Connected && Held(i))
+                if (connected && Held(i))
                     rearm |= Buttons[i];
             }
         }
 
-        // Polling stops while the game is paused, so `physical` still holds what was down when it paused.
-        public void Resume()
+        // Polling stops while the game is paused, so `physical` still holds what was down when it paused. A button
+        // pressed to leave the pause (A on "CONTINUAR", B to go back) waits for its release instead of jumping or
+        // spinning the fighter.
+        public virtual void Resume()
         {
             if (!Connected)
                 return;
+            Refresh();
             for (int i = 0; i < Buttons.Length; i++)
                 if (Held(i) && (physical & Buttons[i]) == 0)
                     rearm |= Buttons[i];
+            if (SpinHeld() && !spinning)
+                rearmSpin = true;
         }
     }
 
@@ -226,100 +236,147 @@ namespace GangFight
         protected override bool Held(int index) => Any(keys[index], KeyHeld);
         protected override bool Pressed(int index) => Any(keys[index], KeyDown);
         protected override bool Released(int index) => Any(keys[index], KeyUp);
-        protected override int AxisX() => (Any(right, KeyHeld) ? 1 : 0) - (Any(left, KeyHeld) ? 1 : 0);
-        protected override int AxisZ() => (Any(up, KeyHeld) ? 1 : 0) - (Any(down, KeyHeld) ? 1 : 0);
+        protected override (int x, int z) Axes() => ((Any(right, KeyHeld) ? 1 : 0) - (Any(left, KeyHeld) ? 1 : 0),
+            (Any(up, KeyHeld) ? 1 : 0) - (Any(down, KeyHeld) ? 1 : 0));
         protected override bool SpinHeld() => Any(spin, KeyHeld);
     }
 
+    // One pad, bound to the device itself rather than to its place in Gamepad.all: that list closes up when a pad drops
+    // out, which handed one player's fighter to another player's pad. A pad that reconnects comes back as the same
+    // device, so its seat picks it up again on its own.
+    //
+    // Buttons by position, so the same thumb does the same thing on every pad:
+    //   South (A, Cross) jumps · LT/RT (L2/R2) are the hands · North (Y, Triangle) raises the arms
+    //   RB or LB (R1 or L1) headbutts · West (X, Square) kicks · hold East (B, Circle) to spin · Start/Options pauses.
     public sealed class GamepadCommands : CommandQueue
     {
-        private readonly int index;
-        private Gamepad device;
+        // A grip needs under a third of the trigger's travel and lets go a little below where it caught, so a resting
+        // finger or a worn trigger does not flutter the hand open and closed.
+        public const float TriggerPress = .3f, TriggerRelease = .18f;
+        private readonly StickCompass compass = new();
+        private Gamepad pad;
+        private bool leftGrip, rightGrip;
 
-        public GamepadCommands(int index) => this.index = index;
+        public GamepadCommands(Gamepad pad) => this.pad = pad;
 
-        // Bound to the pad itself, not to its place in Gamepad.all: that list closes up when a pad drops out, which
-        // handed one player's fighter to the other player's pad for the rest of the match. A reconnected pad comes
-        // back as the same device.
-        private Gamepad Pad
+        public Gamepad Device => pad;
+        public override bool Connected => pad != null && pad.added;
+        public override string Label => Pads.NameOf(pad);
+        // The camera's heading (degrees clockwise from +Z). The director keeps it current so that up on the stick
+        // walks up the screen on stages whose camera is turned a little.
+        public float ViewYaw { get; set; }
+
+        // A seat whose pad dropped out takes another one. Buttons already held on it wait for a release.
+        public void Rebind(Gamepad next)
         {
-            get
-            {
-                if (device == null && index >= 0 && index < Gamepad.all.Count)
-                    device = Gamepad.all[index];
-                return device != null && device.added ? device : null;
-            }
-        }
-        public override bool Connected => Pad != null;
-        public override string Label => $"Mando {index + 1}";
-        private float rumbleUntil;
-
-        // Short force feedback; the director calls Tick every frame to stop it on time.
-        public void Rumble(float low, float high, float seconds)
-        {
-            Gamepad pad = Pad;
-            if (pad == null)
-                return;
-            pad.SetMotorSpeeds(low, high);
-            rumbleUntil = Mathf.Max(rumbleUntil, Time.unscaledTime + seconds);
+            pad = next;
+            leftGrip = rightGrip = false;
+            compass.Reset();
+            Clear();
         }
 
-        public void Tick()
+        protected override void Refresh()
         {
-            if (rumbleUntil > 0 && Time.unscaledTime >= rumbleUntil)
-            {
-                rumbleUntil = 0;
-                Pad?.SetMotorSpeeds(0, 0);
-            }
+            leftGrip = pad.leftTrigger.ReadValue() >= (leftGrip ? TriggerRelease : TriggerPress);
+            rightGrip = pad.rightTrigger.ReadValue() >= (rightGrip ? TriggerRelease : TriggerPress);
         }
 
-        // Xbox layout: A jumps, LT and RT are the hands, Y raises the arms, RB headbutts, X kicks and holding
-        // B spins. Start pauses.
-        private bool Button(int button, System.Func<UnityEngine.InputSystem.Controls.ButtonControl, bool> test)
+        protected override bool Held(int button) => button switch
         {
-            Gamepad pad = Pad;
-            if (pad == null)
-                return false;
-            return button switch
-            {
-                0 => test(pad.buttonSouth),
-                1 => test(pad.leftTrigger),
-                2 => test(pad.rightTrigger),
-                3 => test(pad.buttonNorth),
-                4 => test(pad.rightShoulder),
-                _ => test(pad.buttonWest)
-            };
-        }
+            0 => pad.buttonSouth.isPressed,
+            1 => leftGrip,
+            2 => rightGrip,
+            3 => pad.buttonNorth.isPressed,
+            4 => pad.rightShoulder.isPressed || pad.leftShoulder.isPressed,
+            _ => pad.buttonWest.isPressed
+        };
 
-        protected override bool Held(int button) => Button(button, b => b.isPressed);
-        protected override bool Pressed(int button) => Button(button, b => b.wasPressedThisFrame);
-        protected override bool Released(int button) => Button(button, b => b.wasReleasedThisFrame);
-        protected override bool SpinHeld() => Pad is { } pad && pad.buttonEast.isPressed;
-
-        private Vector2 Stick()
+        // Triggers are read by level (Refresh); a full press and release inside one frame is not possible on them.
+        protected override bool Pressed(int button) => button switch
         {
-            Gamepad pad = Pad;
-            if (pad == null)
-                return Vector2.zero;
-            Vector2 stick = pad.leftStick.ReadValue();
+            0 => pad.buttonSouth.wasPressedThisFrame,
+            1 or 2 => false,
+            3 => pad.buttonNorth.wasPressedThisFrame,
+            4 => pad.rightShoulder.wasPressedThisFrame || pad.leftShoulder.wasPressedThisFrame,
+            _ => pad.buttonWest.wasPressedThisFrame
+        };
+
+        protected override bool Released(int button) => button switch
+        {
+            0 => pad.buttonSouth.wasReleasedThisFrame,
+            1 or 2 => false,
+            3 => pad.buttonNorth.wasReleasedThisFrame,
+            // Letting go of one bumper while the other stays down is not a release.
+            4 => (pad.rightShoulder.wasReleasedThisFrame || pad.leftShoulder.wasReleasedThisFrame) && !Held(4),
+            _ => pad.buttonWest.wasReleasedThisFrame
+        };
+
+        protected override bool SpinHeld() => pad.buttonEast.isPressed;
+
+        protected override (int x, int z) Axes()
+        {
+            // The d-pad is exact, so it skips the stick's hysteresis.
             Vector2 dpad = pad.dpad.ReadValue();
-            return stick.sqrMagnitude > dpad.sqrMagnitude ? stick : dpad;
+            if (dpad.sqrMagnitude > .25f)
+                return compass.Read(dpad.x, dpad.y, ViewYaw, sticky: false);
+            Vector2 stick = pad.leftStick.ReadValue();
+            return compass.Read(stick.x, stick.y, ViewYaw);
         }
-
-        protected override int AxisX() => Digital(Stick().x);
-        protected override int AxisZ() => Digital(Stick().y);
-        // The dead zone ignores small stick drift.
-        private static int Digital(float value) => value >= .35f ? 1 : value <= -.35f ? -1 : 0;
     }
 
-    // Menu navigation from any keyboard or gamepad.
+    // Menu navigation from any keyboard or gamepad. It also remembers which kind of device was used last, so the
+    // on-screen prompts can show that device's buttons.
     public static class MenuInput
     {
         private static float repeat;
         private static Vector2Int held;
+        private static int trackedFrame = -1;
+        private static bool usingPad, decided;
+        private static Gamepad lastPad;
+
+        // The pad that was used last, or the first one connected.
+        internal static Gamepad LastPad => lastPad != null && lastPad.added ? lastPad : Gamepad.all.Count > 0 ? Gamepad.all[0] : null;
+
+        // What the prompts should show: the last device touched; pads win at startup if one is connected.
+        internal static Scheme Scheme
+        {
+            get
+            {
+                Track();
+                return usingPad && LastPad is { } pad ? Scheme.Gamepad(Pads.FamilyOf(pad)) : Scheme.Keyboard();
+            }
+        }
+
+        internal static void Track()
+        {
+            if (trackedFrame == Time.frameCount)
+                return;
+            trackedFrame = Time.frameCount;
+            if (!decided && Time.frameCount > 2)
+            {
+                decided = true;
+                usingPad = Gamepad.all.Count > 0;
+            }
+            if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
+                usingPad = false;
+            foreach (Gamepad pad in Gamepad.all)
+                if (pad.wasUpdatedThisFrame && Touched(pad))
+                {
+                    usingPad = decided = true;
+                    lastPad = pad;
+                }
+        }
+
+        private static bool Touched(Gamepad pad) =>
+            pad.buttonSouth.wasPressedThisFrame || pad.buttonEast.wasPressedThisFrame || pad.buttonWest.wasPressedThisFrame ||
+            pad.buttonNorth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame || pad.selectButton.wasPressedThisFrame ||
+            pad.leftShoulder.wasPressedThisFrame || pad.rightShoulder.wasPressedThisFrame ||
+            pad.leftTrigger.wasPressedThisFrame || pad.rightTrigger.wasPressedThisFrame ||
+            pad.dpad.ReadValue().sqrMagnitude > .25f || pad.leftStick.ReadValue().sqrMagnitude > .36f;
 
         public static Vector2Int Direction()
         {
+            Track();
             Vector2Int raw = Vector2Int.zero;
             if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) raw.y++;
             if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) raw.y--;
@@ -353,21 +410,24 @@ namespace GangFight
             return raw;
         }
 
-        public static bool Confirm()
+        // Enter, Space, or A/Cross on any pad. Start/Options also confirms, except in the pause menu, where it only
+        // toggles the pause and must not pick the highlighted item.
+        public static bool Confirm(bool start = true)
         {
             // Alt+Enter toggles fullscreen and must not also pick the highlighted item.
             bool alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
             if (!alt && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) || Input.GetKeyDown(KeyCode.Space))
                 return true;
             foreach (Gamepad pad in Gamepad.all)
-                if (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame)
+                if (pad.buttonSouth.wasPressedThisFrame || start && pad.startButton.wasPressedThisFrame)
                     return true;
             return false;
         }
 
-        public static bool Back()
+        // Esc, Backspace, or B/Circle on any pad. In the pause menu Esc already toggles the pause, so it is left out.
+        public static bool Back(bool escape = true)
         {
-            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace))
+            if (escape && Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace))
                 return true;
             foreach (Gamepad pad in Gamepad.all)
                 if (pad.buttonEast.wasPressedThisFrame)
@@ -383,6 +443,24 @@ namespace GangFight
                 if (pad.startButton.wasPressedThisFrame)
                     return true;
             return false;
+        }
+
+        // The pad that confirmed this frame (A/Cross or Start/Options), or null for the keyboard and mouse.
+        internal static Gamepad Pressing()
+        {
+            foreach (Gamepad pad in Gamepad.all)
+                if (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame)
+                    return pad;
+            return null;
+        }
+
+        // A pad that pressed A/Cross this frame and is not in `taken`, or null.
+        internal static Gamepad Joining(System.Func<Gamepad, bool> taken)
+        {
+            foreach (Gamepad pad in Gamepad.all)
+                if (pad.buttonSouth.wasPressedThisFrame && !taken(pad))
+                    return pad;
+            return null;
         }
     }
 }
