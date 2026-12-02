@@ -19,6 +19,10 @@ namespace GangFight
         private static readonly List<Entry> entries = new();
         private static float capturedAt;
 
+        // Network mirror: bodies are placed every frame from the host's interpolated snapshots, so visuals
+        // follow them exactly instead of blending fixed steps.
+        internal static bool Exact;
+
         public static Transform Follow(Rigidbody body, Transform container, string name)
         {
             var visual = new GameObject(name).transform;
@@ -95,6 +99,11 @@ namespace GangFight
                 }
                 if (!visible)
                     continue;
+                if (Exact)
+                {
+                    Snap(entry);
+                    continue;
+                }
                 entry.Visual.SetPositionAndRotation(
                     Vector3.LerpUnclamped(entry.PreviousPosition, entry.CurrentPosition, alpha),
                     Quaternion.SlerpUnclamped(entry.PreviousRotation, entry.CurrentRotation, alpha));

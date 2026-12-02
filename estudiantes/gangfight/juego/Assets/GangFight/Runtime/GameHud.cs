@@ -9,7 +9,7 @@ namespace GangFight
 {
     // Game interface built with uGUI: title, fight setup, controls, player cards, name tags, banners,
     // pause and results. Keyboard and gamepad navigation run in Update; buttons also take the mouse.
-    internal sealed class GameHud : MonoBehaviour
+    internal sealed partial class GameHud : MonoBehaviour
     {
         private static readonly Color Panel = new(.07f, .06f, .12f, .84f);
         private static readonly Color PanelSoft = new(1, 1, 1, .1f);
@@ -19,7 +19,7 @@ namespace GangFight
         private static readonly Color Pink = Visuals.Hex("FF5A8A");
         private static readonly Color Ink = new(.06f, .03f, .12f, .9f);
         private static readonly Rect FaceArea = new(.385f, .29f, .23f, .48f);
-        private static readonly string[] TitleItems = { "JUGAR", "CONTROLES", "SALIR" };
+        private static readonly string[] TitleItems = { "JUGAR", "EN RED", "CONTROLES", "SALIR" };
         private static readonly string[] PauseItems = { "CONTINUAR", "REINICIAR RONDA", "MÚSICA: SÍ", "PANTALLA COMPLETA", "MENÚ DE PELEA", "SALIR DEL JUEGO" };
         private static readonly string[] ResultItems = { "REVANCHA", "MENÚ DE PELEA" };
 
@@ -137,13 +137,27 @@ namespace GangFight
                     if (MenuInput.Back() || MenuInput.Confirm())
                         director.ToTitle();
                     break;
+                case MatchDirector.Phase.Network:
+                    NetworkInput(nav);
+                    break;
                 case MatchDirector.Phase.Results:
+                    // On a joining computer the host decides between a rematch and the menu.
+                    if (director.Mirroring)
+                    {
+                        ClientMenuInput(nav);
+                        break;
+                    }
                     if (nav.x != 0 || nav.y != 0)
                         resultChoice = (resultChoice + 1) % ResultItems.Length;
                     if (director.Timer > 1.2f && MenuInput.Confirm())
                         ActivateResult();
                     break;
                 default:
+                    if (director.Mirroring)
+                    {
+                        ClientMenuInput(nav);
+                        break;
+                    }
                     if (!director.Paused)
                         break;
                     if (nav.y != 0)
@@ -165,7 +179,8 @@ namespace GangFight
         private void ActivateTitle()
         {
             if (titleChoice == 0) director.OpenSetup();
-            else if (titleChoice == 1) director.OpenControls();
+            else if (titleChoice == 1) director.OpenNetwork();
+            else if (titleChoice == 2) director.OpenControls();
             else director.Quit();
         }
 
@@ -240,6 +255,8 @@ namespace GangFight
             BuildSetup();
             BuildControls();
             BuildMatch();
+            BuildNetwork();
+            BuildNetworkExtras();
             fade = Stretch("Fundido", root).gameObject.AddComponent<Image>();
             fade.color = new Color(0, 0, 0, 0);
             fade.raycastTarget = false;
@@ -419,7 +436,12 @@ namespace GangFight
                 pick.transition = Selectable.Transition.None;
                 pick.navigation = new Navigation { mode = Navigation.Mode.None };
                 pick.onClick.AddListener(() => director.ChangeLook(seat));
-                card.Kind = Label(c, new Vector2(.5f, 1), new Vector2(0, -282), new Vector2(cardWidth, 44), "", 30, TextColor);
+                card.Kind = Label(c, new Vector2(.5f, 1), new Vector2(0, -282), new Vector2(cardWidth - 12, 44), "", 30, TextColor);
+                // Long kinds such as EN RED · TECLADO IZQ. shrink to fit on one line.
+                card.Kind.verticalOverflow = VerticalWrapMode.Truncate;
+                card.Kind.resizeTextForBestFit = true;
+                card.Kind.resizeTextMinSize = 16;
+                card.Kind.resizeTextMaxSize = 30;
                 card.Hint = Label(c, new Vector2(.5f, 1), new Vector2(0, -318), new Vector2(cardWidth - 16, 34), "", 18, Muted, TextAnchor.MiddleCenter, 1);
                 Button(c, new Vector2(0, 0), new Vector2(50, 30), new Vector2(60, 40), "<", 28, () => director.ChangeSeat(seat, -1));
                 Button(c, new Vector2(1, 0), new Vector2(-50, 30), new Vector2(60, 40), ">", 28, () => director.ChangeSeat(seat, 1));
@@ -584,15 +606,20 @@ namespace GangFight
             MatchDirector.Phase phase = director.State;
             fade.color = new Color(.02f, .01f, .04f, director.Fade);
             fade.enabled = director.Fade > .001f;
-            bool inMatch = phase is not (MatchDirector.Phase.Title or MatchDirector.Phase.Setup or MatchDirector.Phase.Controls);
+            bool inMatch = !director.InMenu;
             Show(titleScreen, phase == MatchDirector.Phase.Title);
             Show(setupScreen, phase == MatchDirector.Phase.Setup);
             Show(controlsScreen, phase == MatchDirector.Phase.Controls);
+            Show(networkScreen, phase == MatchDirector.Phase.Network);
             Show(matchScreen, inMatch);
+            if (phase != MatchDirector.Phase.Network)
+                director.TypingAddress = false;
             if (phase == MatchDirector.Phase.Title)
                 RefreshTitle();
             else if (phase == MatchDirector.Phase.Setup)
                 RefreshSetup();
+            else if (phase == MatchDirector.Phase.Network)
+                RefreshNetwork();
             else if (inMatch)
                 RefreshMatch();
         }
@@ -641,17 +668,7 @@ namespace GangFight
                 card.Face.texture = FighterLook.Masks(seat.Look)[(int)(empty ? Expression.Blink : selected ? Expression.Happy : Expression.Normal)];
                 card.Face.color = empty ? new Color(1, 1, 1, .3f) : Color.white;
                 card.Number.color = empty ? Muted : TextColor;
-                card.Kind.text = seat.Kind switch
-                {
-                    MatchDirector.SeatKind.Empty => "VACÍO",
-                    MatchDirector.SeatKind.Cpu when seat.Role != null => seat.Role.StartsWith("model:") ? MatchDirector.ModelName(seat.Role).ToUpperInvariant()
-                        : MatchDirector.MiniZeroName(seat.Role) is { } zero ? zero.ToUpperInvariant() : "BOT " + seat.Role.ToUpperInvariant(),
-                    MatchDirector.SeatKind.Cpu => seat.Level switch { 1 => "CPU FÁCIL", 3 => "CPU DIFÍCIL", _ => "CPU NORMAL" },
-                    MatchDirector.SeatKind.Keyboard => "TECLADO",
-                    MatchDirector.SeatKind.KeyboardLeft => "TECLADO IZQ.",
-                    MatchDirector.SeatKind.KeyboardRight => "TECLADO DER.",
-                    _ => "MANDO"
-                };
+                card.Kind.text = KindText(seat);
                 card.Kind.color = empty ? Muted : TextColor;
                 card.Hint.text = selected && !empty ? "Enter o A: cambiar luchador" : seat.Kind switch
                 {
@@ -659,6 +676,7 @@ namespace GangFight
                     MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
                     MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
                     MatchDirector.SeatKind.Gamepad => "Gatillos · A X Y B RB",
+                    MatchDirector.SeatKind.Remote => RemoteHint(seat),
                     MatchDirector.SeatKind.Cpu when seat.Role != null && seat.Role.StartsWith("model:") => seat.Role == FighterAgent.LstmRole ? "Red recurrente de validación" : "Red densa del equipo",
                     MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
                     MatchDirector.SeatKind.Cpu => "Controlado por la máquina",
@@ -669,6 +687,7 @@ namespace GangFight
             roundsValue.text = director.RoundsToWin.ToString();
             startButton.label.text = director.SetupProblem ?? "¡A PELEAR!";
             startButton.back.color = Highlight(setupRow == 6);
+            RefreshSetupNetwork();
         }
 
         private void RefreshMatch()
@@ -759,6 +778,7 @@ namespace GangFight
             Show(resultsLayer, director.State == MatchDirector.Phase.Results);
             if (director.State == MatchDirector.Phase.Results)
                 RefreshResults(arena);
+            RefreshMatchNetwork();
         }
 
         private void NameTags(Arena arena)
