@@ -218,7 +218,7 @@ def summarize_objects(events, slot, plan):
                     approached.add(prop_id)
             elif kind == "prop_throw":
                 launches.add((prop_id, event["throw_id"]))
-            elif kind == "prop_hit":
+            elif kind == "prop_hit" and "throw_id" in event:
                 launch = prop_id, event["throw_id"]
                 impacts[prop_id] += 1
                 hits.add(launch)
