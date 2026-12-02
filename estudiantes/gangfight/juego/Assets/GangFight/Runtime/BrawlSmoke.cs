@@ -169,10 +169,16 @@ namespace GangFight
         {
             PlaceDuel(.86f);
             Advance(button, 2);
-            Advance(0, 28);
-            Require(Count(attack) == 1 && Count(attack + "_hit") == 1 && Rival.Stagger > 0,
+            // Stagger wears off at about 0.47 per second, so a light hit is gone before the window ends: keep the peak.
+            float peak = Rival.Stagger;
+            for (int i = 0; i < 28; i++)
+            {
+                Advance(0, 1);
+                peak = Mathf.Max(peak, Rival.Stagger);
+            }
+            Require(Count(attack) == 1 && Count(attack + "_hit") == 1 && peak > 0,
                 $"a short tap of {button} connects and damages the rival once");
-            Debug.Log($"GangFight brawl · {attack}: stagger {Rival.Stagger:F2}");
+            Debug.Log($"GangFight brawl · {attack}: peak stagger {peak:F2}");
         }
 
         private static float MaskTop(Fighter fighter)
@@ -245,7 +251,9 @@ namespace GangFight
 
         private void CheckThrownBlock()
         {
-            PlaceDuel(2.5f);
+            // Throw from 3 m behind the centre: the toss comes down about 6 m away, still on the platform.
+            Place(arena.Center + Vector3.back * 3, Vector3.forward);
+            Advance(0, 22);
             Rigidbody block = arena.PracticeBlock;
             block.position = Player.Position + Vector3.forward * .76f + Vector3.up * .18f;
             block.rotation = Quaternion.identity;
@@ -255,20 +263,36 @@ namespace GangFight
             Advance(Overhead, 45);
             Require(Player.Lifting, "both hands can pick up the practice block");
             block.useGravity = true;
+            float trunkHeight = Rival.Position.y;
             events.Clear();
             Advance(FighterButtons.RaiseArms, 1);
             Require(Count("throw") == 1, "letting go of the block launches it once");
-            // Place the rival in the real throw's path before the block has reached the floor.
-            Rival.SetTestPosition(block.position + block.linearVelocity.normalized * .85f);
+            // The rival stands where the block's arc comes down to trunk height, facing the throw. The block clips the
+            // head and then strikes the chest over a few steps, like a real toss, and any of those contacts can score.
+            // Don't teleport the rival against the block instead: every limb touches it in the same step, and how the
+            // solver splits that blow among them (it shifts with unrelated bodies in the scene) decides whether any
+            // single limb reaches the prop-hit threshold.
+            Vector3 landing = ArcAtHeight(block.position, block.linearVelocity, trunkHeight);
+            Vector3 incoming = Vector3.ProjectOnPlane(block.linearVelocity, Vector3.up).normalized;
+            float distance = Vector3.ProjectOnPlane(landing - Player.Position, Vector3.up).magnitude;
+            Rival.Reset(new Vector3(landing.x, arena.Center.y, landing.z), -incoming);
             Physics.SyncTransforms();
             float peakDamage = 0;
-            for (int i = 0; i < 25; i++)
+            for (int i = 0; i < 75; i++)
             {
                 Advance(0, 1);
                 peakDamage = Mathf.Max(peakDamage, Rival.Stagger);
             }
-            Debug.Log($"GangFight brawl · practice block stagger {peakDamage:F2}, {PropHitDetails()}");
+            Debug.Log($"GangFight brawl · practice block comes down {distance:F2} m away, stagger {peakDamage:F2}, {PropHitDetails()}");
             Require(Count("prop_hit") == 1 && peakDamage > 0, "a block tossed by the controls damages the rival once");
+        }
+
+        // Where a body thrown from `start` at `velocity` comes down through `height`, ignoring drag.
+        private static Vector3 ArcAtHeight(Vector3 start, Vector3 velocity, float height)
+        {
+            float gravity = -Physics.gravity.y;
+            float time = (velocity.y + Mathf.Sqrt(velocity.y * velocity.y + 2 * gravity * (start.y - height))) / gravity;
+            return start + Vector3.ProjectOnPlane(velocity, Vector3.up) * time + Vector3.up * (height - start.y);
         }
 
         private void CheckPropKnockout()
