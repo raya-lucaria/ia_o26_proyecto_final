@@ -42,6 +42,14 @@ namespace GangFight
             Interrupted = timeLimit;
         }
 
+        // Network play: the joining computer copies the host's outcome instead of resolving falls.
+        internal void Restore(int remaining, int winner, bool finished)
+        {
+            Remaining = remaining;
+            Winner = winner;
+            Finished = finished;
+        }
+
         public float Reward(int slot)
         {
             int bit = 1 << slot;

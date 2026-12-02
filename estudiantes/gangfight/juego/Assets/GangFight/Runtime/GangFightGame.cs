@@ -145,6 +145,9 @@ namespace GangFight
         {
             try
             {
+                // A computer that joined a network match shows the host's physics instead of running its own.
+                if (director != null && director.Mirroring)
+                    return;
                 foreach (Arena arena in arenas)
                     arena.Prepare();
                 academy?.EnvironmentStep();
@@ -155,6 +158,7 @@ namespace GangFight
                     Smoothing.Capture();
                 foreach (Arena arena in arenas)
                     arena.Resolve(StepSeconds);
+                director?.AfterPhysicsStep();
 
                 if (options.Evaluate && arenas[0].Finished)
                 {

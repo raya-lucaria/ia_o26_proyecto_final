@@ -134,9 +134,6 @@ namespace GangFight
         public override void Step(float dt)
         {
             base.Step(dt);
-            float flap = Blowing ? 4 : Warning ? 2.2f : 1;
-            foreach (var (cloth, phase) in clothes)
-                cloth.localRotation = Quaternion.Euler(Mathf.Sin(clock * 1.7f * flap + phase) * 9 * flap + Mathf.Sin(clock * 3.1f + phase * 2) * 3, 0, 0);
             if (Blowing)
             {
                 // A street gust shoves everyone on the roof; gripping the scenery holds you in place.
@@ -151,6 +148,21 @@ namespace GangFight
                     if (prop && prop.gameObject.activeSelf)
                         prop.AddForce(GustDirection * (GustStrength * .5f * ramp), ForceMode.Acceleration);
             }
+            Animate();
+        }
+
+        internal override void FollowHost(float hostClock, float dt)
+        {
+            base.FollowHost(hostClock, dt);
+            Animate();
+        }
+
+        // Cloth flaps harder before and during a gust; the streaks show the wind and the beacons blink.
+        private void Animate()
+        {
+            float flap = Blowing ? 4 : Warning ? 2.2f : 1;
+            foreach (var (cloth, phase) in clothes)
+                cloth.localRotation = Quaternion.Euler(Mathf.Sin(clock * 1.7f * flap + phase) * 9 * flap + Mathf.Sin(clock * 3.1f + phase * 2) * 3, 0, 0);
             if (gustStreaks)
             {
                 var emission = gustStreaks.emission;

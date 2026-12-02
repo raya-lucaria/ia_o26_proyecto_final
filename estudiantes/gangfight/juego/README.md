@@ -49,6 +49,20 @@ La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o 
 
 La comprobación **GangFight → Pruebas → Controles de mando** usa un mando virtual para revisar botones, toques rápidos, agarres independientes, zona muerta, giro, pausa y desconexión. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`. Después prueba el movimiento, los ataques y los lanzamientos con un mando físico.
 
+### Jugar en red
+
+Dos computadoras en la misma red (el mismo Wi-Fi o el hotspot de un celular) pueden jugar la misma pelea. Una es la **anfitriona**: corre la física y la partida. La otra **se une**: manda los controles de sus jugadores y muestra la pelea de la anfitriona con todos los gráficos, pero no simula nada por su cuenta, así que las dos pantallas nunca se separan. Quien se une ve el efecto de sus controles con alrededor de una décima de segundo de retraso; en la anfitriona no hay retraso.
+
+1. Compila la misma versión en las dos computadoras; si no coinciden, el juego lo dice al conectarse.
+2. En la anfitriona: **EN RED → CREAR PARTIDA**. La pantalla muestra su IP.
+3. En la otra: **EN RED** y elige la partida que aparece sola, o escribe la IP de la anfitriona en **UNIRME A LA IP** y pulsa Enter.
+4. Al conectarse, la anfitriona le da el primer lugar de CPU o vacío. Los lugares **EN RED** de la preparación dicen qué usa la otra computadora: el teclado completo, una mitad o un mando, así que allá también pueden jugar dos o más personas.
+5. La anfitriona elige escenario, rondas y luchadores, y empieza la pelea. La otra computadora la sigue sola; con Esc abre su propio menú (música, pantalla completa o salir de la partida). La pausa, la revancha y el regreso al menú los decide la anfitriona.
+
+El juego usa UDP en el puerto 47777 (`--gf-port` lo cambia). Si la partida no aparece, revisa que las dos computadoras estén en la misma red: las redes de escuelas y oficinas suelen bloquear la conexión entre equipos, y el hotspot de un celular evita ese problema. La primera vez, macOS puede preguntar si GangFight puede buscar dispositivos en la red local o aceptar conexiones entrantes: acepta en las dos computadoras.
+
+Para pruebas sin nadie en el teclado, `--gf-host --gf-seats keyboard,net,cpu --gf-play` espera a la otra computadora y empieza en cuanto se conecta; `--gf-join 127.0.0.1 --gf-net-script` se une desde la misma Mac con controles automáticos. Con `--gf-trace`, las dos copias escriben `GANGFIGHT_NET` cada segundo y `GANGFIGHT_NET_POSE` cada 50 pasos de física, para comparar posiciones.
+
 ### Escenarios
 
 | Escenario | Qué tiene |
@@ -77,6 +91,8 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 | `--gf-brawl` | Activa la física de pelea fuera de las partidas jugables. |
 | `--gf-opponents edge,brawler:3` | Empieza una partida directa: tú con el teclado contra esos rivales (bots de entrenamiento, `brawler[:1-3]`, `model:Nombre` o los roles MiniZero). |
 | `--gf-seats keyboard,cpu,cpu3,pad` | Llena los cuatro lugares y empieza la partida con `--gf-play`. |
+| `--gf-host` | Crea una partida en red al abrir el juego. Los lugares `net`, `net-left`, `net-right` y `net-pad` de `--gf-seats` se juegan desde la otra computadora. |
+| `--gf-join 192.168.1.8` | Se une a la partida en red de esa IP (también acepta `IP:puerto`). |
 | `--gf-cast 4,5,6,7` | Luchador de cada lugar (0 a 7) para partidas directas o capturas. |
 | `--gf-demo` | Partida solo de CPUs que se repite, útil para exhibir el juego. |
 | `--gf-mode brawlsmoke` | Pruebas sin gráficos de la física de pelea; termina con `GANGFIGHT_BRAWL_OK`. |

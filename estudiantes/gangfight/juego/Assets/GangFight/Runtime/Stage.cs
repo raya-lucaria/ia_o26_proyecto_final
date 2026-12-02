@@ -178,6 +178,12 @@ namespace GangFight
 
         public virtual void Step(float dt) => clock += dt;
 
+        internal float Clock => clock;
+
+        // Network play: the joining computer follows the host's stage clock and runs only the visual part of
+        // Step (cloth, lights, fan blades). Moving bodies arrive with the host's snapshots.
+        internal virtual void FollowHost(float hostClock, float dt) => clock = hostClock;
+
         // Spawn point relative to the arena center for seat `order` of `count`.
         public virtual (Vector3 position, Vector3 facing) Spawn(int order, int count, float baseAngle)
         {
