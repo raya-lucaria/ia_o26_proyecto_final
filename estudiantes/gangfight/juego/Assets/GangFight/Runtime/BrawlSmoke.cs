@@ -44,6 +44,14 @@ namespace GangFight
         internal void Run()
         {
             Use("plataforma");
+            CheckPropSpin(arena.PracticeBlock, FighterButtons.LeftGrip);
+            CheckPropSpin(arena.PracticeBlock, Overhead);
+            CheckPropDirection();
+            Use("itam");
+            Rigidbody chair = arena.Root.GetComponentsInChildren<Rigidbody>().First(body => body.name == "Silla");
+            CheckPropSpin(chair, FighterButtons.LeftGrip);
+            CheckPropSpin(chair, Overhead);
+            Use("plataforma");
             CheckGamepadTap();
             CheckRepeatedPunch();
             CheckHang();
@@ -58,6 +66,7 @@ namespace GangFight
             CheckSpinThrow();
             CheckSplitToss();
             CheckNoAirJump();
+            CheckAirKick();
             Use("plataforma");
             CheckCarryTurn();
             CheckHeldPropImpact();
@@ -202,6 +211,10 @@ namespace GangFight
                 Require(pressed.Has(FighterButtons.LeftGrip) && pressed.Has(FighterButtons.RightGrip) &&
                     !released.Has(FighterButtons.LeftGrip) && !released.Has(FighterButtons.RightGrip),
                     "both trigger taps reach the queue when pressed and released in one input update");
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.East));
+                InputSystem.Update();
+                commands.Poll();
+                Require(commands.Read().Has(FighterButtons.Spin), "the spin button marks the command as a spin");
             }
             finally
             {
@@ -246,8 +259,8 @@ namespace GangFight
             float rest = LowFist(Player);
             Vector3 shoulder = Player.ArmShoulder(-1);
             Vector3 oldFist = Fighter.UpperBodyPoint(-.428f, .79f, .05f);
-            Require(Mathf.Abs(Vector3.Distance(shoulder, Player.ArmFist(-1)) / Vector3.Distance(shoulder, oldFist) - .65f) < .001f,
-                "shoulder to fist is 35 percent shorter");
+            Require(Mathf.Abs(Vector3.Distance(shoulder, Player.ArmFist(-1)) / Vector3.Distance(shoulder, oldFist) - .715f) < .001f,
+                "the arms are ten percent longer than the previous 65 percent model");
             Advance(FighterButtons.RaiseArms, 12);
             float clearance = LowFist(Player) - MaskTop(Player);
             Debug.Log($"GangFight brawl · fist centers are {clearance:F2} m above the mask");
@@ -446,7 +459,7 @@ namespace GangFight
         {
             float baseline = TossSpeed(1);
             float boosted = TossSpeed(RunOptions.DefaultBrawlThrowMultiplier);
-            Require(Mathf.Abs(boosted / baseline - 1.1f) < .035f, "the brawl launch boost is 1.1×");
+            Require(Mathf.Abs(boosted / baseline - 1.08f) < .035f, "the brawl launch boost is 1.08×");
         }
 
         private float TossSpeed(float multiplier)
@@ -589,11 +602,32 @@ namespace GangFight
             float peak = floor;
             for (int i = 0; i < 25; i++)
             {
-                Advance(i % 2 == 0 ? FighterButtons.Jump : 0, Arena.DecisionPeriod);
+                // The shorter jump can land before one second. Tap during the flight, then let it land.
+                Advance(i < 17 && i % 2 == 0 ? FighterButtons.Jump : 0, Arena.DecisionPeriod);
                 peak = Mathf.Max(peak, Player.Position.y);
             }
             Debug.Log($"GangFight brawl · mashing jump: {Count("jump")} jumps, peak {peak - floor:F2} m");
-            Require(Count("jump") == 1 && peak - floor < 2.2f, "mashing jump in the air gives no extra jumps");
+            Require(Count("jump") == 1 && peak - floor is > .72f and < 1.06f,
+                "the playable jump has a lower apex and ignores additional presses in the air");
+        }
+
+        private void CheckAirKick()
+        {
+            foreach (float distance in new[] { 1.25f, 1.55f, 1.05f })
+                foreach (int delay in new[] { 6, 10, 3 })
+                {
+                    PlaceDuel(distance);
+                    Advance(FighterButtons.Jump, delay, 0, 1);
+                    Advance(FighterButtons.Kick, 1, 0, 1);
+                    Advance(0, 14, 0, 1);
+                    if (!events.Any(line => line.StartsWith("{\"type\":\"kick_hit\",", StringComparison.Ordinal) &&
+                        line.Contains("\"airborne\":true")))
+                        continue;
+
+                    Debug.Log($"GangFight brawl · flying kick connects from {distance:F2} m ({delay * 20} ms after jumping)");
+                    return;
+                }
+            Require(false, "a flying kick connects after the lower jump");
         }
 
         private void CheckBoat()
@@ -643,6 +677,54 @@ namespace GangFight
             Advance(0, 2);
             Debug.Log($"GangFight brawl · slack ropes: still held {holdsSlackRope}");
             Require(!holdsSlackRope, "slack ropes cannot be held");
+        }
+
+        private void CheckPropSpin(Rigidbody prop, FighterButtons buttons)
+        {
+            Place(arena.Center, Vector3.forward);
+            Advance(0, 22);
+            float height = prop.GetComponent<BoxCollider>().size.y * .5f;
+            prop.position = arena.Center + Vector3.forward * .63f + Vector3.up * (height + .02f);
+            prop.rotation = Quaternion.identity;
+            prop.linearVelocity = prop.angularVelocity = Vector3.zero;
+            Physics.SyncTransforms();
+            Advance(buttons, 40);
+            Require(Player.HoldsBody(prop), "take the object from the floor before the spin");
+
+            Vector3 start = Player.Position;
+            float peakDrift = 0, swept = 0, peakRadius = 0;
+            float previousYaw = Player.BodyAt(0).rotation.eulerAngles.y;
+            var circle = new (int x, int z)[] { (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1) };
+            for (int i = 0; i < 12; i++)
+            {
+                var (x, z) = circle[i % circle.Length];
+                for (int step = 0; step < 4; step++)
+                {
+                    Advance(buttons | FighterButtons.Spin, 1, x, z);
+                    peakDrift = Mathf.Max(peakDrift, Vector3.ProjectOnPlane(Player.Position - start, Vector3.up).magnitude);
+                    peakRadius = Mathf.Max(peakRadius, Vector3.ProjectOnPlane(prop.worldCenterOfMass - Player.Position, Vector3.up).magnitude);
+                    float yaw = Player.BodyAt(0).rotation.eulerAngles.y;
+                    swept += Mathf.DeltaAngle(previousYaw, yaw);
+                    previousYaw = yaw;
+                }
+            }
+            Debug.Log($"GANGFIGHT_PROP_SPIN {prop.name} {buttons}: drift {peakDrift:F2} m, yaw {swept:F0}°, radius {peakRadius:F2} m, held {Player.HoldsBody(prop)}, grounded {Player.Grounded}");
+            Require(Player.HoldsBody(prop) && Player.Grounded && peakDrift < .38f && swept > 225 && peakRadius < 1.25f,
+                "the fighter spins around its own axis while the object stays near the hands");
+        }
+
+        private void CheckPropDirection()
+        {
+            Vector3 start = Player.Position;
+            Vector3 previousForward = Vector3.ProjectOnPlane(Player.BodyAt(0).rotation * Vector3.forward, Vector3.up).normalized;
+            int x = previousForward.x > 0 ? -1 : 1;
+            Vector3 direction = Vector3.right * x;
+            Advance(Overhead, 42, x);
+            Vector3 forward = Vector3.ProjectOnPlane(Player.BodyAt(0).rotation * Vector3.forward, Vector3.up).normalized;
+            float travel = Vector3.Dot(Player.Position - start, direction);
+            Debug.Log($"GangFight brawl · block with direction input: alignment {Vector3.Dot(forward, direction):F2}, travel {travel:F2} m");
+            Require(Player.HoldsBody(arena.PracticeBlock) && Player.Grounded && Vector3.Dot(forward, direction) > .90f && travel > .40f,
+                "directional controls still turn and walk with the load");
         }
 
         private void Place(Vector3 position, Vector3 facing)

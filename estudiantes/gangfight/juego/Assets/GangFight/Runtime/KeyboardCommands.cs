@@ -17,7 +17,7 @@ namespace GangFight
         };
         // Holding spin sweeps the eight move directions clockwise, two decisions each: a full turn every .64 s
         // at 25 Hz. A held rival swings around and flies off when the hands let go, with the same steering an
-        // agent can emit.
+        // agent can emit. The spin bit also lets a fighter plant its feet when turning with a prop.
         private static readonly (int x, int z)[] Circle =
         {
             (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)
@@ -102,7 +102,7 @@ namespace GangFight
             }
             else
                 spinning = false;
-            return new FighterCommand(x, z, sampled);
+            return new FighterCommand(x, z, sampled | (spinning ? FighterButtons.Spin : 0));
         }
 
         // Network play: what the device reports this frame, without touching the queue. The host replays it

@@ -56,7 +56,8 @@ namespace GangFight
             actions[1] = FighterCommand.EncodeAxis(command.Z);
             for (int i = 2; i < actions.Length; i++)
                 actions[i] = (command.Buttons & (FighterButtons)(1 << (i - 2))) != 0 ? 1 : 0;
-            return FighterAgent.Decode(new ActionSegment<int>(actions));
+            FighterCommand decoded = FighterAgent.Decode(new ActionSegment<int>(actions));
+            return new FighterCommand(decoded.X, decoded.Z, decoded.Buttons | (command.Buttons & FighterButtons.Spin));
         }
     }
 }
