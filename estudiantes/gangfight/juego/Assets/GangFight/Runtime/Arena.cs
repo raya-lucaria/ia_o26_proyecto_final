@@ -39,13 +39,30 @@ namespace GangFight
         public const int FloorLayer = 8;
         public const int DecisionPeriod = 2;
         private const float Gamma = .995f;
+        private const int ThrownPropTicks = 90;
+        private const float MinPropImpactSpeed = 2.5f;
+        private const float MinPropImpulse = 4f;
+        private const float PropImpactScale = .16f;
+
+        private sealed class PropFlight
+        {
+            public Fighter Thrower;
+            public int ReleaseTick;
+            public Vector3 Velocity;
+            public int HitSlots;
+        }
+
+        private readonly Dictionary<Rigidbody, PropFlight> thrownProps = new();
+        private readonly List<Rigidbody> expiredThrows = new();
         private readonly List<(Fighter attacker, Fighter rival, string type, Vector3 direction, bool airborne,
-            float impulse, float stagger)> impacts = new();
+            float impulse, float stagger, Rigidbody prop)> impacts = new();
         private readonly MatchRules rules = new();
         private readonly Fighter[] fighters;
         private readonly FighterAgent[] agents;
         private readonly FighterLook[] looks;
         private readonly BrawlerBot[] brains;
+        // Bots genéticos (genetic:Nombre): reglas con genes y maniobras evolucionadas, una por asiento.
+        private readonly Genetic.GeneticController[] controllers;
         private readonly string[] roles;
         private readonly Dictionary<string, ModelAsset> models = new();
         private readonly int[,] rivals;
@@ -138,6 +155,7 @@ namespace GangFight
             fighters = new Fighter[options.Fighters];
             agents = new FighterAgent[fighters.Length];
             brains = new BrawlerBot[fighters.Length];
+            controllers = new Genetic.GeneticController[fighters.Length];
             roles = (string[])options.Roles.Clone();
             spawnOrder = new int[fighters.Length];
             rivals = new int[fighters.Length, fighters.Length - 1];
@@ -169,6 +187,7 @@ namespace GangFight
                 }
                 if (roles[i].StartsWith("brawler", StringComparison.Ordinal))
                     brains[i] = new BrawlerBot(this, fighters[i], BrawlerBot.LevelOf(roles[i]), options.Seed + i * 7919);
+                LoadGenome(i, roles[i]);
             }
             // Stage ropes (physics material "Cuerda") bounce bodies but let legs slip through, so nobody snags.
             if (options.Brawl)
@@ -221,6 +240,64 @@ namespace GangFight
                 agents[slot].UseModel(model);
             if (role.StartsWith("brawler", StringComparison.Ordinal))
                 brains[slot] ??= new BrawlerBot(this, fighters[slot], BrawlerBot.LevelOf(role), options.Seed + slot * 7919);
+            LoadGenome(slot, role);
+        }
+
+        private void LoadGenome(int slot, string role) =>
+            controllers[slot] = role.StartsWith("genetic:", StringComparison.Ordinal)
+                ? new Genetic.GeneticController(Genetic.GenomeLibrary.Load(role.Substring(8)), ControllerSeed(slot))
+                : null;
+
+        // Cada ronda y asiento sortean distinto las maniobras con probabilidad, de forma reproducible con --gf-seed.
+        private int ControllerSeed(int slot) => unchecked((options.Seed * 7919 + round) * 31 + slot);
+
+        // Lo que ve el bot genético: posiciones en metros respecto al centro, su rival más cercano y su propio estado.
+        internal Genetic.Perception BuildPerception(int slot)
+        {
+            Fighter me = fighters[slot];
+            Fighter target = null;
+            float best = float.PositiveInfinity;
+            foreach (Fighter rival in fighters)
+            {
+                if (rival == me || rival.Eliminated)
+                    continue;
+                float squared = (rival.Position - me.Position).sqrMagnitude;
+                if (squared < best)
+                {
+                    best = squared;
+                    target = rival;
+                }
+            }
+            Vector3 self = me.Position - Center;
+            var p = new Genetic.Perception
+            {
+                HasTarget = target != null,
+                SelfFromCenterX = self.x,
+                SelfFromCenterZ = self.z,
+                HalfSize = HalfSize,
+                Grounded = me.Grounded,
+                SelfKo = me.KoTime > 0,
+                LeftGrip = me.LeftGrip,
+                RightGrip = me.RightGrip,
+                Lifting = me.Lifting,
+                CanJump = me.CanJump,
+                CanKick = me.CanKick,
+                CanHeadbutt = me.CanHeadbutt,
+                CanPunchLeft = me.CanPunch(0),
+                CanPunchRight = me.CanPunch(1),
+            };
+            if (target != null)
+            {
+                Vector3 toRival = target.Position - me.Position, rivalOut = target.Position - Center;
+                p.ToRivalX = toRival.x;
+                p.ToRivalZ = toRival.z;
+                p.RivalFromCenterX = rivalOut.x;
+                p.RivalFromCenterZ = rivalOut.z;
+                p.RivalKo = target.KoTime > 0;
+                p.RivalAirborne = !target.Grounded;
+                p.RivalHoldsMe = target.Holds(me, 0) || target.Holds(me, 1);
+            }
+            return p;
         }
 
         public Fighter ObservationOpponent(int slot, int index) =>
@@ -264,6 +341,73 @@ namespace GangFight
             return false;
         }
 
+        internal bool HeldByAnother(Rigidbody body, Fighter holder)
+        {
+            foreach (Fighter fighter in fighters)
+                if (fighter != holder && fighter.HoldsBody(body))
+                    return true;
+            return false;
+        }
+
+        internal void ArmPropThrow(Rigidbody body, Fighter thrower, Vector3 boost)
+        {
+            if (!Brawl || Finished || !IsProp(body))
+                return;
+            thrownProps[body] = new PropFlight
+            {
+                Thrower = thrower,
+                ReleaseTick = Tick,
+                Velocity = body.linearVelocity + boost
+            };
+        }
+
+        internal void CancelPropThrow(Rigidbody body)
+        {
+            if (body)
+                thrownProps.Remove(body);
+        }
+
+        internal void CheckPropImpact(Fighter rival, Collision collision)
+        {
+            Rigidbody body = collision.rigidbody;
+            if (!Brawl || Finished || !body || !thrownProps.TryGetValue(body, out PropFlight flight) ||
+                flight.Thrower == rival || (flight.HitSlots & (1 << rival.Slot)) != 0 ||
+                rival.Eliminated || rival.KoTime > 0)
+                return;
+
+            float impulse = collision.impulse.magnitude;
+            if (impulse <= MinPropImpulse || collision.relativeVelocity.sqrMagnitude < MinPropImpactSpeed * MinPropImpactSpeed)
+                return;
+            for (int i = 0; i < collision.contactCount; i++)
+            {
+                Vector3 normal = collision.GetContact(i).normal;
+                if (Vector3.Dot(flight.Velocity, normal) < MinPropImpactSpeed ||
+                    Mathf.Abs(Vector3.Dot(collision.relativeVelocity, normal)) < MinPropImpactSpeed)
+                    continue;
+
+                // A heavy item can knock out a fresh fighter, while a light item needs a cleaner hit.
+                float weight = 1 + Mathf.Clamp((body.mass - 3) * .18f, 0, .8f);
+                float damage = Mathf.Min(Fighter.KnockoutThreshold, (impulse - MinPropImpulse) * PropImpactScale * weight);
+                Vector3 direction = Vector3.ProjectOnPlane(flight.Velocity, Vector3.up).normalized;
+                QueueImpact(flight.Thrower, rival, "prop", direction, !rival.Grounded, impulse, damage, body);
+                break;
+            }
+        }
+
+        private void TrackPropFlights()
+        {
+            foreach (var (body, flight) in thrownProps)
+            {
+                if (!body || !body.gameObject.activeInHierarchy || body.isKinematic || Tick - flight.ReleaseTick >= ThrownPropTicks)
+                    expiredThrows.Add(body);
+                else if (Tick != flight.ReleaseTick)
+                    flight.Velocity = body.linearVelocity;
+            }
+            foreach (Rigidbody body in expiredThrows)
+                thrownProps.Remove(body);
+            expiredThrows.Clear();
+        }
+
         public void Reset()
         {
             round++;
@@ -275,6 +419,7 @@ namespace GangFight
             float fan = platform ? Mathf.Clamp(Parameter("fan_strength", options.FanStrength), 0, 18) : 0;
             stage.ResetLayout(HalfSize, fan, round);
             impacts.Clear();
+            thrownProps.Clear();
 
             int offset = options.Session || options.InteractiveLayout ? 0 : (round - 1 + options.SeatOffset) % fighters.Length;
             for (int i = 0; i < fighters.Length; i++)
@@ -317,6 +462,8 @@ namespace GangFight
                     source?.Clear();
             foreach (BrawlerBot brain in brains)
                 brain?.Reset();
+            for (int i = 0; i < controllers.Length; i++)
+                controllers[i]?.Reset(ControllerSeed(i));
             miniZero?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV2?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV3?.Reset(unchecked(options.Seed + round * 1087));
@@ -344,6 +491,8 @@ namespace GangFight
                     Command(i, replay.Read(Tick - roundStart, i, options.ReplayAgent));
                 else if (UsesAgent(i))
                     agents[i].RequestDecision();
+                else if (controllers[i] != null && !IsHuman(i))
+                    Command(i, controllers[i].Decide(BuildPerception(i), (Tick - roundStart) / DecisionPeriod));
                 else
                     Command(i, IsHuman(i) ? humans[i].Read() : Bot(i));
             }
@@ -366,6 +515,7 @@ namespace GangFight
                     fighter.BodyAt(0).AddForce(outward * (Pressure * 16), ForceMode.Acceleration);
                 }
             }
+            TrackPropFlights();
         }
 
         public void Resolve(float dt)
@@ -392,7 +542,11 @@ namespace GangFight
             }
 
             foreach (var hit in impacts)
-                hit.rival.ApplyStrike(hit.attacker, hit.type, hit.direction, hit.airborne, hit.impulse, hit.stagger);
+            {
+                if (hit.prop && thrownProps.TryGetValue(hit.prop, out PropFlight flight))
+                    flight.HitSlots |= 1 << hit.rival.Slot;
+                hit.rival.ApplyHit(hit.attacker, hit.type, hit.direction, hit.airborne, hit.impulse, hit.stagger);
+            }
             impacts.Clear();
             Tick++;
 
@@ -402,6 +556,7 @@ namespace GangFight
                     continue;
                 foreach (Fighter fighter in fighters)
                     fighter.ReleaseBody(prop.body);
+                CancelPropThrow(prop.body);
                 prop.body.gameObject.SetActive(false);
                 Notify("prop_lost", -1, -1, prop.body.position);
             }
@@ -591,10 +746,23 @@ namespace GangFight
         }
 
         internal void QueueImpact(Fighter attacker, Fighter rival, string type, Vector3 direction, bool airborne,
-            float impulse, float stagger)
+            float impulse, float stagger, Rigidbody prop = null)
         {
-            if (!Finished)
-                impacts.Add((attacker, rival, type, direction, airborne, impulse, stagger));
+            if (Finished)
+                return;
+
+            // A prop can touch multiple limbs in one physics step. Keep the strongest contact for that fighter.
+            var hit = (attacker, rival, type, direction, airborne, impulse, stagger, prop);
+            if (prop)
+                for (int i = 0; i < impacts.Count; i++)
+                {
+                    if (impacts[i].prop != prop || impacts[i].rival != rival)
+                        continue;
+                    if (impulse > impacts[i].impulse)
+                        impacts[i] = hit;
+                    return;
+                }
+            impacts.Add(hit);
         }
 
         internal void RecordImpact(string type, int slot, int other, bool airborne, float impulse,

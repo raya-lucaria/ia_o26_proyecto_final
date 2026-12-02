@@ -196,8 +196,8 @@ namespace GangFight
                 // Arms: chubby jelly from a round shoulder down to a mitten fist with a thumb and taped wrist.
                 Transform arm = Smoothing.Follow(fighter.BodyAt(side == 0 ? 2 : 4), container, $"Brazo {slot + 1}.{side}");
                 Vector3 armRest = Fighter.UpperBodyPoint(sign * .413f, 1.22f, .025f);
-                Vector3 shoulder = Fighter.UpperBodyPoint(sign * .374f, 1.56f, .02f) - armRest;
-                Vector3 fist = Fighter.UpperBodyPoint(sign * .428f, .94f, .05f) - armRest;
+                Vector3 shoulder = fighter.ArmShoulder(sign) - armRest;
+                Vector3 fist = fighter.ArmFist(sign) - armRest;
                 Vector3 axis = fist - shoulder;
                 Quaternion along = Quaternion.FromToRotation(Vector3.up, -axis);
                 Visuals.Mesh("Hombro", MeshKit.Sphere(24, 16), arm, shoulder + Vector3.down * .02f, Vector3.one * .3f, jelly);

@@ -679,6 +679,7 @@ namespace GangFight
                     MatchDirector.SeatKind.Remote => RemoteHint(seat),
                     MatchDirector.SeatKind.Cpu when seat.Role != null && seat.Role.StartsWith("model:") => seat.Role == FighterAgent.LstmRole ? "Red recurrente de validación" : "Red densa del equipo",
                     MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
+                    MatchDirector.SeatKind.Cpu when MatchDirector.GeneticHint(seat.Role) is { } genetic => genetic,
                     MatchDirector.SeatKind.Cpu => "Controlado por la máquina",
                     _ => "Nadie en este lugar"
                 };

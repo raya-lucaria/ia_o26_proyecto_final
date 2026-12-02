@@ -286,7 +286,8 @@ namespace GangFight
         {
             MatchDirector.SeatKind.Empty => "VACÍO",
             MatchDirector.SeatKind.Cpu when seat.Role != null => seat.Role.StartsWith("model:") ? MatchDirector.ModelName(seat.Role).ToUpperInvariant()
-                : MatchDirector.MiniZeroName(seat.Role) is { } zero ? zero.ToUpperInvariant() : "BOT " + seat.Role.ToUpperInvariant(),
+                : MatchDirector.MiniZeroName(seat.Role) is { } zero ? zero.ToUpperInvariant()
+                : MatchDirector.GeneticName(seat.Role) is { } genetic ? genetic.ToUpperInvariant() : "BOT " + seat.Role.ToUpperInvariant(),
             MatchDirector.SeatKind.Cpu => seat.Level switch { 1 => "CPU FÁCIL", 3 => "CPU DIFÍCIL", _ => "CPU NORMAL" },
             MatchDirector.SeatKind.Keyboard => "TECLADO",
             MatchDirector.SeatKind.KeyboardLeft => "TECLADO IZQ.",
