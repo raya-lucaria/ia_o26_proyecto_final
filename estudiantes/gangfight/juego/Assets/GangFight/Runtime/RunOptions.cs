@@ -18,6 +18,12 @@ namespace GangFight
         public string Stage = "plataforma";
         internal bool ImmediateGripCleanup;
         public int Fighters = 2, Arenas = 1, Seed = 41;
+        internal int ObservationVersion = 4;
+        internal int? PlacementSeed;
+        internal int PerturbedProp = -1;
+        internal bool TrackProps;
+        internal string FrameDirectory;
+        internal int FrameWidth = 960, FrameHeight = 540;
         public int ZeroSimulations = 32;
         public float HalfSize = DefaultHalfSize, FanStrength, Timeout = 60;
         public float SpawnRadius = 1.85f;
@@ -53,6 +59,14 @@ namespace GangFight
             options.RecordCommands = Array.IndexOf(args, "--gf-record-commands") >= 0;
             options.Shaping = Array.IndexOf(args, "--gf-shaping") >= 0;
             options.Seed = Integer(args, "--gf-seed", 41, int.MinValue, int.MaxValue);
+            options.ObservationVersion = Integer(args, "--gf-observations", 4, 4, 5);
+            if (Array.IndexOf(args, "--gf-placement-seed") >= 0)
+                options.PlacementSeed = Integer(args, "--gf-placement-seed", 0, int.MinValue, int.MaxValue);
+            options.PerturbedProp = Integer(args, "--gf-perturb-prop-id", -1, 0, 2);
+            options.TrackProps = Array.IndexOf(args, "--gf-track-props") >= 0;
+            options.FrameDirectory = Read(args, "--gf-frame-dir");
+            options.FrameWidth = Integer(args, "--gf-frame-width", options.FrameWidth, 320, 1920);
+            options.FrameHeight = Integer(args, "--gf-frame-height", options.FrameHeight, 180, 1080);
             options.Arenas = Integer(args, "--gf-arenas", 1, 1, 8);
             options.Timeout = Number(args, "--gf-timeout", 60, 1, 600);
             options.HalfSize = Number(args, "--gf-half-size", DefaultHalfSize, 2.7f, 8);
@@ -61,6 +75,8 @@ namespace GangFight
             options.Stage = Read(args, "--gf-stage", "plataforma");
             if (Array.IndexOf(StageIds, options.Stage) < 0)
                 throw new ArgumentException($"Escenario desconocido: {options.Stage}. Usa {string.Join(", ", StageIds)}.");
+            if (options.PerturbedProp >= 0 && (options.Stage != "cenote" || !options.PlacementSeed.HasValue))
+                throw new ArgumentException("--gf-perturb-prop-id requiere Cenote y --gf-placement-seed.");
             options.Brawl = options.Session || options.BrawlSmoke || Array.IndexOf(args, "--gf-brawl") >= 0;
             options.ThrowMultiplier = Number(args, "--gf-throw-multiplier", options.ThrowMultiplier, 1, 3);
             if (options.Shaping && mode != "passive")
@@ -120,6 +136,10 @@ namespace GangFight
                 throw new ArgumentException("--gf-mode evaluate requiere --gf-events.");
             if (options.RecordCommands && string.IsNullOrEmpty(options.EventFile))
                 throw new ArgumentException("--gf-record-commands requiere --gf-events.");
+            if (options.TrackProps && (!options.Evaluate || string.IsNullOrEmpty(options.EventFile)))
+                throw new ArgumentException("--gf-track-props requiere --gf-mode evaluate y --gf-events.");
+            if (options.FrameDirectory != null && !options.Evaluate)
+                throw new ArgumentException("--gf-frame-dir requiere --gf-mode evaluate.");
             if (options.ReplayFile != null && !options.Evaluate)
                 throw new ArgumentException("--gf-replay requiere --gf-mode evaluate.");
             return options;
@@ -129,7 +149,7 @@ namespace GangFight
             "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
             "minizero-v2-policy" or "minizero-v3-policy" ||
-            role.StartsWith("model:", StringComparison.Ordinal) && role.Length > 6 ||
+            FighterAgent.IsModelRole(role) ||
             // Bot de reglas con genes evolucionados: carga Resources/Genomes/<Nombre>.json.
             role.StartsWith("genetic:", StringComparison.Ordinal) && role.Length > 8;
 

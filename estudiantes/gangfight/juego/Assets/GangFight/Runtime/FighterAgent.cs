@@ -1,3 +1,4 @@
+using System;
 using Unity.InferenceEngine;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
@@ -10,13 +11,18 @@ namespace GangFight
     public sealed class FighterAgent : Agent
     {
         public const string Behavior = "GangFightFighterV4";
+        public const string ObjectBehavior = "GangFightFighterV5";
         internal const int OverviewObservationCount = 86;
         internal const int BodyObservationCount = 15;
         internal const int AttackObservationCount = 5;
         internal const int FighterDetailCount = Fighter.BodyCount * BodyObservationCount +
             Fighter.AttackCount * AttackObservationCount;
         public const int ObservationCount = OverviewObservationCount + 4 * FighterDetailCount;
+        internal const int ObservedObjectCount = 3;
+        internal const int ObjectFeatures = 13;
+        public const int ObjectObservationCount = ObservationCount + ObservedObjectCount * ObjectFeatures;
         internal const string ModelFolder = "Policies/V4";
+        internal const string ObjectModelFolder = "Policies/V5";
         internal const string OzyRole = "model:OZY_NN";
         private const string LegacyOzyRole = "model:Champion";
         internal const string LstmRole = "model:Lstm128";
@@ -24,20 +30,33 @@ namespace GangFight
         private Arena arena;
         private Fighter fighter;
         private ModelAsset activeModel;
-        private readonly float[] observations = new float[ObservationCount];
+        private float[] observations;
+        private string behavior;
+        internal bool ObservesObjects => behavior == ObjectBehavior;
 
-        internal static ModelAsset LoadModel(string role) =>
-            Resources.Load<ModelAsset>($"{ModelFolder}/{(role == LegacyOzyRole ? OzyRole : role).Substring(6)}");
+        internal static bool IsModelRole(string role) =>
+            role.StartsWith("model:", StringComparison.Ordinal) && role.Length > 6 || IsObjectModel(role);
 
-        public static FighterAgent Create(Arena arena, Fighter fighter, int team, ModelAsset model = null)
+        internal static bool IsObjectModel(string role) =>
+            role.StartsWith("model5:", StringComparison.Ordinal) && role.Length > 7;
+
+        internal static ModelAsset LoadModel(string role)
+        {
+            if (IsObjectModel(role))
+                return Resources.Load<ModelAsset>($"{ObjectModelFolder}/{role.Substring(7)}");
+            return Resources.Load<ModelAsset>($"{ModelFolder}/{(role == LegacyOzyRole ? OzyRole : role).Substring(6)}");
+        }
+
+        public static FighterAgent Create(Arena arena, Fighter fighter, int team, ModelAsset model = null,
+            bool observesObjects = false)
         {
             var host = new GameObject($"Política {fighter.Slot + 1}");
             host.SetActive(false);
             host.transform.SetParent(arena.Root.transform, false);
             var settings = host.AddComponent<BehaviorParameters>();
-            settings.BehaviorName = Behavior;
+            settings.BehaviorName = observesObjects ? ObjectBehavior : Behavior;
             settings.TeamId = team;
-            settings.BrainParameters.VectorObservationSize = ObservationCount;
+            settings.BrainParameters.VectorObservationSize = observesObjects ? ObjectObservationCount : ObservationCount;
             settings.BrainParameters.ActionSpec = ActionSpec.MakeDiscrete(FighterCommand.Branches);
             if (model)
             {
@@ -50,6 +69,8 @@ namespace GangFight
             agent.arena = arena;
             agent.fighter = fighter;
             agent.activeModel = model;
+            agent.behavior = settings.BehaviorName;
+            agent.observations = new float[settings.BrainParameters.VectorObservationSize];
             agent.MaxStep = 0;
             host.SetActive(true);
             return agent;
@@ -59,7 +80,7 @@ namespace GangFight
         {
             if (activeModel == model)
                 return;
-            SetModel(Behavior, model, InferenceDevice.Burst);
+            SetModel(behavior, model, InferenceDevice.Burst);
             activeModel = model;
         }
 
@@ -146,7 +167,59 @@ namespace GangFight
                 Fighter rival = arena.ObservationOpponent(fighter.Slot, i);
                 WriteDetails(ref sensor, rival != null && !rival.Eliminated ? rival : null, worldToView);
             }
+            if (values.Length == ObjectObservationCount)
+                WriteObjects(ref sensor, arena, fighter, worldToView);
             return sensor.Count;
+        }
+
+        private static void WriteObjects(ref ObservationBuffer sensor, Arena arena, Fighter fighter,
+            Quaternion worldToView)
+        {
+            float previousDistance = -1f;
+            int previousIndex = -1;
+            Vector3 position = fighter.Position;
+            Vector3 velocity = fighter.Velocity;
+            for (int slot = 0; slot < ObservedObjectCount; slot++)
+            {
+                float distance = float.PositiveInfinity;
+                int nearest = -1;
+                for (int index = 0; index < arena.ObjectCount; index++)
+                {
+                    Rigidbody body = arena.ObjectAt(index);
+                    if (!body || !body.gameObject.activeInHierarchy || body.isKinematic)
+                        continue;
+                    float squared = (body.worldCenterOfMass - position).sqrMagnitude;
+                    if (squared < previousDistance || squared == previousDistance && index <= previousIndex ||
+                        squared >= distance)
+                        continue;
+                    nearest = index;
+                    distance = squared;
+                }
+
+                if (nearest < 0)
+                {
+                    for (int i = slot; i < ObservedObjectCount; i++)
+                        for (int feature = 0; feature < ObjectFeatures; feature++)
+                            sensor.AddObservation(0f);
+                    break;
+                }
+
+                Rigidbody prop = arena.ObjectAt(nearest);
+                Arena.PropKind kind = arena.ObjectKindAt(nearest);
+                bool own = fighter.HoldsBody(prop);
+                bool rival = arena.HeldByAnother(prop, fighter);
+                sensor.AddObservation(1f);
+                Vector(ref sensor, worldToView * (prop.worldCenterOfMass - position), arena.HalfSize * 2);
+                Vector(ref sensor, worldToView * (prop.linearVelocity - velocity), 16);
+                sensor.AddObservation(kind == Arena.PropKind.Box);
+                sensor.AddObservation(kind == Arena.PropKind.Jug);
+                sensor.AddObservation(kind == Arena.PropKind.Other);
+                sensor.AddObservation(!own && !rival);
+                sensor.AddObservation(own);
+                sensor.AddObservation(rival);
+                previousIndex = nearest;
+                previousDistance = distance;
+            }
         }
 
         private static void WriteDetails(ref ObservationBuffer sensor, Fighter subject, Quaternion worldToView)

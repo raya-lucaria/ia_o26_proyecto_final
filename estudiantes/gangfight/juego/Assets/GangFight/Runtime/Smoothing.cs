@@ -79,6 +79,11 @@ namespace GangFight
         {
             float step = Time.fixedDeltaTime;
             float alpha = step > 0 ? Mathf.Clamp01((Time.time - capturedAt) / step) : 1;
+            Apply(alpha);
+        }
+
+        public static void Apply(float alpha)
+        {
             for (int i = entries.Count - 1; i >= 0; i--)
             {
                 Entry entry = entries[i];
