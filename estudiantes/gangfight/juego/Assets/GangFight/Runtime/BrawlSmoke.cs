@@ -191,6 +191,10 @@ namespace GangFight
         private static float LowFist(Fighter fighter) => fighter.Root.GetComponentsInChildren<SphereCollider>()
             .Where(shape => shape.name == "Puño").Min(shape => shape.bounds.center.y);
 
+        // The sole of the lower boot: above the floor only while both feet are off it.
+        private static float LowBoot(Fighter fighter) => fighter.Root.GetComponentsInChildren<BoxCollider>()
+            .Where(shape => shape.name == "Bota").Min(shape => shape.bounds.min.y);
+
         private void CheckRaisedArms()
         {
             PlaceDuel(3.2f);
@@ -242,10 +246,20 @@ namespace GangFight
             events.Clear();
             Advance(FighterButtons.RaiseArms, 2, 1);
             Vector3 separation = Rival.Velocity - Player.Velocity;
-            Advance(0, 10, 1);
-            Debug.Log($"GangFight brawl · release mid-turn: relative velocity {separation}, carrier rise {Player.Position.y - groundHeight:F2} m");
-            Require(Count("throw") == 1 && separation.x > 4f && separation.y > 1.5f &&
-                Player.Grounded && Player.Position.y < groundHeight + .14f,
+            // Swinging the rival, the carrier leans far over and snaps back upright once it lets go. Watch the whole
+            // recovery: a single sample ten ticks in came just before that snap bounced it off the floor, and passed or
+            // failed with the solver order.
+            float highestTrunk = Player.Position.y, highestBoots = 0;
+            for (int i = 0; i < 40; i++)
+            {
+                Advance(0, 1, 1);
+                highestTrunk = Mathf.Max(highestTrunk, Player.Position.y);
+                highestBoots = Mathf.Max(highestBoots, LowBoot(Player) - arena.Center.y);
+            }
+            Debug.Log($"GangFight brawl · release mid-turn: relative velocity {separation}, carrier rise {highestTrunk - groundHeight:F2} m, " +
+                $"boots up to {highestBoots:F3} m, upright {Player.Upright:F2}");
+            Require(Count("throw") == 1 && separation.x > 4f && separation.y > 1.5f && highestBoots < .05f &&
+                highestTrunk < groundHeight + .14f && Player.Grounded && Player.Upright > .9f,
                 "releasing during a direction change sends the rival along the requested heading and leaves the carrier grounded");
         }
 
