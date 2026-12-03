@@ -39,7 +39,23 @@ namespace GangFight
         public bool ReplayAgent, InteractiveLayout;
         public int ReplayRound, SeatOffset;
         public bool BrawlSmoke;
-        public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke;
+        // Algoritmo genético (--gf-mode evolve): corrida pausable y reanudable en results/<RunId>.
+        public bool Evolve, Resume;
+        public int Population = 32, Generations = 400, Rounds = 8, Phase1Max = 120, Plateau = 25;
+        public string RunId, ResultsDir = "results";
+        public string[] SeedGenomes = Array.Empty<string>();
+        // Cuatro roles rivales para el calendario del genético; vacío usa chase, edge, random y passive.
+        public string[] Rivals = Array.Empty<string>();
+        public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke && !Evolve;
+
+        /// <summary>Copia con otros roles: en evolve cada arena tiene fijos sus rivales.</summary>
+        internal RunOptions WithRoles(string[] roles)
+        {
+            var copy = (RunOptions)MemberwiseClone();
+            copy.Roles = (string[])roles.Clone();
+            copy.Fighters = roles.Length;
+            return copy;
+        }
 
         internal static RunOptions Parse(string[] args, bool inPlayScene)
         {
@@ -50,6 +66,7 @@ namespace GangFight
             options.Smoke = mode == "smoke";
             options.BrawlSmoke = mode == "brawlsmoke";
             options.SelfPlay = mode == "selfplay";
+            options.Evolve = mode == "evolve";
             options.EventFile = Read(args, "--gf-events");
             options.ReplayFile = Read(args, "--gf-replay");
             options.ReplayAgent = Array.IndexOf(args, "--gf-replay-agent") >= 0;
@@ -67,8 +84,8 @@ namespace GangFight
             options.FrameDirectory = Read(args, "--gf-frame-dir");
             options.FrameWidth = Integer(args, "--gf-frame-width", options.FrameWidth, 320, 1920);
             options.FrameHeight = Integer(args, "--gf-frame-height", options.FrameHeight, 180, 1080);
-            options.Arenas = Integer(args, "--gf-arenas", 1, 1, 8);
-            options.Timeout = Number(args, "--gf-timeout", 60, 1, 600);
+            options.Arenas = Integer(args, "--gf-arenas", options.Evolve ? 8 : 1, 1, 8);
+            options.Timeout = Number(args, "--gf-timeout", options.Evolve ? 30 : 60, 1, 600);
             options.HalfSize = Number(args, "--gf-half-size", DefaultHalfSize, 2.7f, 8);
             options.SpawnRadius = Number(args, "--gf-spawn-radius", options.SpawnRadius, .5f, 3.84f);
             options.FanStrength = Number(args, "--gf-fan", options.Session || options.InteractiveLayout ? 6 : 0, 0, 18);
@@ -107,6 +124,26 @@ namespace GangFight
                     options.OpponentPool = Read(args, "--gf-opponent-pool", "").Split(
                         ',', StringSplitOptions.RemoveEmptyEntries);
                     break;
+                case "evolve":
+                    options.RunId = Read(args, "--gf-run-id");
+                    if (string.IsNullOrWhiteSpace(options.RunId))
+                        throw new ArgumentException("--gf-mode evolve requiere --gf-run-id.");
+                    options.ResultsDir = Read(args, "--gf-results", "results");
+                    options.Resume = Array.IndexOf(args, "--gf-resume") >= 0;
+                    options.Population = Integer(args, "--gf-population", 32, 2, 1024);
+                    options.Generations = Integer(args, "--gf-generations", 400, 1, 100000);
+                    options.Rounds = Integer(args, "--gf-rounds", 8, 1, 64);
+                    options.Phase1Max = Integer(args, "--gf-phase1", 120, 0, 100000);
+                    options.Plateau = Integer(args, "--gf-plateau", 25, 1, 100000);
+                    options.SeedGenomes = Read(args, "--gf-seed-genomes", "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+                    options.Rivals = Read(args, "--gf-rivals", "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+                    if (options.Rivals.Length is not (0 or 4) || options.Rivals.Any(role => !ValidRole(role) || role is "keyboard" or "learn" or "genetic"))
+                        throw new ArgumentException("--gf-rivals necesita cuatro roles de bots o modelos.");
+                    if (options.Rivals.Any(IsMiniZero))
+                        throw new ArgumentException("MiniZero solo juega duelos; no sirve como rival en rondas de 3 y 4.");
+                    // Cada arena recibe sus rivales fijos al crearse (GangFightGame); este par solo valida el modo.
+                    options.Roles = new[] { "genetic", "chase" };
+                    break;
                 case "passive":
                 case "random":
                 case "chase":
@@ -119,7 +156,11 @@ namespace GangFight
 
             options.ZeroSimulations = Integer(args, "--gf-zero-simulations", 32, 1, 512);
             options.Fighters = options.Roles.Length;
-            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy");
+            if (!options.Evolve && (Array.IndexOf(args, "--gf-seed-genomes") >= 0 || Array.IndexOf(args, "--gf-rivals") >= 0))
+                throw new ArgumentException("--gf-seed-genomes y --gf-rivals solo existen en --gf-mode evolve.");
+            if (options.Roles.Any(role => role == "genetic") && !options.Evolve)
+                throw new ArgumentException("El rol genetic sin nombre solo existe en --gf-mode evolve; usa genetic:Nombre.");
+            bool zero = options.Roles.Concat(options.OpponentPool).Any(IsMiniZero);
             if (zero && options.Fighters != 2)
                 throw new ArgumentException("MiniZero v1 requiere un duelo de dos luchadores.");
             if (zero && options.Evaluate && options.FanStrength != 0)
@@ -145,8 +186,11 @@ namespace GangFight
             return options;
         }
 
+        private static bool IsMiniZero(string role) =>
+            role is "minizero" or "minizero-policy" or "minizero-random" or "minizero-v2-policy" or "minizero-v3-policy";
+
         private static bool ValidRole(string role) => role is
-            "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or
+            "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or "genetic" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
             "minizero-v2-policy" or "minizero-v3-policy" ||
             ModelRoles.IsModelRole(role) ||

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.InferenceEngine;
 using Unity.MLAgents;
 using UnityEngine;
@@ -78,6 +79,10 @@ namespace GangFight
         private readonly BrawlerBot[] brains;
         // Bots genéticos (genetic:Nombre): reglas con genes y maniobras evolucionadas, una por asiento.
         private readonly Genetic.GeneticController[] controllers;
+        // Contadores de la ronda por asiento, para el fitness del genético (--gf-mode evolve).
+        private readonly Genetic.RoundResult[] stats;
+        // Azar del bot random: en evolve sale de la semilla de la ronda, igual en todas las arenas.
+        private System.Random botRandom;
         private readonly string[] roles;
         private readonly Dictionary<string, ModelAsset> models = new();
         private readonly int[,] rivals;
@@ -122,6 +127,7 @@ namespace GangFight
         // Which luchador (palette) each slot wears; slot order by default.
         internal int PaletteOf(int slot) => palettes != null && slot < palettes.Length ? palettes[slot] : slot;
         internal int RoundTicks => Tick - roundStart;
+        public bool Interrupted => rules.Interrupted;
 
         internal bool IsCarried(Fighter fighter)
         {
@@ -173,6 +179,8 @@ namespace GangFight
             agents = new FighterAgent[fighters.Length];
             brains = new BrawlerBot[fighters.Length];
             controllers = new Genetic.GeneticController[fighters.Length];
+            stats = new Genetic.RoundResult[fighters.Length];
+            botRandom = random;
             roles = (string[])options.Roles.Clone();
             spawnOrder = new int[fighters.Length];
             rivals = new int[fighters.Length, fighters.Length - 1];
@@ -279,6 +287,19 @@ namespace GangFight
 
         // Cada ronda y asiento sortean distinto las maniobras con probabilidad, de forma reproducible con --gf-seed.
         private int ControllerSeed(int slot) => unchecked((options.Seed * 7919 + round) * 31 + slot);
+
+        /// <summary>Asigna el genoma que juega en este asiento la próxima ronda (modo evolve).</summary>
+        internal void SetGenome(int slot, Genetic.Genome genome, int seed) => controllers[slot] = new Genetic.GeneticController(genome, seed);
+
+        /// <summary>Contadores de la ronda actual para ese asiento, con el uso de maniobras de su controlador.</summary>
+        internal Genetic.RoundResult Stats(int slot)
+        {
+            Genetic.RoundResult result = stats[slot];
+            result.ManeuverStarts = controllers[slot] != null
+                ? (int[])controllers[slot].ManeuverStarts.Clone()
+                : new int[Genetic.Genome.ManeuverSlots];
+            return result;
+        }
 
         // Lo que ve el bot genético: posiciones en metros respecto al centro, su rival más cercano y su propio estado.
         internal Genetic.Perception BuildPerception(int slot)
@@ -505,7 +526,24 @@ namespace GangFight
             expiredProps.Clear();
         }
 
-        public void Reset()
+        public void Reset() => ResetRound(null);
+
+        /// <summary>
+        /// Ronda del genético (--gf-mode evolve) con semilla, asiento y ventilador explícitos: la misma disposición
+        /// en cualquier arena, para comparar a todos los individuos de una generación en igualdad de condiciones.
+        /// La arena ya tiene fijos sus rivales; la ronda debe pedir esos mismos.
+        /// </summary>
+        internal void Reset(Genetic.RoundSetup setup)
+        {
+            string[] wanted = setup.Rivals;
+            if (wanted.Length != fighters.Length - 1 || wanted.Where((role, i) => roles[i + 1] != role).Any())
+                throw new InvalidOperationException(
+                    $"La ronda {setup.Opponent} no coincide con los rivales de esta arena ({string.Join("+", roles.Skip(1))}).");
+            botRandom = new System.Random(Genetic.Schedule.Hash(setup.Seed, 7));
+            ResetRound(setup);
+        }
+
+        private void ResetRound(Genetic.RoundSetup? setup)
         {
             round++;
             roundStart = Tick;
@@ -513,19 +551,26 @@ namespace GangFight
             rules.Start(fighters.Length);
             bool platform = stage is PlatformStage;
             HalfSize = platform ? Mathf.Clamp(Parameter("arena_half_size", options.HalfSize), 2.7f, 8) : stage.HalfSize;
-            float fan = platform ? Mathf.Clamp(Parameter("fan_strength", options.FanStrength), 0, 18) : 0;
-            stage.ResetLayout(HalfSize, fan, round);
+            float fan = platform
+                ? Mathf.Clamp(setup.HasValue ? setup.Value.Fan : Parameter("fan_strength", options.FanStrength), 0, 18)
+                : 0;
+            stage.ResetLayout(HalfSize, fan, setup.HasValue && platform ? setup.Value.FanYawRound : round);
             impacts.Clear();
             thrownProps.Clear();
             heldProps.Clear();
+            for (int i = 0; i < stats.Length; i++)
+                stats[i] = new Genetic.RoundResult();
+            // En evolve, la colocación sale de la semilla de la ronda y no del azar acumulado de la arena.
+            System.Random layout = setup.HasValue ? new System.Random(setup.Value.Seed) : random;
 
-            int offset = options.Session || options.InteractiveLayout ? 0 : (round - 1 + options.SeatOffset) % fighters.Length;
+            int offset = setup.HasValue ? setup.Value.SeatOffset % fighters.Length
+                : options.Session || options.InteractiveLayout ? 0 : (round - 1 + options.SeatOffset) % fighters.Length;
             for (int i = 0; i < fighters.Length; i++)
                 spawnOrder[i] = (i + offset) % fighters.Length;
             if (options.OpponentPool.Length > 0)
                 for (int slot = 1; slot < fighters.Length; slot++)
                     AssignRole(slot, options.OpponentPool[(slot + offset + round / fighters.Length - 1) % options.OpponentPool.Length]);
-            float baseAngle = options.Session || options.InteractiveLayout ? Mathf.PI / 3 : (float)random.NextDouble() * Mathf.PI;
+            float baseAngle = options.Session || options.InteractiveLayout ? Mathf.PI / 3 : (float)layout.NextDouble() * Mathf.PI;
             // Detach every grip before moving any of the bodies it might be connected to.
             foreach (Fighter fighter in fighters)
                 fighter.PrepareForRoundReset();
@@ -539,7 +584,7 @@ namespace GangFight
                         rivals[i, index++] = j;
                 for (int j = fighters.Length - 2; j > 0; j--)
                 {
-                    int swap = random.Next(j + 1);
+                    int swap = layout.Next(j + 1);
                     (rivals[i, j], rivals[i, swap]) = (rivals[i, swap], rivals[i, j]);
                 }
             }
@@ -558,10 +603,20 @@ namespace GangFight
             if (humans != null)
                 foreach (ICommandSource source in humans)
                     source?.Clear();
-            foreach (BrawlerBot brain in brains)
-                brain?.Reset();
+            for (int i = 0; i < brains.Length; i++)
+            {
+                // En evolve, las CPU brawler sortean sus ataques con la semilla de la ronda, igual en todas las arenas.
+                if (setup.HasValue && brains[i] != null)
+                    brains[i] = new BrawlerBot(this, fighters[i], BrawlerBot.LevelOf(roles[i]), Genetic.Schedule.Hash(setup.Value.Seed, 17, i));
+                brains[i]?.Reset();
+            }
             for (int i = 0; i < controllers.Length; i++)
-                controllers[i]?.Reset(ControllerSeed(i));
+            {
+                // El asiento 0 de evolve ya recibió su genoma y su semilla con SetGenome.
+                if (setup.HasValue && i == 0)
+                    continue;
+                controllers[i]?.Reset(setup.HasValue ? Genetic.Schedule.Hash(setup.Value.Seed, 13, i) : ControllerSeed(i));
+            }
             miniZero?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV2?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV3?.Reset(unchecked(options.Seed + round * 1087));
@@ -635,7 +690,7 @@ namespace GangFight
                             Notify("fell", fighter.Slot, -3, where);
                             fighter.Eliminate();
                         }
-                if (!options.Evaluate && !options.Smoke && !options.ManualRounds &&
+                if (!options.Evaluate && !options.Evolve && !options.Smoke && !options.ManualRounds &&
                     (nextRound += dt) >= (options.Session ? 2.5f : 0))
                     Reset();
                 return;
@@ -691,6 +746,15 @@ namespace GangFight
             {
                 if ((rules.LastEliminated & (1 << fighter.Slot)) == 0)
                     continue;
+                // Para el fitness: cayó y cuántos rivales seguían arriba en ese momento.
+                Genetic.RoundResult fallStats = stats[fighter.Slot];
+                if (fallStats != null)
+                {
+                    fallStats.Fell = true;
+                    foreach (Fighter other in fighters)
+                        if (other != fighter && !other.Eliminated && (rules.LastEliminated & (1 << other.Slot)) == 0)
+                            fallStats.RivalsStanding++;
+                }
                 int credited = fighter.EjectionCredit(Tick);
                 foreach (Fighter survivor in fighters)
                     survivor.ReleaseFrom(fighter);
@@ -738,7 +802,7 @@ namespace GangFight
             if (role == "passive")
                 return default;
             if (role == "random")
-                return new FighterCommand(random.Next(-1, 2), random.Next(-1, 2), (FighterButtons)random.Next(64));
+                return new FighterCommand(botRandom.Next(-1, 2), botRandom.Next(-1, 2), (FighterButtons)botRandom.Next(64));
 
             Fighter fighter = fighters[slot];
             Fighter target = null;
@@ -874,6 +938,19 @@ namespace GangFight
         internal void RecordImpact(string type, int slot, int other, bool airborne, float impulse,
             float before, float after, bool knockout, Rigidbody prop = null)
         {
+            if (slot >= 0 && slot < stats.Length && stats[slot] != null && type.EndsWith("_hit", StringComparison.Ordinal))
+            {
+                Genetic.RoundResult s = stats[slot];
+                s.Hits++;
+                if (airborne)
+                    s.AirHits++;
+                if (type.StartsWith("punch_", StringComparison.Ordinal))
+                    s.Punches++;
+                else if (type == "kick_hit")
+                    s.Kicks++;
+                else if (type == "headbutt_hit")
+                    s.Headbutts++;
+            }
             string propDetails = "";
             if (options.TrackProps && prop)
             {
@@ -950,6 +1027,18 @@ namespace GangFight
 
         public void Record(string type, int slot, int other = -1)
         {
+            if (slot >= 0 && slot < stats.Length && stats[slot] != null)
+            {
+                Genetic.RoundResult s = stats[slot];
+                switch (type)
+                {
+                    case "grab_left":
+                    case "grab_right": s.Grabs++; break;
+                    case "throw": s.Throws++; break;
+                    case "jump": s.Jumps++; break;
+                    case "elimination" when other == -1: s.SelfEjection = true; break;
+                }
+            }
             if (output != null)
                 output($"{{\"type\":\"{type}\",\"arena\":{Root.GetInstanceID()},\"round\":{round}," +
                     $"\"tick\":{Tick},\"elapsed_ticks\":{Tick - roundStart},\"slot\":{slot},\"other\":{other}}}");
