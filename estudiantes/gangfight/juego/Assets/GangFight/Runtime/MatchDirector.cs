@@ -67,6 +67,7 @@ namespace GangFight
         {
             ("genetic:Duelo", "Genético duelo", "Genes evolucionados para el 1 vs 1"),
             ("genetic:Grupo", "Genético grupo", "Genes evolucionados para 3 y 4"),
+            ("genetic:S45g400", "Genético S45", "Evolucionado con la física de pelea contra redes y brawlers"),
         };
 
         internal static string GeneticName(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Name;

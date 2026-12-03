@@ -126,7 +126,7 @@ Todo lo visible se genera por código: mallas, texturas de las máscaras y escen
 
 ## Bot genético: reglas con genes evolucionados
 
-Los lugares de CPU incluyen dos bots entrenados con un algoritmo genético: **Genético duelo** (`genetic:Duelo`) y **Genético grupo** (`genetic:Grupo`). No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras.
+Los lugares de CPU incluyen tres bots entrenados con un algoritmo genético: **Genético duelo** (`genetic:Duelo`), **Genético grupo** (`genetic:Grupo`) y **Genético S45** (`genetic:S45g400`). No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras.
 
 - **Genes base:** ajustan reglas parecidas a las de `chase` y `edge`, como a qué distancia agarrar o atacar, cuánto margen dejar al borde, el ritmo de patadas, cabezazos y puñetazos, y cuánto sostener un agarre.
 - **Maniobras:** cada una es una secuencia corta de controles con su condición de disparo (distancia, en el aire o en el suelo, rival en KO, cerca del borde, agarrando) y su probabilidad.
@@ -136,14 +136,14 @@ Las maniobras permiten que el bot descubra combinaciones propias. **Genético du
 El bot juega con los mismos 10 controles que una persona y decide a 25 Hz. Para iniciar directamente contra ellos:
 
 ```
---gf-opponents genetic:Duelo,genetic:Grupo
+--gf-opponents genetic:S45g400
 ```
 
-Para verlos pelear sin jugar, `--gf-seats` acepta roles además de `cpu1`, `cpu3` y demás. Por ejemplo, `--gf-play --gf-seats genetic:Duelo,cpu3,genetic:Grupo,cpu` arma una pelea solo de CPUs con los dos bots genéticos. También acepta `model:OZY_NN`.
+Para verlos pelear sin jugar, `--gf-seats` acepta roles además de `cpu1`, `cpu3` y demás. Por ejemplo, `--gf-play --gf-seats genetic:S45g400,genetic:Grupo,genetic:Duelo,cpu3` arma una pelea solo de CPUs con los tres bots genéticos. También acepta `model:OZY_NN`.
 
 Los genomas son JSON legibles en `Assets/GangFight/Resources/Genomes/`. Un archivo `Genomes/<Nombre>.json` junto al ejecutable tiene prioridad, y `genetic:<Nombre>` lo carga sin recompilar.
 
-Ambos se entrenaron en la plataforma con la física de entrenamiento (sin `--gf-brawl`). Usaron población 32, 16 rondas por individuo y generación, torneo con elitismo, cruce uniforme, mutación gaussiana y reparto de aptitud por nichos de comportamiento. El rival de cada ronda sale de un ciclo fijo de `chase`, `edge`, `random` y `passive`. **Grupo** además peleó rondas de 3 y 4 luchadores, y se le castigaba caer, mucho más si quedaban rivales arriba.
+**Duelo** y **Grupo** se entrenaron en la plataforma con la física de entrenamiento (sin `--gf-brawl`). Usaron población 32, 16 rondas por individuo y generación, torneo con elitismo, cruce uniforme, mutación gaussiana y reparto de aptitud por nichos de comportamiento. El rival de cada ronda sale de un ciclo fijo de `chase`, `edge`, `random` y `passive`. **Grupo** además peleó rondas de 3 y 4 luchadores, y se le castigaba caer, mucho más si quedaban rivales arriba.
 
 Evaluación congelada: 200 rondas por rival, semilla 777001, plataforma estándar, sin ventilador, 60 s por ronda. Entre paréntesis va el intervalo de Wilson del 95 %.
 
@@ -156,6 +156,55 @@ Evaluación congelada: 200 rondas por rival, semilla 777001, plataforma estánda
 | `chase` + `edge` (3 luchadores; al azar 33 %) | 37,9 % (31–45) | **47,0 %** (40–54) |
 | `chase` + `edge` + `random` (4; al azar 25 %) | 29,5 % (24–36) | **43,0 %** (36–50) |
 | Duelo directo entre ambos | **73,5 %** | 25,5 % |
+
+### Genético S45: física de pelea contra las redes del equipo
+
+**Genético S45** es el campeón actual. Partió de **Duelo** y **Grupo** y evolucionó 400 generaciones con la física completa de pelea (`--gf-brawl`), la misma que al jugar. Tardó 9 h en una laptop con 8 arenas en paralelo y simuló 204.800 rondas.
+
+Sus rivales salieron de un torneo con física de pelea entre todos los modelos y bots: 1 contra 1 y peleas de 4 balanceadas, 814 rondas. Quedaron los cuatro mejores que no son genéticos: `model:NN_V4_10M`, `brawler:2`, `brawler:3` y `model5:NN_V5_10M`. Cada generación pelea contra cada uno en duelo, contra dos parejas (3 luchadores) y contra dos tríos (4 luchadores). `brawler:1` y `model:NN18860266` quedaron fuera del entrenamiento para medir el sobreajuste.
+
+Evaluación con física de pelea: 100 rondas por rival, semilla 777001, plataforma estándar, 60 s por ronda. Entre paréntesis va el intervalo de Wilson del 95 %.
+
+| Rival | Genético duelo | Genético grupo | Genético S45 |
+| --- | --- | --- | --- |
+| `model:NN_V4_10M` | 26 % (18–35) | 28 % (20–37) | **51 %** (41–61) |
+| `brawler:2` | 39 % (30–49) | 64 % (54–73) | **72 %** (63–80) |
+| `brawler:3` | 43 % (34–53) | 68 % (58–76) | **70 %** (60–78) |
+| `model5:NN_V5_10M` | 28 % (20–37) | 31 % (23–41) | **61 %** (51–70) |
+| `brawler:1` (no visto) | 45 % (36–55) | **76 %** (67–83) | 69 % (59–77) |
+| `model:NN18860266` (no visto) | 45 % (36–55) | 43 % (34–53) | **61 %** (51–70) |
+| `NN_V4_10M` + `brawler:3` + `NN_V5_10M` (4; al azar 25 %) | 3 % (1–8) | 22 % (15–31) | **31 %** (23–41) |
+| `brawler:1` + `NN18860266` + `brawler:2` (4, no vistos) | 9 % (5–16) | 34 % (25–44) | **51 %** (41–61) |
+
+Contra los rivales que no vio rinde igual que contra los de entrenamiento, así que no hay señal de sobreajuste. Los cortes de las generaciones 100, 200 y 300 quedan cerca de S45 dentro del margen de error; S45 es el único que gana la mitad de los duelos contra `NN_V4_10M`.
+
+### Entrenar el genético
+
+El entrenamiento corre dentro del jugador de Unity con `--gf-mode evolve`. Primero se compila el jugador de entrenamiento con **GangFight > Compilar > Windows para entrenamiento**, que lo deja en `builds/Windows-training/`. Después:
+
+```powershell
+.\training\evolution\evolve.ps1 -RunId principal-s45 -Rounds 16 -Seed 45 -Generations 400 -Brawl `
+    -SeedGenomes Duelo,Grupo -Rivals model:NN_V4_10M,brawler:2,brawler:3,model5:NN_V5_10M -Arenas 8
+```
+
+- `-Rivals` recibe cuatro roles: cualquier bot o modelo, salvo MiniZero, que solo juega 1 contra 1. Sin `-Rivals` usa `chase`, `edge`, `random` y `passive`.
+- `-Brawl` entrena con la física completa de pelea.
+- `-SeedGenomes` arranca desde genomas campeones en vez de desde cero.
+- Cada una de las 8 arenas tiene fija una combinación de rivales, porque los modelos se cargan al crear la arena.
+
+La corrida se guarda en `results/<RunId>/`:
+
+- `generations.csv`: una fila por generación, con columnas `win_*` por combinación de rivales.
+- `best.json`: el mejor genoma.
+- `best_g0100.json`, `best_g0200.json` y así: el mejor cada 100 generaciones, para comparar cortes.
+
+Se pausa con `evolve.ps1 -RunId <RunId> -Pause`, que termina la generación en curso, y se retoma con `evolve.ps1 -RunId <RunId>`, que lee los parámetros de `config.json`. Las gráficas salen con:
+
+```powershell
+python training/evaluation/plot_evolution.py results/principal-s45
+```
+
+`winrates.png` separa duelos, peleas de 3 y 4, y rondas con tiempo agotado, con media móvil de 25 generaciones. Para jugar contra un genoma nuevo, cópialo como `Genomes/<Nombre>.json` junto al ejecutable y usa `genetic:<Nombre>`.
 
 En los escenarios distintos de la plataforma, el bot calcula la distancia al borde como si la arena fuera un cuadrado de `HalfSize`, así que sus reglas de borde son aproximadas. Al jugar, la física completa de pelea también es distinta de la que vio al entrenar. El detalle del entrenamiento está en [entrenamientos.md](entrenamientos.md#algoritmo-genético).
 
