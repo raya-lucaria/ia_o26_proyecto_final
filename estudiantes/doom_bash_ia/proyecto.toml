@@ -1,0 +1,5 @@
+estado = "propuesta"   # "propuesta" en el primer PR; "entrega" en el segundo
+titulo = "DOOM BIN BASH: búsqueda, decisiones y adaptación en un FPS"
+tema = "Navegación con A*, selección de ataques con expectimax y ajuste de la presión del jefe con Thompson sampling, evaluados mediante simulación"
+equipo = ["josemalfavaun", "ricardolimonada03-source"]   # logins de GitHub; si vas solo, uno
+demo = ""              # URL de la demo; vacío en la propuesta
