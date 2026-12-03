@@ -47,6 +47,7 @@ namespace GangFight
             CheckPropSpin(arena.PracticeBlock, FighterButtons.LeftGrip);
             CheckPropSpin(arena.PracticeBlock, Overhead);
             CheckPropDirection();
+            CheckPropSpin(arena.PracticeBlock, FighterButtons.LeftGrip | FighterButtons.RightGrip, checkRelease: true);
             Use("itam");
             Rigidbody chair = arena.Root.GetComponentsInChildren<Rigidbody>().First(body => body.name == "Silla");
             CheckPropSpin(chair, FighterButtons.LeftGrip);
@@ -679,7 +680,7 @@ namespace GangFight
             Require(!holdsSlackRope, "slack ropes cannot be held");
         }
 
-        private void CheckPropSpin(Rigidbody prop, FighterButtons buttons)
+        private void CheckPropSpin(Rigidbody prop, FighterButtons buttons, bool checkRelease = false)
         {
             Place(arena.Center, Vector3.forward);
             Advance(0, 22);
@@ -692,25 +693,70 @@ namespace GangFight
             Require(Player.HoldsBody(prop), "take the object from the floor before the spin");
 
             Vector3 start = Player.Position;
-            float peakDrift = 0, swept = 0, peakRadius = 0;
-            float previousYaw = Player.BodyAt(0).rotation.eulerAngles.y;
+            float peakDrift = 0, swept = 0, propSweep = 0, radiusSum = 0, lowestUpright = 1;
+            int radiusSamples = 0;
+            Rigidbody trunk = Player.BodyAt(0);
+            float previousYaw = trunk.rotation.eulerAngles.y;
+            float previousOrbit = OrbitHeading(prop, trunk);
             var circle = new (int x, int z)[] { (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1) };
             for (int i = 0; i < 12; i++)
             {
                 var (x, z) = circle[i % circle.Length];
                 for (int step = 0; step < 4; step++)
                 {
+                    if (checkRelease && i == 4 && step == 0)
+                    {
+                        // A bump during the spin can momentarily lift the fighter and disturb its balance.
+                        trunk.AddTorque(Vector3.right * 2.8f, ForceMode.VelocityChange);
+                        trunk.AddForce(Vector3.up * 1.25f + Vector3.right * .9f, ForceMode.VelocityChange);
+                    }
                     Advance(buttons | FighterButtons.Spin, 1, x, z);
                     peakDrift = Mathf.Max(peakDrift, Vector3.ProjectOnPlane(Player.Position - start, Vector3.up).magnitude);
-                    peakRadius = Mathf.Max(peakRadius, Vector3.ProjectOnPlane(prop.worldCenterOfMass - Player.Position, Vector3.up).magnitude);
-                    float yaw = Player.BodyAt(0).rotation.eulerAngles.y;
-                    swept += Mathf.DeltaAngle(previousYaw, yaw);
+                    float yaw = trunk.rotation.eulerAngles.y;
+                    float orbit = OrbitHeading(prop, trunk);
+                    if (i >= 2)
+                    {
+                        swept += Mathf.DeltaAngle(previousYaw, yaw);
+                        propSweep += Mathf.DeltaAngle(previousOrbit, orbit);
+                        radiusSum += Vector3.ProjectOnPlane(prop.worldCenterOfMass - trunk.worldCenterOfMass, Vector3.up).magnitude;
+                        radiusSamples++;
+                        lowestUpright = Mathf.Min(lowestUpright, Player.Upright);
+                    }
                     previousYaw = yaw;
+                    previousOrbit = orbit;
                 }
             }
-            Debug.Log($"GANGFIGHT_PROP_SPIN {prop.name} {buttons}: drift {peakDrift:F2} m, yaw {swept:F0}°, radius {peakRadius:F2} m, held {Player.HoldsBody(prop)}, grounded {Player.Grounded}");
-            Require(Player.HoldsBody(prop) && Player.Grounded && peakDrift < .38f && swept > 225 && peakRadius < 1.25f,
-                "the fighter spins around its own axis while the object stays near the hands");
+            float meanRadius = radiusSum / radiusSamples;
+            Debug.Log($"GANGFIGHT_PROP_SPIN {prop.name} {buttons}: drift {peakDrift:F2} m, yaw {swept:F0}°, " +
+                $"prop orbit {propSweep:F0}°, radius {meanRadius:F2} m, upright {lowestUpright:F3}, held {Player.HoldsBody(prop)}, grounded {Player.Grounded}");
+            Require(Player.HoldsBody(prop) && Player.Grounded && peakDrift < .32f && swept > 178 && propSweep > .82f * swept &&
+                propSweep < 1.18f * swept && meanRadius is > .48f and < 1.14f && lowestUpright > .85f,
+                "the upright carrier turns in place and the prop travels around its torso");
+            if (checkRelease)
+                CheckPropOrbitRelease(prop, trunk);
+        }
+
+        private static float OrbitHeading(Rigidbody prop, Rigidbody trunk)
+        {
+            Vector3 radius = prop.worldCenterOfMass - trunk.worldCenterOfMass;
+            return Mathf.Atan2(radius.x, radius.z) * Mathf.Rad2Deg;
+        }
+
+        private void CheckPropOrbitRelease(Rigidbody prop, Rigidbody trunk)
+        {
+            Vector3 radius = Vector3.ProjectOnPlane(prop.worldCenterOfMass - trunk.worldCenterOfMass, Vector3.up);
+            Vector3 tangent = Vector3.Cross(Vector3.up * Mathf.Sign(trunk.angularVelocity.y), radius.normalized);
+            float enteringSpeed = Vector3.Dot(prop.linearVelocity - Player.Velocity, tangent);
+            events.Clear();
+            Advance(0, 1);
+            Vector3 velocity = Vector3.ProjectOnPlane(prop.linearVelocity - Player.Velocity, Vector3.up);
+            float alignment = Vector3.Dot(velocity.normalized, tangent);
+            Debug.Log($"GANGFIGHT_PROP_RELEASE {prop.name}: tangent alignment {alignment:F2}, speed {enteringSpeed:F2} → {velocity.magnitude:F2} m/s");
+            Require(!Player.HoldsBody(prop) && Count("throw") == 1 && enteringSpeed > 1 &&
+                alignment > .90f && velocity.magnitude > enteringSpeed * .90f && velocity.magnitude < enteringSpeed * 1.27f,
+                "releasing the prop sends it along the tangent of the orbit");
+            Advance(0, 14);
+            Require(Player.Grounded && Player.Upright > .90f, "the carrier stays upright after the orbital throw");
         }
 
         private void CheckPropDirection()
