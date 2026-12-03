@@ -195,7 +195,7 @@ namespace GangFight
                 float sign = side == 0 ? -1 : 1;
                 // Arms: chubby jelly from a round shoulder down to a mitten fist with a thumb and taped wrist.
                 Transform arm = Smoothing.Follow(fighter.BodyAt(side == 0 ? 2 : 4), container, $"Brazo {slot + 1}.{side}");
-                Vector3 armRest = Fighter.UpperBodyPoint(sign * .413f, 1.22f, .025f);
+                Vector3 armRest = fighter.ArmRest(sign);
                 Vector3 shoulder = fighter.ArmShoulder(sign) - armRest;
                 Vector3 fist = fighter.ArmFist(sign) - armRest;
                 Vector3 axis = fist - shoulder;

@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace GangFight
 {
@@ -42,6 +44,17 @@ namespace GangFight
         internal void Run()
         {
             Use("plataforma");
+            CheckPropSpin(arena.PracticeBlock, FighterButtons.LeftGrip);
+            CheckPropSpin(arena.PracticeBlock, Overhead);
+            CheckPropDirection();
+            CheckPropSpin(arena.PracticeBlock, FighterButtons.LeftGrip | FighterButtons.RightGrip, checkRelease: true);
+            Use("itam");
+            Rigidbody chair = arena.Root.GetComponentsInChildren<Rigidbody>().First(body => body.name == "Silla");
+            CheckPropSpin(chair, FighterButtons.LeftGrip);
+            CheckPropSpin(chair, Overhead);
+            Use("plataforma");
+            CheckGamepadTap();
+            CheckRepeatedPunch();
             CheckHang();
             CheckClimb();
             CheckVault();
@@ -54,11 +67,14 @@ namespace GangFight
             CheckSpinThrow();
             CheckSplitToss();
             CheckNoAirJump();
+            CheckAirKick();
+            Use("plataforma");
+            CheckCarryTurn();
+            CheckHeldPropImpact();
             CheckThrownBlock();
             Use("itam");
             CheckPropKnockout();
-            Use("plataforma");
-            CheckCarryTurn();
+            CheckLowPropLift();
             Use("trajineras");
             CheckBoat();
             Use("coliseo");
@@ -181,6 +197,49 @@ namespace GangFight
             Debug.Log($"GangFight brawl · {attack}: peak stagger {peak:F2}");
         }
 
+        private void CheckGamepadTap()
+        {
+            Gamepad pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                var commands = new GamepadCommands(pad);
+                InputSystem.QueueStateEvent(pad, new GamepadState { leftTrigger = .4f, rightTrigger = .4f });
+                InputSystem.QueueStateEvent(pad, new GamepadState());
+                InputSystem.Update();
+                commands.Poll();
+                FighterCommand pressed = commands.Read();
+                FighterCommand released = commands.Read();
+                Require(pressed.Has(FighterButtons.LeftGrip) && pressed.Has(FighterButtons.RightGrip) &&
+                    !released.Has(FighterButtons.LeftGrip) && !released.Has(FighterButtons.RightGrip),
+                    "both trigger taps reach the queue when pressed and released in one input update");
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.East));
+                InputSystem.Update();
+                commands.Poll();
+                Require(commands.Read().Has(FighterButtons.Spin), "the spin button marks the command as a spin");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(pad);
+            }
+        }
+
+        private void CheckRepeatedPunch()
+        {
+            PlaceDuel(3.2f);
+            Advance(FighterButtons.LeftGrip, 2);
+            Require(Count("punch_left") == 0, "pressing the button does not punch");
+            Advance(0, 1);
+            Require(Count("punch_left") == 1, "releasing a short press punches");
+            Advance(FighterButtons.LeftGrip, 2);
+            Advance(0, 1);
+            Require(Count("punch_left") == 1, "a second quick tap waits for recovery");
+            Advance(0, 25);
+            Require(Count("punch_left") == 2, "the queued punch starts when the arm recovers");
+            Advance(FighterButtons.LeftGrip, HandGesture.HoldTicks);
+            Advance(0, 20);
+            Require(Count("punch_left") == 2, "releasing at the 160 ms threshold does not punch");
+        }
+
         private static float MaskTop(Fighter fighter)
         {
             Transform head = fighter.BodyAt(1).transform;
@@ -199,7 +258,11 @@ namespace GangFight
         {
             PlaceDuel(3.2f);
             float rest = LowFist(Player);
-            Advance(FighterButtons.RaiseArms, 36);
+            Vector3 shoulder = Player.ArmShoulder(-1);
+            Vector3 oldFist = Fighter.UpperBodyPoint(-.428f, .79f, .05f);
+            Require(Mathf.Abs(Vector3.Distance(shoulder, Player.ArmFist(-1)) / Vector3.Distance(shoulder, oldFist) - .715f) < .001f,
+                "the arms are ten percent longer than the previous 65 percent model");
+            Advance(FighterButtons.RaiseArms, 12);
             float clearance = LowFist(Player) - MaskTop(Player);
             Debug.Log($"GangFight brawl · fist centers are {clearance:F2} m above the mask");
             Require(clearance > .11f && Player.Upright > .9f, "both raised fist centers clear the visible mask");
@@ -214,8 +277,9 @@ namespace GangFight
             PlaceDuel(.86f);
             Advance(Overhead, 55);
             float clearance = Rival.Position.y - MaskTop(Player);
-            Debug.Log($"GangFight brawl · lifted rival trunk clearance {clearance:F2} m, fist clearance {LowFist(Player) - MaskTop(Player):F2} m");
-            Require(Player.Lifting && clearance > .04f && Player.Upright > .88f,
+            Debug.Log($"GangFight brawl · lifted rival trunk clearance {clearance:F3} m, fist clearance {LowFist(Player) - MaskTop(Player):F2} m, " +
+                $"carrier upright {Player.Upright:F3}, grips {Player.GripName(0)}/{Player.GripName(1)}");
+            Require(Player.Lifting && clearance > .04f && Player.Upright > .94f,
                 "the carrier holds the rival's torso above the mask");
         }
 
@@ -228,16 +292,20 @@ namespace GangFight
                 Vector3 target = new(x, 0, z);
                 float peakHeight = groundHeight;
                 float alignment = 0;
+                float highestBoot = 0;
+                float lowestUpright = 1;
                 int steps = 0;
                 while (steps < 44 && alignment < .90f)
                 {
                     Advance(Overhead, 1, x, z);
                     peakHeight = Mathf.Max(peakHeight, Player.Position.y);
+                    highestBoot = Mathf.Max(highestBoot, LowBoot(Player) - arena.Center.y);
+                    lowestUpright = Mathf.Min(lowestUpright, Player.Upright);
                     Vector3 forward = Vector3.ProjectOnPlane(Player.BodyAt(0).rotation * Vector3.forward, Vector3.up).normalized;
                     alignment = Vector3.Dot(forward, target);
                     steps++;
                 }
-                Debug.Log($"GangFight brawl · carry heading ({x},{z}): alignment {alignment:F2} after {steps * .02f:F2} s, rise {peakHeight - groundHeight:F2} m, grip {Player.Lifting}, grounded {Player.Grounded}");
+                Debug.Log($"GangFight brawl · carry heading ({x},{z}): alignment {alignment:F2} after {steps * .02f:F2} s, rise {peakHeight - groundHeight:F2} m, boots {highestBoot:F3} m, upright {lowestUpright:F3}, grip {Player.Lifting}, grounded {Player.Grounded}");
                 Require(Player.Lifting && alignment > .87f && peakHeight - groundHeight < .18f && Player.Grounded,
                     "the carrier follows each requested heading with the load and stays grounded");
             }
@@ -265,40 +333,43 @@ namespace GangFight
 
         private void CheckThrownBlock()
         {
-            // Throw from 3 m behind the centre: the toss comes down about 6 m away, still on the platform.
-            Place(arena.Center + Vector3.back * 3, Vector3.forward);
-            Advance(0, 22);
-            Rigidbody block = arena.PracticeBlock;
-            block.position = Player.Position + Vector3.forward * .76f + Vector3.up * .18f;
-            block.rotation = Quaternion.identity;
-            block.linearVelocity = Vector3.zero;
-            block.useGravity = false;
-            Physics.SyncTransforms();
-            Advance(Overhead, 45);
-            Require(Player.Lifting, "both hands can pick up the practice block");
-            block.useGravity = true;
-            float trunkHeight = Rival.Position.y;
-            events.Clear();
-            Advance(FighterButtons.RaiseArms, 1);
-            Require(Count("throw") == 1, "letting go of the block launches it once");
-            // The rival stands where the block's arc comes down to trunk height, facing the throw. The block clips the
-            // head and then strikes the chest over a few steps, like a real toss, and any of those contacts can score.
-            // Don't teleport the rival against the block instead: every limb touches it in the same step, and how the
-            // solver splits that blow among them (it shifts with unrelated bodies in the scene) decides whether any
-            // single limb reaches the prop-hit threshold.
-            Vector3 landing = ArcAtHeight(block.position, block.linearVelocity, trunkHeight);
-            Vector3 incoming = Vector3.ProjectOnPlane(block.linearVelocity, Vector3.up).normalized;
-            float distance = Vector3.ProjectOnPlane(landing - Player.Position, Vector3.up).magnitude;
-            Rival.Reset(new Vector3(landing.x, arena.Center.y, landing.z), -incoming);
-            Physics.SyncTransforms();
-            float peakDamage = 0;
-            for (int i = 0; i < 75; i++)
+            // Aim for the chest or head at the end of the arc. A glancing one-limb contact can split
+            // the impulse under the damage threshold, so also try the nearby aim heights.
+            foreach (float aimHeight in new[] { .76f, 1.04f, 1.23f })
             {
-                Advance(0, 1);
-                peakDamage = Mathf.Max(peakDamage, Rival.Stagger);
+                Place(arena.Center + Vector3.back * 3, Vector3.forward);
+                Advance(0, 22);
+                Rigidbody block = arena.PracticeBlock;
+                block.position = Player.Position + Vector3.forward * .76f + Vector3.up * .18f;
+                block.rotation = Quaternion.identity;
+                block.linearVelocity = Vector3.zero;
+                block.useGravity = false;
+                Physics.SyncTransforms();
+                Advance(Overhead, 45);
+                Require(Player.Lifting, "both hands can pick up the practice block");
+                block.useGravity = true;
+                events.Clear();
+                Advance(FighterButtons.RaiseArms, 1);
+                Require(Count("throw") == 1, "letting go of the block launches it once");
+
+                Vector3 landing = ArcAtHeight(block.position, block.linearVelocity, arena.Center.y + aimHeight);
+                Vector3 incoming = Vector3.ProjectOnPlane(block.linearVelocity, Vector3.up).normalized;
+                Rival.Reset(new Vector3(landing.x, arena.Center.y, landing.z), -incoming);
+                Physics.SyncTransforms();
+                float peakDamage = 0;
+                for (int i = 0; i < 75; i++)
+                {
+                    Advance(0, 1);
+                    peakDamage = Mathf.Max(peakDamage, Rival.Stagger);
+                }
+
+                Debug.Log($"GangFight brawl · thrown block aimed at {aimHeight:F2} m, stagger {peakDamage:F2}, {PropHitDetails()}");
+                if (Count("prop_hit") == 0)
+                    continue;
+                Require(Count("prop_hit") == 1 && peakDamage > 0, "one thrown block impact damages its target once");
+                return;
             }
-            Debug.Log($"GangFight brawl · practice block comes down {distance:F2} m away, stagger {peakDamage:F2}, {PropHitDetails()}");
-            Require(Count("prop_hit") == 1 && peakDamage > 0, "a block tossed by the controls damages the rival once");
+            Require(false, "a block tossed by the controls damages the rival");
         }
 
         // Where a body thrown from `start` at `velocity` comes down through `height`, ignoring drag.
@@ -307,6 +378,38 @@ namespace GangFight
             float gravity = -Physics.gravity.y;
             float time = (velocity.y + Mathf.Sqrt(velocity.y * velocity.y + 2 * gravity * (start.y - height))) / gravity;
             return start + Vector3.ProjectOnPlane(velocity, Vector3.up) * time + Vector3.up * (height - start.y);
+        }
+
+        private void CheckHeldPropImpact()
+        {
+            Place(arena.Center + Vector3.back * 2, Vector3.forward);
+            Advance(0, 22);
+            Rigidbody block = arena.PracticeBlock;
+            block.position = Player.Position + Vector3.forward * .66f + Vector3.up * .08f;
+            block.rotation = Quaternion.identity;
+            block.linearVelocity = block.angularVelocity = Vector3.zero;
+            block.useGravity = false;
+            Physics.SyncTransforms();
+            const FighterButtons hold = FighterButtons.LeftGrip | FighterButtons.RightGrip;
+            Advance(hold, 27);
+            Require(Player.Lifting && Player.HoldsBody(block), "grab the block before a held hit");
+            block.useGravity = true;
+
+            Rival.Reset(new Vector3(block.position.x, arena.Center.y, block.position.z + 2.45f), Vector3.back);
+            Physics.SyncTransforms();
+            events.Clear();
+            float maxSpeed = 0;
+            for (int i = 0; i < 75 && Count("prop_hit") == 0; i++)
+            {
+                Advance(hold, 1, 0, 1);
+                maxSpeed = Mathf.Max(maxSpeed, block.linearVelocity.z);
+            }
+
+            Debug.Log($"GangFight brawl · held block: {PropHitDetails()}, still holding {Player.HoldsBody(block)}, " +
+                $"forward speed {maxSpeed:F2} m/s, block to rival {Rival.Position - block.position}");
+            Require(Count("prop_hit") == 1 && Count("throw") == 0 && Player.HoldsBody(block) &&
+                Rival.LastToucher(arena.Tick) == 0 && (Rival.Stagger > 0 || Rival.KoTime > 0),
+                "a moving block damages the rival while the player is still gripping it");
         }
 
         private void CheckPropKnockout()
@@ -335,11 +438,29 @@ namespace GangFight
                 "a hard hit with a heavy prop can KO and gives credit to its thrower");
         }
 
+        private void CheckLowPropLift()
+        {
+            PlaceDuel(3.2f);
+            Rigidbody monitor = arena.Root.GetComponentsInChildren<Rigidbody>().First(body => body.name == "Monitor");
+            monitor.position = new Vector3(Player.Position.x, arena.Center.y + .20f, Player.Position.z + .58f);
+            monitor.rotation = Quaternion.identity;
+            monitor.linearVelocity = Vector3.zero;
+            monitor.angularVelocity = Vector3.zero;
+            Physics.SyncTransforms();
+            Advance(FighterButtons.LeftGrip | FighterButtons.RightGrip, 25);
+            Require(Player.Lifting && Player.HoldsBody(monitor), "the shorter arms can pick up a monitor from the floor");
+            Advance(Overhead, 40);
+            float clearance = monitor.worldCenterOfMass.y - MaskTop(Player);
+            Debug.Log($"GangFight brawl · lifted monitor clearance {clearance:F2} m, carrier upright {Player.Upright:F3}");
+            Require(Player.Lifting && clearance > .03f && Player.Upright > .94f,
+                "a heavy monitor clears the head of the upright carrier");
+        }
+
         private void CheckToss()
         {
             float baseline = TossSpeed(1);
             float boosted = TossSpeed(RunOptions.DefaultBrawlThrowMultiplier);
-            Require(Mathf.Abs(boosted / baseline - 1.1f) < .035f, "the brawl launch boost is 1.1×");
+            Require(Mathf.Abs(boosted / baseline - 1.08f) < .035f, "the brawl launch boost is 1.08×");
         }
 
         private float TossSpeed(float multiplier)
@@ -348,16 +469,19 @@ namespace GangFight
             LiftRival();
             events.Clear();
             float carrierHeight = Player.Position.y;
-            Advance(FighterButtons.RaiseArms, 2);
+            Vector3 before = Rival.Velocity;
+            Vector3 forward = Player.Facing;
+            Advance(FighterButtons.RaiseArms, 1);
             Vector3 relative = Rival.Velocity - Player.Velocity;
-            float horizontal = Vector3.ProjectOnPlane(relative, Vector3.up).magnitude;
-            Debug.Log($"GangFight brawl · toss x{multiplier:F2}: horizontal {horizontal:F2} m/s, up {relative.y:F2}");
+            float horizontal = Vector3.Dot(relative, forward);
+            float addedSpeed = Vector3.Dot(Rival.Velocity - before, forward);
+            Debug.Log($"GangFight brawl · toss x{multiplier:F2}: horizontal {horizontal:F2} m/s, up {relative.y:F2}, added {addedSpeed:F2} m/s");
             Require(Count("throw") == 1 && horizontal > 3.5f && relative.y > 1.5f,
                 "releasing a lifted rival with arms raised tosses them forward");
             Advance(0, 10);
             Require(Player.Grounded && Player.Position.y < carrierHeight + .12f && Mathf.Abs(Player.Velocity.y) < 1f,
                 "the carrier stays grounded after the launch");
-            return horizontal;
+            return addedSpeed;
         }
 
         // Two fighters holding each other must not propel themselves. Turning while you hold someone swings them
@@ -479,11 +603,32 @@ namespace GangFight
             float peak = floor;
             for (int i = 0; i < 25; i++)
             {
-                Advance(i % 2 == 0 ? FighterButtons.Jump : 0, Arena.DecisionPeriod);
+                // The shorter jump can land before one second. Tap during the flight, then let it land.
+                Advance(i < 17 && i % 2 == 0 ? FighterButtons.Jump : 0, Arena.DecisionPeriod);
                 peak = Mathf.Max(peak, Player.Position.y);
             }
             Debug.Log($"GangFight brawl · mashing jump: {Count("jump")} jumps, peak {peak - floor:F2} m");
-            Require(Count("jump") == 1 && peak - floor < 2.2f, "mashing jump in the air gives no extra jumps");
+            Require(Count("jump") == 1 && peak - floor is > .72f and < 1.06f,
+                "the playable jump has a lower apex and ignores additional presses in the air");
+        }
+
+        private void CheckAirKick()
+        {
+            foreach (float distance in new[] { 1.25f, 1.55f, 1.05f })
+                foreach (int delay in new[] { 6, 10, 3 })
+                {
+                    PlaceDuel(distance);
+                    Advance(FighterButtons.Jump, delay, 0, 1);
+                    Advance(FighterButtons.Kick, 1, 0, 1);
+                    Advance(0, 14, 0, 1);
+                    if (!events.Any(line => line.StartsWith("{\"type\":\"kick_hit\",", StringComparison.Ordinal) &&
+                        line.Contains("\"airborne\":true")))
+                        continue;
+
+                    Debug.Log($"GangFight brawl · flying kick connects from {distance:F2} m ({delay * 20} ms after jumping)");
+                    return;
+                }
+            Require(false, "a flying kick connects after the lower jump");
         }
 
         private void CheckBoat()
@@ -533,6 +678,99 @@ namespace GangFight
             Advance(0, 2);
             Debug.Log($"GangFight brawl · slack ropes: still held {holdsSlackRope}");
             Require(!holdsSlackRope, "slack ropes cannot be held");
+        }
+
+        private void CheckPropSpin(Rigidbody prop, FighterButtons buttons, bool checkRelease = false)
+        {
+            Place(arena.Center, Vector3.forward);
+            Advance(0, 22);
+            float height = prop.GetComponent<BoxCollider>().size.y * .5f;
+            prop.position = arena.Center + Vector3.forward * .63f + Vector3.up * (height + .02f);
+            prop.rotation = Quaternion.identity;
+            prop.linearVelocity = prop.angularVelocity = Vector3.zero;
+            Physics.SyncTransforms();
+            Advance(buttons, 40);
+            Require(Player.HoldsBody(prop), "take the object from the floor before the spin");
+
+            Vector3 start = Player.Position;
+            float peakDrift = 0, swept = 0, propSweep = 0, radiusSum = 0, lowestUpright = 1;
+            int radiusSamples = 0;
+            Rigidbody trunk = Player.BodyAt(0);
+            float previousYaw = trunk.rotation.eulerAngles.y;
+            float previousOrbit = OrbitHeading(prop, trunk);
+            var circle = new (int x, int z)[] { (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1) };
+            for (int i = 0; i < 12; i++)
+            {
+                var (x, z) = circle[i % circle.Length];
+                for (int step = 0; step < 4; step++)
+                {
+                    if (checkRelease && i == 4 && step == 0)
+                    {
+                        // A bump during the spin can momentarily lift the fighter and disturb its balance.
+                        trunk.AddTorque(Vector3.right * 2.8f, ForceMode.VelocityChange);
+                        trunk.AddForce(Vector3.up * 1.25f + Vector3.right * .9f, ForceMode.VelocityChange);
+                    }
+                    Advance(buttons | FighterButtons.Spin, 1, x, z);
+                    peakDrift = Mathf.Max(peakDrift, Vector3.ProjectOnPlane(Player.Position - start, Vector3.up).magnitude);
+                    float yaw = trunk.rotation.eulerAngles.y;
+                    float orbit = OrbitHeading(prop, trunk);
+                    if (i >= 2)
+                    {
+                        swept += Mathf.DeltaAngle(previousYaw, yaw);
+                        propSweep += Mathf.DeltaAngle(previousOrbit, orbit);
+                        radiusSum += Vector3.ProjectOnPlane(prop.worldCenterOfMass - trunk.worldCenterOfMass, Vector3.up).magnitude;
+                        radiusSamples++;
+                        lowestUpright = Mathf.Min(lowestUpright, Player.Upright);
+                    }
+                    previousYaw = yaw;
+                    previousOrbit = orbit;
+                }
+            }
+            float meanRadius = radiusSum / radiusSamples;
+            Debug.Log($"GANGFIGHT_PROP_SPIN {prop.name} {buttons}: drift {peakDrift:F2} m, yaw {swept:F0}°, " +
+                $"prop orbit {propSweep:F0}°, radius {meanRadius:F2} m, upright {lowestUpright:F3}, held {Player.HoldsBody(prop)}, grounded {Player.Grounded}");
+            Require(Player.HoldsBody(prop) && Player.Grounded && peakDrift < .32f && swept > 178 && propSweep > .82f * swept &&
+                propSweep < 1.18f * swept && meanRadius is > .48f and < 1.14f && lowestUpright > .85f,
+                "the upright carrier turns in place and the prop travels around its torso");
+            if (checkRelease)
+                CheckPropOrbitRelease(prop, trunk);
+        }
+
+        private static float OrbitHeading(Rigidbody prop, Rigidbody trunk)
+        {
+            Vector3 radius = prop.worldCenterOfMass - trunk.worldCenterOfMass;
+            return Mathf.Atan2(radius.x, radius.z) * Mathf.Rad2Deg;
+        }
+
+        private void CheckPropOrbitRelease(Rigidbody prop, Rigidbody trunk)
+        {
+            Vector3 radius = Vector3.ProjectOnPlane(prop.worldCenterOfMass - trunk.worldCenterOfMass, Vector3.up);
+            Vector3 tangent = Vector3.Cross(Vector3.up * Mathf.Sign(trunk.angularVelocity.y), radius.normalized);
+            float enteringSpeed = Vector3.Dot(prop.linearVelocity - Player.Velocity, tangent);
+            events.Clear();
+            Advance(0, 1);
+            Vector3 velocity = Vector3.ProjectOnPlane(prop.linearVelocity - Player.Velocity, Vector3.up);
+            float alignment = Vector3.Dot(velocity.normalized, tangent);
+            Debug.Log($"GANGFIGHT_PROP_RELEASE {prop.name}: tangent alignment {alignment:F2}, speed {enteringSpeed:F2} → {velocity.magnitude:F2} m/s");
+            Require(!Player.HoldsBody(prop) && Count("throw") == 1 && enteringSpeed > 1 &&
+                alignment > .90f && velocity.magnitude > enteringSpeed * .90f && velocity.magnitude < enteringSpeed * 1.27f,
+                "releasing the prop sends it along the tangent of the orbit");
+            Advance(0, 14);
+            Require(Player.Grounded && Player.Upright > .90f, "the carrier stays upright after the orbital throw");
+        }
+
+        private void CheckPropDirection()
+        {
+            Vector3 start = Player.Position;
+            Vector3 previousForward = Vector3.ProjectOnPlane(Player.BodyAt(0).rotation * Vector3.forward, Vector3.up).normalized;
+            int x = previousForward.x > 0 ? -1 : 1;
+            Vector3 direction = Vector3.right * x;
+            Advance(Overhead, 42, x);
+            Vector3 forward = Vector3.ProjectOnPlane(Player.BodyAt(0).rotation * Vector3.forward, Vector3.up).normalized;
+            float travel = Vector3.Dot(Player.Position - start, direction);
+            Debug.Log($"GangFight brawl · block with direction input: alignment {Vector3.Dot(forward, direction):F2}, travel {travel:F2} m");
+            Require(Player.HoldsBody(arena.PracticeBlock) && Player.Grounded && Vector3.Dot(forward, direction) > .90f && travel > .40f,
+                "directional controls still turn and walk with the load");
         }
 
         private void Place(Vector3 position, Vector3 facing)

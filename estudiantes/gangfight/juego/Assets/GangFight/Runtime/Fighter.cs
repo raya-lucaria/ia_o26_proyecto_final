@@ -50,8 +50,15 @@ namespace GangFight
         private const float TurnSpeed = 1850f;
         private const float ThrowTurnThreshold = 3f;
         private const float JumpSpeed = 5.65f;
+        private const float BrawlJumpSpeed = 4.5f;
         private const float GripReach = .29f;
         private const float HoistForcePerHand = 90f;
+        internal const float BrawlArmLengthScale = .65f * 1.1f;
+        private const float RaisedShoulderOffset = .31f;
+        private const float AirRaisedShoulderOffset = .24f;
+        private const float GroundPropReach = .52f;
+        private const float LiftGuideForce = 140f;
+        private const int PunchBufferTicks = 12;
         private const float AirBoost = 2.5f;
         private const float AirSpeedLimit = 6.4f;
         private const float AirKickImpactMultiplier = 1.4f;
@@ -63,6 +70,7 @@ namespace GangFight
         private const float VaultSpeed = 5.6f;
         private const float TossForward = 7f, TossUp = 3.6f;
         private const float CarryTurnRate = 8.2f;
+        private const float PropSpinRate = 6.2f;
 
         private sealed class Limb
         {
@@ -71,6 +79,7 @@ namespace GangFight
             public Vector3 Rest;
             public Collider Contact;
             public float RaisePitch;
+            public Vector3 RestAnchor;
         }
 
         private sealed class Grip
@@ -153,6 +162,7 @@ namespace GangFight
         private readonly List<Collider> colliders = new(11);
         private readonly Grip[] grips = { new(), new() };
         private readonly HandGesture[] hands = new HandGesture[2];
+        private readonly int[] punchUntil = new int[2];
         private readonly Strike[] punches = { new("punch_left", 2, 7, 13, .95f), new("punch_right", 2, 7, 13, .95f) };
         private readonly Strike headbutt = new("headbutt", 4, 9, 24, 1.15f);
         private readonly Strike kick = new("kick", 5, 7, 22, 1.05f);
@@ -165,6 +175,8 @@ namespace GangFight
         private FighterCommand command;
         private FighterButtons pending;
         private float gait, jumpTimer, stagger, recovery, yaw;
+        private Vector3? propSpinCenter;
+        private Collider supportingSurface;
         private int kickSide, knockoutsThisRound;
         private bool airBoostSpent;
         private bool wasGrounded, climbing;
@@ -187,7 +199,7 @@ namespace GangFight
         // of mass, which drives the planted boots into the floor, and the floor bounced it into a hop, often a stumble.
         // Until this tick a grounded carrier rises no faster than StandUpSpeed (brawl only).
         private int standUpUntil = -1;
-        private const int StandUpTicks = 30;
+        private const int StandUpTicks = 45;
         private const float StandUpSpeed = .9f;
 
         public GameObject Root { get; }
@@ -305,9 +317,10 @@ namespace GangFight
                 float sign = side == 0 ? -1 : 1;
                 Vector3 shoulder = ArmShoulder(sign);
                 Vector3 fist = ArmFist(sign);
-                Limb arm = arms[side] = MakeLimb($"Brazo {side}", UpperBodyPoint(sign * .413f, 1.22f, .025f),
+                Limb arm = arms[side] = MakeLimb($"Brazo {side}", ArmRest(sign),
                     1f + .8f + .55f, shoulder, -65, 178);
-                MakeShape(arm, "Brazo", PrimitiveType.Capsule, arm.Rest, new(.24f, arena.Brawl ? .87f : .59f, .24f));
+                MakeShape(arm, "Brazo", PrimitiveType.Capsule, arm.Rest,
+                    new(.24f, arena.Brawl ? .87f * BrawlArmLengthScale : .59f, .24f));
                 arm.Contact = MakeShape(arm, "Puño", PrimitiveType.Sphere, fist, new(.25f, .25f, .25f));
 
                 Limb leg = legs[side] = MakeLimb($"Pierna {side}", LegPoint(sign * .188f, .55f, -.01f),
@@ -320,7 +333,12 @@ namespace GangFight
         }
 
         internal Vector3 ArmShoulder(float sign) => UpperBodyPoint(sign * .374f, arena.Brawl ? 1.70f : 1.56f, .02f);
-        internal Vector3 ArmFist(float sign) => UpperBodyPoint(sign * .428f, arena.Brawl ? .79f : .94f, .05f);
+        internal Vector3 ArmFist(float sign) => arena.Brawl
+            ? Vector3.Lerp(ArmShoulder(sign), UpperBodyPoint(sign * .428f, .79f, .05f), BrawlArmLengthScale)
+            : UpperBodyPoint(sign * .428f, .94f, .05f);
+        internal Vector3 ArmRest(float sign) => arena.Brawl
+            ? Vector3.Lerp(ArmShoulder(sign), ArmFist(sign), .5f)
+            : UpperBodyPoint(sign * .413f, 1.22f, .025f);
 
         internal static Vector3 UpperBodyPoint(float x, float y, float z) => new(x, y - UpperBodyDrop, z);
         internal static Vector3 LegPoint(float x, float y, float z) => new(x, y * LegLengthScale, z);
@@ -350,7 +368,8 @@ namespace GangFight
             joint.connectedBody = core.Body;
             joint.autoConfigureConnectedAnchor = false;
             joint.anchor = pivot.Value - rest;
-            joint.connectedAnchor = pivot.Value - core.Rest;
+            limb.RestAnchor = pivot.Value - core.Rest;
+            joint.connectedAnchor = limb.RestAnchor;
             joint.xMotion = joint.yMotion = joint.zMotion = ConfigurableJointMotion.Locked;
             joint.angularXMotion = joint.angularYMotion = joint.angularZMotion = ConfigurableJointMotion.Limited;
             joint.lowAngularXLimit = new SoftJointLimit { limit = lowPitch };
@@ -452,13 +471,20 @@ namespace GangFight
             tossRival = null;
             tossBody = null;
             standUpUntil = -1;
+            propSpinCenter = null;
+            supportingSurface = null;
             command = default;
             pending = 0;
             Array.Clear(hands, 0, hands.Length);
             foreach (Strike strike in strikes)
                 strike.Clear();
+            Array.Fill(punchUntil, -1);
             foreach (Limb arm in arms)
+            {
                 arm.RaisePitch = 0;
+                if (arena.Brawl)
+                    arm.Joint.connectedAnchor = arm.RestAnchor;
+            }
         }
 
         private void IgnoreSelfCollisions()
@@ -521,6 +547,7 @@ namespace GangFight
             Vector3 relative = Velocity - floorVelocity;
             FloorVelocity = floorVelocity;
             float clearance = support ? hit.distance - .24f : 0;
+            supportingSurface = support ? hit.collider : null;
             Grounded = support && clearance <= StanceHeight + .07f && relative.y < 2.1f && jumpTimer < .13f;
             if (Grounded)
                 airBoostSpent = false;
@@ -532,14 +559,35 @@ namespace GangFight
             {
                 jumpTimer = .34f;
                 Grounded = false;
-                ChangeVelocity(Vector3.up * JumpSpeed);
+                ChangeVelocity(Vector3.up * (arena.Brawl ? BrawlJumpSpeed : JumpSpeed));
                 arena.Record("jump", Slot);
             }
 
             Vector3 move = Vector3.ClampMagnitude(new(command.X, 0, command.Z), 1);
+            bool holdingProp = arena.Brawl && HoldingProp;
+            // A shove or a long prop can briefly raise the feet. Keep the same centre while there is
+            // floor under the carrier, and let go of it on a jump or when going over an edge.
+            bool spinSupport = support && clearance < StanceHeight + .36f && relative.y < 3.1f && jumpTimer < .13f;
+            bool spinProp = spinSupport && command.Has(FighterButtons.Spin) && (holdingProp || propSpinCenter.HasValue);
+            if (spinProp)
+            {
+                // A spare hand against the deck would become a second pivot.
+                for (int side = 0; side < grips.Length; side++)
+                    if (Anchored(grips[side]) && grips[side].Surface == supportingSurface)
+                        Release(side);
+
+                // Holding spin turns the fighter without making it walk in a circle.
+                propSpinCenter = (propSpinCenter ?? Vector3.ProjectOnPlane(core.Body.worldCenterOfMass, Vector3.up)) +
+                    Vector3.ProjectOnPlane(floorVelocity, Vector3.up) * dt;
+                Vector3 forward = PlanarForward;
+                yaw = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+            }
+            else
+                propSpinCenter = null;
+
             bool attackLocksHeading = headbutt.WindingUp(arena.Tick) || headbutt.Active(arena.Tick) ||
                 kick.Airborne && (kick.WindingUp(arena.Tick) || kick.Active(arena.Tick));
-            if (move.sqrMagnitude > 0 && (!attackLocksHeading || arena.Brawl && HoldingLoad))
+            if (!spinProp && move.sqrMagnitude > 0 && (!attackLocksHeading || arena.Brawl && HoldingLoad))
             {
                 float target = Mathf.Atan2(move.x, move.z) * Mathf.Rad2Deg;
                 yaw = Mathf.MoveTowardsAngle(yaw, target, TurnSpeed * dt);
@@ -549,8 +597,21 @@ namespace GangFight
             {
                 FighterButtons button = side == 0 ? FighterButtons.LeftGrip : FighterButtons.RightGrip;
                 bool reached = hands[side].Reaching;
-                if (hands[side].Sample((pending & button) != 0, command.Has(button), arena.Tick) && CanPunch(side))
+                int tick = arena.Tick;
+                bool tap = hands[side].Sample((pending & button) != 0, command.Has(button), tick);
+                if (arena.Brawl)
+                {
+                    // Keep one quick tap per hand while the previous punch recovers.
+                    if (hands[side].Reaching || !Ready)
+                        punchUntil[side] = -1;
+                    else if (tap)
+                        punchUntil[side] = tick + PunchBufferTicks;
+                }
+                if ((tap || tick <= punchUntil[side]) && CanPunch(side))
+                {
                     StartStrike(punches[side], arms[side].Contact, move);
+                    punchUntil[side] = -1;
+                }
                 if (hands[side].Reaching && !reached && !Grounded)
                     AimAirAction(move);
                 if (!hands[side].Reaching)
@@ -584,6 +645,14 @@ namespace GangFight
             bool lunging = Grounded && !headbutt.Airborne && headbutt.Active(arena.Tick);
             Vector3 wanted = lunging ? headbutt.Direction * HeadbuttLungeSpeed
                 : move * ((LeftGrip || RightGrip) ? CarrySpeed : WalkSpeed);
+            if (spinProp)
+                wanted = Vector3.ClampMagnitude((propSpinCenter.Value - Vector3.ProjectOnPlane(core.Body.worldCenterOfMass, Vector3.up)) * 8, 2);
+            else if (holdingProp && !lunging && move.sqrMagnitude > 0)
+            {
+                // Walk in the new direction once the torso has turned into it.
+                float alignment = Vector3.Dot(PlanarForward, move.normalized);
+                wanted *= Mathf.Lerp(.15f, 1, Mathf.InverseLerp(0, .88f, alignment));
+            }
             if (headbutt.Active(arena.Tick) && !headbutt.Active(arena.Tick - 1))
             {
                 if (lunging)
@@ -595,22 +664,42 @@ namespace GangFight
             }
             bool redirecting = !lunging && move.sqrMagnitude > 0 && planarVelocity.sqrMagnitude > .16f &&
                 Vector3.Dot(move, planarVelocity.normalized) < .88f;
-            Vector3 drive = Vector3.ClampMagnitude((wanted - planarVelocity) * (redirecting ? 28 : 11),
-                redirecting ? 60 : 20);
-            if (Grounded || move.sqrMagnitude > 0)
-                core.Body.AddForce(drive * (Grounded ? 1 : .18f) * motor, ForceMode.Acceleration);
+            float driveLimit = spinProp ? 75 : redirecting ? (Hoisting ? 34 : 60) : 20;
+            float driveGain = spinProp ? 36 : redirecting ? 28 : 11;
+            Vector3 drive = Vector3.ClampMagnitude((wanted - planarVelocity) * driveGain, driveLimit);
+            if (spinProp || Grounded || move.sqrMagnitude > 0)
+                core.Body.AddForce(drive * (spinProp || Grounded ? 1 : .18f) * motor, ForceMode.Acceleration);
             // Standing back up after a lift (see standUpUntil). Jumps and vaults clear Grounded, so they keep their speed.
             if (arena.Tick < standUpUntil && Grounded && relative.y > StandUpSpeed)
                 ChangeVelocity(Vector3.down * (relative.y - StandUpSpeed));
             if (support && jumpTimer <= .10f)
             {
-                float spring = Mathf.Clamp(105 * (StanceHeight - clearance) - 16 * relative.y + 15, 0, 95);
+                bool braced = spinProp || (Hoisting || RecoveringFromLift) && clearance < StanceHeight + .20f && jumpTimer < .13f;
+                float stance = StanceHeight - (spinProp ? .08f : braced ? .045f : 0);
+                // The overhead load can briefly pull the carrier upward through the grip joints.
+                // Dampen that rebound only when there is a floor close enough to brace against.
+                float spring = Mathf.Clamp(105 * (stance - clearance) - 16 * relative.y + 15, braced ? -32 : 0, 95);
                 core.Body.AddForce(Vector3.up * spring * motor, ForceMode.Acceleration);
+                if (braced)
+                    BraceFeet(hit.point.y, floorVelocity.y);
             }
             if (support && clearance < StanceHeight - .14f && recovery > 0)
                 core.Body.AddForce(Vector3.up * 24f, ForceMode.Acceleration);
 
-            PoseAttacks(move, motor, dt);
+            PoseAttacks(spinProp ? Vector3.zero : move, motor, dt);
+        }
+
+        private void BraceFeet(float floorHeight, float floorSpeed)
+        {
+            foreach (Limb leg in legs)
+            {
+                float rise = leg.Contact.bounds.min.y - floorHeight;
+                if (rise <= .025f)
+                    continue;
+                float speed = leg.Body.linearVelocity.y - floorSpeed;
+                float acceleration = Mathf.Clamp((rise - .025f) * 230 + speed * 18, 0, 75);
+                leg.Body.AddForce(Vector3.down * acceleration, ForceMode.Acceleration);
+            }
         }
 
         // Ledge play: hold I to pull up onto what you grip, or press Space to vault over it.
@@ -812,7 +901,8 @@ namespace GangFight
                 if (airKick && !kick.Active(tick - 1))
                     TipBackForAirKick();
             }
-            float torsoPitch = airKick ? -42 : airKickWindup ? -26 :
+            bool hoisting = Hoisting;
+            float torsoPitch = hoisting ? 0 : airKick ? -42 : airKickWindup ? -26 :
                 headActive ? 76 : headWindup ? -18 : headbutt.Running(tick) ? -21 : 0;
             Balance(torsoPitch, motor, dt);
             Pose(head, new(headActive ? 84 : headWindup ? -37 : 0, 0, 0),
@@ -827,21 +917,34 @@ namespace GangFight
                 bool reaching = hands[side].Reaching && !punches[side].Running(tick);
                 bool raise = RaisingHand(side, tick);
                 Limb arm = arms[side];
-                arm.RaisePitch = raise ? Mathf.MoveTowards(arm.RaisePitch, -174, 1100 * dt) : reaching ? -80 : 0;
+                bool swingingProp = PropGrip(grips[side]) && PropOrbitActive;
+                float reachPitch = !arena.Brawl ? -80 : swingingProp ? -92 : reaching && HasLowProp(side) ? -28 : -72;
+                float raisePitch = swingingProp ? -132 : -174;
+                arm.RaisePitch = raise ? Mathf.MoveTowards(arm.RaisePitch, raisePitch, (arena.Brawl ? 2000 : 1100) * dt)
+                    : reaching ? reachPitch : 0;
                 float inward = side == 0 ? 1 : -1;
                 bool hanging = Anchored(grips[side]) && Hanging;
+                if (arena.Brawl)
+                {
+                    bool onFloorOrCarrying = Grounded || hoisting;
+                    float shoulderLift = onFloorOrCarrying ? RaisedShoulderOffset : AirRaisedShoulderOffset;
+                    Vector3 anchor = arm.RestAnchor + Vector3.up * (raise && !hanging ? shoulderLift : 0);
+                    arm.Joint.connectedAnchor = Vector3.MoveTowards(arm.Joint.connectedAnchor, anchor,
+                        (onFloorOrCarrying && !hanging ? 3.5f : 2.6f) * dt);
+                }
                 float pitch = punching ? -104 : punchWindup ? 10 : hanging ? (climbing && Position.y > AnchorPoint().y - .1f ? 20 : -168) :
-                    raise ? arm.RaisePitch : reaching ? -80 : -swing * .62f;
+                    raise ? arm.RaisePitch : reaching ? reachPitch : -swing * .62f;
+                float raiseSpring = arena.Brawl ? 220 : 145;
                 Pose(arm, new(pitch, punching ? 30 * inward : 0, (raise ? -6 : 9) * inward),
-                    (punching ? 175 : hanging ? 130 : raise ? 145 : 80) * motor);
+                    (punching ? 175 : hanging ? 130 : raise ? raiseSpring : 80) * motor);
                 if (punching)
                     arms[side].Body.AddForceAtPosition(punches[side].Direction * 55,
                         arms[side].Contact.bounds.center, ForceMode.Force);
 
                 bool kicking = side == kickSide && kick.Active(tick);
                 bool kickWindup = side == kickSide && kick.WindingUp(tick);
-                float leg = kicking ? (airKick ? -46 : -78) : kickWindup ? 26 : swing;
-                Pose(legs[side], new(leg, 0, 0), (kicking || kickWindup ? 175 : 104) * motor);
+                float leg = kicking ? (airKick ? -46 : -78) : kickWindup ? 26 : swing * (hoisting ? .7f : 1);
+                Pose(legs[side], new(leg, 0, 0), (kicking || kickWindup ? 175 : hoisting ? 145 : 104) * motor);
                 if (kicking)
                     legs[side].Body.AddForce(kick.Direction * (airKick ? 42 : 15), ForceMode.Acceleration);
                 UpdateGrip(side, reaching);
@@ -866,28 +969,90 @@ namespace GangFight
             if (arena.Brawl && Lifting && !lift)
                 standUpUntil = arena.Tick + StandUpTicks;
             Lifting = lift;
+            if (arena.Brawl && lift && ArmsRaised && (Grounded || propSpinCenter.HasValue) && SwingsAlone(grips[0]))
+                GuideOverhead(grips[0]);
+
             for (int side = 0; side < arms.Length; side++)
                 if (lift || (grips[side].Joint && !grips[side].World && RaisingHand(side, tick)))
                 {
                     Limb arm = arms[side];
+                    Grip grip = grips[side];
+                    if (arena.Brawl && lift && ArmsRaised && grip.Rival != null)
+                    {
+                        // Ease a catch on the head or shoulder into a hold near the rival's centre.
+                        Vector3 anchor = grip.Joint.connectedAnchor;
+                        float sign = side == 0 ? 1 : -1;
+                        Vector3 carry = grip.Joint.connectedBody.centerOfMass + Vector3.right * (sign * .27f);
+                        grip.Joint.connectedAnchor = Vector3.MoveTowards(anchor, carry, 2.9f * dt);
+                        if (grip.SettleUntil >= 0 && (grip.Joint.connectedAnchor - carry).sqrMagnitude < .0001f)
+                        {
+                            grip.Joint.xMotion = grip.Joint.yMotion = grip.Joint.zMotion = ConfigurableJointMotion.Locked;
+                            grip.Joint.xDrive = grip.Joint.yDrive = grip.Joint.zDrive = default;
+                            grip.SettleUntil = -1;
+                        }
+                    }
                     Vector3 palm = arm.Contact.bounds.center;
                     float shoulderHeight = arm.Body.transform.TransformPoint(arm.Joint.anchor).y;
-                    float raiseHeight = arena.Brawl ? .93f : .60f;
+                    float raiseHeight = PropOrbitActive && PropGrip(grip) ? .46f : arena.Brawl ? .64f : .60f;
                     float heightError = shoulderHeight + (RaisingHand(side, tick) ? raiseHeight : .17f) - palm.y;
                     float power = Mathf.Clamp(heightError * 240 - arm.Body.GetPointVelocity(palm).y * 22,
                         0, HoistForcePerHand);
                     Vector3 force = Vector3.up * power;
                     arm.Body.AddForceAtPosition(force, palm);
                     core.Body.AddForce(-force);
+                    if (arena.Brawl && Grounded && hoisting)
+                    {
+                        // The floor supports the lift. Counter the forward lever at the carrier's trunk.
+                        core.Body.AddForce(force * .62f);
+                        Vector3 offset = palm - core.Body.worldCenterOfMass;
+                        core.Body.AddTorque(Vector3.ClampMagnitude(Vector3.Cross(offset, force), 16));
+                    }
                 }
+        }
+
+        private void GuideOverhead(Grip grip)
+        {
+            Rigidbody load = grip.Joint.connectedBody;
+            if (!load || load.isKinematic)
+                return;
+
+            // A bounded upward assist helps the hands raise the load's centre, even when the grip is offset.
+            // Keep it below a hand-span above the palms, using the floor as the carrier's support.
+            float height = (arms[0].Contact.bounds.center.y + arms[1].Contact.bounds.center.y) * .5f + .15f;
+            float riseSpeed = load.linearVelocity.y - FloorVelocity.y;
+            float upward = Mathf.Clamp((height - load.worldCenterOfMass.y) * 300 - riseSpeed * 29, 0, LiftGuideForce);
+            load.AddForce(Vector3.up * upward, ForceMode.Force);
+            if (grip.Rival == null)
+            {
+                GuideProp(load, true, true, 0, 1);
+                return;
+            }
+
+            Vector3 pivot = core.Body.worldCenterOfMass;
+            Vector3 forward = PlanarForward;
+            Vector3 radius = Vector3.ProjectOnPlane(load.worldCenterOfMass - pivot, Vector3.up);
+            Vector3 offset = forward * .32f;
+            float turn = Mathf.Clamp(core.Body.angularVelocity.y, -CarryTurnRate, CarryTurnRate);
+            Vector3 wanted = Vector3.Cross(Vector3.up * turn, offset);
+            Vector3 movement = Vector3.ProjectOnPlane(load.linearVelocity - Velocity, Vector3.up);
+            Vector3 centering = Vector3.ClampMagnitude((offset - radius) * 125 + (wanted - movement) * 26, 105);
+            load.AddForce(centering, ForceMode.Force);
+            core.Body.AddForce(-centering, ForceMode.Force);
         }
 
         private bool RaisingHand(int side, int tick) =>
             ArmsRaised && !punches[side].Running(tick) && (!hands[side].Reaching || grips[side].Joint);
 
+        private Vector3 PlanarForward => Vector3.ProjectOnPlane(core.Body.rotation * Vector3.forward, Vector3.up).normalized;
         private bool HoldingLoad => DynamicGrip(grips[0]) || DynamicGrip(grips[1]);
+        private bool HoldingProp => PropGrip(grips[0]) || PropGrip(grips[1]);
+        private bool PropOrbitActive => propSpinCenter.HasValue ||
+            arena.Brawl && Grounded && HoldingProp && Mathf.Abs(core.Body.angularVelocity.y) >= ThrowTurnThreshold;
+        private bool Hoisting => arena.Brawl && ArmsRaised && HoldingLoad;
+        private bool RecoveringFromLift => arena.Brawl && arena.Tick < standUpUntil;
 
         private static bool DynamicGrip(Grip grip) => grip.Joint && !grip.World;
+        private static bool PropGrip(Grip grip) => DynamicGrip(grip) && grip.Rival == null && grip.Body && !grip.Body.isKinematic;
 
         private void Balance(float pitch, float strength, float dt)
         {
@@ -906,7 +1071,7 @@ namespace GangFight
             Vector3 angularVelocity = core.Body.angularVelocity;
             bool canSteer = Grounded || !arena.IsCarried(this);
             bool carrying = Gripping;
-            if (canSteer && arena.Brawl && HoldingLoad)
+            if (canSteer && arena.Brawl && (HoldingLoad || (RecoveringFromLift || propSpinCenter.HasValue) && pitch == 0))
             {
                 SteerWithLoad(error, angularVelocity, strength, dt);
                 return;
@@ -928,14 +1093,21 @@ namespace GangFight
             Vector3 forward = core.Body.rotation * Vector3.forward;
             float actualYaw = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
             float error = Mathf.DeltaAngle(actualYaw, yaw) * Mathf.Deg2Rad;
-            float wantedRate = Mathf.Clamp(error * 10f, -CarryTurnRate, CarryTurnRate);
-            float yawChange = Mathf.Clamp(wantedRate - currentRate.y, -78f * dt, 78f * dt);
+            float wantedRate = propSpinCenter.HasValue ? PropSpinRate : Mathf.Clamp(error * 10f, -CarryTurnRate, CarryTurnRate);
+            float turnAcceleration = ArmsRaised ? 118f : 92f;
+            float yawChange = Mathf.Clamp(wantedRate - currentRate.y, -turnAcceleration * dt, turnAcceleration * dt);
             Vector3 pivot = core.Body.worldCenterOfMass;
-            // Keep the whole carrier turning about the vertical axis without kicking limbs upward.
+            // The turn comes from the carrier. Limb corrections are horizontal, about the same pivot.
             RotateAround(pivot, Vector3.up * (yawChange * strength));
-            Vector3 tilt = Vector3.ProjectOnPlane(headingError * 60 - currentRate * 11, Vector3.up);
-            core.Body.AddTorque(Vector3.ClampMagnitude(tilt, 75) * strength, ForceMode.Acceleration);
-            GuideHeldLoads(pivot, Mathf.Clamp(wantedRate, -6.2f, 6.2f), strength);
+            bool braced = Hoisting || RecoveringFromLift || propSpinCenter.HasValue;
+            // Stabilize pitch and roll around the carrier only. Reversing the yaw must not change this axis.
+            Vector3 tiltError = braced ? Vector3.Cross(core.Body.rotation * Vector3.up, Vector3.up) : headingError;
+            Vector3 tilt = Vector3.ProjectOnPlane(tiltError * (braced ? 360 : 60)
+                - currentRate * (braced ? 28 : 11), Vector3.up);
+            float underLoad = propSpinCenter.HasValue ? 1.6f : 1f;
+            core.Body.AddTorque(Vector3.ClampMagnitude(tilt, braced ? 280 : 75) * (strength * underLoad), ForceMode.Acceleration);
+            if (!Hoisting || !Lifting || !(Grounded || propSpinCenter.HasValue))
+                GuideHeldLoads(pivot, Mathf.Clamp(wantedRate, -6.2f, 6.2f), strength);
         }
 
         private void SteerTurn(Vector3 headingError, Vector3 currentRate, float dt, float strength, bool carrying)
@@ -969,11 +1141,27 @@ namespace GangFight
                 if (!load || load.isKinematic)
                     continue;
 
+                if (arena.Brawl && PropGrip(grip))
+                {
+                    GuideProp(load, false, twoHands, side, strength);
+                    continue;
+                }
+
                 // Assist the grip with a limited force based on the load's actual motion.
                 Vector3 radius = Vector3.ProjectOnPlane(load.worldCenterOfMass - pivot, Vector3.up);
                 Vector3 tangent = Vector3.Cross(Vector3.up, radius.normalized);
                 float speed = Vector3.Dot(load.linearVelocity - Velocity, tangent);
                 float force = Mathf.Clamp((wantedRate * radius.magnitude - speed) * 85, -145, 145);
+                if (arena.Brawl)
+                {
+                    // Let the grip transmit the turn. Counter the assist at the carrier's trunk
+                    // so it cannot accelerate the pair or apply a separate spin at the load's centre.
+                    Vector3 pull = tangent * (Mathf.Clamp(force, -95, 95) * strength);
+                    Vector3 anchor = load.transform.TransformPoint(grip.Joint.connectedAnchor);
+                    load.AddForceAtPosition(pull, anchor);
+                    core.Body.AddForce(-pull);
+                    continue;
+                }
                 load.AddForce(tangent * (force * strength), ForceMode.Force);
                 if (twoHands)
                 {
@@ -983,8 +1171,40 @@ namespace GangFight
             }
         }
 
-        // A turn swings only what you carry alone. The swing is a push with nothing pushing back, so two fighters
-        // swinging each other, or the same body, sped it up every step until a clinch shot off the stage.
+        private void GuideProp(Rigidbody load, bool overhead, bool twoHands, int side, float strength)
+        {
+            Vector3 forward = PlanarForward;
+            Vector3 right = Vector3.Cross(Vector3.up, forward);
+            bool orbiting = PropOrbitActive;
+            float reach = orbiting ? (overhead ? .78f : .83f) : overhead ? .35f : twoHands ? .61f : .54f;
+            Vector3 offset = forward * reach;
+            if (!twoHands)
+                offset += right * (side == 0 ? -.30f : .30f);
+
+            // Move the prop's centre with the carrier's actual turn. Pushing at the hand's anchor
+            // adds a second lever, especially when a wide prop is caught at a corner.
+            float turn = Mathf.Clamp(core.Body.angularVelocity.y, -CarryTurnRate, CarryTurnRate);
+            Vector3 radius = Vector3.ProjectOnPlane(load.worldCenterOfMass - core.Body.worldCenterOfMass, Vector3.up);
+            Vector3 wanted = Vector3.Cross(Vector3.up * turn, offset);
+            Vector3 movement = Vector3.ProjectOnPlane(load.linearVelocity - Velocity, Vector3.up);
+            // The target rotates around the torso. Drive its tangential velocity as well as the
+            // distance from the torso, so the load cannot trail behind and become the pivot.
+            Vector3 acceleration = (offset - radius) * (orbiting ? 106 : 72) + (wanted - movement) * (orbiting ? 20 : 15);
+            float limit = orbiting ? 58 : 32;
+            Vector3 force = Vector3.ClampMagnitude(acceleration * load.mass, Mathf.Min(load.mass * limit, 165)) * strength;
+            load.AddForce(force, ForceMode.Force);
+            core.Body.AddForce(-force, ForceMode.Force);
+
+            if (twoHands && !orbiting)
+            {
+                // Settle the prop between the wrists when carrying it normally. In a spin the
+                // guide moves the prop around the torso and the hands can swivel it naturally.
+                float yawCorrection = Mathf.Clamp((turn - load.angularVelocity.y) * 14, -85, 85);
+                load.AddTorque(Vector3.up * yawCorrection * strength, ForceMode.Acceleration);
+            }
+        }
+
+        // Keep competing grips in a clinch on the joint solver instead of applying multiple assists.
         private bool SwingsAlone(Grip grip)
         {
             for (int i = 0; i < arena.Count; i++)
@@ -1024,6 +1244,23 @@ namespace GangFight
             };
         }
 
+        private bool HasLowProp(int side)
+        {
+            if (grips[side].Joint)
+                return false;
+
+            Vector3 position = Position + Facing * .63f - Vector3.up * .14f;
+            int count = arena.Root.scene.GetPhysicsScene().OverlapSphere(position, .50f, nearby,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Rigidbody body = nearby[i].attachedRigidbody;
+                if (body && !body.isKinematic && body.worldCenterOfMass.y < Position.y && arena.IsProp(body))
+                    return true;
+            }
+            return false;
+        }
+
         private void UpdateGrip(int side, bool reaching)
         {
             Grip grip = grips[side];
@@ -1036,7 +1273,7 @@ namespace GangFight
                 return;
             if (grip.Joint)
             {
-                if (grip.SettleUntil >= 0)
+                if (grip.SettleUntil >= 0 && (!arena.Brawl || !Lifting || !ArmsRaised || grip.Rival == null))
                     Settle(grip, arms[side]);
                 grip.Rival?.Touch(this);
                 return;
@@ -1044,7 +1281,7 @@ namespace GangFight
 
             Limb arm = arms[side];
             Vector3 palm = arm.Contact.transform.position;
-            float reach = arena.Brawl ? SceneryReach : GripReach;
+            float reach = arena.Brawl ? GroundPropReach : GripReach;
             int count = arena.Root.scene.GetPhysicsScene().OverlapSphere(palm, reach, nearby,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             float distance = reach * reach;
@@ -1065,7 +1302,8 @@ namespace GangFight
                 if (scenery)
                 {
                     // Static or moving scenery is only grippable with the full brawler physics.
-                    if (!arena.Brawl || candidate.isTrigger || colliders.Contains(candidate) || arena.Tick < sceneryGripAfter)
+                    if (!arena.Brawl || candidate.isTrigger || colliders.Contains(candidate) || arena.Tick < sceneryGripAfter ||
+                        candidate == supportingSurface && HoldingProp)
                         continue;
                 }
                 else if (owner == null ? !arena.IsProp(body) : owner == this || owner.Eliminated || owner.arena != arena ||
@@ -1074,7 +1312,9 @@ namespace GangFight
                 Vector3 point = candidate.ClosestPoint(palm);
                 // Bodies win over the scenery behind them and keep the original reach.
                 float squared = (point - palm).sqrMagnitude + (scenery ? .004f : 0);
-                if (!scenery && squared > GripReach * GripReach)
+                float candidateReach = scenery ? SceneryReach : arena.Brawl && owner == null && point.y < palm.y
+                    && Vector3.Dot(point - Position, Facing) > 0 ? GroundPropReach : GripReach;
+                if (squared > candidateReach * candidateReach)
                     continue;
                 int order = GripTargetOrder(owner, body);
                 if (squared > distance || (squared == distance && (target || world) && order >= targetOrder))
@@ -1127,7 +1367,7 @@ namespace GangFight
             }
             if (rival == null && !world)
             {
-                arena.CancelPropThrow(target);
+                arena.HoldProp(target, this);
                 Grip otherHand = grips[1 - side];
                 arena.RecordPropGrab(target, Slot, side, otherHand.Joint && otherHand.Body == target);
             }
@@ -1253,17 +1493,25 @@ namespace GangFight
 
             Fighter rival = released.Rival;
             float multiplier = arena.ThrowMultiplier;
-            Vector3 impulse = Vector3.zero;
             bool lifted = Lifting || arena.Tick <= tossUntil && (rival != null ? rival == tossRival : released.Body == tossBody);
-            if (arena.Brawl && lifted)
+            Vector3 impulse = Vector3.zero;
+            bool orbitalThrow = arena.Brawl && rival == null && TryPropOrbitThrow(released.Body, multiplier, lifted, out impulse);
+            if (orbitalThrow)
             {
+                if (lifted)
+                    standUpUntil = arena.Tick + StandUpTicks;
+                tossUntil = -1;
+            }
+            else if (arena.Brawl && lifted)
+            {
+                standUpUntil = arena.Tick + StandUpTicks;
                 tossUntil = -1;
                 // Release a lifted body to toss it forward; higher and further with arms raised.
                 float power = command.Has(FighterButtons.RaiseArms) ? 1 : .6f;
                 impulse = (Facing * TossForward + Vector3.up * TossUp) * (power * multiplier);
             }
             float turn = core.Body.angularVelocity.y;
-            if (multiplier > 1 && Mathf.Abs(turn) >= ThrowTurnThreshold)
+            if (!orbitalThrow && multiplier > 1 && Mathf.Abs(turn) >= ThrowTurnThreshold)
             {
                 Vector3 targetPosition = rival != null ? rival.Position : released.Body.worldCenterOfMass;
                 Vector3 targetVelocity = rival != null ? rival.Velocity : released.Body.linearVelocity;
@@ -1273,7 +1521,7 @@ namespace GangFight
             }
             if (rival == null)
                 arena.ArmPropThrow(released.Body, this, impulse);
-            if (impulse.sqrMagnitude <= 0)
+            if (impulse.sqrMagnitude <= 0 && !orbitalThrow)
                 return;
 
             if (rival != null)
@@ -1285,6 +1533,31 @@ namespace GangFight
             else
                 released.Body.AddForce(impulse, ForceMode.VelocityChange);
             arena.Record("throw", Slot, rival?.Slot ?? -1);
+        }
+
+        private bool TryPropOrbitThrow(Rigidbody body, float multiplier, bool lifted, out Vector3 impulse)
+        {
+            impulse = Vector3.zero;
+            float turn = core.Body.angularVelocity.y;
+            Vector3 radius = Vector3.ProjectOnPlane(body.worldCenterOfMass - core.Body.worldCenterOfMass, Vector3.up);
+            if (Mathf.Abs(turn) < ThrowTurnThreshold || radius.sqrMagnitude < .18f)
+                return false;
+
+            Vector3 tangent = Vector3.Cross(Vector3.up * Mathf.Sign(turn), radius.normalized);
+            Vector3 velocity = Vector3.ProjectOnPlane(body.linearVelocity - Velocity, Vector3.up);
+            float speed = Vector3.Dot(velocity, tangent);
+            if (speed < 1)
+                return false;
+
+            // Let the actual orbit determine the release direction. Retain its speed plus the
+            // normal launch bonus, without adding a forward toss across the arc.
+            impulse = tangent * (speed * multiplier) - velocity;
+            if (lifted)
+            {
+                float up = command.Has(FighterButtons.RaiseArms) ? 1.55f : .8f;
+                impulse.y = Mathf.Max(0, up - (body.linearVelocity.y - FloorVelocity.y));
+            }
+            return true;
         }
 
         private static bool SharesTarget(Grip grip, Grip other) => other.Joint &&

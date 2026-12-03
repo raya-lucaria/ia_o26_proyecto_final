@@ -5,7 +5,7 @@ namespace GangFight
     [Flags]
     public enum FighterButtons
     {
-        Jump = 1, LeftGrip = 2, RightGrip = 4, RaiseArms = 8, Headbutt = 16, Kick = 32
+        Jump = 1, LeftGrip = 2, RightGrip = 4, RaiseArms = 8, Headbutt = 16, Kick = 32, Spin = 64
     }
 
     public readonly struct FighterCommand
