@@ -175,6 +175,8 @@ namespace GangFight
         {
             var (deep, band, dome) = CenoteKit.Cave();
             Material wall = Visuals.Surface(CenoteKit.WallBand(), Vector2.one, null, 1, 1.5f);
+            // The rock bulges and folds, and a fold seen from its back would be a hole to the sky.
+            wall.SetFloat("_Cull", 0);
             Material vault = Visuals.Surface(Surfaces.Rock(Visuals.Hex("CABEA6"), Visuals.Hex("7A6E5A"), 71, .7f, .3f, 5, Visuals.Hex("4E6A3A"), .2f),
                 Vector2.one, null, 1, 1.4f);
             Material pit = Visuals.Surface(Surfaces.Rock(Visuals.Hex("6E8478"), Visuals.Hex("3A4A42"), 72, .4f, .3f, 4, Visuals.Hex("2E4A36"), .45f),

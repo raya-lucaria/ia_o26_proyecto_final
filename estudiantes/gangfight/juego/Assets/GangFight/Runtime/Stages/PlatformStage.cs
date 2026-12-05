@@ -167,7 +167,7 @@ namespace GangFight
             StageEffects.Mist(scenery, new Vector3(0, -12.5f, 30), new Vector2(240, 200), Hex("F6DCD2"), .2f, .02f, .02f, 4);
             BuildIslands(scenery);
             BuildBalloons(scenery);
-            StageEffects.Flock(scenery, new Vector3(0, -2, 18), 26, 2, 7, Hex("5A4E60"), 11, .55f);
+            StageEffects.Flock(scenery, new Vector3(0, 3, 58), 26, 2, 7, Hex("5A4E60"), 11, .55f);
         }
 
         private void BuildCumulus(Transform scenery)

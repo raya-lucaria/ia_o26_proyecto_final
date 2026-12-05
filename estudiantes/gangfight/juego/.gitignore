@@ -33,3 +33,6 @@ __pycache__/
 /Assets/Resources/PerformanceTestRun*.json
 /Assets/Resources/PerformanceTestRun*.json.meta
 /Assets/Resources.meta
+
+/sonido/bin/
+/sonido/obj/

@@ -89,6 +89,8 @@ namespace GangFight
         private readonly Action<string> output;
         private readonly ICommandSource[] humans;
         private readonly int[] palettes;
+        // The lobby's costume per slot (luchador, color, dough tone); without them each slot wears its palette's original look.
+        private readonly Costume[] costumes;
         private readonly CommandReplay replay;
         private float nextRound, potential;
         private int round, roundStart, learnerDecisions;
@@ -121,7 +123,22 @@ namespace GangFight
         internal FighterLook LookOf(int slot) => looks?[slot];
         internal BrawlerBot BrainOf(int slot) => brains[slot];
         // Which luchador (palette) each slot wears; slot order by default.
-        internal int PaletteOf(int slot) => palettes != null && slot < palettes.Length ? palettes[slot] : slot;
+        internal int PaletteOf(int slot) => costumes != null && slot < costumes.Length ? costumes[slot].Fighter
+            : palettes != null && slot < palettes.Length ? palettes[slot] : slot;
+        internal Costume CostumeOf(int slot) => costumes != null && slot < costumes.Length ? costumes[slot] : new Costume(PaletteOf(slot));
+
+        // Changes what a fighter wears on the spot (the lobby's dressing room).
+        internal void Dress(int slot, Costume costume)
+        {
+            if (costumes == null || slot >= costumes.Length || costumes[slot].Equals(costume))
+                return;
+            costumes[slot] = costume;
+            if (looks == null)
+                return;
+            looks[slot].Remove();
+            looks[slot] = new FighterLook(this, fighters[slot], slot, costume);
+            looks[slot].Pop();
+        }
         internal int RoundTicks => Tick - roundStart;
 
         internal bool IsCarried(Fighter fighter)
@@ -145,9 +162,10 @@ namespace GangFight
         public string RivalRole => roles[1];
 
         internal Arena(Transform parent, Vector3 center, RunOptions options, int arenaIndex, Action<string> output,
-            ICommandSource[] humans = null, CommandReplay replay = null, int[] palettes = null)
+            ICommandSource[] humans = null, CommandReplay replay = null, int[] palettes = null, Costume[] costumes = null)
         {
             this.palettes = palettes;
+            this.costumes = costumes;
             this.options = options;
             this.humans = humans;
             this.replay = replay;
@@ -226,7 +244,7 @@ namespace GangFight
             {
                 looks = new FighterLook[fighters.Length];
                 for (int i = 0; i < fighters.Length; i++)
-                    looks[i] = new FighterLook(this, fighters[i], i, PaletteOf(i));
+                    looks[i] = new FighterLook(this, fighters[i], i, CostumeOf(i));
             }
             Reset();
         }
@@ -623,14 +641,28 @@ namespace GangFight
             }
         }
 
+        // The lobby: every fighter keeps to its place and the stage stays still (no wind, drifting boats or turning floors,
+        // only cloth and lights).
+        internal Vector3[] Places;
+
         public void Apply(float dt)
         {
-            stage.Step(dt);
+            if (Places == null)
+                stage.Step(dt);
+            else
+                stage.FollowHost(stage.Clock + dt, dt);
             if (Finished && !options.Session)
                 return;
             foreach (Fighter fighter in fighters)
             {
                 fighter.Step(dt);
+                if (Places != null)
+                {
+                    Vector3 back = Vector3.ProjectOnPlane(Places[fighter.Slot] - fighter.Position, Vector3.up);
+                    for (int i = 0; i < 6 && !fighter.Eliminated; i++)
+                        fighter.BodyAt(i).AddForce(back * 60, ForceMode.Acceleration);
+                    continue;
+                }
                 if (!fighter.Eliminated && FanStrength > 0)
                     fighter.ApplyFan(FanCenter, FanDirection, FanStrength);
                 // Sudden death ends with the round: the winner keeps celebrating instead of being blown off.
@@ -986,8 +1018,8 @@ namespace GangFight
         private Vector3 PositionOf(int slot) => slot >= 0 && slot < fighters.Length ? fighters[slot].Position : Center;
 
         // Presentation-only events: they never reach the event log.
-        internal void Notify(string type, int slot, int other, Vector3 position) =>
-            Happened?.Invoke(new ArenaEvent(type, slot, other, position));
+        internal void Notify(string type, int slot, int other, Vector3 position, float impulse = 0) =>
+            Happened?.Invoke(new ArenaEvent(type, slot, other, position, impulse));
 
         // ---------- Network play ----------
         private Rigidbody[] netBodies;

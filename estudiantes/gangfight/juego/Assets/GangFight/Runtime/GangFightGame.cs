@@ -52,6 +52,10 @@ namespace GangFight
                 configured = true;
                 Time.fixedDeltaTime = StepSeconds;
                 Application.runInBackground = !options.Session;
+                // The player remembers the quality level of its last run, and headless runs leave the lowest one behind: blurry
+                // textures, no reflections and one bone per vertex.
+                if (Visuals.Enabled)
+                    QualitySettings.SetQualityLevel(QualitySettings.names.Length - 1, true);
                 if (!options.Session)
                 {
                     QualitySettings.vSyncCount = 0;

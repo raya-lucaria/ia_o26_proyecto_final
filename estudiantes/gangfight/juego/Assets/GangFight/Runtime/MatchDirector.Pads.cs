@@ -59,22 +59,32 @@ namespace GangFight
             }
         }
 
-        // "Press A to join": the pad takes a seat that is waiting for a pad, else the first empty seat, else the first
-        // CPU seat.
+        // The seat a pad that presses A in the setup takes: one waiting for a pad, else the first empty seat, else the
+        // first CPU seat; -1 when every seat is played by someone.
+        internal int JoinSeat
+        {
+            get
+            {
+                int seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Gamepad && (s.Device == null || !s.Device.added));
+                if (seat < 0)
+                    seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Empty);
+                if (seat < 0)
+                    seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Cpu);
+                return seat;
+            }
+        }
+
+        // "Press A to join": the pad takes the JoinSeat.
         internal void JoinPad(Gamepad pad)
         {
             if (pad == null || PadSeated(pad))
                 return;
-            int seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Gamepad && (s.Device == null || !s.Device.added));
-            if (seat < 0)
-                seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Empty);
-            if (seat < 0)
-                seat = Array.FindIndex(Seats, s => s.Kind == SeatKind.Cpu);
+            int seat = JoinSeat;
             if (seat < 0)
                 return;
-            Seats[seat] = new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2, Look = Seats[seat].Look };
+            Seats[seat] = Seats[seat].PlayedBy(new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2 });
             KeepLookUnique(seat);
-            sound.Play(sound.Grab, .6f, 1.2f, 0);
+            sound.Menu("unirse");
         }
 
         // "JUGAR" picked with a pad: that pad is player 1. It takes over the keyboard seat the game starts with, so
@@ -85,7 +95,7 @@ namespace GangFight
             {
                 bool padSeats = Array.Exists(Seats, s => s.Kind == SeatKind.Gamepad);
                 if (!padSeats && Seats[0].Kind == SeatKind.Keyboard)
-                    Seats[0] = new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2, Look = Seats[0].Look };
+                    Seats[0] = Seats[0].PlayedBy(new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2 });
                 else
                     JoinPad(pad);
             }
@@ -128,7 +138,7 @@ namespace GangFight
                 {
                     commands.Rebind(pad);
                     Seats[SeatOfSlot[slot]].Device = pad;
-                    sound.Play(sound.Grab, .6f, 1.2f, 0);
+                    sound.Menu("unirse");
                     Debug.Log($"GANGFIGHT_PAD_CLAIM slot={slot} pad={Pads.NameOf(pad)}");
                     return true;
                 }
