@@ -50,10 +50,18 @@ Check(!hand.Sample(false, true, 60) && !hand.Reaching, "A canceled hold needs a 
 
 var ffa = RunOptions.Parse(new[] { "--gf-mode", "ffa", "--gf-opponents", "edge,model:Champion,passive", "--gf-seed", "-42" }, false);
 Check(ffa.Fighters == 4 && ffa.Roles[0] == "learn" && ffa.Roles[2] == "model:Champion" && ffa.Seed == -42, "FFA config.");
+var models = RunOptions.Parse(new[] { "--gf-mode", "ffa", "--gf-opponents", "model:NN_V4_10M,model5:NN_V5_10M" }, false);
+Check(models.Roles[1] == "model:NN_V4_10M" && models.Roles[2] == "model5:NN_V5_10M", "V4 and V5 model roles are valid opponents.");
+foreach (string empty in new[] { "model:", "model5:" })
+{
+    bool rejected = false;
+    try { RunOptions.Parse(new[] { "--gf-opponents", empty }, true); } catch (ArgumentException) { rejected = true; }
+    Check(rejected, $"Model role {empty} needs a name.");
+}
 var play = RunOptions.Parse(Array.Empty<string>(), true);
 Check(play.Session && play.Fighters == 2 && play.Roles[0] == "keyboard", "Playable scene default.");
-Check(Math.Abs(4 * play.HalfSize * play.HalfSize - 150f) < .001f && play.ThrowMultiplier == 1.1f,
-    "Arena grows by area and playable throws default to 1.1.");
+Check(Math.Abs(4 * play.HalfSize * play.HalfSize - 150f) < .001f && play.ThrowMultiplier == 1.08f,
+    "Arena grows by area and playable throws default to 1.08.");
 var naturalThrow = RunOptions.Parse(new[] { "--gf-throw-multiplier", "1", "--gf-half-size", "5" }, true);
 Check(naturalThrow.ThrowMultiplier == 1 && naturalThrow.HalfSize == 5, "Throw boost and arena size can be overridden.");
 try
@@ -68,7 +76,7 @@ Check(ring.Stage == "coliseo" && ring.Brawl, "Play sessions use brawler physics 
 var training = RunOptions.Parse(new[] { "--gf-mode", "chase" }, false);
 Check(!training.Brawl && training.Stage == "plataforma" && training.Learning && training.ThrowMultiplier == 1.2f, "Training keeps the original platform physics by default.");
 var brawlTraining = RunOptions.Parse(new[] { "--gf-mode", "chase", "--gf-brawl" }, false);
-Check(brawlTraining.Brawl && brawlTraining.ThrowMultiplier == 1.1f, "Opt-in brawler physics uses the playable throw boost.");
+Check(brawlTraining.Brawl && brawlTraining.ThrowMultiplier == 1.08f, "Opt-in brawler physics uses the playable throw boost.");
 var cpus = RunOptions.Parse(new[] { "--gf-opponents", "brawler:3,brawler" }, true);
 Check(cpus.Fighters == 3 && cpus.Roles[1] == "brawler:3" && cpus.Roles[2] == "brawler", "CPU brawlers are valid opponents.");
 var brawlSmoke = RunOptions.Parse(new[] { "--gf-mode", "brawlsmoke" }, false);

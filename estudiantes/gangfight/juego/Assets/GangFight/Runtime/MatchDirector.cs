@@ -26,8 +26,9 @@ namespace GangFight
             public int Level;
             // The pad that joined this seat; null takes the first free pad when the match starts.
             public Gamepad Device;
-            // The luchador this seat plays (an index into Palette.All).
-            public int Look;
+            // The luchador this seat plays (an index into Palette.All), and how it is dressed: a color for its outfit and
+            // a tone for its dough (0 is the luchador's own).
+            public int Look, Color, Skin;
             // A training bot or trained policy role instead of the stage-aware CPU brawler.
             public string Role;
         }
@@ -97,6 +98,8 @@ namespace GangFight
         internal Camera View => view;
         internal bool Paused { get; private set; }
         internal int StageIndex;
+        // Choices in the lobby's dressing room (the fighters' Costume, once it lands, takes the same counts).
+        internal const int CostumeColors = Costume.Colors, CostumeSkins = Costume.Skins;
         internal readonly Seat[] Seats = new Seat[4];
         internal int RoundsToWin = 3;
         internal int[] Scores = new int[4];
@@ -106,8 +109,10 @@ namespace GangFight
         internal int RoundWinner { get; private set; } = -2;
         internal int Champion { get; private set; } = -1;
         internal int MatchRound { get; private set; }
-        // Black overlay used to hide round resets and match starts.
+        // How much the interface's curtain covers the screen, hiding round resets and match starts.
         internal float Fade { get; private set; }
+        // The running transition only swaps the stage behind a menu, so the menu stays in front of the curtain.
+        internal bool BackdropTransition { get; private set; }
         private bool slowMotion;
         private float hitstopUntil;
         private Action pendingAction;
@@ -131,6 +136,8 @@ namespace GangFight
         private bool benchApplied;
         private int benchCount;
         private float pauseAt = -1, pausedRealTime;
+        private GameObject titleSign;
+        private TitleSigns.Shot titleShot;
         private float baseScale = 1;
         private float quitAfter = -1;
 
@@ -248,8 +255,12 @@ namespace GangFight
                 screen = "match";
             }
             screen = BeginNetwork(screen);
-            if (screen == "match")
+            if (screen is "match" or "round" or "results")
+            {
                 StartMatch();
+                if (screen != "match")
+                    Preview(screen == "results");
+            }
             else
             {
                 ShowAttract();
@@ -293,6 +304,155 @@ namespace GangFight
 
         internal string StageId => Stage.Ids[StageIndex];
 
+        // ---------- Lobby ----------
+        // The setup is a lobby: the seated luchadores stand on the chosen stage, each over their own card.
+        // LobbyPuppet keeps them from walking (the menu uses those controls) and lets players wave with their device.
+        private ICommandSource[] lobbySources;
+        private int lobbyKey, lobbyWanted;
+        private float lobbyChangedAt;
+
+        internal bool LobbyShown => lobbySources != null;
+
+        private void ShowLobby()
+        {
+            var roles = new List<string>();
+            var sources = new List<ICommandSource>();
+            var cast = new List<int>();
+            for (int i = 0; i < 4; i++)
+            {
+                Seat seat = Seats[i];
+                if (seat.Kind == SeatKind.Empty)
+                    continue;
+                SeatOfSlot[roles.Count] = i;
+                roles.Add("keyboard");
+                cast.Add(seat.Look);
+                ICommandSource device = seat.Kind switch
+                {
+                    SeatKind.Gamepad when seat.Device != null && seat.Device.added => new GamepadCommands(seat.Device),
+                    SeatKind.Keyboard or SeatKind.KeyboardLeft or SeatKind.KeyboardRight => new KeyboardCommands(LayoutOf(i)),
+                    _ => null
+                };
+                sources.Add(new LobbyPuppet(device, i));
+            }
+            int key = LobbyKey();
+            if (roles.Count == 0)
+            {
+                // Nobody seated: the CPU brawl keeps the stage busy.
+                ShowAttract();
+                lobbyKey = key;
+                return;
+            }
+            if (roles.Count == 1)
+            {
+                // A round needs two fighters: a sparring partner in a free luchador stands by, with no seat and no name.
+                SeatOfSlot[1] = -1;
+                roles.Add("keyboard");
+                sources.Add(new LobbyPuppet(null, 5));
+                cast.Add(Enumerable.Range(0, Palette.All.Length).First(look => !cast.Contains(look)));
+            }
+            humans = null;
+            // Set first, so a stage that fails to build is not retried every frame.
+            lobbyKey = key;
+            RunOptions options = Options(roles.ToArray(), false);
+            RetireArena();
+            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, sources.ToArray(), null, cast.ToArray(), CostumesFor(cast)));
+            lobbySources = sources.ToArray();
+            titleSign = null;
+            rig.Orbit = false;
+            Arena.ControlsLocked = false;
+            LineUp();
+        }
+
+        // Who the lobby shows: who sits where, with which device. What they wear changes on the spot (DressLobby).
+        private int LobbyKey()
+        {
+            int key = StageIndex;
+            foreach (Seat seat in Seats)
+                key = key * 31 + (seat.Kind == SeatKind.Empty ? -1 : (int)seat.Kind * 64) + (seat.Device?.deviceId ?? 0) * 7;
+            return key;
+        }
+
+        // What each slot wears: the luchador cast for it, in the color and dough its seat picked.
+        private Costume[] CostumesFor(IReadOnlyList<int> cast)
+        {
+            var costumes = new Costume[cast.Count];
+            for (int slot = 0; slot < cast.Count; slot++)
+            {
+                int seat = SeatOfSlot[slot];
+                costumes[slot] = seat >= 0 && seat < Seats.Length && Seats[seat].Kind != SeatKind.Empty
+                    ? new Costume(cast[slot], Seats[seat].Color, Seats[seat].Skin) : new Costume(cast[slot]);
+            }
+            return costumes;
+        }
+
+        // The dressing room: the fighter on the stage changes clothes the moment its seat picks something else.
+        private void DressLobby()
+        {
+            for (int slot = 0; slot < Arena.Count; slot++)
+            {
+                int seat = SeatOfSlot[slot];
+                if (seat < 0)
+                {
+                    // The sparring partner never wears what the only player picked.
+                    if (slot > 0 && Arena.PaletteOf(slot) == Arena.PaletteOf(0))
+                        Arena.Dress(slot, new Costume(Arena.PaletteOf(0) + 1));
+                    continue;
+                }
+                Arena.Dress(slot, new Costume(Seats[seat].Look, Seats[seat].Color, Seats[seat].Skin));
+            }
+        }
+
+        // The menus' backdrop: the lobby in the setup, the CPU brawl elsewhere. Seat changes rebuild the lobby once they
+        // settle; the stage is cached by then, so the rebuild is quick.
+        private void UpdateBackdrop()
+        {
+            if (!InMenu || pendingAction != null || Mirroring || Arena == null)
+                return;
+            if (State != Phase.Setup)
+            {
+                if (LobbyShown)
+                    Transition(ShowAttract, true);
+                return;
+            }
+            int key = LobbyKey();
+            if (!LobbyShown && key != lobbyKey)
+            {
+                Transition(ShowLobby, true);
+                return;
+            }
+            if (key == lobbyKey)
+            {
+                if (LobbyShown)
+                    DressLobby();
+                return;
+            }
+            if (key != lobbyWanted)
+            {
+                lobbyWanted = key;
+                lobbyChangedAt = Time.unscaledTime;
+            }
+            else if (Time.unscaledTime - lobbyChangedAt > .35f)
+                ShowLobby();
+        }
+
+        // --gf-screen round or results: a fresh match that opens on the end of a round or on the champion screen, with
+        // made-up scores, to look at those screens without playing a match through.
+        private void Preview(bool champion)
+        {
+            for (int slot = 0; slot < Scores.Length; slot++)
+            {
+                Scores[slot] = champion ? (slot == 0 ? RoundsToWin : (slot * 2 + 1) % RoundsToWin) : slot == 1 ? 1 : 0;
+                Knockouts[slot] = (5 - slot) % 4;
+                Ejections[slot] = (slot + 2) % 3;
+            }
+            MatchRound = champion ? RoundsToWin + 1 : 2;
+            RoundWinner = champion ? 0 : 1;
+            Champion = champion ? 0 : -1;
+            State = champion ? Phase.Results : Phase.RoundOver;
+            Timer = 0;
+            effects.Confetti(Arena.Get(RoundWinner).Position);
+        }
+
         private RunOptions Options(string[] roles, bool manual)
         {
             RunOptions options = RunOptions.Parse(args, true);
@@ -307,14 +467,18 @@ namespace GangFight
             return options;
         }
 
-        // Background brawl of four CPUs behind the menus, with a random cast of luchadores.
+        // Background brawl of four CPUs behind the menus, with a random cast of luchadores. The title also writes the
+        // game's name into the stage (TitleSigns).
         private void ShowAttract()
         {
             humans = null;
+            lobbySources = null;
+            lobbyKey = int.MinValue;
             RunOptions options = Options(new[] { "brawler:2", "brawler:3", "brawler:2", "brawler:1" }, false);
             var cast = Enumerable.Range(0, Palette.All.Length).OrderBy(_ => UnityEngine.Random.value).Take(4).ToArray();
             RetireArena();
             UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, null, null, cast));
+            titleSign = TitleSigns.Build(Arena, out titleShot);
             rig.Orbit = true;
             Arena.ControlsLocked = false;
             for (int i = 0; i < 4; i++)
@@ -523,7 +687,7 @@ namespace GangFight
             InputSystem.ResetHaptics();
             RetireArena();
             RunOptions options = Options(roles.ToArray(), true);
-            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, humans, null, cast.ToArray()));
+            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, humans, null, cast.ToArray(), CostumesFor(cast)));
             host?.Watch(Arena, Describe(options, cast));
             rig.Orbit = false;
             Scores = new int[roles.Count];
@@ -692,12 +856,14 @@ namespace GangFight
             BeginRound(false);
         });
 
-        // Fade to black, run the change while hidden, then fade back in.
-        internal void Transition(Action action)
+        // Close the curtain, run the change while hidden, then open it again. `backdrop` marks a change that only swaps
+        // the stage behind the menu; a real transition, such as starting the fight, takes the place of a pending one.
+        internal void Transition(Action action, bool backdrop = false)
         {
-            if (pendingAction != null)
+            if (pendingAction != null && (backdrop || !BackdropTransition))
                 return;
             pendingAction = action;
+            BackdropTransition = backdrop;
             transitionStarted = Time.unscaledTime;
         }
 
@@ -737,7 +903,7 @@ namespace GangFight
             hitstopUntil = 0;
             ApplyTimeScale();
             State = Phase.Setup;
-            ShowAttract();
+            ShowLobby();
         }
 
         internal void ToTitle()
@@ -769,9 +935,11 @@ namespace GangFight
             StageIndex = (StageIndex + delta + Stage.Ids.Length) % Stage.Ids.Length;
             Transition(() =>
             {
-                if (InMenu)
+                if (State == Phase.Setup)
+                    ShowLobby();
+                else if (InMenu)
                     ShowAttract();
-            });
+            }, true);
             sound.Play(sound.Click, .5f, 1, 0);
         }
 
@@ -802,13 +970,27 @@ namespace GangFight
             int current = options.FindIndex(o => o.Kind == Seats[seat].Kind && o.Role == Seats[seat].Role &&
                 (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level) && (o.Kind != SeatKind.Remote || o.Remote == Seats[seat].Remote));
             int next = (Math.Max(0, current) + delta + options.Count) % options.Count;
-            int keepLook = Seats[seat].Look;
+            Seat kept = Seats[seat];
             Seats[seat] = options[next];
-            Seats[seat].Look = keepLook;
+            Seats[seat].Look = kept.Look;
+            Seats[seat].Color = kept.Color;
+            Seats[seat].Skin = kept.Skin;
             BindFreePad(seat);
             if (Seats[seat].Kind != SeatKind.Empty)
                 KeepLookUnique(seat);
             sound.Play(sound.Click, .5f, 1, 0);
+        }
+
+        internal void ChangeColor(int seat, int delta)
+        {
+            Seats[seat].Color = (Seats[seat].Color + delta + CostumeColors) % CostumeColors;
+            sound.Play(sound.Grab, .45f, 1.4f, 0);
+        }
+
+        internal void ChangeSkin(int seat, int delta)
+        {
+            Seats[seat].Skin = (Seats[seat].Skin + delta + CostumeSkins) % CostumeSkins;
+            sound.Play(sound.Grab, .45f, 1.2f, 0);
         }
 
         internal void ChangeRounds(int delta)
@@ -850,6 +1032,24 @@ namespace GangFight
             }
             UpdatePads();
             UpdateTransition();
+            UpdateBackdrop();
+            if (State == Phase.Setup && lobbySources != null)
+                foreach (ICommandSource source in lobbySources)
+                    source.Poll();
+            // The name in the stage and its shot belong to the title screen only.
+            bool onTitle = State == Phase.Title && titleSign;
+            if (titleSign && titleSign.activeSelf != onTitle)
+                titleSign.SetActive(onTitle);
+            rig.ShotPosition = onTitle ? titleShot.Position : null;
+            rig.ShotTarget = titleShot.Target;
+            rig.ShotFov = titleShot.Fov;
+            if (State == Phase.Setup && lobbySources != null && Arena.Places != null)
+            {
+                KeepLobby();
+                rig.ShotPosition = LobbyShot(out Vector3 target);
+                rig.ShotTarget = target;
+                rig.ShotFov = LobbyFov;
+            }
 
             if (MenuInput.Pause() && State is Phase.Countdown or Phase.Fight or Phase.RoundOver)
             {

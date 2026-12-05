@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace GangFight
 {
@@ -15,7 +17,7 @@ namespace GangFight
         };
         // Holding spin sweeps the eight move directions clockwise, two decisions each: a full turn every .64 s
         // at 25 Hz. A held rival swings around and flies off when the hands let go, with the same steering an
-        // agent can emit.
+        // agent can emit. The spin bit also lets a fighter plant its feet when turning with a prop.
         private static readonly (int x, int z)[] Circle =
         {
             (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)
@@ -100,7 +102,7 @@ namespace GangFight
             }
             else
                 spinning = false;
-            return new FighterCommand(x, z, sampled);
+            return new FighterCommand(x, z, sampled | (spinning ? FighterButtons.Spin : 0));
         }
 
         // Network play: what the device reports this frame, without touching the queue. The host replays it
@@ -255,9 +257,57 @@ namespace GangFight
         public const float TriggerPress = .3f, TriggerRelease = .18f;
         private readonly StickCompass compass = new();
         private Gamepad pad;
-        private bool leftGrip, rightGrip;
+        private TriggerPair triggers;
+        private TriggerState left, right;
+        private bool leftPressed, rightPressed, leftReleased, rightReleased;
 
-        public GamepadCommands(Gamepad pad) => this.pad = pad;
+        private struct TriggerState
+        {
+            public bool Held;
+            public uint Presses, Releases;
+
+            public void Read(float value)
+            {
+                bool next = value >= (Held ? TriggerRelease : TriggerPress);
+                if (next == Held)
+                    return;
+                Held = next;
+                if (next)
+                    Presses++;
+                else
+                    Releases++;
+            }
+        }
+
+        private sealed class TriggerPair
+        {
+            private static readonly ConditionalWeakTable<Gamepad, TriggerPair> Devices = new();
+            public TriggerState Left, Right;
+
+            static TriggerPair() => InputSystem.onEvent += Record;
+
+            public static TriggerPair For(Gamepad pad) => Devices.GetValue(pad, device =>
+            {
+                var pair = new TriggerPair();
+                pair.Left.Read(device.leftTrigger.ReadValue());
+                pair.Right.Read(device.rightTrigger.ReadValue());
+                return pair;
+            });
+
+            private static void Record(InputEventPtr input, InputDevice device)
+            {
+                if (device is not Gamepad pad || !Devices.TryGetValue(pad, out TriggerPair pair))
+                    return;
+
+                // Keep both edges of a tap even when the device sends them in the same frame.
+                if (pad.leftTrigger.ReadValueFromEvent(input, out float left))
+                    pair.Left.Read(left);
+                if (pad.rightTrigger.ReadValueFromEvent(input, out float right))
+                    pair.Right.Read(right);
+            }
+        }
+
+        public GamepadCommands(Gamepad pad) => Rebind(pad);
 
         public Gamepad Device => pad;
         public override bool Connected => pad != null && pad.added;
@@ -270,32 +320,41 @@ namespace GangFight
         public void Rebind(Gamepad next)
         {
             pad = next;
-            leftGrip = rightGrip = false;
+            triggers = pad != null ? TriggerPair.For(pad) : null;
+            left = triggers?.Left ?? default;
+            right = triggers?.Right ?? default;
             compass.Reset();
             Clear();
         }
 
         protected override void Refresh()
         {
-            leftGrip = pad.leftTrigger.ReadValue() >= (leftGrip ? TriggerRelease : TriggerPress);
-            rightGrip = pad.rightTrigger.ReadValue() >= (rightGrip ? TriggerRelease : TriggerPress);
+            // Read the state as well, for device resets that do not carry a trigger event.
+            triggers.Left.Read(pad.leftTrigger.ReadValue());
+            triggers.Right.Read(pad.rightTrigger.ReadValue());
+            leftPressed = triggers.Left.Presses != left.Presses;
+            rightPressed = triggers.Right.Presses != right.Presses;
+            leftReleased = triggers.Left.Releases != left.Releases;
+            rightReleased = triggers.Right.Releases != right.Releases;
+            left = triggers.Left;
+            right = triggers.Right;
         }
 
         protected override bool Held(int button) => button switch
         {
             0 => pad.buttonSouth.isPressed,
-            1 => leftGrip,
-            2 => rightGrip,
+            1 => left.Held,
+            2 => right.Held,
             3 => pad.buttonNorth.isPressed,
             4 => pad.rightShoulder.isPressed || pad.leftShoulder.isPressed,
             _ => pad.buttonWest.isPressed
         };
 
-        // Triggers are read by level (Refresh); a full press and release inside one frame is not possible on them.
         protected override bool Pressed(int button) => button switch
         {
             0 => pad.buttonSouth.wasPressedThisFrame,
-            1 or 2 => false,
+            1 => leftPressed,
+            2 => rightPressed,
             3 => pad.buttonNorth.wasPressedThisFrame,
             4 => pad.rightShoulder.wasPressedThisFrame || pad.leftShoulder.wasPressedThisFrame,
             _ => pad.buttonWest.wasPressedThisFrame
@@ -304,7 +363,8 @@ namespace GangFight
         protected override bool Released(int button) => button switch
         {
             0 => pad.buttonSouth.wasReleasedThisFrame,
-            1 or 2 => false,
+            1 => leftReleased,
+            2 => rightReleased,
             3 => pad.buttonNorth.wasReleasedThisFrame,
             // Letting go of one bumper while the other stays down is not a release.
             4 => (pad.rightShoulder.wasReleasedThisFrame || pad.leftShoulder.wasReleasedThisFrame) && !Held(4),
@@ -333,6 +393,9 @@ namespace GangFight
         private static int trackedFrame = -1;
         private static bool usingPad, decided;
         private static Gamepad lastPad;
+
+        // The frame the menu last moved, for its sound.
+        internal static int MovedAt { get; private set; } = -1;
 
         // The pad that was used last, or the first one connected.
         internal static Gamepad LastPad => lastPad != null && lastPad.added ? lastPad : Gamepad.all.Count > 0 ? Gamepad.all[0] : null;
@@ -401,12 +464,14 @@ namespace GangFight
             {
                 held = raw;
                 repeat = .38f;
+                MovedAt = Time.frameCount;
                 return raw;
             }
             repeat -= Time.unscaledDeltaTime;
             if (repeat > 0)
                 return Vector2Int.zero;
             repeat = .12f;
+            MovedAt = Time.frameCount;
             return raw;
         }
 

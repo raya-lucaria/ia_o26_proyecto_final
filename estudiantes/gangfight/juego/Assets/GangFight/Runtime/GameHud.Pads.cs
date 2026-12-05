@@ -9,24 +9,27 @@ namespace GangFight
     // PlayStation symbols, shoulder and trigger plates, keyboard keys). The prompts follow the last device used.
     internal sealed partial class GameHud
     {
-        private static readonly Color GlyphBase = new(.14f, .12f, .2f, .96f);
-        private static readonly Color GlyphRim = new(.93f, .91f, .97f, .95f);
-        private static readonly Color GlyphInk = new(.1f, .08f, .16f);
+        private static readonly Color GlyphBase = Visuals.Hex("1D1527");
+        private static readonly Color GlyphRim = Visuals.Hex("F6EDDC");
+        private static readonly Color GlyphInk = Visuals.Hex("1D1527");
         private static Sprite disc, ring, cross, square, triangle, menu, plus, stick;
         private HintBar titleHints, setupHints, controlsHints, pauseHints, matchHints, tipHints, missingHints;
         private HintBar[] seatHints;
         // Cached so polling for joining pads does not allocate a delegate every frame.
         private Func<Gamepad, bool> seated;
         private Text[] controlsHeaders;
+        private Image[] controlsTabs;
         private Text padsLine;
         private GameObject missingLayer;
         private Text missingTitle;
 
         // A prompt row, written as a spec: "{South} elegir   [Esc] volver". {Control} draws that pad button for the
-        // row's family, {Control@Family} for a fixed family, and [Key] draws a keyboard key.
+        // row's family, {Control@Family} for a fixed family, and [Key] draws a keyboard key. Rows over the stage sit on
+        // an ink plate; rows on paper do not need one.
         private sealed class HintBar
         {
             public RectTransform Rect;
+            public Image Plate;
             public CanvasGroup Group;
             public int FontSize;
             public Color Color;
@@ -34,11 +37,23 @@ namespace GangFight
             public PadFamily BuiltFamily;
         }
 
-        private HintBar Hints(Transform parent, Vector2 anchor, Vector2 position, int fontSize, Color color, float align = .5f)
+        private HintBar Hints(Transform parent, Vector2 anchor, Vector2 position, int fontSize, Color color, float align = .5f, bool plate = false)
         {
             RectTransform rect = Node("Ayuda", parent, anchor, position, new Vector2(10, fontSize * 1.6f));
             rect.pivot = new Vector2(align, .5f);
-            return new HintBar { Rect = rect, FontSize = fontSize, Color = color };
+            var bar = new HintBar { Rect = rect, FontSize = fontSize, Color = color };
+            if (plate)
+            {
+                // The plate stretches with the row, a little wider than its contents.
+                bar.Plate = Stretch("Placa", rect).gameObject.AddComponent<Image>();
+                bar.Plate.rectTransform.offsetMin = new Vector2(-fontSize * .8f, -fontSize * .3f);
+                bar.Plate.rectTransform.offsetMax = new Vector2(fontSize * .8f, fontSize * .3f);
+                bar.Plate.sprite = pill;
+                bar.Plate.type = Image.Type.Sliced;
+                bar.Plate.color = new Color(GlyphBase.r, GlyphBase.g, GlyphBase.b, .84f);
+                bar.Plate.raycastTarget = false;
+            }
+            return bar;
         }
 
         private void SetHints(HintBar bar, string spec, PadFamily family)
@@ -47,7 +62,7 @@ namespace GangFight
                 return;
             bar.Built = spec;
             bar.BuiltFamily = family;
-            for (int i = bar.Rect.childCount - 1; i >= 0; i--)
+            for (int i = bar.Rect.childCount - 1; i >= (bar.Plate ? 1 : 0); i--)
             {
                 GameObject old = bar.Rect.GetChild(i).gameObject;
                 old.SetActive(false);
@@ -73,7 +88,7 @@ namespace GangFight
                     if (next < 0)
                         next = spec.Length;
                     Text label = Label(bar.Rect, Vector2.zero, Vector2.zero, Vector2.zero, spec.Substring(at, next - at), bar.FontSize, bar.Color,
-                        TextAnchor.MiddleLeft, bar.FontSize > 22 ? 1.5f : 1.1f);
+                        TextAnchor.MiddleLeft);
                     label.horizontalOverflow = HorizontalWrapMode.Overflow;
                     piece = label.rectTransform;
                     piece.sizeDelta = new Vector2(Mathf.Ceil(label.preferredWidth), height);
@@ -145,10 +160,11 @@ namespace GangFight
             return Lettered(parent, size, fill, letter, control == PadControl.North ? GlyphInk : Color.white);
         }
 
-        // A dark disc with a light rim and a symbol.
+        // A dark disc with a light rim and a symbol. An ink ring keeps the light rim visible on paper.
         private RectTransform Badge(Transform parent, float size, Sprite symbol, Color tint)
         {
             RectTransform rim = Shape(parent, disc, size, GlyphRim, "Botón");
+            Inked(rim.GetComponent<Image>(), 1.2f, Vector2.zero);
             Shape(rim, disc, size - 4, GlyphBase, "Fondo");
             Shape(rim, symbol, size * .62f, tint, "Símbolo");
             return rim;
@@ -157,21 +173,23 @@ namespace GangFight
         private RectTransform Lettered(Transform parent, float size, Color fill, string letter, Color ink)
         {
             RectTransform rim = Shape(parent, disc, size, GlyphRim, "Botón");
+            Inked(rim.GetComponent<Image>(), 1.2f, Vector2.zero);
             Shape(rim, disc, size - 4, fill, "Fondo");
-            Text label = Label(rim, new Vector2(.5f, .5f), new Vector2(0, -1), new Vector2(size, size), letter, Mathf.RoundToInt(size * .58f), ink,
-                TextAnchor.MiddleCenter, 0);
+            Text label = Label(rim, new Vector2(.5f, .5f), new Vector2(0, -1), new Vector2(size, size), letter, Mathf.RoundToInt(size * .62f), ink,
+                TextAnchor.MiddleCenter, 0, display);
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             return rim;
         }
 
-        // Shoulder, trigger and OPTIONS plates: the printed name on a light rounded plate.
+        // Shoulder, trigger and OPTIONS plates: the printed name on a light rounded plate with an ink edge.
         private RectTransform Plate(Transform parent, string text, float size, bool small)
         {
-            int fontSize = Mathf.RoundToInt(size * (small ? .4f : .5f));
+            int fontSize = Mathf.RoundToInt(size * (small ? .44f : .56f));
             float height = Mathf.Round(size * .8f);
-            Image back = Box(parent, new Vector2(0, .5f), Vector2.zero, new Vector2(10, height), GlyphRim, rounded, "Placa");
+            Image back = Box(parent, new Vector2(0, .5f), Vector2.zero, new Vector2(10, height), GlyphRim, soft, "Placa");
+            Inked(back, 1.5f, new Vector2(0, -2.5f));
             Text label = Label(back.transform, new Vector2(.5f, .5f), new Vector2(0, -1), new Vector2(10, height), text, fontSize, GlyphInk,
-                TextAnchor.MiddleCenter, 0);
+                TextAnchor.MiddleCenter, 0, display);
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             float width = Mathf.Max(height * 1.25f, Mathf.Ceil(label.preferredWidth) + height * .55f);
             back.rectTransform.sizeDelta = new Vector2(width, height);
@@ -182,9 +200,10 @@ namespace GangFight
         private RectTransform KeyCap(Transform parent, string text, int fontSize, float size)
         {
             float height = Mathf.Round(size * .86f);
-            Image back = Box(parent, new Vector2(0, .5f), Vector2.zero, new Vector2(10, height), new Color(.96f, .95f, .99f, .95f), rounded, "Tecla");
-            Text label = Label(back.transform, new Vector2(.5f, .5f), new Vector2(0, -1), new Vector2(10, height), text,
-                Mathf.RoundToInt(fontSize * .9f), GlyphInk, TextAnchor.MiddleCenter, 0);
+            Image back = Box(parent, new Vector2(0, .5f), Vector2.zero, new Vector2(10, height), GlyphRim, soft, "Tecla");
+            Inked(back, 1.5f, new Vector2(0, -3));
+            Text label = Label(back.transform, new Vector2(.5f, .5f), new Vector2(0, 0), new Vector2(10, height), text,
+                fontSize, GlyphInk, TextAnchor.MiddleCenter, 0, display);
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             float width = Mathf.Max(height, Mathf.Ceil(label.preferredWidth) + height * .6f);
             back.rectTransform.sizeDelta = new Vector2(width, height);
@@ -255,7 +274,7 @@ namespace GangFight
         private string SeatSpec(MatchDirector.Seat seat, bool selected, Scheme s)
         {
             if (selected && seat.Kind != MatchDirector.SeatKind.Empty)
-                return KeyOrPad(s, "[Enter] cambiar luchador", "{South} cambiar luchador");
+                return KeyOrPad(s, "[Enter] vestir al luchador", "{South} vestir al luchador");
             if (seat.Kind != MatchDirector.SeatKind.Gamepad)
                 return null;
             if (seat.Device != null && seat.Device.added)

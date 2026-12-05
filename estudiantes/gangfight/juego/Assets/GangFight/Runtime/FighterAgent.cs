@@ -1,4 +1,3 @@
-using System;
 using Unity.InferenceEngine;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
@@ -38,11 +37,9 @@ namespace GangFight
         private string behavior;
         internal bool ObservesObjects => behavior == ObjectBehavior;
 
-        internal static bool IsModelRole(string role) =>
-            role.StartsWith("model:", StringComparison.Ordinal) && role.Length > 6 || IsObjectModel(role);
+        internal static bool IsModelRole(string role) => ModelRoles.IsModelRole(role);
 
-        internal static bool IsObjectModel(string role) =>
-            role.StartsWith("model5:", StringComparison.Ordinal) && role.Length > 7;
+        internal static bool IsObjectModel(string role) => ModelRoles.IsObjectModel(role);
 
         internal static ModelAsset LoadModel(string role)
         {

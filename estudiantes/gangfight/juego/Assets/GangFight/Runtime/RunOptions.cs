@@ -8,7 +8,7 @@ namespace GangFight
     {
         internal static readonly float DefaultHalfSize = 5f * MathF.Sqrt(1.5f);
         internal const float DefaultThrowMultiplier = 1.2f;
-        internal const float DefaultBrawlThrowMultiplier = 1.1f;
+        internal const float DefaultBrawlThrowMultiplier = 1.08f;
         internal static readonly string[] StageIds = { "plataforma", "coliseo", "azotea", "trajineras", "templo", "cenote", "volcan", "barranca", "itam" };
         public bool Session, SelfPlay, Evaluate, Smoke, Shaping, RecordCommands;
         // Full brawler physics (scenery grips, hanging, climbing, wobble, overhead throws). Always on when playing.
@@ -149,7 +149,7 @@ namespace GangFight
             "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
             "minizero-v2-policy" or "minizero-v3-policy" ||
-            FighterAgent.IsModelRole(role) ||
+            ModelRoles.IsModelRole(role) ||
             // Bot de reglas con genes evolucionados: carga Resources/Genomes/<Nombre>.json.
             role.StartsWith("genetic:", StringComparison.Ordinal) && role.Length > 8;
 

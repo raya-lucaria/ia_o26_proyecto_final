@@ -192,12 +192,11 @@ namespace GangFight
     // the limbs feel like noodles. The same figure, posed still, makes the interface portraits.
     internal sealed class DoughFigure
     {
-        // Fixed points of the rig, each in the space of the body that carries it. The wrist rides on the rigid physical arm,
-        // and Axis runs down that arm from the shoulder joint toward the fist.
+        // Fixed points of the rig, each in the space of the body that carries it. The wrist rides on the rigid physical arm.
         internal sealed class Rig
         {
             public Vector3 TrunkRest;
-            public readonly Vector3[] Wrist = new Vector3[2], Axis = new Vector3[2], Hip = new Vector3[2], Ankle = new Vector3[2];
+            public readonly Vector3[] Wrist = new Vector3[2], Hip = new Vector3[2], Ankle = new Vector3[2];
 
             public static Rig For(bool brawl)
             {
@@ -205,12 +204,11 @@ namespace GangFight
                 for (int side = 0; side < 2; side++)
                 {
                     float sign = side == 0 ? -1 : 1;
-                    Vector3 arm = Fighter.ArmRest(sign), leg = Fighter.LegRest(sign);
+                    Vector3 arm = Fighter.ArmRest(sign, brawl), leg = Fighter.LegRest(sign);
                     Vector3 fist = Fighter.FistPoint(sign, brawl);
                     Vector3 axis = (fist - Fighter.ShoulderPoint(sign, brawl)).normalized;
                     // The wrist sits a hand's length up the arm from the physical fist, so the mitten covers the fist.
                     rig.Wrist[side] = fist - axis * HandReach - arm;
-                    rig.Axis[side] = axis;
                     rig.Hip[side] = DoughBody.Hip(sign) - leg;
                     rig.Ankle[side] = DoughBody.Ankle(sign) - leg;
                 }
@@ -222,8 +220,8 @@ namespace GangFight
         internal struct Stance
         {
             public bool Grounded, Limp;
-            // Arms out to the physical fist: holding, reaching, punching or hanging.
-            public bool ExtendLeft, ExtendRight, FistLeft, FistRight;
+            // Hands closed: holding or reaching.
+            public bool FistLeft, FistRight;
             // A new hit or a hard landing this frame squashes the dough.
             public float Squash;
         }
@@ -235,16 +233,13 @@ namespace GangFight
         }
 
         private const float HandReach = .085f;
-        // At rest the hand hangs this far up the physical arm, at the hips, so the arms look shorter than their reach.
-        // Holding, reaching, punching or hanging, it goes all the way to the physical fist: the arm stretches out.
-        private const float Retract = .18f;
         private const float LegRestBend = 8;
         private readonly Rig rig;
         private readonly Transform trunk, head, limbs, body, standing, face, hat;
         private readonly Transform[] arms, legs;
         private readonly Transform[] bones = new Transform[(int)Bone.Count];
         private readonly float legHalf;
-        private readonly float[] legBend = { LegRestBend, LegRestBend }, lastReach = new float[2], slack = { 1, 1 }, retract = { Retract, Retract };
+        private readonly float[] legBend = { LegRestBend, LegRestBend }, lastReach = new float[2], slack = { 1, 1 };
         private readonly Flop[] elbows = new Flop[2], knees = new Flop[2], skirts = new Flop[2];
         private readonly Vector3[] shoves = new Vector3[2];
         private Vector3? lastNape;
@@ -464,11 +459,9 @@ namespace GangFight
                 // Arm: the root sits on the body and the wrist rides on the rigid physical arm. Two segments of fixed length
                 // meet at an elbow that bends out and back as the hand comes closer, and straighten, stretching past their
                 // length, as it goes away (a hand reaching out to the physical fist). Knocked out, the arms go a little slack.
-                bool extend = side == 0 ? stance.ExtendLeft : stance.ExtendRight;
-                retract[side] = Approach(retract[side], extend ? 0 : Retract, dt * 14);
                 slack[side] = Approach(slack[side], stance.Limp ? 1.06f : 1, dt * 8);
                 Vector3 shoulder = standing.TransformPoint(DoughBody.Shoulder(sign));
-                Vector3 wrist = arms[side].TransformPoint(rig.Wrist[side] - rig.Axis[side] * retract[side]);
+                Vector3 wrist = arms[side].TransformPoint(rig.Wrist[side]);
                 float segment = DoughBody.ArmSegment * (dt > 0 ? slack[side] : 1);
                 float bend = Mathf.Acos(Mathf.Clamp01(Vector3.Distance(shoulder, wrist) / (2 * segment))) * Mathf.Rad2Deg;
                 Vector3 elbow = Bend(shoulder, wrist, bend, torso * new Vector3(sign * .5f, -.2f, -1));

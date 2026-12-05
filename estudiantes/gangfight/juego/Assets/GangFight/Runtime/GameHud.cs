@@ -7,37 +7,46 @@ using UnityEngine.UI;
 
 namespace GangFight
 {
-    // Game interface built with uGUI: title, fight setup, controls, player cards, name tags, banners,
-    // pause and results. Keyboard and gamepad navigation run in Update; buttons also take the mouse.
+    // Game interface built with uGUI: title, fight setup, controls, player cards, name tags, banners, pause and
+    // results, drawn as a printed fight poster (see GameHud.Style.cs). Keyboard and gamepad navigation run in Update;
+    // buttons also take the mouse.
     internal sealed partial class GameHud : MonoBehaviour
     {
-        private static readonly Color Panel = new(.07f, .06f, .12f, .84f);
-        private static readonly Color PanelSoft = new(1, 1, 1, .1f);
-        private static readonly Color TextColor = new(.99f, .97f, .94f);
-        private static readonly Color Muted = new(.82f, .8f, .9f);
-        private static readonly Color Gold = Visuals.Hex("FFC93C");
-        private static readonly Color Pink = Visuals.Hex("FF5A8A");
-        private static readonly Color Ink = new(.06f, .03f, .12f, .9f);
-        // Portraits are rendered head and shoulders on a transparent background (see Portraits).
-        private static readonly Rect FaceArea = new(0, 0, 1, 1);
         private static readonly string[] TitleItems = { "JUGAR", "EN RED", "CONTROLES", "SALIR" };
         private static readonly string[] PauseItems = { "CONTINUAR", "REINICIAR RONDA", "MÚSICA: SÍ", "PANTALLA COMPLETA", "MENÚ DE PELEA", "SALIR DEL JUEGO" };
         private static readonly string[] ResultItems = { "REVANCHA", "MENÚ DE PELEA" };
+        private static readonly string[] ScoreRows = { "RONDAS", "KO DADOS", "SACADOS" };
 
+        // A seat of the lobby: a compact card under the stage that lifts when picked, flips when the seat fills or
+        // empties, and grows into a dressing room (luchador, outfit color, dough tone) when its player presses A.
         private sealed class SeatCard
         {
-            public Image Back, Underline, Bar, Frame;
+            public Piece Sheet;
+            public Image Band, Stripes, Outfit, Dough;
             public Text Kind, Number, Name;
-            public RawImage Face;
+            public GameObject Front, Dress;
+            public Image[] DressMarks;
+            public Text[] DressValues;
+            public Image DressOutfit, DressDough;
+            public readonly Spring Pop = new(1), Grow = new(0);
+            public float FlipAt = -10;
+            public bool WasEmpty;
+            public int Look = -1;
         }
 
+        // A fighter's card along the bottom of the match: portrait, stun ring, wins and state.
         private sealed class PlayerCard
         {
             public RectTransform Rect;
-            public Image Back, Stagger, Badge;
+            public Vector2 Home;
+            public Image Back, Band, Meter, Track, Disc;
             public RawImage Face;
-            public Text Name, Controller, Status;
+            public Text Name, Controller;
+            public Piece Badge;
+            public GameObject Out;
             public Image[] Pips;
+            public readonly Spring Pop = new(1);
+            public float LastFlash;
         }
 
         private sealed class NameTag
@@ -47,28 +56,55 @@ namespace GangFight
             public Text Label;
         }
 
+        // A column of the champion screen's box score.
+        private sealed class ScoreChip
+        {
+            public Piece Sheet;
+            public Image Band;
+            public Text Name;
+            public readonly Text[] Values = new Text[3];
+        }
+
         private MatchDirector director;
         private Font font;
-        private Sprite rounded, pill, dot;
+        private Sprite pill;
         private Canvas canvas;
         private RectTransform root;
         private GameObject titleScreen, setupScreen, controlsScreen, matchScreen, pauseLayer, resultsLayer;
-        private Text[] logo;
-        private (Image back, Text label)[] titleButtons, pauseButtons, resultButtons;
-        private Image stageCard, stageMark, roundsCard;
-        private Text stageName, stageBlurb, roundsValue;
-        private (Image back, Text label) startButton;
+        private Piece[] titleButtons, pauseButtons, resultButtons;
+        private Piece stagePiece, roundsPiece, startButton;
+        private Text stageName, stageBlurb, stageNumber, roundsValue;
+        private Image[] stageArrows, roundStars;
+        private Image startStripes, seatPointer;
+        private readonly Spring stagePop = new(1);
+        private int shownStage = -1;
         private SeatCard[] seats;
+        private readonly HintBar[] dressHints = new HintBar[4];
+        // The seat whose dressing room is open (-1 for none) and its picked row.
+        private int dressing = -1, dressRow;
+        internal int Dressing => dressing;
+        private int lastDressed = -1;
+        private readonly Spring tuck = new(0);
         private Text stageLabel, roundLabel, banner;
         private const int TipCount = 5;
-        private Image bannerBack;
+        private RectTransform bannerRoot, bannerMedal;
+        private Piece bannerBand;
+        private Image bannerBurst, bannerDisc;
+        private RawImage bannerFace;
+        private int bannerWinner = -9, bannerSize;
+        private string bannerWinText = "";
         private PlayerCard[] cards;
         private NameTag[] tags;
+        private RectTransform pauseSign;
+        private float pauseOpenedAt;
+        private bool wasPaused;
+        private Image resultsRays, championDisc;
         private RawImage championFace;
-        private Text championName, scoreLine, statsLine;
+        private Text championTitle, championName, championWho;
+        private Image[] championStars;
+        private ScoreChip[] chips;
         private int titleChoice, setupRow, pauseChoice, resultChoice;
         private int builtCards = -1;
-        private Image fade;
         // Texts that only change with the arena or the round are rebuilt only then, to keep frames allocation-free.
         private Arena textArena;
         private int textRound = -1;
@@ -82,6 +118,13 @@ namespace GangFight
             director = owner;
             seated = director.PadSeated;
             Build(captureCamera);
+            // --gf-dress N opens seat N's dressing room (1 to 4), to look at it.
+            string dress = RunOptions.Read(Environment.GetCommandLineArgs(), "--gf-dress");
+            if (dress != null && int.TryParse(dress, out int seat) && seat is >= 1 and <= 4)
+            {
+                setupRow = seat;
+                dressing = seat - 1;
+            }
         }
 
         // ---------- Input ----------
@@ -93,12 +136,16 @@ namespace GangFight
             switch (director.State)
             {
                 case MatchDirector.Phase.Title:
-                    if (nav.y != 0)
-                        titleChoice = (titleChoice - nav.y + TitleItems.Length) % TitleItems.Length;
+                {
+                    // Up and down walk the menu; left and right do too.
+                    int step = nav.y != 0 ? -nav.y : nav.x;
+                    if (step != 0)
+                        titleChoice = (titleChoice + step + TitleItems.Length) % TitleItems.Length;
                     if (MenuInput.Confirm())
                         // The pad that picks "JUGAR" plays as J1.
                         ActivateTitle(MenuInput.Pressing());
                     break;
+                }
                 case MatchDirector.Phase.Setup:
                 {
                     // A on a pad that has no seat yet joins instead of acting on the menu.
@@ -106,6 +153,11 @@ namespace GangFight
                     if (joining != null)
                     {
                         director.JoinPad(joining);
+                        break;
+                    }
+                    if (dressing >= 0)
+                    {
+                        DressInput(nav);
                         break;
                     }
                     if (nav.y != 0)
@@ -123,7 +175,12 @@ namespace GangFight
                         if (setupRow == 6)
                             BeginFight();
                         else if (setupRow >= 1 && setupRow <= 4 && director.Seats[setupRow - 1].Kind != MatchDirector.SeatKind.Empty)
-                            director.ChangeLook(setupRow - 1);
+                        {
+                            // A on a seat opens its dressing room.
+                            dressing = setupRow - 1;
+                            dressRow = 0;
+                            director.Confirm();
+                        }
                         else
                             setupRow = 6;
                     }
@@ -175,16 +232,37 @@ namespace GangFight
             }
         }
 
+        // In a dressing room: up and down pick the row, left and right change it, A or B closes it.
+        private void DressInput(Vector2Int nav)
+        {
+            if (director.Seats[dressing].Kind == MatchDirector.SeatKind.Empty)
+            {
+                dressing = -1;
+                return;
+            }
+            if (nav.y != 0)
+                dressRow = Mathf.Clamp(dressRow - nav.y, 0, 2);
+            if (nav.x != 0)
+                Dress(dressing, dressRow, nav.x);
+            if (MenuInput.Back() || MenuInput.Confirm())
+            {
+                dressing = -1;
+                director.Confirm();
+            }
+        }
+
         private void BeginFight()
         {
             if (director.SetupProblem != null)
                 return;
+            Punch(startButton);
             director.Confirm();
             director.Transition(director.StartMatch);
         }
 
         private void ActivateTitle(Gamepad pad = null)
         {
+            Punch(titleButtons[titleChoice]);
             if (titleChoice == 0) director.OpenSetupWith(pad);
             else if (titleChoice == 1) director.OpenNetwork();
             else if (titleChoice == 2) director.OpenControls();
@@ -194,6 +272,7 @@ namespace GangFight
         private void ActivatePause()
         {
             int choice = pauseChoice;
+            Punch(pauseButtons[choice]);
             pauseChoice = 0;
             switch (choice)
             {
@@ -214,6 +293,7 @@ namespace GangFight
 
         private void ActivateResult()
         {
+            Punch(resultButtons[resultChoice]);
             director.Confirm();
             if (resultChoice == 0)
                 director.Transition(director.StartMatch);
@@ -224,13 +304,10 @@ namespace GangFight
         // ---------- Construction ----------
         private void Build(Camera captureCamera)
         {
-            font = Font.CreateDynamicFontFromOSFont(new[] { "Arial Rounded MT Bold", "Avenir Next Heavy", "Avenir Next", "Helvetica Neue", "Arial" }, 64);
-            if (!font)
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            rounded = RoundedSprite(64, 22);
+            LoadFonts();
             pill = RoundedSprite(32, 10);
-            dot = RoundedSprite(32, 16);
             BuildGlyphSprites();
+            BuildStyleSprites();
 
             var host = new GameObject("Interfaz");
             host.transform.SetParent(transform, false);
@@ -265,28 +342,10 @@ namespace GangFight
             BuildMatch();
             BuildNetwork();
             BuildNetworkExtras();
-            fade = Stretch("Fundido", root).gameObject.AddComponent<Image>();
-            fade.color = new Color(0, 0, 0, 0);
-            fade.raycastTarget = false;
-        }
-
-        private static Sprite RoundedSprite(int size, int radius)
-        {
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
-            var pixels = new Color[size * size];
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float dx = Mathf.Max(0, Mathf.Max(radius - x - .5f, x + .5f - (size - radius)));
-                    float dy = Mathf.Max(0, Mathf.Max(radius - y - .5f, y + .5f - (size - radius)));
-                    float d = Mathf.Sqrt(dx * dx + dy * dy) - radius;
-                    pixels[y * size + x] = new Color(1, 1, 1, Mathf.Clamp01(.5f - d));
-                }
-            texture.SetPixels(pixels);
-            texture.Apply();
-            float border = Mathf.Min(radius + 1, size / 2f - 1);
-            return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(.5f, .5f), 100, 0, SpriteMeshType.FullRect,
-                new Vector4(border, border, border, border));
+            BuildCurtain();
+            // Screens start closed, so the first one slides in when it opens.
+            foreach (GameObject screen in new[] { titleScreen, setupScreen, controlsScreen, networkScreen, matchScreen })
+                screen.SetActive(false);
         }
 
         // Positions are in reference pixels from the anchor; y grows upward, so top anchors use negative y.
@@ -316,18 +375,19 @@ namespace GangFight
         private Image Box(Transform parent, Vector2 anchor, Vector2 position, Vector2 size, Color color, Sprite sprite = null, string name = "Panel")
         {
             var image = Node(name, parent, anchor, position, size).gameObject.AddComponent<Image>();
-            image.sprite = sprite ? sprite : rounded;
+            image.sprite = sprite ? sprite : plain;
             image.type = Image.Type.Sliced;
             image.color = color;
             image.raycastTarget = false;
             return image;
         }
 
+        // Text in the text face, or in `face`. An outline gives it a hard ink edge and shadow for reading over the stage.
         private Text Label(Transform parent, Vector2 anchor, Vector2 position, Vector2 size, string text, int fontSize, Color color,
-            TextAnchor alignment = TextAnchor.MiddleCenter, float outline = 2.5f)
+            TextAnchor alignment = TextAnchor.MiddleCenter, float outline = 0, Font face = null)
         {
             var label = Node("Texto", parent, anchor, position, size).gameObject.AddComponent<Text>();
-            label.font = font;
+            label.font = face ? face : font;
             label.fontSize = fontSize;
             label.text = text;
             label.color = color;
@@ -336,141 +396,235 @@ namespace GangFight
             label.verticalOverflow = VerticalWrapMode.Overflow;
             label.raycastTarget = false;
             if (outline > 0)
-            {
-                var edge = label.gameObject.AddComponent<Outline>();
-                edge.effectColor = Ink;
-                edge.effectDistance = new Vector2(outline, -outline);
-                var shadow = label.gameObject.AddComponent<Shadow>();
-                shadow.effectColor = new Color(0, 0, 0, .35f);
-                shadow.effectDistance = new Vector2(outline * .6f, -outline * 1.6f);
-            }
+                Inked(label, outline, new Vector2(outline * .7f, -outline * 1.3f));
             return label;
         }
 
-        private (Image back, Text label) Button(Transform parent, Vector2 anchor, Vector2 position, Vector2 size, string text, int fontSize, Action onClick)
+        // A square portrait window: an ink border, a colored ground with faint rays, and the face.
+        private RawImage Face(Transform parent, Vector2 anchor, Vector2 position, float size, out Image border, out Image ground)
         {
-            Image back = Box(parent, anchor, position, size, Panel, name: "Botón");
-            back.raycastTarget = true;
-            var button = back.gameObject.AddComponent<UnityEngine.UI.Button>();
-            button.targetGraphic = back;
-            button.transition = Selectable.Transition.None;
-            button.navigation = new Navigation { mode = Navigation.Mode.None };
-            button.onClick.AddListener(() => onClick());
-            Text label = Label(back.transform, new Vector2(.5f, .5f), Vector2.zero, size, text, fontSize, TextColor);
-            return (back, label);
-        }
-
-        private RawImage Face(Transform parent, Vector2 anchor, Vector2 position, float size, Color ring)
-        {
-            Image frame = Box(parent, anchor, position, new Vector2(size + 10, size + 10), ring, rounded, "Marco");
-            var face = Node("Retrato", frame.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(size, size)).gameObject.AddComponent<RawImage>();
-            face.uvRect = FaceArea;
+            border = Box(parent, anchor, position, new Vector2(size + 12, size + 12), Ink, plain, "Marco");
+            ground = Box(border.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(size, size), Paper, plain, "Fondo");
+            Icon(ground.transform, new Vector2(.5f, .5f), Vector2.zero, size, rays, new Color(1, 1, 1, .26f), "Rayos");
+            var face = Node("Retrato", ground.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(size, size)).gameObject.AddComponent<RawImage>();
             face.raycastTarget = false;
             return face;
         }
 
+        // Every portrait the interface shows is read here: a photo of the fighter's own figure in its costume.
+        private static void ShowPortrait(RawImage image, Costume costume, Expression expression)
+        {
+            Texture texture = Portraits.Of(costume, expression);
+            if (image.texture != texture)
+                image.texture = texture;
+        }
+
+        // A row of stars for rounds won.
+        private Image[] Stars(Transform parent, Vector2 anchor, Vector2 first, float size, float spacing)
+        {
+            var stars = new Image[9];
+            for (int i = 0; i < stars.Length; i++)
+            {
+                stars[i] = Icon(parent, anchor, first + new Vector2(i * spacing, 0), size, star, Sun, "Estrella");
+                var edge = stars[i].gameObject.AddComponent<Outline>();
+                edge.effectColor = Ink;
+                edge.effectDistance = new Vector2(1.4f, -1.4f);
+            }
+            return stars;
+        }
+
+        // Won rounds are yellow stars; the ones still to win are hollow.
+        private static void FillStars(Image[] stars, int shown, int won)
+        {
+            for (int i = 0; i < stars.Length; i++)
+            {
+                bool visible = i < shown;
+                if (stars[i].enabled != visible)
+                    stars[i].enabled = visible;
+                if (visible)
+                    Tint(stars[i], i < won ? Sun : PaperDim);
+            }
+        }
+
+        // The title draws only its menu: the game's name is written into the stage behind it (TitleSigns).
         private void BuildTitle()
         {
             titleScreen = Stretch("Título", root).gameObject;
             Transform t = titleScreen.transform;
-            Box(t, new Vector2(.5f, 1), new Vector2(0, -305), new Vector2(1240, 330), new Color(.05f, .03f, .1f, .38f));
-            const string word = "GANGFIGHT";
-            logo = new Text[word.Length];
-            float[] widths = new float[word.Length];
-            float total = 0;
-            for (int i = 0; i < word.Length; i++)
-            {
-                Color color = Color.Lerp(Visuals.ColorFor(i % 4), Color.white, .12f);
-                logo[i] = Label(t, new Vector2(.5f, 1), Vector2.zero, new Vector2(170, 190), word[i].ToString(), 150, color, TextAnchor.MiddleCenter, 7);
-                widths[i] = logo[i].preferredWidth + 8;
-                total += widths[i];
-            }
-            // Lay the letters out by their real widths so narrow letters do not leave gaps.
-            float x = -total / 2;
-            for (int i = 0; i < word.Length; i++)
-            {
-                logo[i].rectTransform.anchoredPosition = new Vector2(x + widths[i] / 2, -270);
-                x += widths[i];
-            }
-            Label(t, new Vector2(.5f, 1), new Vector2(0, -400), new Vector2(1200, 60), "LUCHA LIBRE DE GOMITA", 40, Gold);
-            titleButtons = new (Image, Text)[TitleItems.Length];
+            // A column of tickets on the left keeps the middle of the screen for the name and the fight.
+            RectTransform column = Node("Menú", t, new Vector2(0, 0), new Vector2(250, 330), new Vector2(400, 460));
+            titleButtons = new Piece[TitleItems.Length];
             for (int i = 0; i < TitleItems.Length; i++)
             {
                 int index = i;
-                titleButtons[i] = Button(t, new Vector2(.5f, 1), new Vector2(0, -600 - i * 98), new Vector2(400, 80), TitleItems[i], 38, () =>
+                titleButtons[i] = Ticket(column, new Vector2(.5f, .5f), new Vector2(i % 2 == 0 ? -6 : 6, 156 - i * 104), new Vector2(350, 86), TitleItems[i], 44, () =>
                 {
                     titleChoice = index;
                     ActivateTitle();
-                });
+                }, i % 2 == 0 ? -1.5f : 1.5f);
             }
-            titleHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 50), 24, Muted);
+            titleHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 52), 24, Paper, plate: true);
+            Enter(column, titleScreen, new Vector2(-600, 0), .1f);
         }
+
+        private const float SeatHeight = 196, DressHeight = 316, SeatBottom = -883;
 
         private void BuildSetup()
         {
             setupScreen = Stretch("Preparación", root).gameObject;
             Transform t = setupScreen.transform;
-            Label(t, new Vector2(.5f, 1), new Vector2(0, -80), new Vector2(1600, 90), "PREPARA LA PELEA", 66, TextColor, TextAnchor.MiddleCenter, 4);
+            const float column = 1320;
 
-            stageCard = Box(t, new Vector2(.5f, 1), new Vector2(0, -225), new Vector2(1120, 170), Panel);
-            stageMark = Box(stageCard.transform, new Vector2(0, .5f), new Vector2(6, 0), new Vector2(10, 150), Gold, pill);
-            Label(stageCard.transform, new Vector2(0, 1), new Vector2(330, -32), new Vector2(580, 40), "ESCENARIO", 24, Gold, TextAnchor.MiddleLeft, 1.5f);
-            stageName = Label(stageCard.transform, new Vector2(0, 1), new Vector2(480, -82), new Vector2(880, 66), "", 52, TextColor, TextAnchor.MiddleLeft, 3);
-            stageBlurb = Label(stageCard.transform, new Vector2(0, 1), new Vector2(480, -132), new Vector2(880, 52), "", 22, Muted, TextAnchor.MiddleLeft, 1.2f);
-            Button(stageCard.transform, new Vector2(1, .5f), new Vector2(-150, 0), new Vector2(70, 70), "<", 42, () => director.ChangeStage(-1));
-            Button(stageCard.transform, new Vector2(1, .5f), new Vector2(-65, 0), new Vector2(70, 70), ">", 42, () => director.ChangeStage(1));
+            // The stage: a poster strip with its number, name and blurb, and arrows to change it.
+            stagePiece = Sheet(t, new Vector2(.5f, 1), new Vector2(0, -166), new Vector2(column, 130), Paper, name: "Escenario");
+            Transform s = stagePiece.Rect;
+            Piece number = Sheet(s, new Vector2(0, .5f), new Vector2(76, 0), new Vector2(104, 104), Ink, plain, 0, 0, -3, "Número");
+            stageNumber = Label(number.Rect, new Vector2(.5f, .5f), new Vector2(-9, 5), new Vector2(86, 96), "1", 78, Sun,
+                TextAnchor.MiddleCenter, 0, display);
+            Label(number.Rect, new Vector2(1, 0), new Vector2(-20, 20), new Vector2(46, 28), "/" + Stage.Ids.Length, 23, Paper,
+                TextAnchor.MiddleCenter, 0, display);
+            Label(s, new Vector2(0, 1), new Vector2(152 + 430, -19), new Vector2(860, 26), "ESCENARIO", 20, InkSoft, TextAnchor.MiddleLeft);
+            stageName = Label(s, new Vector2(0, 1), Vector2.zero, new Vector2(860, 56), "", 52, Ink, TextAnchor.MiddleLeft, 0, display);
+            stageName.rectTransform.pivot = new Vector2(0, .5f);
+            stageName.rectTransform.anchoredPosition = new Vector2(152, -55);
+            stageBlurb = Label(s, new Vector2(0, 1), new Vector2(152 + 450, -109), new Vector2(900, 44), "", 19, InkSoft, TextAnchor.UpperLeft);
+            stageBlurb.lineSpacing = .92f;
+            stageArrows = new[]
+            {
+                RoundButton(s, new Vector2(1, .5f), new Vector2(-140, 0), 62, chevron, 180, () => director.ChangeStage(-1)),
+                RoundButton(s, new Vector2(1, .5f), new Vector2(-62, 0), 62, chevron, 0, () => director.ChangeStage(1))
+            };
+            Piece tab = Sheet(t, new Vector2(.5f, 1), new Vector2(-column / 2 + 190, -66), new Vector2(340, 54), Hot, plain, 3, 6, -3, "Pestaña");
+            Label(tab.Rect, new Vector2(.5f, .5f), new Vector2(0, 2), new Vector2(330, 54), "PREPARA LA PELEA", 32, Paper, TextAnchor.MiddleCenter, 0, display);
 
             seats = new SeatCard[4];
             seatHints = new HintBar[4];
-            float cardWidth = 260, gap = 26;
             for (int i = 0; i < 4; i++)
-            {
-                int seat = i;
-                float x = (i - 1.5f) * (cardWidth + gap);
-                var card = new SeatCard();
-                card.Back = Box(t, new Vector2(.5f, 1), new Vector2(x, -530), new Vector2(cardWidth, 380), Panel);
-                Transform c = card.Back.transform;
-                card.Bar = Box(c, new Vector2(.5f, 1), new Vector2(0, -6), new Vector2(cardWidth - 16, 10), Color.white, pill);
-                card.Number = Label(c, new Vector2(0, 1), new Vector2(60, -42), new Vector2(100, 40), $"J{i + 1}", 32, TextColor, TextAnchor.MiddleLeft);
-                card.Name = Label(c, new Vector2(1, 1), new Vector2(-88, -42), new Vector2(160, 40), "", 20, Color.white, TextAnchor.MiddleRight, 1.5f);
-                card.Name.resizeTextForBestFit = true;
-                card.Name.resizeTextMinSize = 14;
-                card.Name.resizeTextMaxSize = 20;
-                card.Face = Face(c, new Vector2(.5f, 1), new Vector2(0, -160), 160, Color.white);
-                card.Frame = card.Face.transform.parent.GetComponent<Image>();
-                // Clicking the portrait cycles the luchador.
-                card.Frame.raycastTarget = true;
-                var pick = card.Frame.gameObject.AddComponent<UnityEngine.UI.Button>();
-                pick.transition = Selectable.Transition.None;
-                pick.navigation = new Navigation { mode = Navigation.Mode.None };
-                pick.onClick.AddListener(() => director.ChangeLook(seat));
-                card.Kind = Label(c, new Vector2(.5f, 1), new Vector2(0, -282), new Vector2(cardWidth - 12, 44), "", 30, TextColor);
-                // Long kinds such as EN RED · TECLADO IZQ. shrink to fit on one line.
-                card.Kind.verticalOverflow = VerticalWrapMode.Truncate;
-                card.Kind.resizeTextForBestFit = true;
-                card.Kind.resizeTextMinSize = 16;
-                card.Kind.resizeTextMaxSize = 30;
-                seatHints[i] = Hints(c, new Vector2(.5f, 1), new Vector2(0, -318), 19, Muted);
-                Button(c, new Vector2(0, 0), new Vector2(50, 30), new Vector2(60, 40), "<", 28, () => director.ChangeSeat(seat, -1));
-                Button(c, new Vector2(1, 0), new Vector2(-50, 30), new Vector2(60, 40), ">", 28, () => director.ChangeSeat(seat, 1));
-                card.Underline = Box(t, new Vector2(.5f, 1), new Vector2(x, -730), new Vector2(cardWidth + 8, 8), Gold, pill);
-                seats[i] = card;
-            }
+                seats[i] = BuildSeat(t, i);
+            seatPointer = Icon(t, new Vector2(.5f, 1), Vector2.zero, 44, chevron, Hot, "Puntero");
+            seatPointer.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
+            Inked(seatPointer, 2.5f, new Vector2(3, -4));
 
-            roundsCard = Box(t, new Vector2(.5f, 1), new Vector2(-290, -805), new Vector2(540, 90), Panel);
-            Label(roundsCard.transform, new Vector2(0, .5f), new Vector2(190, 0), new Vector2(330, 60), "RONDAS PARA GANAR", 26, Gold, TextAnchor.MiddleLeft, 1.5f);
-            roundsValue = Label(roundsCard.transform, new Vector2(1, .5f), new Vector2(-170, 0), new Vector2(80, 70), "3", 52, TextColor);
-            Button(roundsCard.transform, new Vector2(1, .5f), new Vector2(-88, 0), new Vector2(44, 52), "-", 34, () => director.ChangeRounds(-1));
-            Button(roundsCard.transform, new Vector2(1, .5f), new Vector2(-38, 0), new Vector2(44, 52), "+", 34, () => director.ChangeRounds(1));
-            startButton = Button(t, new Vector2(.5f, 1), new Vector2(290, -805), new Vector2(540, 90), "¡A PELEAR!", 44, BeginFight);
-            setupHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 50), 24, Muted);
+            roundsPiece = Sheet(t, new Vector2(.5f, 1), new Vector2(-column / 2 + 310, -950), new Vector2(620, 84), Paper, name: "Rondas");
+            Transform r = roundsPiece.Rect;
+            Text roundsTitle = Label(r, new Vector2(0, .5f), new Vector2(24 + 75, 0), new Vector2(150, 76), "RONDAS\nPARA GANAR", 25, Ink,
+                TextAnchor.MiddleLeft, 0, display);
+            roundsTitle.lineSpacing = .85f;
+            roundsValue = Label(r, new Vector2(0, .5f), new Vector2(222, 2), new Vector2(80, 80), "3", 64, Ink, TextAnchor.MiddleCenter, 0, display);
+            roundStars = Stars(r, new Vector2(0, .5f), new Vector2(282, 0), 22, 23.5f);
+            RoundButton(r, new Vector2(1, .5f), new Vector2(-100, 0), 48, minus, 0, () => director.ChangeRounds(-1), "Menos");
+            RoundButton(r, new Vector2(1, .5f), new Vector2(-44, 0), 48, plus, 0, () => director.ChangeRounds(1), "Más");
+            startButton = Ticket(t, new Vector2(.5f, 1), new Vector2(column / 2 - 330, -950), new Vector2(660, 92), "¡A PELEAR!", 52, BeginFight);
+            startStripes = Stripes(startButton.Rect, new Color(Ink.r, Ink.g, Ink.b, .09f));
+            startStripes.transform.SetSiblingIndex(1);
+            setupHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 40), 22, Paper, plate: true);
+            Enter(tab.Rect, setupScreen, new Vector2(-700, 0), 0);
+            Enter(stagePiece.Rect, setupScreen, new Vector2(0, 300), .04f);
+            Enter(roundsPiece.Rect, setupScreen, new Vector2(0, -320), .3f);
+            Enter(startButton.Rect, setupScreen, new Vector2(0, -320), .36f);
         }
+
+        private SeatCard BuildSeat(Transform t, int seat)
+        {
+            var card = new SeatCard();
+            card.Sheet = Sheet(t, new Vector2(.5f, 1), new Vector2((seat - 1.5f) * 340, SeatBottom + SeatHeight / 2), new Vector2(300, SeatHeight),
+                Paper, plain, 3, 9, seat % 2 == 0 ? -.8f : .8f, "Lugar");
+            Transform c = card.Sheet.Rect;
+            card.Stripes = Stripes(c, new Color(Ink.r, Ink.g, Ink.b, .07f));
+            card.Band = Box(c, new Vector2(.5f, 1), new Vector2(0, -36), new Vector2(276, 54), Paper, plain, "Banda");
+            card.Number = Label(c, new Vector2(0, 1), new Vector2(24 + 50, -37), new Vector2(100, 54), $"J{seat + 1}", 42, Ink, TextAnchor.MiddleLeft, 0, display);
+            card.Name = Label(c, new Vector2(1, 1), new Vector2(-24 - 95, -37), new Vector2(190, 54), "", 30, Ink, TextAnchor.MiddleRight, 0, display);
+            card.Name.resizeTextForBestFit = true;
+            card.Name.resizeTextMinSize = 16;
+            card.Name.resizeTextMaxSize = 30;
+
+            // The front: who plays the seat, with arrows to change it, the prompt, and the costume's colors.
+            card.Front = Node("Frente", c, new Vector2(.5f, 1), Vector2.zero, new Vector2(300, 10)).gameObject;
+            Transform f = card.Front.transform;
+            card.Kind = Label(f, new Vector2(.5f, .5f), new Vector2(0, -96), new Vector2(180, 44), "", 30, Ink, TextAnchor.MiddleCenter, 0, display);
+            // Long kinds such as EN RED · TECLADO IZQ. shrink to fit on one line.
+            card.Kind.verticalOverflow = VerticalWrapMode.Truncate;
+            card.Kind.resizeTextForBestFit = true;
+            card.Kind.resizeTextMinSize = 14;
+            card.Kind.resizeTextMaxSize = 30;
+            RoundButton(f, new Vector2(.5f, .5f), new Vector2(-118, -96), 42, chevron, 180, () => director.ChangeSeat(seat, -1));
+            RoundButton(f, new Vector2(.5f, .5f), new Vector2(118, -96), 42, chevron, 0, () => director.ChangeSeat(seat, 1));
+            seatHints[seat] = Hints(f, new Vector2(.5f, .5f), new Vector2(0, -138), 19, InkSoft);
+            card.Outfit = Icon(f, new Vector2(.5f, .5f), new Vector2(-14, -172), 22, bigDisc, Paper, "Color");
+            card.Dough = Icon(f, new Vector2(.5f, .5f), new Vector2(14, -172), 22, bigDisc, Paper, "Masa");
+            Inked(card.Outfit, 1.5f, Vector2.zero);
+            Inked(card.Dough, 1.5f, Vector2.zero);
+
+            // The back: the dressing room.
+            card.Dress = Node("Vestidor", c, new Vector2(.5f, 1), Vector2.zero, new Vector2(300, 10)).gameObject;
+            Transform d = card.Dress.transform;
+            string[] rows = { "LUCHADOR", "COLOR", "MASA" };
+            card.DressMarks = new Image[rows.Length];
+            card.DressValues = new Text[rows.Length];
+            for (int row = 0; row < rows.Length; row++)
+            {
+                int line = row;
+                float y = -96 - row * 66;
+                card.DressMarks[row] = Box(d, new Vector2(.5f, .5f), new Vector2(0, y), new Vector2(284, 58), Hot, plain, "Fila");
+                Label(d, new Vector2(.5f, .5f), new Vector2(0, y + 17), new Vector2(260, 22), rows[row], 17, InkSoft);
+                card.DressValues[row] = Label(d, new Vector2(.5f, .5f), new Vector2(row == 0 ? 0 : 14, y - 8), new Vector2(row == 0 ? 170 : 140, 36), "", 28, Ink,
+                    TextAnchor.MiddleCenter, 0, display);
+                card.DressValues[row].resizeTextForBestFit = true;
+                card.DressValues[row].resizeTextMinSize = 14;
+                card.DressValues[row].resizeTextMaxSize = 28;
+                RoundButton(d, new Vector2(.5f, .5f), new Vector2(-116, y - 4), 38, chevron, 180, () => Dress(seat, line, -1));
+                RoundButton(d, new Vector2(.5f, .5f), new Vector2(116, y - 4), 38, chevron, 0, () => Dress(seat, line, 1));
+            }
+            card.DressOutfit = Icon(d, new Vector2(.5f, .5f), new Vector2(-76, -170), 26, bigDisc, Paper, "Muestra");
+            card.DressDough = Icon(d, new Vector2(.5f, .5f), new Vector2(-76, -236), 26, bigDisc, Paper, "Muestra");
+            Inked(card.DressOutfit, 1.5f, Vector2.zero);
+            Inked(card.DressDough, 1.5f, Vector2.zero);
+            dressHints[seat] = Hints(d, new Vector2(.5f, .5f), new Vector2(0, -292), 19, InkSoft);
+            card.Dress.SetActive(false);
+            Enter(card.Sheet.Rect, setupScreen, new Vector2(0, -520), .08f + seat * .06f);
+            return card;
+        }
+
+        // A pennant over a fighter's head, `width` wide; the text is set when it is shown.
+        private NameTag Tag(Transform parent, int fontSize, float height)
+        {
+            var tag = new NameTag();
+            tag.Rect = Node("Etiqueta", parent, new Vector2(.5f, .5f), Vector2.zero, new Vector2(84, height));
+            tag.Arrow = Icon(tag.Rect, new Vector2(.5f, 0), new Vector2(0, -8), height * .66f, chevron, Color.white, "Punta");
+            tag.Arrow.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
+            Inked(tag.Arrow, 2, Vector2.zero);
+            tag.Back = Stretch("Fondo", tag.Rect).gameObject.AddComponent<Image>();
+            tag.Back.sprite = plain;
+            tag.Back.type = Image.Type.Sliced;
+            tag.Back.raycastTarget = false;
+            Inked(tag.Back, 2.5f, new Vector2(3, -4));
+            tag.Label = Label(tag.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(84, height), "", fontSize, Ink, TextAnchor.MiddleCenter, 0, display);
+            tag.Label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            return tag;
+        }
+
+        // A change in a seat's dressing room: the luchador, the outfit's color or the dough's tone.
+        private void Dress(int seat, int row, int delta)
+        {
+            if (director.Seats[seat].Kind == MatchDirector.SeatKind.Empty)
+                return;
+            if (row == 0) director.ChangeLook(seat, delta);
+            else if (row == 1) director.ChangeColor(seat, delta);
+            else director.ChangeSkin(seat, delta);
+        }
+
+        // Swatches of the costume a seat picked: the outfit's main color and the dough's tone.
+        private static Color OutfitSwatch(int look, int color) => Costume.Swatch(look, color);
+        private static Color DoughSwatch(int look, int skin) => Costume.SkinSwatch(look, skin);
 
         private void BuildControls()
         {
             controlsScreen = Stretch("Controles", root).gameObject;
             Transform t = controlsScreen.transform;
-            Label(t, new Vector2(.5f, 1), new Vector2(0, -80), new Vector2(1600, 90), "CONTROLES", 66, TextColor, TextAnchor.MiddleCenter, 4);
+            Piece sheet = Sheet(t, new Vector2(.5f, 1), new Vector2(0, -540), new Vector2(1780, 860), Paper, plain, 3, 12, -.4f, "Hoja");
+            Transform s = sheet.Rect;
+            Tape(s, new Vector2(1, 1), new Vector2(-70, 2), 22);
+            Tape(s, new Vector2(0, 0), new Vector2(60, 4), 26);
             string[] actions = { "Moverse", "Saltar", "Mano izquierda", "Mano derecha", "Alzar brazos · trepar", "Cabezazo", "Patada", "Girar (mantener)" };
             string[][] keyboards =
             {
@@ -481,26 +635,40 @@ namespace GangFight
             // Both pads by position: the same thumb does the same thing on Xbox and PlayStation.
             string[] pad = { "{LeftStick} {Dpad}", "{South}", "{LeftTrigger}", "{RightTrigger}", "{North}", "{RightShoulder} {LeftShoulder}", "{West}", "{East}" };
             (string title, PadFamily family)[] pads = { ("XBOX", PadFamily.Xbox), ("PLAYSTATION", PadFamily.PlayStation) };
-            Image table = Box(t, new Vector2(.5f, 1), new Vector2(0, -440), new Vector2(1760, 600), Panel);
             for (int row = 0; row < actions.Length; row++)
-                Label(table.transform, new Vector2(0, 1), new Vector2(220, -130 - row * 60), new Vector2(360, 56), actions[row], 28, TextColor, TextAnchor.MiddleLeft, 1.5f);
+            {
+                float y = -150 - row * 58;
+                Label(s, new Vector2(0, 1), new Vector2(60 + 200, y), new Vector2(400, 52), actions[row], 31, Ink, TextAnchor.MiddleLeft, 0, display);
+                if (row < actions.Length - 1)
+                    Box(s, new Vector2(.5f, 1), new Vector2(0, y - 29), new Vector2(1700, 2), new Color(Ink.r, Ink.g, Ink.b, .13f), plain, "Línea");
+            }
             controlsHeaders = new Text[keyboards.Length + pads.Length];
+            controlsTabs = new Image[controlsHeaders.Length];
             for (int c = 0; c < controlsHeaders.Length; c++)
             {
-                float x = 545 + c * 252;
+                float x = 575 + c * 250;
                 bool isPad = c >= keyboards.Length;
                 string header = isPad ? pads[c - keyboards.Length].title : keyboards[c][0];
-                controlsHeaders[c] = Label(table.transform, new Vector2(0, 1), new Vector2(x, -55), new Vector2(240, 60), header, 24, Muted);
+                controlsTabs[c] = Box(s, new Vector2(0, 1), new Vector2(x, -80), new Vector2(232, 48), Ink, plain, "Columna");
+                controlsHeaders[c] = Label(controlsTabs[c].transform, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(232, 48), header, 26, Paper,
+                    TextAnchor.MiddleCenter, 0, display);
                 for (int row = 0; row < actions.Length; row++)
                 {
-                    Image cell = Box(table.transform, new Vector2(0, 1), new Vector2(x, -130 - row * 60), new Vector2(228, 50), PanelSoft, pill);
+                    RectTransform cell = Node("Celda", s, new Vector2(0, 1), new Vector2(x, -150 - row * 58), new Vector2(232, 50));
+                    RectTransform piece;
                     if (!isPad)
-                        Label(cell.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(228, 50), keyboards[c][row + 1], 24, TextColor, TextAnchor.MiddleCenter, 1.2f);
+                        piece = KeyCap(cell, keyboards[c][row + 1], 25, 46);
                     else
-                        SetHints(Hints(cell.transform, new Vector2(.5f, .5f), Vector2.zero, 26, TextColor), pad[row], pads[c - keyboards.Length].family);
+                    {
+                        HintBar bar = Hints(cell, new Vector2(.5f, .5f), Vector2.zero, 26, Ink);
+                        SetHints(bar, pad[row], pads[c - keyboards.Length].family);
+                        piece = bar.Rect;
+                    }
+                    piece.anchorMin = piece.anchorMax = piece.pivot = new Vector2(.5f, .5f);
+                    piece.anchoredPosition = Vector2.zero;
                 }
             }
-            padsLine = Label(t, new Vector2(.5f, 1), new Vector2(0, -775), new Vector2(1600, 40), "", 24, Gold, TextAnchor.MiddleCenter, 1.4f);
+            padsLine = Label(s, new Vector2(0, 1), new Vector2(60 + 800, -622), new Vector2(1600, 36), "", 25, Cobalt, TextAnchor.MiddleLeft);
             string[] tips =
             {
                 "Toca una mano para golpear. Mantenla para agarrar a un rival, un objeto o el escenario.",
@@ -509,117 +677,186 @@ namespace GangFight
                 "Los golpes acumulan aturdimiento. Al llenarse quedas KO unos segundos y te pueden sacar."
             };
             for (int i = 0; i < tips.Length; i++)
-                Label(t, new Vector2(.5f, 1), new Vector2(0, -830 - i * 48), new Vector2(1600, 44), "•  " + tips[i], 24, i % 2 == 0 ? TextColor : Muted,
-                    TextAnchor.MiddleLeft, 1.4f);
-            controlsHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 40), 24, Muted);
+            {
+                float y = -688 - i * 48;
+                Image mark = Icon(s, new Vector2(0, 1), new Vector2(82, y), 42, burst, Sun, "Viñeta");
+                Inked(mark, 1.5f, Vector2.zero);
+                Label(mark.transform, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(42, 42), Number(i + 1), 24, Ink, TextAnchor.MiddleCenter, 0, display);
+                Label(s, new Vector2(0, 1), new Vector2(122 + 800, y), new Vector2(1600, 44), tips[i], 25, Ink, TextAnchor.MiddleLeft);
+            }
+            Piece tab = Sheet(t, new Vector2(.5f, 1), new Vector2(-890 + 200, -112), new Vector2(330, 72), Hot, plain, 3, 7, -3, "Título");
+            Label(tab.Rect, new Vector2(.5f, .5f), new Vector2(0, 2), new Vector2(320, 72), "CONTROLES", 54, Paper, TextAnchor.MiddleCenter, 0, display);
+            controlsHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 40), 24, Paper, plate: true);
+            Enter(sheet.Rect, controlsScreen, new Vector2(0, -1000), 0);
+            Enter(tab.Rect, controlsScreen, new Vector2(-700, 0), .14f);
         }
 
         private void BuildMatch()
         {
             matchScreen = Stretch("Partida", root).gameObject;
             Transform t = matchScreen.transform;
-            stageLabel = Label(t, new Vector2(0, 1), new Vector2(330, -40), new Vector2(600, 40), "", 24, Muted, TextAnchor.MiddleLeft, 1.5f);
-            roundLabel = Label(t, new Vector2(0, 1), new Vector2(330, -76), new Vector2(600, 44), "", 32, TextColor, TextAnchor.MiddleLeft, 2);
-            matchHints = Hints(t, new Vector2(1, 0), new Vector2(-24, 36), 20, Muted, 1);
-            tipHints = Hints(t, new Vector2(.5f, 1), new Vector2(0, -46), 26, Gold);
+            Piece round = Sheet(t, new Vector2(0, 1), new Vector2(36 + 160, -70), new Vector2(320, 96), Ink, plain, 0, 7, -2, "Ronda");
+            round.Drop.effectColor = Hot;
+            stageLabel = Label(round.Rect, new Vector2(0, 1), new Vector2(22 + 140, -24), new Vector2(280, 26), "", 19, Sun, TextAnchor.MiddleLeft);
+            stageLabel.resizeTextForBestFit = true;
+            stageLabel.resizeTextMinSize = 12;
+            stageLabel.resizeTextMaxSize = 19;
+            roundLabel = Label(round.Rect, new Vector2(0, 1), new Vector2(22 + 140, -60), new Vector2(280, 50), "", 46, Paper, TextAnchor.MiddleLeft, 0, display);
+            matchHints = Hints(t, new Vector2(1, 0), new Vector2(-28, 36), 20, Paper, 1, true);
+            tipHints = Hints(t, new Vector2(.5f, 1), new Vector2(0, -54), 26, Paper, plate: true);
             tipHints.Group = tipHints.Rect.gameObject.AddComponent<CanvasGroup>();
             tags = new NameTag[4];
             for (int i = 0; i < 4; i++)
             {
                 var tag = new NameTag();
-                tag.Rect = Node("Etiqueta", t, new Vector2(.5f, .5f), Vector2.zero, new Vector2(92, 34));
-                tag.Back = tag.Rect.gameObject.AddComponent<Image>();
-                tag.Back.sprite = pill;
+                tag.Rect = Node("Etiqueta", t, new Vector2(.5f, .5f), Vector2.zero, new Vector2(84, 36));
+                tag.Arrow = Icon(tag.Rect, new Vector2(.5f, 0), new Vector2(0, -8), 24, chevron, Color.white, "Punta");
+                tag.Arrow.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
+                Inked(tag.Arrow, 2, Vector2.zero);
+                tag.Back = Stretch("Fondo", tag.Rect).gameObject.AddComponent<Image>();
+                tag.Back.sprite = plain;
                 tag.Back.type = Image.Type.Sliced;
                 tag.Back.raycastTarget = false;
-                tag.Arrow = Box(tag.Rect, new Vector2(.5f, 0), new Vector2(0, -6), new Vector2(14, 12), Color.white, dot, "Punta");
-                tag.Label = Label(tag.Rect, new Vector2(.5f, .5f), Vector2.zero, new Vector2(92, 34), "", 21, Color.white, TextAnchor.MiddleCenter, 1.2f);
+                Inked(tag.Back, 2.5f, new Vector2(3, -4));
+                tag.Label = Label(tag.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(84, 36), "", 25, Ink, TextAnchor.MiddleCenter, 0, display);
                 tags[i] = tag;
             }
-            bannerBack = Box(t, new Vector2(.5f, 1), new Vector2(0, -400), new Vector2(1440, 170), new Color(.05f, .03f, .1f, .55f));
-            banner = Label(t, new Vector2(.5f, 1), new Vector2(0, -400), new Vector2(1800, 240), "", 92, TextColor, TextAnchor.MiddleCenter, 6);
+
+            // Countdown, ¡PELEA!, the round's winner and sudden death: a number or a band of ink across the screen.
+            bannerRoot = Node("Anuncio", t, new Vector2(.5f, 1), new Vector2(0, -420), new Vector2(10, 10));
+            bannerBand = Sheet(bannerRoot, new Vector2(.5f, .5f), Vector2.zero, new Vector2(2600, 196), Ink, plain, 0, 0, -4, "Franja");
+            Stripes(bannerBand.Rect, new Color(1, 1, 1, .05f));
+            bannerBurst = Icon(bannerRoot, new Vector2(.5f, .5f), Vector2.zero, 520, burst, Hot, "Estallido");
+            Inked(bannerBurst, 5, new Vector2(8, -10));
+            bannerFace = Medallion(bannerRoot, new Vector2(.5f, .5f), Vector2.zero, 150, out bannerDisc, 6, 8);
+            bannerMedal = (RectTransform)bannerDisc.transform.parent;
+            banner = Heading(bannerRoot, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1900, 320), "", 110, Paper, 18);
+            banner.horizontalOverflow = HorizontalWrapMode.Overflow;
 
             pauseLayer = Stretch("Pausa", t).gameObject;
-            var dim = pauseLayer.AddComponent<Image>();
-            dim.color = new Color(.03f, .02f, .06f, .6f);
-            // Laid out to leave room above the player cards for the pad prompts and the disconnected-pad notice.
-            Label(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -150), new Vector2(1200, 120), "PAUSA", 100, TextColor, TextAnchor.MiddleCenter, 5);
-            pauseButtons = new (Image, Text)[PauseItems.Length];
+            pauseLayer.AddComponent<Image>().color = Scrim;
+            // A sign that drops in on two strings and swings. Laid out to leave room above the player cards for the pad
+            // prompts and the disconnected-pad notice.
+            pauseSign = Node("Letrero", pauseLayer.transform, new Vector2(.5f, 1), Vector2.zero, new Vector2(10, 10));
+            Box(pauseSign, new Vector2(.5f, .5f), new Vector2(-200, -60), new Vector2(5, 120), Ink, plain, "Cuerda");
+            Box(pauseSign, new Vector2(.5f, .5f), new Vector2(200, -60), new Vector2(5, 120), Ink, plain, "Cuerda");
+            Piece board = Sheet(pauseSign, new Vector2(.5f, .5f), new Vector2(0, -176), new Vector2(540, 150), Paper, plain, 4, 11, 0, "Tablero");
+            Heading(board.Rect, new Vector2(.5f, .5f), new Vector2(-4, 8), new Vector2(520, 150), "PAUSA", 120, Hot, 9);
+            Icon(board.Rect, new Vector2(0, 1), new Vector2(26, -24), 22, bigDisc, Hot, "Clavo");
+            Icon(board.Rect, new Vector2(1, 1), new Vector2(-26, -24), 22, bigDisc, Hot, "Clavo");
+            RectTransform options = Node("Opciones", pauseLayer.transform, new Vector2(.5f, 1), Vector2.zero, new Vector2(10, 10));
+            pauseButtons = new Piece[PauseItems.Length];
             for (int i = 0; i < PauseItems.Length; i++)
             {
                 int index = i;
-                pauseButtons[i] = Button(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -280 - i * 80), new Vector2(460, 66), PauseItems[i], 30, () =>
+                pauseButtons[i] = Ticket(options, new Vector2(.5f, .5f), new Vector2(0, -314 - i * 76), new Vector2(480, 64), PauseItems[i], 34, () =>
                 {
                     pauseChoice = index;
                     ActivatePause();
-                });
+                }, i % 2 == 0 ? -.8f : .8f);
             }
-            pauseHints = Hints(pauseLayer.transform, new Vector2(.5f, 0), new Vector2(0, 182), 24, Muted);
+            pauseHints = Hints(pauseLayer.transform, new Vector2(.5f, 0), new Vector2(0, 182), 24, Paper, plate: true);
             // Shown while a fighter's pad is disconnected.
-            Image missing = Box(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -798), new Vector2(1180, 108), new Color(.32f, .06f, .14f, .92f));
-            missingLayer = missing.gameObject;
-            missingTitle = Label(missing.transform, new Vector2(.5f, 1), new Vector2(0, -31), new Vector2(1160, 44), "", 32, Pink, TextAnchor.MiddleCenter, 2);
-            missingHints = Hints(missing.transform, new Vector2(.5f, 1), new Vector2(0, -76), 22, TextColor);
+            Piece missing = Sheet(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -800), new Vector2(1180, 108), Hot, plain, 3, 9, -1, "Sin mando");
+            missingLayer = missing.Rect.gameObject;
+            missingTitle = Label(missing.Rect, new Vector2(.5f, 1), new Vector2(0, -32), new Vector2(1160, 44), "", 36, Paper, TextAnchor.MiddleCenter, 0, display);
+            missingHints = Hints(missing.Rect, new Vector2(.5f, 1), new Vector2(0, -76), 22, Paper);
             missingLayer.SetActive(false);
+            Enter(pauseSign, pauseLayer, new Vector2(0, 340), 0);
+            Enter(options, pauseLayer, new Vector2(0, -700), .06f);
 
             resultsLayer = Stretch("Resultados", t).gameObject;
-            Box(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -485), new Vector2(1280, 680), new Color(.05f, .03f, .1f, .8f));
-            Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -210), new Vector2(1200, 80), "¡CAMPEÓN!", 66, Gold, TextAnchor.MiddleCenter, 4);
-            championFace = Face(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -375), 220, Gold);
-            championName = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -545), new Vector2(1200, 100), "", 82, TextColor, TextAnchor.MiddleCenter, 5);
+            resultsLayer.AddComponent<Image>().color = new Color(Scrim.r, Scrim.g, Scrim.b, .5f);
+            resultsRays = Icon(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -380), 1600, rays, new Color(Sun.r, Sun.g, Sun.b, .22f), "Rayos");
+            championTitle = Heading(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -150), new Vector2(1200, 170), "¡CAMPEÓN!", 130, Sun, 20);
+            Piece champion = Sheet(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -385), new Vector2(800, 250), Paper, plain, 4, 12, 1.5f, "Campeón");
+            Transform h = champion.Rect;
+            Icon(h, new Vector2(0, .5f), new Vector2(150, 0), 300, rays, new Color(Sun.r, Sun.g, Sun.b, .55f), "Rayos");
+            championFace = Medallion(h, new Vector2(0, .5f), new Vector2(150, 0), 206, out championDisc, 6, 0);
+            championName = Label(h, new Vector2(0, .5f), new Vector2(292 + 240, 34), new Vector2(480, 110), "", 96, Ink, TextAnchor.MiddleLeft, 0, display);
             championName.resizeTextForBestFit = true;
-            championName.resizeTextMinSize = 48;
-            championName.resizeTextMaxSize = 82;
-            scoreLine = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -615), new Vector2(1240, 50), "", 30, TextColor, TextAnchor.MiddleCenter, 2);
-            statsLine = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -668), new Vector2(1240, 70), "", 22, Muted, TextAnchor.MiddleCenter, 1.4f);
-            resultButtons = new (Image, Text)[ResultItems.Length];
+            championName.resizeTextMinSize = 40;
+            championName.resizeTextMaxSize = 96;
+            championWho = Label(h, new Vector2(0, .5f), new Vector2(292 + 240, -36), new Vector2(480, 34), "", 26, InkSoft, TextAnchor.MiddleLeft);
+            championStars = Stars(h, new Vector2(0, .5f), new Vector2(306, -84), 28, 31);
+            chips = new ScoreChip[4];
+            for (int i = 0; i < chips.Length; i++)
+            {
+                var chip = new ScoreChip();
+                chip.Sheet = Sheet(resultsLayer.transform, new Vector2(.5f, 1), new Vector2((i - 1.5f) * 330, -655), new Vector2(300, 150), Paper, plain, 3, 8,
+                    i % 2 == 0 ? -1 : 1, "Marcador");
+                chip.Band = Box(chip.Sheet.Rect, new Vector2(.5f, 1), new Vector2(0, -28), new Vector2(284, 44), Paper, plain, "Banda");
+                chip.Name = Label(chip.Sheet.Rect, new Vector2(.5f, 1), new Vector2(0, -28), new Vector2(270, 44), "", 30, Ink, TextAnchor.MiddleCenter, 0, display);
+                for (int row = 0; row < ScoreRows.Length; row++)
+                {
+                    float y = -70 - row * 28;
+                    Label(chip.Sheet.Rect, new Vector2(0, 1), new Vector2(22 + 90, y), new Vector2(180, 28), ScoreRows[row], 21, InkSoft, TextAnchor.MiddleLeft);
+                    chip.Values[row] = Label(chip.Sheet.Rect, new Vector2(1, 1), new Vector2(-22 - 40, y), new Vector2(80, 30), "0", 28, Ink,
+                        TextAnchor.MiddleRight, 0, display);
+                }
+                chips[i] = chip;
+            }
+            resultButtons = new Piece[ResultItems.Length];
             for (int i = 0; i < ResultItems.Length; i++)
             {
                 int index = i;
-                resultButtons[i] = Button(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(-250 + i * 500, -765), new Vector2(440, 76), ResultItems[i], 32, () =>
+                resultButtons[i] = Ticket(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(-250 + i * 500, -862), new Vector2(440, 84), ResultItems[i], 42, () =>
                 {
                     resultChoice = index;
                     ActivateResult();
-                });
+                }, i == 0 ? -1 : 1);
             }
+            Enter((RectTransform)championTitle.transform, resultsLayer, new Vector2(0, 400), 0);
+            Enter(champion.Rect, resultsLayer, new Vector2(0, 700), .12f);
         }
 
         private void BuildCards(int count)
         {
             if (cards != null)
-                foreach (PlayerCard card in cards)
-                    Destroy(card.Rect.gameObject);
+                foreach (PlayerCard old in cards)
+                    Destroy(old.Rect.gameObject);
             builtCards = count;
             cards = new PlayerCard[count];
-            float width = 330, gap = 22;
+            const float width = 360, gap = 24;
             for (int slot = 0; slot < count; slot++)
             {
-                var card = new PlayerCard();
-                float x = (slot - (count - 1) / 2f) * (width + gap);
-                card.Back = Box(matchScreen.transform, new Vector2(.5f, 0), new Vector2(x, 89), new Vector2(width, 122), Panel);
-                card.Rect = card.Back.rectTransform;
-                card.Back.transform.SetSiblingIndex(0);
-                Transform c = card.Back.transform;
+                var playerCard = new PlayerCard();
+                Piece sheet = Sheet(matchScreen.transform, new Vector2(.5f, 0), new Vector2((slot - (count - 1) / 2f) * (width + gap), 88),
+                    new Vector2(width, 118), Paper, plain, 3, 9, 0, "Ficha");
+                sheet.Rect.SetSiblingIndex(0);
+                playerCard.Rect = sheet.Rect;
+                playerCard.Home = sheet.Home;
+                playerCard.Back = sheet.Face;
+                Transform c = sheet.Rect;
                 Color tint = director.ColorOf(slot);
-                Box(c, new Vector2(0, .5f), new Vector2(5, 0), new Vector2(10, 106), tint, pill);
-                card.Face = Face(c, new Vector2(0, .5f), new Vector2(67, 0), 82, tint);
-                card.Name = Label(c, new Vector2(0, 1), new Vector2(222, -30), new Vector2(196, 40), "", 28, TextColor, TextAnchor.MiddleLeft, 2);
+                playerCard.Band = Box(c, new Vector2(0, .5f), new Vector2(9, 0), new Vector2(12, 108), tint, plain, "Banda");
+                // The stun ring around the portrait fills with hits and drains while knocked out.
+                playerCard.Track = Icon(c, new Vector2(0, .5f), new Vector2(82, 0), 124, meter, new Color(Ink.r, Ink.g, Ink.b, .14f), "Pista");
+                playerCard.Meter = Icon(c, new Vector2(0, .5f), new Vector2(82, 0), 124, meter, Sun, "Aturdimiento");
+                playerCard.Meter.type = Image.Type.Filled;
+                playerCard.Meter.fillMethod = Image.FillMethod.Radial360;
+                playerCard.Meter.fillOrigin = (int)Image.Origin360.Top;
+                playerCard.Meter.fillClockwise = true;
+                playerCard.Face = Medallion(c, new Vector2(0, .5f), new Vector2(82, 0), 90, out playerCard.Disc, 4, 0);
+                playerCard.Disc.color = tint;
+                playerCard.Name = Label(c, new Vector2(0, 1), new Vector2(156 + 92, -36), new Vector2(184, 46), "", 38, Ink, TextAnchor.MiddleLeft, 0, display);
                 // Long names like CEMPASÚCHIL shrink to fit instead of being cut.
-                card.Name.resizeTextForBestFit = true;
-                card.Name.resizeTextMinSize = 18;
-                card.Name.resizeTextMaxSize = 28;
-                card.Name.horizontalOverflow = HorizontalWrapMode.Wrap;
-                card.Controller = Label(c, new Vector2(0, 1), new Vector2(222, -60), new Vector2(196, 30), "", 19, director.AccentOf(slot), TextAnchor.MiddleLeft, 1.2f);
-                // Status badge sits on the card's top edge so it never covers the name.
-                card.Badge = Box(c, new Vector2(1, 1), new Vector2(-72, 2), new Vector2(132, 34), new Color(.12f, .08f, .2f, .95f), pill, "Estado");
-                card.Status = Label(card.Badge.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(132, 34), "", 21, Gold, TextAnchor.MiddleCenter, 1.5f);
-                Box(c, new Vector2(0, 0), new Vector2(217, 34), new Vector2(186, 12), new Color(1, 1, 1, .12f), pill, "Barra");
-                card.Stagger = Box(c, new Vector2(0, 0), new Vector2(124, 34), new Vector2(0, 12), Gold, pill, "Aturdimiento");
-                card.Stagger.rectTransform.pivot = new Vector2(0, .5f);
-                card.Pips = new Image[9];
-                for (int w = 0; w < card.Pips.Length; w++)
-                    card.Pips[w] = Box(c, new Vector2(0, 0), new Vector2(132 + w * 24, 14), new Vector2(16, 16), Gold, dot, "Victoria");
-                cards[slot] = card;
+                playerCard.Name.resizeTextForBestFit = true;
+                playerCard.Name.resizeTextMinSize = 20;
+                playerCard.Name.resizeTextMaxSize = 38;
+                playerCard.Controller = Label(c, new Vector2(0, 1), new Vector2(156 + 92, -68), new Vector2(184, 26), "", 20, InkSoft, TextAnchor.MiddleLeft);
+                playerCard.Controller.resizeTextForBestFit = true;
+                playerCard.Controller.resizeTextMinSize = 13;
+                playerCard.Controller.resizeTextMaxSize = 20;
+                playerCard.Pips = Stars(c, new Vector2(0, 0), new Vector2(168, 24), 22, 22.5f);
+                // The state sticker sits on the card's top edge so it never covers the name.
+                playerCard.Badge = Sheet(c, new Vector2(1, 1), new Vector2(-64, 4), new Vector2(120, 38), Sun, plain, 2.5f, 4, 5, "Estado");
+                playerCard.Badge.Label = Label(playerCard.Badge.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(200, 38), "", 25, Ink,
+                    TextAnchor.MiddleCenter, 0, display);
+                playerCard.Badge.Label.horizontalOverflow = HorizontalWrapMode.Overflow;
+                playerCard.Out = Stamp(c, new Vector2(46, 2), new Vector2(200, 66), "FUERA", 50, HotDeep, -9).gameObject;
+                playerCard.Out.SetActive(false);
+                cards[slot] = playerCard;
             }
         }
 
@@ -629,8 +866,6 @@ namespace GangFight
             if (director == null)
                 return;
             MatchDirector.Phase phase = director.State;
-            fade.color = new Color(.02f, .01f, .04f, director.Fade);
-            fade.enabled = director.Fade > .001f;
             bool inMatch = !director.InMenu;
             Show(titleScreen, phase == MatchDirector.Phase.Title);
             Show(setupScreen, phase == MatchDirector.Phase.Setup);
@@ -639,6 +874,8 @@ namespace GangFight
             Show(matchScreen, inMatch);
             if (phase != MatchDirector.Phase.Network)
                 director.TypingAddress = false;
+            if (phase != MatchDirector.Phase.Setup)
+                dressing = -1;
             Scheme scheme = MenuInput.Scheme;
             if (phase == MatchDirector.Phase.Title)
             {
@@ -653,9 +890,11 @@ namespace GangFight
             else if (phase == MatchDirector.Phase.Controls)
                 RefreshControls(scheme);
             else if (phase == MatchDirector.Phase.Network)
-                RefreshNetwork();
+                RefreshNetwork(scheme);
             else if (inMatch)
                 RefreshMatch(scheme);
+            AnimateEntrances();
+            UpdateCurtain();
         }
 
         private int padsShown = -1;
@@ -665,8 +904,8 @@ namespace GangFight
             SetHints(controlsHints, ControlsSpec(scheme), scheme.Family);
             // The column for the device in use stands out: the keyboard, or the pad family that was touched last.
             int active = !scheme.Pad ? 0 : scheme.Family == PadFamily.PlayStation ? 4 : scheme.Family == PadFamily.Nintendo ? -1 : 3;
-            for (int c = 0; c < controlsHeaders.Length; c++)
-                controlsHeaders[c].color = c == active ? Gold : c >= 3 ? TextColor : Muted;
+            for (int c = 0; c < controlsTabs.Length; c++)
+                Tint(controlsTabs[c], c == active ? Hot : Ink);
             // Which pads the game sees, so a pad that does not show up here is a connection problem, not a game one.
             if (padsShown != Gamepad.all.Count)
             {
@@ -679,78 +918,175 @@ namespace GangFight
             }
         }
 
-        private static void Show(GameObject target, bool visible)
+        // Opens or closes a screen or layer; an opening one slides in (see Enter).
+        private void Show(GameObject target, bool visible)
         {
-            if (target.activeSelf != visible)
-                target.SetActive(visible);
+            if (target.activeSelf == visible)
+                return;
+            target.SetActive(visible);
+            if (visible)
+                shownAt[target] = Time.unscaledTime;
         }
-
-        private static Color Highlight(bool selected) =>
-            selected ? Color.Lerp(Pink, Gold, (.5f + .5f * Mathf.Sin(Time.unscaledTime * 6)) * .35f) : Panel;
 
         private void RefreshTitle()
         {
-            for (int i = 0; i < logo.Length; i++)
-            {
-                RectTransform rect = logo[i].rectTransform;
-                rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -270 + Mathf.Sin(Time.unscaledTime * 3.2f + i * .55f) * 9);
-                rect.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.unscaledTime * 2.1f + i) * 4);
-            }
             for (int i = 0; i < titleButtons.Length; i++)
-                titleButtons[i].back.color = Highlight(i == titleChoice);
+                Style(titleButtons[i], i == titleChoice);
         }
 
         private void RefreshSetup(Scheme scheme)
         {
-            stageCard.color = setupRow == 0 ? new Color(.2f, .11f, .33f, .92f) : Panel;
-            stageMark.enabled = setupRow == 0;
-            stageName.text = Stage.TitleOf(director.StageId).ToUpperInvariant();
-            stageBlurb.text = Stage.BlurbOf(director.StageId);
-            for (int i = 0; i < 4; i++)
+            float now = Time.unscaledTime;
+            bool stagePicked = setupRow == 0 && dressing < 0;
+            Mark(stagePiece, stagePicked);
+            Settle(stagePiece, stagePicked, 4, 1.012f, -.5f);
+            if (shownStage != director.StageIndex)
             {
-                MatchDirector.Seat seat = director.Seats[i];
-                SeatCard card = seats[i];
-                bool selected = setupRow == i + 1;
-                bool empty = seat.Kind == MatchDirector.SeatKind.Empty;
-                Palette look = Palette.All[seat.Look];
-                card.Back.color = selected ? Color.Lerp(Panel, look.Suit, .35f) : Panel;
-                card.Bar.color = look.Suit;
-                card.Frame.color = empty ? new Color(1, 1, 1, .12f) : look.Suit;
-                card.Name.text = look.Name.ToUpperInvariant();
-                float luminance = .2126f * look.Suit.r + .7152f * look.Suit.g + .0722f * look.Suit.b;
-                card.Name.color = empty ? Muted : luminance < .28f ? look.Trim : look.Suit;
-                card.Underline.enabled = selected;
-                card.Face.texture = Portraits.Of(seat.Look, empty ? Expression.Blink : selected ? Expression.Happy : Expression.Normal);
-                card.Face.color = empty ? new Color(1, 1, 1, .3f) : Color.white;
-                card.Number.color = empty ? Muted : TextColor;
-                card.Kind.text = KindText(seat);
-                bool padGone = seat.Kind == MatchDirector.SeatKind.Gamepad && (seat.Device == null || !seat.Device.added);
-                card.Kind.color = empty ? Muted : padGone ? Pink : TextColor;
-                string spec = SeatSpec(seat, selected, scheme) ?? seat.Kind switch
-                {
-                    // With two people on one keyboard a full-keyboard seat plays with the half left to it.
-                    MatchDirector.SeatKind.Keyboard => director.LayoutOf(i) switch
-                    {
-                        KeyboardLayout.Left => "WASD · Q E R F C X · Espacio",
-                        KeyboardLayout.Right => "Flechas · J L I K , . · Shift",
-                        _ => "WASD · J L I K , E · Espacio"
-                    },
-                    MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
-                    MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
-                    MatchDirector.SeatKind.Remote => RemoteHint(seat),
-                    MatchDirector.SeatKind.Cpu when seat.Role != null && FighterAgent.IsModelRole(seat.Role) => MatchDirector.ModelHint(seat.Role),
-                    MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
-                    MatchDirector.SeatKind.Cpu when MatchDirector.GeneticHint(seat.Role) is { } genetic => genetic,
-                    MatchDirector.SeatKind.Cpu => "Controlado por la máquina",
-                    _ => "Nadie en este lugar"
-                };
-                SetHints(seatHints[i], spec, scheme.Family);
+                // A new stage name lands with a little squash.
+                if (shownStage >= 0)
+                    stagePop.Value = .82f;
+                shownStage = director.StageIndex;
+                stageName.text = StageTitles[director.StageIndex];
+                stageBlurb.text = Stage.BlurbOf(director.StageId);
+                stageNumber.text = Number(director.StageIndex + 1);
             }
-            roundsCard.color = setupRow == 5 ? new Color(.2f, .11f, .33f, .92f) : Panel;
-            roundsValue.text = director.RoundsToWin.ToString();
-            startButton.label.text = director.SetupProblem ?? "¡A PELEAR!";
-            startButton.back.color = Highlight(setupRow == 6);
+            float pop = stagePop.Step(1, 320, 15);
+            stageName.rectTransform.localScale = new Vector3(2 - pop, pop, 1);
+            foreach (Image arrow in stageArrows)
+                Tint(arrow, stagePicked ? Hot : Ink);
+
+            // The seat a pad would take if one pressed A now shows how to join.
+            Gamepad free = FreePad();
+            int joinSeat = free != null ? director.JoinSeat : -1;
+            for (int i = 0; i < 4; i++)
+                RefreshSeat(i, scheme, now, free, joinSeat);
+            // An open dressing room shows its fighter from head to toe: everything else slides out of the way.
+            if (dressing >= 0)
+                lastDressed = dressing;
+            float aside = tuck.Step(dressing >= 0 ? 1 : 0, 190, 25);
+            Vector2 down = Vector2.down * (Mathf.Max(0, aside) * 470);
+            for (int i = 0; i < 4; i++)
+                if (i != lastDressed)
+                    seats[i].Sheet.Rect.anchoredPosition += down;
+            bool seatPicked = setupRow >= 1 && setupRow <= 4 && dressing < 0;
+            Show(seatPointer.gameObject, seatPicked);
+            if (seatPicked)
+            {
+                SeatCard card = seats[setupRow - 1];
+                seatPointer.rectTransform.anchoredPosition = new Vector2(card.Sheet.Home.x,
+                    card.Sheet.Rect.anchoredPosition.y + card.Sheet.Rect.sizeDelta.y / 2 + 28 + Mathf.Sin(now * 6) * 5);
+            }
+
+            bool roundsPicked = setupRow == 5 && dressing < 0;
+            Mark(roundsPiece, roundsPicked);
+            Settle(roundsPiece, roundsPicked, 5, 1.03f, -1);
+            Write(roundsValue, Number(director.RoundsToWin));
+            FillStars(roundStars, director.RoundsToWin, director.RoundsToWin);
+            string problem = director.SetupProblem;
+            Write(startButton.Label, problem ?? "¡A PELEAR!");
+            if (problem == null)
+                Style(startButton, setupRow == 6 && dressing < 0, Sun, Ink);
+            else
+                Style(startButton, setupRow == 6 && dressing < 0, PaperDim, InkSoft);
+            roundsPiece.Rect.anchoredPosition += down;
+            startButton.Rect.anchoredPosition += down;
+            if (startStripes.enabled != (problem != null))
+                startStripes.enabled = problem != null;
             RefreshSetupNetwork();
+        }
+
+        private void RefreshSeat(int i, Scheme scheme, float now, Gamepad free, int joinSeat)
+        {
+            MatchDirector.Seat seat = director.Seats[i];
+            SeatCard card = seats[i];
+            bool picked = setupRow == i + 1;
+            bool empty = seat.Kind == MatchDirector.SeatKind.Empty;
+            bool dressed = dressing == i && !empty;
+            Palette look = Palette.All[seat.Look];
+            if (card.WasEmpty != empty)
+            {
+                card.WasEmpty = empty;
+                card.FlipAt = now;
+            }
+            if (card.Look != seat.Look)
+            {
+                if (card.Look >= 0)
+                    card.Pop.Value = .74f;
+                card.Look = seat.Look;
+            }
+            Mark(card.Sheet, picked || dressed);
+            // The card grows upward into the dressing room: its foot stays put.
+            float height = Mathf.Lerp(SeatHeight, DressHeight, card.Grow.Step(dressed ? 1 : 0, 300, 24));
+            card.Sheet.Rect.sizeDelta = new Vector2(300, height);
+            card.Sheet.Home = new Vector2(card.Sheet.Home.x, SeatBottom + height / 2);
+            Settle(card.Sheet, picked && !dressed, 14, 1.035f, -1.4f);
+            if (card.Front.activeSelf == dressed)
+                card.Front.SetActive(!dressed);
+            if (card.Dress.activeSelf != dressed)
+                card.Dress.SetActive(dressed);
+            // A seat that fills or empties turns over like a card.
+            float flip = Mathf.Clamp01((now - card.FlipAt) / .32f);
+            if (flip < 1)
+            {
+                Vector3 scale = card.Sheet.Rect.localScale;
+                scale.x *= Mathf.Abs(Mathf.Cos(flip * Mathf.PI));
+                card.Sheet.Rect.localScale = scale;
+            }
+            Tint(card.Sheet.Face, empty ? PaperDim : Paper);
+            if (card.Stripes.enabled != empty)
+                card.Stripes.enabled = empty;
+            Tint(card.Band, empty ? new Color(.74f, .69f, .6f) : look.Suit);
+            Color bandInk = empty ? InkSoft : InkOn(look.Suit);
+            Tint(card.Number, bandInk);
+            Tint(card.Name, bandInk);
+            Write(card.Name, empty ? "" : UpperNames[seat.Look]);
+            float bounce = card.Pop.Step(1, 340, 13);
+            card.Name.rectTransform.localScale = new Vector3(2 - bounce, bounce, 1);
+            if (dressed)
+            {
+                for (int row = 0; row < card.DressMarks.Length; row++)
+                {
+                    bool on = row == dressRow;
+                    Tint(card.DressMarks[row], on ? new Color(Hot.r, Hot.g, Hot.b, .2f) : new Color(0, 0, 0, 0));
+                }
+                Write(card.DressValues[0], UpperNames[seat.Look]);
+                Write(card.DressValues[1], seat.Color == 0 ? "ORIGINAL" : $"{seat.Color + 1} / {MatchDirector.CostumeColors}");
+                Write(card.DressValues[2], seat.Skin == 0 ? "ORIGINAL" : $"{seat.Skin + 1} / {MatchDirector.CostumeSkins}");
+                Tint(card.DressOutfit, OutfitSwatch(seat.Look, seat.Color));
+                Tint(card.DressDough, DoughSwatch(seat.Look, seat.Skin));
+                SetHints(dressHints[i], KeyOrPad(scheme, "[Flechas] cambiar   [Enter] listo", "{Dpad} cambiar   {South} listo"), scheme.Family);
+                return;
+            }
+            Write(card.Kind, KindText(seat));
+            bool padGone = seat.Kind == MatchDirector.SeatKind.Gamepad && (seat.Device == null || !seat.Device.added);
+            Tint(card.Kind, empty ? InkSoft : padGone ? HotDeep : Ink);
+            bool dots = !empty;
+            if (card.Outfit.enabled != dots)
+                card.Outfit.enabled = card.Dough.enabled = dots;
+            if (dots)
+            {
+                Tint(card.Outfit, OutfitSwatch(seat.Look, seat.Color));
+                Tint(card.Dough, DoughSwatch(seat.Look, seat.Skin));
+            }
+            string spec = SeatSpec(seat, picked, scheme) ?? (i == joinSeat ? $"Pulsa {{South@{Pads.FamilyOf(free)}}} para entrar" : seat.Kind switch
+            {
+                // With two people on one keyboard a full-keyboard seat plays with the half left to it.
+                MatchDirector.SeatKind.Keyboard => director.LayoutOf(i) switch
+                {
+                    KeyboardLayout.Left => "WASD · Q E R F C X · Espacio",
+                    KeyboardLayout.Right => "Flechas · J L I K , . · Shift",
+                    _ => "WASD · J L I K , E · Espacio"
+                },
+                MatchDirector.SeatKind.KeyboardLeft => "WASD · Q E R F C X · Espacio",
+                MatchDirector.SeatKind.KeyboardRight => "Flechas · J L I K , . · Shift",
+                MatchDirector.SeatKind.Remote => RemoteHint(seat),
+                MatchDirector.SeatKind.Cpu when seat.Role != null && FighterAgent.IsModelRole(seat.Role) => MatchDirector.ModelHint(seat.Role),
+                MatchDirector.SeatKind.Cpu when MatchDirector.MiniZeroName(seat.Role) != null => "Duelo 1 vs 1 en la plataforma",
+                MatchDirector.SeatKind.Cpu when MatchDirector.GeneticHint(seat.Role) is { } genetic => genetic,
+                MatchDirector.SeatKind.Cpu => "Controlado por la máquina",
+                _ => "Nadie en este lugar"
+            });
+            SetHints(seatHints[i], spec, scheme.Family);
         }
 
         private void RefreshMatch(Scheme scheme)
@@ -758,15 +1094,17 @@ namespace GangFight
             Arena arena = director.Arena;
             if (arena == null)
                 return;
+            float now = Time.unscaledTime;
             if (textArena != arena)
             {
                 // A new arena may have a different cast: rebuild the cards in its colors.
                 BuildCards(arena.Count);
                 textArena = arena;
-                stageLabel.text = Stage.TitleOf(director.StageId).ToUpperInvariant();
+                bannerWinner = -9;
+                stageLabel.text = StageTitles[director.StageIndex];
                 for (int slot = 0; slot < arena.Count; slot++)
                 {
-                    names[slot] = director.NameOf(slot).ToUpperInvariant();
+                    names[slot] = UpperNames[arena.PaletteOf(slot)];
                     controllers[slot] = director.ControllerOf(slot);
                     tagTexts[slot] = controllers[slot].StartsWith("CPU", StringComparison.Ordinal) ? "CPU" : controllers[slot].Split(' ')[0];
                     padless[slot] = $"{tagTexts[slot]} · SIN MANDO";
@@ -797,68 +1135,112 @@ namespace GangFight
             }
 
             for (int slot = 0; slot < arena.Count; slot++)
-            {
-                Fighter fighter = arena.Get(slot);
-                PlayerCard card = cards[slot];
-                bool out_ = fighter.Eliminated;
-                card.Back.color = out_ ? new Color(.05f, .04f, .08f, .55f) : Panel;
-                Expression face = out_ ? Expression.Blink : fighter.KoTime > 0 ? Expression.Knockout :
-                    fighter.HitFlashTime > .25f ? Expression.Hurt : arena.Finished && arena.Winner == slot ? Expression.Happy : Expression.Normal;
-                card.Face.texture = Portraits.Of(arena.PaletteOf(slot), face);
-                card.Face.color = out_ ? new Color(1, 1, 1, .45f) : Color.white;
-                card.Name.text = names[slot];
-                card.Name.color = out_ ? Muted : TextColor;
-                Gamepad pad = director.PadOfSlot(slot);
-                if (pad != cardPads[slot])
-                {
-                    // Another pad took over this fighter: relabel the card with its name.
-                    cardPads[slot] = pad;
-                    controllers[slot] = director.ControllerOf(slot);
-                }
-                bool noPad = director.PadMissing(slot);
-                card.Controller.text = noPad ? padless[slot] : controllers[slot];
-                card.Controller.color = noPad ? Pink : director.AccentOf(slot);
-                bool won = arena.Finished && arena.Winner == slot;
-                string status;
-                if (won) status = "¡GANÓ!";
-                else if (out_) status = "FUERA";
-                else if (fighter.KoTime > 0)
-                {
-                    int tenths = Mathf.CeilToInt(fighter.KoTime * 10);
-                    status = tenths == koTenths[slot] ? card.Status.text : $"KO {tenths / 10f:F1}";
-                    koTenths[slot] = tenths;
-                }
-                else status = fighter.Hanging ? "¡COLGADO!" : "";
-                card.Status.text = status;
-                card.Status.color = out_ && !won ? Muted : Gold;
-                card.Badge.enabled = card.Status.text.Length > 0;
-                float fill = out_ ? 0 : fighter.KoTime > 0 ? 1 : fighter.Stagger;
-                card.Stagger.rectTransform.sizeDelta = new Vector2(186 * fill, 12);
-                card.Stagger.enabled = fill > .02f;
-                card.Stagger.color = fighter.KoTime > 0 ? Gold : Color.Lerp(director.ColorOf(slot), Pink, fill);
-                int wins = director.Scores.Length > slot ? director.Scores[slot] : 0;
-                for (int w = 0; w < card.Pips.Length; w++)
-                {
-                    card.Pips[w].enabled = w < director.RoundsToWin;
-                    card.Pips[w].color = w < wins ? Gold : new Color(1, 1, 1, .18f);
-                }
-            }
+                RefreshCard(arena, slot, now);
             NameTags(arena);
-            Banner();
-            Show(pauseLayer, director.Paused);
-            if (director.Paused)
+            Banner(arena, now);
+            bool paused = director.Paused;
+            if (paused && !wasPaused)
+                pauseOpenedAt = now;
+            wasPaused = paused;
+            Show(pauseLayer, paused);
+            if (paused)
             {
-                pauseButtons[2].label.text = director.MusicOn ? "MÚSICA: SÍ" : "MÚSICA: NO";
-                pauseButtons[3].label.text = UnityEngine.Screen.fullScreen ? "VENTANA" : "PANTALLA COMPLETA";
+                // The sign swings after it drops, then sways a little.
+                float since = now - pauseOpenedAt;
+                pauseSign.localRotation = Quaternion.Euler(0, 0, 7 * Mathf.Exp(-2.6f * since) * Mathf.Sin(9 * since) + Mathf.Sin(now * 1.3f) * .6f);
+                Write(pauseButtons[2].Label, director.MusicOn ? "MÚSICA: SÍ" : "MÚSICA: NO");
+                Write(pauseButtons[3].Label, UnityEngine.Screen.fullScreen ? "VENTANA" : "PANTALLA COMPLETA");
                 for (int i = 0; i < pauseButtons.Length; i++)
-                    pauseButtons[i].back.color = Highlight(i == pauseChoice);
+                    Style(pauseButtons[i], i == pauseChoice);
                 SetHints(pauseHints, PauseSpec(scheme), scheme.Family);
                 RefreshMissingPads(scheme);
             }
             Show(resultsLayer, director.State == MatchDirector.Phase.Results);
             if (director.State == MatchDirector.Phase.Results)
-                RefreshResults(arena);
+                RefreshResults(arena, now);
             RefreshMatchNetwork();
+        }
+
+        private void RefreshCard(Arena arena, int slot, float now)
+        {
+            Fighter fighter = arena.Get(slot);
+            PlayerCard card = cards[slot];
+            bool won = arena.Finished && arena.Winner == slot;
+            // Falling off after winning does not count.
+            bool out_ = fighter.Eliminated && !won;
+            // The champion's screen already shows everybody's numbers.
+            Show(card.Rect.gameObject, director.State != MatchDirector.Phase.Results);
+            int look = arena.PaletteOf(slot);
+            Tint(card.Back, out_ ? PaperDim : Paper);
+            Expression face = out_ ? Expression.Blink : fighter.KoTime > 0 ? Expression.Knockout :
+                fighter.HitFlashTime > .25f ? Expression.Hurt : won ? Expression.Happy : Expression.Normal;
+            ShowPortrait(card.Face, arena.CostumeOf(slot), face);
+            Tint(card.Face, out_ ? new Color(1, 1, 1, .45f) : Color.white);
+            Write(card.Name, names[slot]);
+            Tint(card.Name, out_ ? InkSoft : Ink);
+            Gamepad pad = director.PadOfSlot(slot);
+            if (pad != cardPads[slot])
+            {
+                // Another pad took over this fighter: relabel the card with its name.
+                cardPads[slot] = pad;
+                controllers[slot] = director.ControllerOf(slot);
+            }
+            bool noPad = director.PadMissing(slot);
+            Write(card.Controller, noPad ? padless[slot] : controllers[slot]);
+            Tint(card.Controller, noPad ? HotDeep : InkSoft);
+
+            string status;
+            Color sticker = Sun, stickerInk = Ink;
+            if (won) status = "¡GANÓ!";
+            else if (out_) status = "";
+            else if (fighter.KoTime > 0)
+            {
+                int tenths = Mathf.CeilToInt(fighter.KoTime * 10);
+                status = tenths == koTenths[slot] ? card.Badge.Label.text : $"KO {tenths / 10f:F1}";
+                koTenths[slot] = tenths;
+                sticker = Hot;
+                stickerInk = Paper;
+            }
+            else if (fighter.Hanging)
+            {
+                status = "¡COLGADO!";
+                sticker = Cobalt;
+                stickerInk = Paper;
+            }
+            else status = "";
+            if (card.Badge.Label.text != status)
+            {
+                card.Badge.Label.text = status;
+                card.Badge.Rect.sizeDelta = new Vector2(Mathf.Ceil(card.Badge.Label.preferredWidth) + 30, 38);
+            }
+            bool badge = status.Length > 0;
+            if (card.Badge.Rect.gameObject.activeSelf != badge)
+                card.Badge.Rect.gameObject.SetActive(badge);
+            Tint(card.Badge.Face, sticker);
+            Tint(card.Badge.Label, stickerInk);
+            if (card.Out.activeSelf != out_)
+                card.Out.SetActive(out_);
+
+            // The ring fills with stun; while knocked out it turns pink and drains until the fighter wakes.
+            float fill = out_ ? 0 : fighter.KoTime > 0 ? fighter.KoFraction : fighter.Stagger;
+            card.Meter.fillAmount = fill;
+            bool filling = fill > .01f;
+            if (card.Meter.enabled != filling)
+                card.Meter.enabled = filling;
+            Tint(card.Meter, fighter.KoTime > 0 ? Hot : Color.Lerp(Sun, Hot, Mathf.Clamp01((fill - .4f) / .5f)));
+
+            // Every new hit pops the card; near a knockout it trembles.
+            float flash = fighter.HitFlashTime;
+            if (flash > card.LastFlash + .01f)
+                card.Pop.Value = 1.12f;
+            card.LastFlash = flash;
+            float pop = card.Pop.Step(1, 320, 14);
+            float danger = out_ ? 0 : fighter.KoTime > 0 ? .35f : Mathf.Clamp01((fighter.Stagger - .6f) / .4f);
+            Vector2 shake = danger > 0 ? new Vector2(Mathf.Sin(now * 51 + slot * 1.7f), Mathf.Sin(now * 43 + slot * 2.9f)) * (danger * 4) : Vector2.zero;
+            card.Rect.anchoredPosition = card.Home + shake + new Vector2(0, won ? Mathf.Abs(Mathf.Sin(now * 7)) * 10 : 0);
+            card.Rect.localScale = new Vector3(pop, pop, 1);
+            int wins = director.Scores.Length > slot ? director.Scores[slot] : 0;
+            FillStars(card.Pips, director.RoundsToWin, wins);
         }
 
         private void NameTags(Arena arena)
@@ -872,103 +1254,165 @@ namespace GangFight
                 if (visible)
                 {
                     Vector3 point = view.WorldToScreenPoint(arena.Get(slot).BodyAt(1).position + Vector3.up * .68f);
-                    visible = point.z > 0 && RectTransformUtility.ScreenPointToLocalPointInRectangle(root, point,
+                    bool inside = RectTransformUtility.ScreenPointToLocalPointInRectangle(root, point,
                         canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : view, out Vector2 local);
+                    visible = point.z > 0 && inside;
                     if (visible)
-                    {
-                        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, point,
-                            canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : view, out local);
-                        tag.Rect.anchoredPosition = local + new Vector2(0, 22);
-                    }
+                        tag.Rect.anchoredPosition = local + new Vector2(0, 26);
                 }
                 if (tag.Rect.gameObject.activeSelf != visible)
                     tag.Rect.gameObject.SetActive(visible);
                 if (!visible)
                     continue;
-                tag.Label.text = tagTexts[slot];
+                Write(tag.Label, tagTexts[slot]);
                 Color tint = director.ColorOf(slot);
-                var dark = new Color(tint.r * .6f, tint.g * .6f, tint.b * .6f, .88f);
-                tag.Back.color = dark;
-                tag.Arrow.color = dark;
+                Tint(tag.Back, tint);
+                Tint(tag.Arrow, tint);
+                Tint(tag.Label, InkOn(tint));
             }
         }
 
-        private void Banner()
+        private void Banner(Arena arena, float now)
         {
             string text = "";
-            Color color = TextColor;
-            float scale = 1, alpha = 1;
-            bool back = false;
+            Color color = Paper, burstColor = Hot;
+            int size = 110, medal = -1;
+            float scale = 1, alpha = 1, burstScale = 0, bandIn = -1;
+            Color bandColor = Ink;
             switch (director.State)
             {
                 case MatchDirector.Phase.Countdown:
                 {
+                    // 3, 2, 1: each number lands with a bounce on a burst of its own color.
                     int number = Mathf.Clamp(3 - Mathf.FloorToInt(director.Timer / .8f), 1, 3);
                     float local = Mathf.Repeat(director.Timer, .8f) / .8f;
-                    scale = 1.7f + (1 - local) * .6f;
-                    text = number.ToString();
-                    color = Visuals.ColorFor(3 - number);
+                    text = Numbers[number];
+                    size = 250;
+                    scale = Mathf.LerpUnclamped(1.6f, 1, EaseOutBack(Mathf.Clamp01(local * 3.5f)));
+                    burstColor = number == 3 ? Hot : number == 2 ? Sun : Cobalt;
+                    burstScale = EaseOutBack(Mathf.Clamp01(local * 4)) * .9f;
                     break;
                 }
                 case MatchDirector.Phase.Fight when director.Timer >= MatchDirector.SuddenDeathAt && director.Timer < MatchDirector.SuddenDeathAt + 2.2f:
                 {
                     float t = (director.Timer - MatchDirector.SuddenDeathAt) / 2.2f;
-                    scale = 1.1f + (1 - t) * .2f;
                     alpha = 1 - Mathf.Pow(t, 4);
                     text = "¡MUERTE SÚBITA!";
-                    color = Pink;
-                    back = true;
+                    size = 100;
+                    bandColor = Hot;
+                    bandIn = EaseOutBack(Mathf.Clamp01(t * 6));
+                    scale = Mathf.LerpUnclamped(1.3f, 1, EaseOutBack(Mathf.Clamp01(t * 5)));
                     break;
                 }
                 case MatchDirector.Phase.Fight when director.Timer < .9f:
                 {
                     float t = director.Timer / .9f;
-                    scale = 1.6f + (1 - t) * .5f;
+                    scale = Mathf.LerpUnclamped(1.5f, 1, EaseOutBack(Mathf.Clamp01(t * 3)));
                     alpha = 1 - Mathf.Pow(t, 3);
                     text = "¡PELEA!";
-                    color = Gold;
+                    size = 210;
+                    color = Sun;
+                    burstScale = 1.1f + t * .6f;
                     break;
                 }
                 case MatchDirector.Phase.RoundOver:
                 {
                     int winner = director.RoundWinner;
-                    text = winner < 0 ? "¡EMPATE!" : $"¡{director.NameOf(winner).ToUpperInvariant()} GANA LA RONDA!";
-                    color = winner < 0 ? TextColor : Color.Lerp(director.AccentOf(winner), Color.white, .15f);
-                    alpha = Mathf.Clamp01(director.Timer / .3f);
-                    back = true;
+                    if (bannerWinner != winner)
+                    {
+                        bannerWinner = winner;
+                        bannerWinText = winner < 0 ? "¡EMPATE!" : $"¡{director.NameOf(winner).ToUpperInvariant()} GANA LA RONDA!";
+                    }
+                    text = bannerWinText;
+                    size = 92;
+                    color = winner < 0 ? Paper : Color.Lerp(director.AccentOf(winner), Color.white, .15f);
+                    float t = Mathf.Clamp01(director.Timer / .35f);
+                    bandIn = EaseOutBack(t);
+                    scale = Mathf.LerpUnclamped(1.4f, 1, EaseOutBack(Mathf.Clamp01(director.Timer / .3f)));
+                    medal = winner;
                     break;
                 }
             }
-            banner.text = text;
-            banner.color = new Color(color.r, color.g, color.b, alpha);
-            banner.rectTransform.localScale = Vector3.one * scale;
-            bannerBack.enabled = back && text.Length > 0;
-            bannerBack.color = new Color(.05f, .03f, .1f, .55f * alpha);
+            if (bannerSize != size)
+            {
+                bannerSize = size;
+                banner.fontSize = size;
+            }
+            Write(banner, text);
+            Tint(banner, new Color(color.r, color.g, color.b, alpha));
+            banner.rectTransform.localScale = new Vector3(scale, scale, 1);
+            bool band = bandIn >= 0 && text.Length > 0;
+            Show(bannerBand.Rect.gameObject, band);
+            if (band)
+            {
+                Tint(bannerBand.Face, new Color(bandColor.r, bandColor.g, bandColor.b, alpha));
+                bannerBand.Rect.anchoredPosition = new Vector2((bandIn - 1) * 2600, 0);
+            }
+            bool burstShown = burstScale > 0 && text.Length > 0;
+            Show(bannerBurst.gameObject, burstShown);
+            if (burstShown)
+            {
+                Tint(bannerBurst, new Color(burstColor.r, burstColor.g, burstColor.b, alpha));
+                bannerBurst.rectTransform.localScale = new Vector3(burstScale, burstScale, 1);
+                bannerBurst.rectTransform.localRotation = Quaternion.Euler(0, 0, now * 25);
+            }
+            bool medalShown = medal >= 0 && medal < arena.Count;
+            Show(bannerMedal.gameObject, medalShown);
+            // The winner's portrait sits left of the words, and the two together stay centered.
+            float shift = medalShown ? 90 : 0;
+            banner.rectTransform.anchoredPosition = new Vector2(shift, 0);
+            if (medalShown)
+            {
+                int look = arena.PaletteOf(medal);
+                ShowPortrait(bannerFace, arena.CostumeOf(medal), Expression.Happy);
+                Tint(bannerDisc, Palette.All[look].Suit);
+                float pop = EaseOutBack(Mathf.Clamp01((director.Timer - .15f) / .3f));
+                bannerMedal.localScale = new Vector3(pop, pop, 1);
+                bannerMedal.anchoredPosition = new Vector2(shift - banner.preferredWidth / 2 * scale - 110, 6);
+                bannerMedal.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(now * 4) * 6);
+            }
         }
 
-        private void RefreshResults(Arena arena)
+        private void RefreshResults(Arena arena, float now)
         {
             int champion = director.Champion;
-            if (champion >= 0)
+            resultsRays.rectTransform.localRotation = Quaternion.Euler(0, 0, now * 6);
+            championTitle.rectTransform.localRotation = Quaternion.Euler(0, 0, -3 + Mathf.Sin(now * 2.2f) * 1.5f);
+            float beat = 1 + Mathf.Sin(now * 4.4f) * .03f;
+            championTitle.rectTransform.localScale = new Vector3(2 - beat, beat, 1);
+            if (champion >= 0 && champion < arena.Count)
             {
-                championFace.texture = Portraits.Of(arena.PaletteOf(champion), Expression.Happy);
-                championName.text = director.NameOf(champion).ToUpperInvariant();
-                championName.color = Color.Lerp(director.AccentOf(champion), Color.white, .1f);
+                int look = arena.PaletteOf(champion);
+                ShowPortrait(championFace, arena.CostumeOf(champion), Expression.Happy);
+                Tint(championDisc, Palette.All[look].Suit);
+                Write(championName, UpperNames[look]);
+                // Jacaranda, Pitaya and Cempasúchil are women.
+                Write(championTitle, look is 3 or 5 or 7 ? "¡CAMPEONA!" : "¡CAMPEÓN!");
+                Write(championWho, controllers[champion]);
+                FillStars(championStars, director.RoundsToWin, director.Scores[champion]);
             }
-            string score = "";
-            for (int slot = 0; slot < arena.Count; slot++)
-                score += (slot > 0 ? "   ·   " : "") + $"{director.NameOf(slot)} {director.Scores[slot]}";
-            scoreLine.text = score;
-            string knockouts = "KO dados: ", ejections = "Rivales sacados: ";
-            for (int slot = 0; slot < arena.Count; slot++)
+            for (int i = 0; i < chips.Length; i++)
             {
-                string separator = slot > 0 ? "  ·  " : "";
-                knockouts += $"{separator}{director.NameOf(slot)} {director.Knockouts[slot]}";
-                ejections += $"{separator}{director.NameOf(slot)} {director.Ejections[slot]}";
+                ScoreChip chip = chips[i];
+                bool shown = i < arena.Count;
+                if (chip.Sheet.Rect.gameObject.activeSelf != shown)
+                    chip.Sheet.Rect.gameObject.SetActive(shown);
+                if (!shown)
+                    continue;
+                // Only as many columns as fighters, centered; they rise in one after another.
+                float rise = 1 - Arrival(resultsLayer, .3f + i * .07f);
+                chip.Sheet.Rect.anchoredPosition = new Vector2((i - (arena.Count - 1) / 2f) * 330, -655 - rise * 600);
+                Color suit = Palette.All[arena.PaletteOf(i)].Suit;
+                Tint(chip.Band, suit);
+                Tint(chip.Name, InkOn(suit));
+                Write(chip.Name, names[i]);
+                Write(chip.Values[0], Number(director.Scores[i]));
+                Write(chip.Values[1], Number(director.Knockouts[i]));
+                Write(chip.Values[2], Number(director.Ejections[i]));
+                Mark(chip.Sheet, i == champion);
             }
-            statsLine.text = knockouts + "\n" + ejections;
             for (int i = 0; i < resultButtons.Length; i++)
-                resultButtons[i].back.color = Highlight(i == resultChoice);
+                Style(resultButtons[i], i == resultChoice);
         }
     }
 }

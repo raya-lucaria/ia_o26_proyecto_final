@@ -83,7 +83,7 @@ namespace GangFight
                 return body;
             }
             Transform trunk = Body("Tronco", Fighter.TrunkRest), head = Body("Cabeza", Fighter.HeadRest);
-            Transform[] arms = { Body("Brazo", Fighter.ArmRest(-1)), Body("Brazo", Fighter.ArmRest(1)) };
+            Transform[] arms = { Body("Brazo", Fighter.ArmRest(-1, true)), Body("Brazo", Fighter.ArmRest(1, true)) };
             Transform[] legs = { Body("Pierna", Fighter.LegRest(-1)), Body("Pierna", Fighter.LegRest(1)) };
             // Arms hang a little out from the body, turned about the shoulders, as when standing at ease.
             for (int side = 0; side < 2; side++)
@@ -92,7 +92,7 @@ namespace GangFight
                 Vector3 pivot = Fighter.ShoulderPoint(sign, true);
                 Quaternion turn = Quaternion.Euler(0, 0, sign * 8);
                 arms[side].localRotation = turn;
-                arms[side].localPosition = pivot + turn * (Fighter.ArmRest(sign) - pivot);
+                arms[side].localPosition = pivot + turn * (Fighter.ArmRest(sign, true) - pivot);
             }
             head.localRotation = Quaternion.Euler(-4, 0, 0);
             var figure = new DoughFigure(costume.Outfit, DoughFigure.Rig.For(true), model, trunk, head, arms, legs, "retrato", costume.Recolor());

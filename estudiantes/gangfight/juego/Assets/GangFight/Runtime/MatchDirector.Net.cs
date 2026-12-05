@@ -269,7 +269,7 @@ namespace GangFight
             {
                 if (InMenu && !Mirroring)
                     ShowAttract();
-            });
+            }, true);
         }
 
         internal void AfterPhysicsStep() => host?.AfterStep(this);
@@ -317,7 +317,8 @@ namespace GangFight
             humans = new ICommandSource[info.Fighters];
             for (int slot = 0; slot < info.Fighters; slot++)
                 humans[slot] = client?.SourceFor(info.SeatOfSlot[slot]);
-            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, null, null, info.Palettes.Take(info.Fighters).ToArray()));
+            int[] cast = info.Palettes.Take(info.Fighters).ToArray();
+            UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, null, null, cast, CostumesFor(cast)));
             rig.Orbit = false;
             Scores = new int[info.Fighters];
             Knockouts = new int[info.Fighters];

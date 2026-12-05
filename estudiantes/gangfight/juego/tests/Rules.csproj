@@ -7,6 +7,7 @@
   <ItemGroup>
     <Compile Include="../Assets/GangFight/Runtime/FighterCommand.cs" />
     <Compile Include="../Assets/GangFight/Runtime/MatchRules.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/ModelRoles.cs" />
     <Compile Include="../Assets/GangFight/Runtime/PadMath.cs" />
     <Compile Include="../Assets/GangFight/Runtime/RunOptions.cs" />
     <Compile Include="../Assets/GangFight/Runtime/Genetic/GeneTable.cs" />

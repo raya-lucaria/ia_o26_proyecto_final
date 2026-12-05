@@ -44,7 +44,11 @@ namespace GangFight
         private const int ThrownPropTicks = 90;
         private const float MinPropImpactSpeed = 2.5f;
         private const float MinPropImpulse = 4f;
+        private const float MinHeldPropSpeed = 2f;
+        private const float MinHeldPropImpulse = 2.4f;
         private const float PropImpactScale = .16f;
+        private const float PropDamageMultiplier = 1.3f;
+        private const int HeldHitCooldownTicks = 18;
         internal enum PropKind { Box, Jug, Other }
 
         private sealed class PropFlight
@@ -55,8 +59,16 @@ namespace GangFight
             public int HitSlots;
         }
 
+        private sealed class HeldProp
+        {
+            public Fighter Holder;
+            public Vector3 Center, Velocity, AngularVelocity;
+            public readonly int[] CanHitAt = new int[4];
+        }
+
         private readonly Dictionary<Rigidbody, PropFlight> thrownProps = new();
-        private readonly List<Rigidbody> expiredThrows = new();
+        private readonly Dictionary<Rigidbody, HeldProp> heldProps = new();
+        private readonly List<Rigidbody> expiredProps = new();
         private readonly List<(Fighter attacker, Fighter rival, string type, Vector3 direction, bool airborne,
             float impulse, float stagger, Rigidbody prop)> impacts = new();
         private readonly MatchRules rules = new();
@@ -113,6 +125,19 @@ namespace GangFight
         internal int PaletteOf(int slot) => costumes != null && slot < costumes.Length ? costumes[slot].Fighter
             : palettes != null && slot < palettes.Length ? palettes[slot] : slot;
         internal Costume CostumeOf(int slot) => costumes != null && slot < costumes.Length ? costumes[slot] : new Costume(PaletteOf(slot));
+
+        // Changes what a fighter wears on the spot (the lobby's dressing room).
+        internal void Dress(int slot, Costume costume)
+        {
+            if (costumes == null || slot >= costumes.Length || costumes[slot].Equals(costume))
+                return;
+            costumes[slot] = costume;
+            if (looks == null)
+                return;
+            looks[slot].Remove();
+            looks[slot] = new FighterLook(this, fighters[slot], slot, costume);
+            looks[slot].Pop();
+        }
         internal int RoundTicks => Tick - roundStart;
 
         internal bool IsCarried(Fighter fighter)
@@ -385,6 +410,7 @@ namespace GangFight
             int prop = PropIndex(body);
             if (prop < 0)
                 return;
+            heldProps.Remove(body);
             thrownProps[body] = new PropFlight
             {
                 Thrower = thrower,
@@ -398,51 +424,103 @@ namespace GangFight
             }
         }
 
-        internal void CancelPropThrow(Rigidbody body)
+        internal void HoldProp(Rigidbody body, Fighter holder)
         {
-            if (body)
-                thrownProps.Remove(body);
+            if (!Brawl)
+                return;
+
+            thrownProps.Remove(body);
+            if (!heldProps.ContainsKey(body))
+                heldProps[body] = new HeldProp { Holder = holder };
+        }
+
+        private void ForgetProp(Rigidbody body)
+        {
+            thrownProps.Remove(body);
+            heldProps.Remove(body);
         }
 
         internal void CheckPropImpact(Fighter rival, Collision collision)
         {
             Rigidbody body = collision.rigidbody;
-            if (!Brawl || Finished || !body || !thrownProps.TryGetValue(body, out PropFlight flight) ||
-                flight.Thrower == rival || (flight.HitSlots & (1 << rival.Slot)) != 0 ||
-                rival.Eliminated || rival.KoTime > 0)
+            if (!Brawl || Finished || !body || rival.Eliminated || rival.KoTime > 0)
+                return;
+
+            thrownProps.TryGetValue(body, out PropFlight flight);
+            heldProps.TryGetValue(body, out HeldProp held);
+            Fighter attacker = flight?.Thrower ?? held?.Holder;
+            if (attacker == null || attacker == rival ||
+                (flight != null && (flight.HitSlots & (1 << rival.Slot)) != 0) ||
+                (held != null && (held.CanHitAt[rival.Slot] > Tick || HeldByAnother(body, attacker))))
                 return;
 
             float impulse = collision.impulse.magnitude;
-            if (impulse <= MinPropImpulse || collision.relativeVelocity.sqrMagnitude < MinPropImpactSpeed * MinPropImpactSpeed)
+            float minSpeed = flight != null ? MinPropImpactSpeed : MinHeldPropSpeed;
+            float minImpulse = flight != null ? MinPropImpulse : MinHeldPropImpulse;
+            if (impulse <= minImpulse || collision.relativeVelocity.sqrMagnitude < minSpeed * minSpeed)
                 return;
             for (int i = 0; i < collision.contactCount; i++)
             {
-                Vector3 normal = collision.GetContact(i).normal;
-                if (Vector3.Dot(flight.Velocity, normal) < MinPropImpactSpeed ||
-                    Mathf.Abs(Vector3.Dot(collision.relativeVelocity, normal)) < MinPropImpactSpeed)
+                ContactPoint contact = collision.GetContact(i);
+                Vector3 velocity = flight != null ? flight.Velocity :
+                    held.Velocity + Vector3.Cross(held.AngularVelocity, contact.point - held.Center);
+                if (Vector3.Dot(velocity, contact.normal) < minSpeed ||
+                    Mathf.Abs(Vector3.Dot(collision.relativeVelocity, contact.normal)) < minSpeed)
                     continue;
 
-                // A heavy item can knock out a fresh fighter, while a light item needs a cleaner hit.
                 float weight = 1 + Mathf.Clamp((body.mass - 3) * .18f, 0, .8f);
-                float damage = Mathf.Min(Fighter.KnockoutThreshold, (impulse - MinPropImpulse) * PropImpactScale * weight);
-                Vector3 direction = Vector3.ProjectOnPlane(flight.Velocity, Vector3.up).normalized;
-                QueueImpact(flight.Thrower, rival, "prop", direction, !rival.Grounded, impulse, damage, body);
+                float damage = Mathf.Min(Fighter.KnockoutThreshold,
+                    (impulse - minImpulse) * PropImpactScale * weight * PropDamageMultiplier);
+                Vector3 direction = Vector3.ProjectOnPlane(velocity, Vector3.up).normalized;
+                QueueImpact(attacker, rival, "prop", direction, !rival.Grounded, impulse, damage, body);
                 break;
             }
         }
 
-        private void TrackPropFlights()
+        private void TrackPropMotion()
         {
             foreach (var (body, flight) in thrownProps)
             {
                 if (!body || !body.gameObject.activeInHierarchy || body.isKinematic || Tick - flight.ReleaseTick >= ThrownPropTicks)
-                    expiredThrows.Add(body);
+                    expiredProps.Add(body);
                 else if (Tick != flight.ReleaseTick)
                     flight.Velocity = body.linearVelocity;
             }
-            foreach (Rigidbody body in expiredThrows)
+            foreach (Rigidbody body in expiredProps)
                 thrownProps.Remove(body);
-            expiredThrows.Clear();
+            expiredProps.Clear();
+
+            foreach (var (body, held) in heldProps)
+            {
+                if (!body || !body.gameObject.activeInHierarchy || body.isKinematic)
+                {
+                    expiredProps.Add(body);
+                    continue;
+                }
+                if (!held.Holder.HoldsBody(body))
+                {
+                    Fighter holder = null;
+                    foreach (Fighter fighter in fighters)
+                        if (fighter.HoldsBody(body))
+                        {
+                            holder = fighter;
+                            break;
+                        }
+                    if (holder == null)
+                    {
+                        expiredProps.Add(body);
+                        continue;
+                    }
+                    held.Holder = holder;
+                    Array.Clear(held.CanHitAt, 0, held.CanHitAt.Length);
+                }
+                held.Center = body.worldCenterOfMass;
+                held.Velocity = body.linearVelocity;
+                held.AngularVelocity = body.angularVelocity;
+            }
+            foreach (Rigidbody body in expiredProps)
+                heldProps.Remove(body);
+            expiredProps.Clear();
         }
 
         public void Reset()
@@ -457,6 +535,7 @@ namespace GangFight
             stage.ResetLayout(HalfSize, fan, round);
             impacts.Clear();
             thrownProps.Clear();
+            heldProps.Clear();
 
             int offset = options.Session || options.InteractiveLayout ? 0 : (round - 1 + options.SeatOffset) % fighters.Length;
             for (int i = 0; i < fighters.Length; i++)
@@ -536,14 +615,28 @@ namespace GangFight
             }
         }
 
+        // The lobby: every fighter keeps to its place and the stage stays still (no wind, drifting boats or turning floors,
+        // only cloth and lights).
+        internal Vector3[] Places;
+
         public void Apply(float dt)
         {
-            stage.Step(dt);
+            if (Places == null)
+                stage.Step(dt);
+            else
+                stage.FollowHost(stage.Clock + dt, dt);
             if (Finished && !options.Session)
                 return;
             foreach (Fighter fighter in fighters)
             {
                 fighter.Step(dt);
+                if (Places != null)
+                {
+                    Vector3 back = Vector3.ProjectOnPlane(Places[fighter.Slot] - fighter.Position, Vector3.up);
+                    for (int i = 0; i < 6 && !fighter.Eliminated; i++)
+                        fighter.BodyAt(i).AddForce(back * 60, ForceMode.Acceleration);
+                    continue;
+                }
                 if (!fighter.Eliminated && FanStrength > 0)
                     fighter.ApplyFan(FanCenter, FanDirection, FanStrength);
                 // Sudden death ends with the round: the winner keeps celebrating instead of being blown off.
@@ -554,7 +647,7 @@ namespace GangFight
                     fighter.BodyAt(0).AddForce(outward * (Pressure * 16), ForceMode.Acceleration);
                 }
             }
-            TrackPropFlights();
+            TrackPropMotion();
         }
 
         public void Resolve(float dt)
@@ -584,6 +677,8 @@ namespace GangFight
             {
                 if (hit.prop && thrownProps.TryGetValue(hit.prop, out PropFlight flight))
                     flight.HitSlots |= 1 << hit.rival.Slot;
+                else if (hit.prop && heldProps.TryGetValue(hit.prop, out HeldProp held))
+                    held.CanHitAt[hit.rival.Slot] = Tick + HeldHitCooldownTicks;
                 hit.rival.ApplyHit(hit.attacker, hit.type, hit.direction, hit.airborne, hit.impulse, hit.stagger, hit.prop);
             }
             impacts.Clear();
@@ -595,7 +690,7 @@ namespace GangFight
                     continue;
                 foreach (Fighter fighter in fighters)
                     fighter.ReleaseBody(prop.body);
-                CancelPropThrow(prop.body);
+                ForgetProp(prop.body);
                 prop.body.gameObject.SetActive(false);
                 Notify("prop_lost", -1, -1, prop.body.position);
             }
@@ -812,10 +907,12 @@ namespace GangFight
             float before, float after, bool knockout, Rigidbody prop = null)
         {
             string propDetails = "";
-            if (options.TrackProps && prop && thrownProps.TryGetValue(prop, out var flight))
+            if (options.TrackProps && prop)
             {
-                int index = PropIndex(prop);
-                propDetails = $",{PropFields(index)},\"throw_id\":{flight.ReleaseTick - roundStart}";
+                propDetails = $",{PropFields(PropIndex(prop))}";
+                propDetails += thrownProps.TryGetValue(prop, out var flight)
+                    ? $",\"throw_id\":{flight.ReleaseTick - roundStart}"
+                    : ",\"held\":true";
             }
             output?.Invoke(FormattableString.Invariant(
                 $"{{\"type\":\"{type}\",\"arena\":{Root.GetInstanceID()},\"round\":{round},\"tick\":{Tick},\"elapsed_ticks\":{Tick - roundStart},\"slot\":{slot},\"other\":{other},\"airborne\":{(airborne ? "true" : "false")},\"impulse\":{impulse:R},\"stagger_before\":{before:R},\"stagger_after\":{after:R},\"ko\":{(knockout ? "true" : "false")}{propDetails}}}"));

@@ -66,8 +66,9 @@ namespace GangFight
             w.Byte((byte)seat.Remote);
             w.Byte((byte)seat.Level);
             w.Byte((byte)seat.Look);
-            // Reserved: was the host's pad index. Pads stay bound to the computer they are plugged into.
-            w.Byte(0);
+            // The costume: the outfit's color in the low half, the dough's tone in the high half. (This byte was once
+            // the host's pad index; pads stay bound to the computer they are plugged into.)
+            w.Byte((byte)(seat.Color & 15 | (seat.Skin & 15) << 4));
             w.String(seat.Role ?? "");
         }
 
@@ -80,7 +81,9 @@ namespace GangFight
                 Level = r.Byte(),
                 Look = Mathf.Clamp(r.Byte(), 0, Palette.All.Length - 1)
             };
-            r.Byte(); // reserved
+            int costume = r.Byte();
+            seat.Color = Mathf.Clamp(costume & 15, 0, MatchDirector.CostumeColors - 1);
+            seat.Skin = Mathf.Clamp(costume >> 4, 0, MatchDirector.CostumeSkins - 1);
             string role = r.String();
             seat.Role = role.Length > 0 ? role : null;
             if (!Enum.IsDefined(typeof(MatchDirector.SeatKind), seat.Kind))

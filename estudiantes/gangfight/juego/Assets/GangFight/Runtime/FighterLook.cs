@@ -204,8 +204,6 @@ namespace GangFight
             {
                 Grounded = grounded,
                 Limp = fighter.KoTime > 0,
-                ExtendLeft = Extended(0),
-                ExtendRight = Extended(1),
                 FistLeft = fighter.Reaching(0) || fighter.LeftGrip,
                 FistRight = fighter.Reaching(1) || fighter.RightGrip,
                 Squash = squash
@@ -232,9 +230,5 @@ namespace GangFight
                 Effects.Current.Dust(fighter.Position + Vector3.down * .72f - planar.normalized * .2f, .05f);
             }
         }
-
-        // Hands reach all the way out while holding, reaching, punching or hanging.
-        private bool Extended(int side) => fighter.Reaching(side) || fighter.Punching(side) || fighter.Hanging ||
-            (side == 0 ? fighter.LeftGrip : fighter.RightGrip);
     }
 }
