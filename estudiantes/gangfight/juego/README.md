@@ -36,7 +36,34 @@ El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Ju
 | Girar para lanzar (mantener) | E | X | . | B | ○ |
 | Pausa | Esc o P | Esc o P | Esc o P | Menú (Start) | Options |
 
-**M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa. Cada escenario tiene su propio sonido ambiente: viento, ciudad, canal con grillos, selva, cueva con goteras, lava que truena, un cañón con halcones y la Plaza Roja con estudiantes platicando, gorriones y goteo después de la lluvia.
+**M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa.
+
+### Sonido
+
+Cada golpe se oye según su fuerza, con qué se dio y dónde pasa en la pantalla. Los puñetazos, patadas, cabezazos y KO tienen varias tomas que nunca se repiten dos veces seguidas. Los objetos suenan a su material (caja, cántaro, silla, podio, bocina, hielera, tambo o piedra) y las pisadas y caídas, a su piso (lona, madera, piedra, concreto, hule o metal). Cada luchador tiene su propia voz: se queja, puja, grita al caer, saluda cuando lo eliges y festeja si gana. Cuando entra un golpe fuerte, la música, el público y el ambiente bajan un momento.
+
+| Escenario | Música de la pelea | Ambiente | Al caer |
+|---|---|---|---|
+| Plataforma | Guaracha electrónica con flautas de barro | Viento de altura, ventilador, globos que echan fuego | Se lo traga la nube |
+| Coliseo | Surf rock de lucha libre | Público que murmura, se emociona y reacciona; vendedores en las gradas | Foso, vallas y sillas |
+| Azotea | Mambo | Ciudad, afilador, carrito de camotes, perros, campanas | Botes de basura en el callejón |
+| Trajineras | Son de mariachi | Agua contra la madera, grillos, ranas, un vendedor de elotes | Al canal |
+| Templo | Huéhuetl, teponaztli, flautas y caracoles | Selva de noche, braseros, búho, monos aulladores a lo lejos | Rodando por los escalones |
+| Cenote | Zapateado de marimba | Goteo con eco, golondrinas, agua | Al agua |
+| Volcán | Banda con tambora y tuba | Lava que burbujea, gases, la campana de la torre movida por el viento | A la lava |
+| Barranca | Polka norteña con acordeón y saxofón | Viento, gavilanes, el Chepe a lo lejos, cuerdas que crujen | Un golpe lejano que repiten las paredes |
+| Plaza Roja · ITAM | Ska estudiantil | Estudiantes, gorriones, zanates, goteo después de la lluvia | Adoquines mojados |
+
+La portada y la preparación tienen una cumbia, y el campeón, una fanfarria que se vuelve vals. Cada ronda entra por una parte distinta de la música. En muerte súbita suena un silbato de la muerte y la música vuelve más rápida. Cada escenario responde con su propio eco: el de la pirámide imita el canto del quetzal, como pasa con las escalinatas mayas.
+
+Todo el sonido es original y lo hace el sintetizador de [`sonido/`](sonido), escrito en C# sin bibliotecas: modelos de cuerdas, pieles, barras, lengüetas y metales, voces por formantes y público armado persona por persona. Los archivos ya vienen horneados en `Assets/GangFight/Resources/Sonidos`, así que el juego no sintetiza nada al arrancar. Para volver a hacerlos basta .NET 8 (con `ffmpeg` quedan comprimidos):
+
+```sh
+dotnet run -c Release --project sonido            # todo
+dotnet run -c Release --project sonido golpes     # solo lo que contenga «golpes»
+```
+
+`sonido/ver.py`, `sonido/mide.py` y `sonido/balance.py` dibujan espectrogramas y miden balance, picos y duración de los WAV que deja `--wav`. `sonido/resalta.py` mide cuánto sobresalen los golpes en una grabación del juego. En el juego, `Runtime/Audio` decide qué suena y `Runtime/Sfx.cs` hace la mezcla; `--gf-mix musica=.2,publico=.1` prueba otros niveles sin recompilar (las familias están en `Runtime/Audio/Mix.cs`). Los sonidos solo escuchan lo que pasa en la arena: nunca tocan la física y no existen en el entrenamiento.
 
 Toca una mano para golpear y mantenla para agarrar a un rival, un objeto o el escenario. Con las dos manos sobre el mismo rival lo levantas. Puedes caminar y cambiar de dirección durante el agarre. Suelta la última mano con los brazos arriba para lanzarlo hacia donde miras. El multiplicador de lanzamiento vale 1,2 por defecto y escala el impulso al soltar a un rival levantado. Si estás girando y la presa ya se mueve en la dirección del giro, también refuerza su impulso tangencial. Usa `--gf-throw-multiplier 1` para comparar con la fuerza base y el giro por inercia. Si te avientan, mantén las manos para colgarte del borde: mantén **I** para trepar o pulsa **Saltar** para impulsarte arriba. Los golpes llenan la barra de aturdimiento; al llenarse, el luchador queda KO unos segundos y otros pueden cargarlo hasta la orilla.
 
@@ -114,7 +141,8 @@ Al jugar se activa la física completa de pelea: agarrar el escenario, colgarse,
 | `--gf-profile` | Reporta cuánto tarda cada textura procedural (`GANGFIGHT_BAKE`) y cada malla combinada; `GANGFIGHT_STAGE` siempre dice cuánto tardó el escenario. |
 | `--gf-capture DIR --gf-capture-at 2,5` | Guarda capturas en esos segundos de juego. En `-batchmode` dibuja sin abrir ventana. Con `--gf-capture-every 0.033 --gf-capture-count 210` produce secuencias para video. |
 | `--gf-camera x,y,z,ox,oy,oz[,fov]` | Fija la cámara en un punto mirando a otro, ambos relativos al centro de la arena; sirve para comparar un escenario con fotos de referencia. Por ejemplo, `--gf-stage itam --gf-camera 0.6,1.65,3.6,-0.3,3.2,17,52` mira el pórtico del ITAM como en las fotos de la Plaza Roja. |
-| `--gf-reel DIR` | Graba un clip para tráiler: el reloj avanza 1/60 s por cuadro (`--gf-reel-fps`), así el video sale fluido aunque cada cuadro tarde. Guarda `cuadro-00000.jpg…` a 2560×1440 con MSAA 4x (`--gf-reel-size`) y el sonido del juego en `sonido.wav`. `--gf-reel-from 0.4 --gf-reel-length 12.6` eligen el tramo; `--gf-reel-orbit 6` abre con una vuelta alrededor del escenario que baja a la cámara de juego; `--gf-reel-music off\|solo` quita la música o deja solo la música; `--gf-reel-audio-only` no dibuja cuadros. Junto con `--gf-capture DIR --gf-capture-at 999` incluye la interfaz (p. ej. la pantalla de título). |
+| `--gf-mix golpes=.8,musica=.2` | Prueba otros niveles de la mezcla sin recompilar; las familias y sus valores están en `Runtime/Audio/Mix.cs`. |
+| `--gf-reel DIR` | Graba un clip para tráiler: el reloj avanza 1/60 s por cuadro (`--gf-reel-fps`), así el video sale fluido aunque cada cuadro tarde. Guarda `cuadro-00000.jpg…` a 2560×1440 con MSAA 4x (`--gf-reel-size`) y el sonido del juego en `sonido.wav`. `--gf-reel-from 0.4 --gf-reel-length 12.6` eligen el tramo; `--gf-reel-orbit 6` abre con una vuelta alrededor del escenario que baja a la cámara de juego; `--gf-reel-music off\|solo` quita la música o deja solo la música; `--gf-reel-audio-only` no dibuja cuadros y corre a velocidad normal. Junto con `--gf-capture DIR --gf-capture-at 999` incluye la interfaz (p. ej. la pantalla de título). |
 
 Si una ronda pasa de 75 s empieza la **muerte súbita**: un viento creciente empuja a todos hacia afuera hasta que alguien cae.
 
@@ -122,7 +150,7 @@ La barra de cada luchador indica cuánto aturdimiento lleva acumulado. En el ent
 
 El menú **GangFight → Compilar** genera jugadores locales. Para macOS se configura ARM64. El destino Windows es x86-64. Instala el módulo de compilación correspondiente en Unity Hub.
 
-Todo lo visible se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. Los luchadores usan un shader propio de gomita (`Resources/Shaders/GangFightGummy.shader`). Sobre la iluminación PBR de URP, la luz se cuela por la gelatina: envuelve el lado en sombra con un color más profundo, hace brillar las partes delgadas a contraluz y deja un brillo húmedo y un reflejo suave en la orilla. Las máscaras tienen mapa de normales para costuras, ribetes y ojos abombados, y guardan la rugosidad en el canal alfa para que los ojos brillen y la lycra no. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
+Todo se genera por código: mallas, texturas de las máscaras y escenarios, sonidos y música. Los luchadores usan un shader propio de gomita (`Resources/Shaders/GangFightGummy.shader`). Sobre la iluminación PBR de URP, la luz se cuela por la gelatina: envuelve el lado en sombra con un color más profundo, hace brillar las partes delgadas a contraluz y deja un brillo húmedo y un reflejo suave en la orilla. Las máscaras tienen mapa de normales para costuras, ribetes y ojos abombados, y guardan la rugosidad en el canal alfa para que los ojos brillen y la lycra no. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
 
 ## Bot genético: reglas con genes evolucionados
 

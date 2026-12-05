@@ -87,6 +87,12 @@ namespace GangFight
             music = RunOptions.Read(args, "--gf-reel-music", "on");
             audioOnly = Array.IndexOf(args, "--gf-reel-audio-only") >= 0;
             Time.captureFramerate = int.Parse(RunOptions.Read(args, "--gf-reel-fps", "60"));
+            // Without frames to draw it would race ahead, and hitstops, which last real time, would stretch.
+            if (audioOnly)
+            {
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = Time.captureFramerate;
+            }
             Application.runInBackground = true;
         }
 
@@ -141,20 +147,7 @@ namespace GangFight
             }
             else
                 Debug.LogWarning("GANGFIGHT_REEL sin audio");
-            // The music has no handle outside Sfx; find its looping source by clip name.
-            foreach (AudioSource source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
-            {
-                bool isMusic = source.clip && source.clip.name == "música";
-                if (music == "off" && isMusic)
-                    source.mute = true;
-                else if (music == "solo" && isMusic)
-                {
-                    source.Stop();
-                    source.Play();
-                }
-                else if (music == "solo")
-                    source.mute = true;
-            }
+            Sfx.Instance?.Record(music);
         }
 
         // Orbit the stage, then blend into wherever the match camera already is so the cut never jumps.
