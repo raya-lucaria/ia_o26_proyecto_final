@@ -1,0 +1,1197 @@
+         primero            segundo   gana          95 % pierde   seg golpes    ko combos lanza remata
+      NN18860266          NN_V5_10M  25.0%  16.4%–36.1%  73.6%  12.4    6.3  0.50   0.67  0.38   0.12
+          OZY_NN          NN_V4_10M  22.2%  14.2%–33.1%  76.4%  29.5   12.4  0.99   1.01  0.96   0.08
+      NN18860266    minizero-policy  29.2%  19.9%–40.5%  68.1%  16.3    5.8  0.38   0.74  0.46   0.22
+       NN_V4_10M          brawler:3  63.9%  52.4%–74.0%  36.1%  11.8   11.1  1.32   1.64  1.25   0.56
+      NN18860266               edge  30.6%  21.1%–42.0%  63.9%  18.6    9.3  1.12   1.49  0.65   0.21
+      NN18860266          brawler:1  31.9%  22.3%–43.4%  66.7%  10.5    7.7  0.76   1.03  0.42   0.24
+       NN_V4_10M      genetic:Grupo  52.8%  41.4%–63.9%  47.2%  14.0    8.0  0.96   1.00  0.74   0.38
+      NN18860266 minizero-v3-policy  34.7%  24.8%–46.2%  63.9%  12.2   12.1  1.11   1.76  0.65   0.29
+          OZY_NN             random  88.9%  79.6%–94.3%  11.1%   4.8    0.3  0.03   0.01  0.01   0.03
+       NN_V4_10M              chase  66.7%  55.2%–76.5%  30.6%   9.2    7.9  0.86   1.19  1.03   0.58
+          OZY_NN              chase  44.4%  33.5%–55.9%  54.2%  17.9   13.0  1.18   1.67  0.94   0.25
+      NN18860266          NN_V4_10M  27.8%  18.8%–39.0%  72.2%  13.3    7.5  0.51   0.79  0.53   0.06
+      NN18860266          brawler:2  31.9%  22.3%–43.4%  65.3%  10.6    6.5  0.69   0.71  0.47   0.21
+       NN_V4_10M minizero-v3-policy  61.1%  49.6%–71.5%  37.5%  12.5   12.0  1.26   1.82  1.32   0.46
+          OZY_NN      genetic:Grupo  20.8%  13.1%–31.6%  79.2%   7.6    3.4  0.22   0.26  0.18   0.01
+      NN18860266 minizero-v2-policy  37.5%  27.2%–49.0%  62.5%   9.2    8.8  0.86   1.24  0.43   0.24
+       NN_V4_10M          brawler:2  55.6%  44.1%–66.5%  44.4%   9.1    8.0  0.96   1.24  0.94   0.49
+      NN18860266          brawler:3  25.0%  16.4%–36.1%  75.0%   9.0    5.4  0.62   0.72  0.32   0.19
+       NN_V4_10M      genetic:Duelo  68.1%  56.6%–77.7%  30.6%  12.6    7.7  0.96   0.93  0.75   0.40
+      NN18860266             random  84.7%  74.7%–91.2%  15.3%   4.7    0.9  0.04   0.04  0.10   0.07
+       NN_V4_10M               edge  63.9%  52.4%–74.0%  34.7%  16.0   12.3  1.42   2.00  1.01   0.53
+       NN_V4_10M minizero-v2-policy  65.3%  53.8%–75.2%  34.7%   8.7    9.0  1.08   1.42  1.15   0.61
+          OZY_NN            passive  27.8%  18.8%–39.0%  72.2%  27.7    5.0  0.26   0.58  0.54   0.11
+          OZY_NN               edge  31.9%  22.3%–43.4%  66.7%  17.7   10.5  0.92   1.49  0.49   0.10
+      NN18860266              chase  34.7%  24.8%–46.2%  65.3%   8.7    8.3  0.90   1.24  0.49   0.31
+       NN_V5_10M          brawler:2  59.7%  48.2%–70.3%  40.3%   9.3    8.4  1.06   1.33  1.24   0.53
+       NN_V5_10M      genetic:Duelo  72.2%  61.0%–81.2%  27.8%  10.7    6.9  0.97   0.90  0.85   0.44
+       NN_V4_10M    minizero-policy  70.8%  59.5%–80.1%  29.2%  13.1    6.0  0.53   0.82  1.28   0.51
+      NN18860266      genetic:Duelo  43.1%  32.3%–54.6%  55.6%  10.2    8.9  0.90   0.94  0.47   0.25
+          OZY_NN         NN18860266  51.4%  40.1%–62.6%  48.6%  16.0    6.2  0.58   0.58  0.53   0.04
+       NN_V4_10M             random  86.1%  76.3%–92.3%  13.9%   4.6    0.6  0.01   0.04  0.04   0.00
+          OZY_NN      genetic:Duelo  48.6%  37.4%–59.9%  51.4%  16.8    9.6  0.88   1.10  0.56   0.08
+       NN_V5_10M      genetic:Grupo  56.9%  45.4%–67.7%  41.7%  11.9    6.2  0.72   0.75  0.83   0.31
+       NN_V4_10M          NN_V5_10M  48.6%  37.4%–59.9%  50.0%  12.9    8.2  0.88   1.07  0.97   0.35
+          OZY_NN          brawler:3  33.3%  23.5%–44.8%  66.7%  14.3    8.5  0.72   1.19  0.67   0.14
+      NN18860266      genetic:Grupo  31.9%  22.3%–43.4%  66.7%  11.4    6.6  0.69   0.82  0.26   0.10
+       NN_V5_10M          brawler:1  58.3%  46.8%–69.0%  41.7%  10.1    7.7  1.00   1.17  1.22   0.51
+       NN_V4_10M            passive  75.0%  63.9%–83.6%  25.0%  17.2    4.5  0.33   0.65  1.11   0.62
+       NN_V5_10M              chase  75.0%  63.9%–83.6%  25.0%  10.8    9.2  1.11   1.32  1.64   0.72
+       NN_V5_10M             random  94.4%  86.6%–97.8%   5.6%   4.4    0.8  0.03   0.07  0.01   0.01
+      NN18860266            passive  33.3%  23.5%–44.8%  66.7%  22.1    6.5  0.47   0.92  0.40   0.21
+       brawler:1          brawler:2  41.7%  31.0%–53.2%  56.9%   8.6    3.3  0.47   0.60  0.74   0.32
+       brawler:1          brawler:3  48.6%  37.4%–59.9%  51.4%   9.0    3.5  0.49   0.62  0.88   0.38
+       NN_V5_10M            passive  69.4%  58.0%–78.9%  29.2%  29.6    4.3  0.24   0.60  1.28   0.47
+          OZY_NN          brawler:1  19.4%  12.0%–30.0%  80.6%  16.8   10.2  0.81   1.31  0.93   0.07
+       NN_V5_10M               edge  63.9%  52.4%–74.0%  33.3%  14.7    9.2  0.99   1.56  1.12   0.50
+       NN_V5_10M minizero-v2-policy  79.2%  68.4%–86.9%  20.8%  12.8   10.8  1.32   1.68  1.99   0.64
+       brawler:1             random  88.9%  79.6%–94.3%  11.1%   3.6    0.5  0.01   0.00  0.38   0.18
+       brawler:1 minizero-v3-policy  86.1%  76.3%–92.3%  13.9%  11.3    2.7  0.08   0.12  1.42   0.65
+       NN_V5_10M minizero-v3-policy  73.6%  62.4%–82.4%  25.0%  14.4    8.7  1.01   1.19  1.49   0.62
+          OZY_NN    minizero-policy  38.9%  28.5%–50.4%  61.1%  23.6    6.2  0.33   0.81  0.67   0.25
+       NN_V5_10M          brawler:3  55.6%  44.1%–66.5%  44.4%   9.5    7.6  0.96   1.31  1.15   0.50
+       brawler:1      genetic:Grupo  47.2%  36.1%–58.6%  51.4%  10.6    1.5  0.10   0.07  0.46   0.12
+       brawler:1      genetic:Duelo  68.1%  56.6%–77.7%  29.2%  21.5    5.6  0.57   0.49  1.39   0.33
+       brawler:1               edge  84.7%  74.7%–91.2%  13.9%  17.2    7.2  0.99   1.18  1.90   0.79
+       NN_V4_10M          brawler:1  59.7%  48.2%–70.3%  40.3%  10.6    8.3  1.06   1.26  1.11   0.51
+       brawler:1    minizero-policy  97.2%  90.4%–99.2%   2.8%   8.4    1.8  0.11   0.22  1.14   0.82
+       brawler:1            passive  97.2%  90.4%–99.2%   2.8%   9.4    2.1  0.06   0.26  1.01   0.83
+       brawler:2            passive  90.3%  81.3%–95.2%   9.7%   7.8    2.2  0.14   0.25  1.08   0.88
+       brawler:3              chase  77.8%  66.9%–85.8%  22.2%   9.6    1.4  0.08   0.00  1.14   0.69
+       brawler:2              chase  77.8%  66.9%–85.8%  22.2%  13.9    1.8  0.11   0.07  1.17   0.69
+       brawler:2             random  84.7%  74.7%–91.2%  15.3%   5.0    0.9  0.06   0.01  0.44   0.31
+       brawler:2 minizero-v2-policy  73.6%  62.4%–82.4%  26.4%  13.3    2.5  0.10   0.11  1.92   0.50
+       brawler:2          brawler:3  59.7%  48.2%–70.3%  40.3%   7.6    3.3  0.56   0.56  1.06   0.50
+       brawler:2      genetic:Grupo  40.3%  29.7%–51.8%  59.7%  10.7    1.6  0.10   0.08  0.38   0.15
+       brawler:1              chase  80.6%  70.0%–88.0%  19.4%   9.0    1.6  0.07   0.01  1.42   0.74
+       brawler:2               edge  79.2%  68.4%–86.9%  19.4%  12.8    5.8  0.83   0.97  1.60   0.69
+       brawler:2 minizero-v3-policy  76.4%  65.4%–84.7%  22.2%  11.0    3.0  0.12   0.18  1.44   0.65
+       brawler:2    minizero-policy  86.1%  76.3%–92.3%  13.9%   8.0    2.0  0.12   0.28  1.00   0.78
+       brawler:3      genetic:Duelo  66.7%  55.2%–76.5%  27.8%  15.9    3.3  0.43   0.38  0.68   0.38
+       brawler:3             random  80.6%  70.0%–88.0%  19.4%   4.0    0.7  0.01   0.01  0.36   0.21
+       brawler:3 minizero-v3-policy  83.3%  73.1%–90.2%  16.7%  11.5    2.6  0.17   0.10  1.32   0.64
+       brawler:3               edge  88.9%  79.6%–94.3%   9.7%  11.6    6.0  0.86   0.97  1.22   0.78
+       brawler:3            passive  87.5%  77.9%–93.3%  12.5%   6.0    1.8  0.18   0.19  0.94   0.82
+       brawler:3    minizero-policy  97.2%  90.4%–99.2%   2.8%   8.0    2.3  0.14   0.26  1.25   0.85
+   genetic:Duelo      genetic:Grupo  36.1%  26.0%–47.6%  59.7%  22.5   17.0  1.29   1.43  0.33   0.15
+   genetic:Duelo              chase  47.2%  36.1%–58.6%  47.2%  23.2   26.3  1.90   2.65  0.74   0.42
+       NN_V5_10M    minizero-policy  79.2%  68.4%–86.9%  20.8%  13.7    4.6  0.38   0.62  1.44   0.61
+   genetic:Duelo    minizero-policy  36.1%  26.0%–47.6%  48.6%  30.7   23.6  1.43   1.65  0.86   0.31
+       brawler:3 minizero-v2-policy  72.2%  61.0%–81.2%  27.8%   9.8    2.4  0.14   0.04  1.50   0.57
+   genetic:Grupo              chase  72.2%  61.0%–81.2%  26.4%  16.7   24.3  1.83   2.32  0.82   0.58
+          OZY_NN          brawler:2  22.2%  14.2%–33.1%  77.8%  15.1   10.0  0.81   1.17  0.94   0.10
+   genetic:Duelo               edge  26.4%  17.6%–37.6%  66.7%  24.4   29.8  1.86   3.18  0.71   0.18
+   genetic:Duelo             random  83.3%  73.1%–90.2%  16.7%   5.0    3.2  0.32   0.44  0.18   0.14
+   genetic:Grupo               edge  73.6%  62.4%–82.4%  26.4%  23.9   28.1  2.24   2.29  0.79   0.62
+   genetic:Grupo             random  83.3%  73.1%–90.2%  16.7%   4.4    3.8  0.31   0.38  0.04   0.12
+       brawler:3      genetic:Grupo  52.8%  41.4%–63.9%  45.8%  10.5    2.0  0.19   0.11  0.50   0.24
+   genetic:Grupo            passive  81.9%  71.5%–89.1%   9.7%  19.8    8.3  0.90   0.93  0.26   0.68
+           chase               edge  29.2%  19.9%–40.5%  63.9%  32.8   18.4  1.50   2.03  0.00   0.12
+   genetic:Grupo minizero-v3-policy  61.1%  49.6%–71.5%  38.9%  14.1   27.7  2.06   2.51  0.78   0.53
+           chase            passive  84.7%  74.7%–91.2%   6.9%  20.6   11.2  0.76   0.85  0.00   0.26
+          OZY_NN minizero-v3-policy  43.1%  32.3%–54.6%  55.6%  20.0   16.2  1.42   2.26  1.07   0.21
+           chase             random  81.9%  71.5%–89.1%  16.7%   5.2    1.9  0.08   0.12  0.00   0.01
+   genetic:Duelo minizero-v2-policy  38.9%  28.5%–50.4%  58.3%  25.2   35.3  2.08   2.92  0.74   0.31
+            edge             random  90.3%  81.3%–95.2%   9.7%   5.1    0.3  0.00   0.00  0.25   0.15
+           chase    minizero-policy  81.9%  71.5%–89.1%  12.5%  21.0   16.8  1.04   1.21  0.00   0.25
+            edge minizero-v2-policy  45.8%  34.8%–57.3%  41.7%  31.5    7.5  0.11   0.78  0.89   0.39
+   genetic:Duelo minizero-v3-policy  40.3%  29.7%–51.8%  55.6%  23.1   31.8  2.18   2.76  0.71   0.21
+minizero-v3-policy             random  80.6%  70.0%–88.0%  19.4%   4.0    0.7  0.01   0.01  0.07   0.04
+       brawler:2      genetic:Duelo  68.1%  56.6%–77.7%  30.6%  19.1    5.4  0.57   0.46  1.51   0.40
+minizero-v2-policy             random  79.2%  68.4%–86.9%  18.1%   4.2    2.4  0.17   0.18  0.08   0.08
+minizero-v3-policy    minizero-policy  73.6%  62.4%–82.4%  16.7%  26.0   12.3  0.56   1.40  0.06   0.24
+            edge    minizero-policy  54.2%  42.7%–65.2%  25.0%  44.4   11.1  0.42   0.44  1.71   0.38
+   genetic:Grupo minizero-v2-policy  65.3%  53.8%–75.2%  31.9%  15.4   25.1  1.81   2.04  0.71   0.54
+   genetic:Grupo    minizero-policy  72.2%  61.0%–81.2%  22.2%  20.4   13.4  1.15   1.15  0.31   0.57
+            edge            passive  50.0%  38.7%–61.3%  16.7%  51.4    9.9  0.44   0.61  1.65   0.29
+minizero-v2-policy            passive  62.5%  51.0%–72.8%  25.0%  30.6   12.8  0.68   1.28  0.12   0.24
+minizero-v2-policy    minizero-policy  70.8%  59.5%–80.1%  15.3%  31.7   14.8  0.89   1.26  0.08   0.31
+          random            passive   0.0%   0.0%– 5.1% 100.0%   5.2    0.5  0.03   0.07  0.00   0.00
+ minizero-policy             random 100.0%  94.9%–100.0%   0.0%   5.3    0.0  0.00   0.00  0.01   0.00
+          OZY_NN          NN_V5_10M  23.6%  15.3%–34.6%  76.4%  25.2    9.0  0.60   0.82  0.60   0.07
+minizero-v3-policy            passive  81.9%  71.5%–89.1%   9.7%  27.5    9.9  0.54   1.50  0.06   0.22
+          OZY_NN minizero-v2-policy  30.6%  21.1%–42.0%  69.4%  18.7   13.1  1.12   1.51  0.69   0.14
+           chase minizero-v2-policy  56.9%  45.4%–67.7%  43.1%  29.9   38.3  2.24   3.03  0.00   0.31
+       brawler:1 minizero-v2-policy  72.2%  61.0%–81.2%  27.8%  14.5    2.5  0.08   0.10  1.53   0.42
+           chase minizero-v3-policy  47.2%  36.1%–58.6%  50.0%  36.7   42.0  3.28   3.90  0.00   0.21
+   genetic:Duelo            passive  34.7%  24.8%–46.2%  52.8%  31.3   20.8  1.21   1.33  0.88   0.26
+            edge minizero-v3-policy  58.3%  46.8%–69.0%  36.1%  38.6   24.4  0.92   1.18  0.94   0.29
+minizero-v3-policy minizero-v2-policy  54.2%  42.7%–65.2%  41.7%  71.0   70.2  0.74   5.94  0.15   0.25
+ minizero-policy            passive  50.0%  38.7%–61.3%  36.1%  93.1    0.0  0.00   0.00  0.00   0.00
+
+Por escenario (victorias del primero):
+      NN18860266          NN_V4_10M       azotea  33.3% de 3
+      NN18860266          NN_V4_10M     barranca  71.4% de 7
+      NN18860266          NN_V4_10M       cenote  13.3% de 15
+      NN18860266          NN_V4_10M      coliseo  14.3% de 7
+      NN18860266          NN_V4_10M         itam  30.8% de 13
+      NN18860266          NN_V4_10M   plataforma  12.5% de 8
+      NN18860266          NN_V4_10M       templo  33.3% de 3
+      NN18860266          NN_V4_10M   trajineras  20.0% de 5
+      NN18860266          NN_V4_10M       volcan  36.4% de 11
+      NN18860266          NN_V5_10M       azotea  42.9% de 7
+      NN18860266          NN_V5_10M     barranca  30.0% de 10
+      NN18860266          NN_V5_10M       cenote  18.2% de 11
+      NN18860266          NN_V5_10M      coliseo  33.3% de 6
+      NN18860266          NN_V5_10M         itam  25.0% de 16
+      NN18860266          NN_V5_10M   plataforma   0.0% de 4
+      NN18860266          NN_V5_10M       templo  50.0% de 2
+      NN18860266          NN_V5_10M   trajineras  33.3% de 3
+      NN18860266          NN_V5_10M       volcan  15.4% de 13
+      NN18860266          brawler:1       azotea  33.3% de 3
+      NN18860266          brawler:1     barranca   0.0% de 7
+      NN18860266          brawler:1       cenote  25.0% de 8
+      NN18860266          brawler:1      coliseo  28.6% de 7
+      NN18860266          brawler:1         itam  14.3% de 14
+      NN18860266          brawler:1   plataforma  66.7% de 6
+      NN18860266          brawler:1       templo  66.7% de 6
+      NN18860266          brawler:1   trajineras  50.0% de 8
+      NN18860266          brawler:1       volcan  30.8% de 13
+      NN18860266          brawler:2       azotea  40.0% de 5
+      NN18860266          brawler:2     barranca  18.2% de 11
+      NN18860266          brawler:2       cenote  21.4% de 14
+      NN18860266          brawler:2      coliseo  25.0% de 4
+      NN18860266          brawler:2         itam  28.6% de 7
+      NN18860266          brawler:2   plataforma  75.0% de 8
+      NN18860266          brawler:2       templo  40.0% de 5
+      NN18860266          brawler:2   trajineras  33.3% de 6
+      NN18860266          brawler:2       volcan  25.0% de 12
+      NN18860266          brawler:3       azotea  66.7% de 3
+      NN18860266          brawler:3     barranca   0.0% de 13
+      NN18860266          brawler:3       cenote  60.0% de 10
+      NN18860266          brawler:3      coliseo  40.0% de 5
+      NN18860266          brawler:3         itam  10.5% de 19
+      NN18860266          brawler:3   plataforma  60.0% de 5
+      NN18860266          brawler:3       templo  50.0% de 2
+      NN18860266          brawler:3   trajineras  20.0% de 5
+      NN18860266          brawler:3       volcan  10.0% de 10
+      NN18860266              chase       azotea  50.0% de 4
+      NN18860266              chase     barranca   0.0% de 9
+      NN18860266              chase       cenote  27.3% de 11
+      NN18860266              chase      coliseo  75.0% de 4
+      NN18860266              chase         itam  40.0% de 15
+      NN18860266              chase   plataforma  62.5% de 8
+      NN18860266              chase       templo  50.0% de 6
+      NN18860266              chase   trajineras  20.0% de 5
+      NN18860266              chase       volcan  20.0% de 10
+      NN18860266               edge       azotea  33.3% de 6
+      NN18860266               edge     barranca  11.1% de 9
+      NN18860266               edge       cenote  33.3% de 18
+      NN18860266               edge      coliseo   0.0% de 1
+      NN18860266               edge         itam  27.3% de 11
+      NN18860266               edge   plataforma  60.0% de 5
+      NN18860266               edge       templo  28.6% de 7
+      NN18860266               edge   trajineras  42.9% de 7
+      NN18860266               edge       volcan  25.0% de 8
+      NN18860266      genetic:Duelo       azotea  40.0% de 5
+      NN18860266      genetic:Duelo     barranca  14.3% de 7
+      NN18860266      genetic:Duelo       cenote  33.3% de 9
+      NN18860266      genetic:Duelo      coliseo  71.4% de 7
+      NN18860266      genetic:Duelo         itam  58.3% de 12
+      NN18860266      genetic:Duelo   plataforma  35.7% de 14
+      NN18860266      genetic:Duelo       templo 100.0% de 3
+      NN18860266      genetic:Duelo   trajineras  20.0% de 5
+      NN18860266      genetic:Duelo       volcan  40.0% de 10
+      NN18860266      genetic:Grupo       azotea  80.0% de 5
+      NN18860266      genetic:Grupo     barranca   0.0% de 11
+      NN18860266      genetic:Grupo       cenote  42.9% de 14
+      NN18860266      genetic:Grupo      coliseo  50.0% de 4
+      NN18860266      genetic:Grupo         itam  20.0% de 10
+      NN18860266      genetic:Grupo   plataforma  50.0% de 10
+      NN18860266      genetic:Grupo       templo  33.3% de 3
+      NN18860266      genetic:Grupo   trajineras  14.3% de 7
+      NN18860266      genetic:Grupo       volcan  25.0% de 8
+      NN18860266    minizero-policy       azotea   0.0% de 4
+      NN18860266    minizero-policy     barranca   0.0% de 10
+      NN18860266    minizero-policy       cenote  33.3% de 12
+      NN18860266    minizero-policy      coliseo  33.3% de 6
+      NN18860266    minizero-policy         itam  23.5% de 17
+      NN18860266    minizero-policy   plataforma  80.0% de 5
+      NN18860266    minizero-policy       templo  75.0% de 4
+      NN18860266    minizero-policy   trajineras   0.0% de 2
+      NN18860266    minizero-policy       volcan  33.3% de 12
+      NN18860266 minizero-v2-policy       azotea   0.0% de 2
+      NN18860266 minizero-v2-policy     barranca   7.7% de 13
+      NN18860266 minizero-v2-policy       cenote  40.0% de 10
+      NN18860266 minizero-v2-policy      coliseo  50.0% de 2
+      NN18860266 minizero-v2-policy         itam  33.3% de 9
+      NN18860266 minizero-v2-policy   plataforma  62.5% de 8
+      NN18860266 minizero-v2-policy       templo  75.0% de 4
+      NN18860266 minizero-v2-policy   trajineras  37.5% de 8
+      NN18860266 minizero-v2-policy       volcan  43.8% de 16
+      NN18860266 minizero-v3-policy       azotea  33.3% de 6
+      NN18860266 minizero-v3-policy     barranca  14.3% de 7
+      NN18860266 minizero-v3-policy       cenote  30.0% de 10
+      NN18860266 minizero-v3-policy      coliseo  33.3% de 6
+      NN18860266 minizero-v3-policy         itam  50.0% de 14
+      NN18860266 minizero-v3-policy   plataforma  50.0% de 6
+      NN18860266 minizero-v3-policy       templo  50.0% de 4
+      NN18860266 minizero-v3-policy   trajineras  25.0% de 8
+      NN18860266 minizero-v3-policy       volcan  27.3% de 11
+      NN18860266            passive       azotea  33.3% de 6
+      NN18860266            passive     barranca   0.0% de 5
+      NN18860266            passive       cenote  20.0% de 10
+      NN18860266            passive      coliseo  14.3% de 7
+      NN18860266            passive         itam  43.8% de 16
+      NN18860266            passive   plataforma  58.3% de 12
+      NN18860266            passive   trajineras   0.0% de 1
+      NN18860266            passive       volcan  33.3% de 15
+      NN18860266             random       azotea 100.0% de 3
+      NN18860266             random     barranca   0.0% de 4
+      NN18860266             random       cenote  85.7% de 14
+      NN18860266             random      coliseo  83.3% de 6
+      NN18860266             random         itam  95.2% de 21
+      NN18860266             random   plataforma 100.0% de 6
+      NN18860266             random       templo 100.0% de 5
+      NN18860266             random   trajineras  66.7% de 6
+      NN18860266             random       volcan  85.7% de 7
+       NN_V4_10M          NN_V5_10M       azotea  57.1% de 7
+       NN_V4_10M          NN_V5_10M     barranca  42.9% de 14
+       NN_V4_10M          NN_V5_10M       cenote  54.5% de 11
+       NN_V4_10M          NN_V5_10M      coliseo  50.0% de 4
+       NN_V4_10M          NN_V5_10M         itam  61.1% de 18
+       NN_V4_10M          NN_V5_10M   plataforma  50.0% de 6
+       NN_V4_10M          NN_V5_10M       templo   0.0% de 1
+       NN_V4_10M          NN_V5_10M       volcan  27.3% de 11
+       NN_V4_10M          brawler:1       azotea  66.7% de 3
+       NN_V4_10M          brawler:1     barranca   0.0% de 6
+       NN_V4_10M          brawler:1       cenote  69.2% de 13
+       NN_V4_10M          brawler:1      coliseo 100.0% de 4
+       NN_V4_10M          brawler:1         itam  50.0% de 10
+       NN_V4_10M          brawler:1   plataforma  70.0% de 10
+       NN_V4_10M          brawler:1       templo 100.0% de 6
+       NN_V4_10M          brawler:1   trajineras  16.7% de 6
+       NN_V4_10M          brawler:1       volcan  64.3% de 14
+       NN_V4_10M          brawler:2       azotea  50.0% de 2
+       NN_V4_10M          brawler:2     barranca   0.0% de 9
+       NN_V4_10M          brawler:2       cenote  77.8% de 9
+       NN_V4_10M          brawler:2      coliseo  75.0% de 4
+       NN_V4_10M          brawler:2         itam  58.3% de 12
+       NN_V4_10M          brawler:2   plataforma  62.5% de 8
+       NN_V4_10M          brawler:2       templo  77.8% de 9
+       NN_V4_10M          brawler:2   trajineras  25.0% de 4
+       NN_V4_10M          brawler:2       volcan  60.0% de 15
+       NN_V4_10M          brawler:3       azotea  87.5% de 8
+       NN_V4_10M          brawler:3     barranca  37.5% de 8
+       NN_V4_10M          brawler:3       cenote  70.0% de 10
+       NN_V4_10M          brawler:3      coliseo 100.0% de 2
+       NN_V4_10M          brawler:3         itam  70.6% de 17
+       NN_V4_10M          brawler:3   plataforma  80.0% de 5
+       NN_V4_10M          brawler:3       templo  80.0% de 5
+       NN_V4_10M          brawler:3   trajineras  66.7% de 6
+       NN_V4_10M          brawler:3       volcan  27.3% de 11
+       NN_V4_10M              chase       azotea 100.0% de 2
+       NN_V4_10M              chase     barranca  14.3% de 7
+       NN_V4_10M              chase       cenote  83.3% de 12
+       NN_V4_10M              chase      coliseo 100.0% de 3
+       NN_V4_10M              chase         itam  60.0% de 15
+       NN_V4_10M              chase   plataforma  75.0% de 8
+       NN_V4_10M              chase       templo  66.7% de 3
+       NN_V4_10M              chase   trajineras  57.1% de 7
+       NN_V4_10M              chase       volcan  73.3% de 15
+       NN_V4_10M               edge       azotea 100.0% de 5
+       NN_V4_10M               edge     barranca  18.2% de 11
+       NN_V4_10M               edge       cenote  77.8% de 9
+       NN_V4_10M               edge      coliseo  57.1% de 7
+       NN_V4_10M               edge         itam  90.0% de 10
+       NN_V4_10M               edge   plataforma  60.0% de 5
+       NN_V4_10M               edge       templo 100.0% de 4
+       NN_V4_10M               edge   trajineras  55.6% de 9
+       NN_V4_10M               edge       volcan  58.3% de 12
+       NN_V4_10M      genetic:Duelo       azotea  66.7% de 3
+       NN_V4_10M      genetic:Duelo     barranca  33.3% de 3
+       NN_V4_10M      genetic:Duelo       cenote  77.8% de 9
+       NN_V4_10M      genetic:Duelo      coliseo  40.0% de 5
+       NN_V4_10M      genetic:Duelo         itam  84.2% de 19
+       NN_V4_10M      genetic:Duelo   plataforma  62.5% de 8
+       NN_V4_10M      genetic:Duelo       templo  50.0% de 4
+       NN_V4_10M      genetic:Duelo   trajineras  50.0% de 6
+       NN_V4_10M      genetic:Duelo       volcan  73.3% de 15
+       NN_V4_10M      genetic:Grupo       azotea 100.0% de 3
+       NN_V4_10M      genetic:Grupo     barranca  10.0% de 10
+       NN_V4_10M      genetic:Grupo       cenote  45.5% de 11
+       NN_V4_10M      genetic:Grupo      coliseo  90.0% de 10
+       NN_V4_10M      genetic:Grupo         itam  66.7% de 15
+       NN_V4_10M      genetic:Grupo   plataforma  33.3% de 6
+       NN_V4_10M      genetic:Grupo       templo  60.0% de 5
+       NN_V4_10M      genetic:Grupo   trajineras  50.0% de 6
+       NN_V4_10M      genetic:Grupo       volcan  33.3% de 6
+       NN_V4_10M    minizero-policy       azotea 100.0% de 3
+       NN_V4_10M    minizero-policy     barranca   0.0% de 11
+       NN_V4_10M    minizero-policy       cenote  73.3% de 15
+       NN_V4_10M    minizero-policy      coliseo 100.0% de 7
+       NN_V4_10M    minizero-policy         itam  92.9% de 14
+       NN_V4_10M    minizero-policy   plataforma 100.0% de 7
+       NN_V4_10M    minizero-policy       templo 100.0% de 4
+       NN_V4_10M    minizero-policy   trajineras   0.0% de 4
+       NN_V4_10M    minizero-policy       volcan  85.7% de 7
+       NN_V4_10M minizero-v2-policy       azotea 100.0% de 1
+       NN_V4_10M minizero-v2-policy     barranca  16.7% de 6
+       NN_V4_10M minizero-v2-policy       cenote  70.0% de 10
+       NN_V4_10M minizero-v2-policy      coliseo  66.7% de 3
+       NN_V4_10M minizero-v2-policy         itam  68.8% de 16
+       NN_V4_10M minizero-v2-policy   plataforma  90.0% de 10
+       NN_V4_10M minizero-v2-policy       templo 100.0% de 4
+       NN_V4_10M minizero-v2-policy   trajineras  66.7% de 6
+       NN_V4_10M minizero-v2-policy       volcan  50.0% de 16
+       NN_V4_10M minizero-v3-policy       azotea 100.0% de 3
+       NN_V4_10M minizero-v3-policy     barranca  25.0% de 8
+       NN_V4_10M minizero-v3-policy       cenote  60.0% de 10
+       NN_V4_10M minizero-v3-policy      coliseo 100.0% de 6
+       NN_V4_10M minizero-v3-policy         itam  75.0% de 16
+       NN_V4_10M minizero-v3-policy   plataforma  66.7% de 6
+       NN_V4_10M minizero-v3-policy       templo  66.7% de 3
+       NN_V4_10M minizero-v3-policy   trajineras  16.7% de 6
+       NN_V4_10M minizero-v3-policy       volcan  57.1% de 14
+       NN_V4_10M            passive       azotea  66.7% de 3
+       NN_V4_10M            passive     barranca   0.0% de 9
+       NN_V4_10M            passive       cenote  90.9% de 11
+       NN_V4_10M            passive      coliseo 100.0% de 4
+       NN_V4_10M            passive         itam  78.3% de 23
+       NN_V4_10M            passive   plataforma 100.0% de 4
+       NN_V4_10M            passive       templo 100.0% de 1
+       NN_V4_10M            passive   trajineras 100.0% de 2
+       NN_V4_10M            passive       volcan  86.7% de 15
+       NN_V4_10M             random       azotea 100.0% de 5
+       NN_V4_10M             random     barranca  38.5% de 13
+       NN_V4_10M             random       cenote  88.9% de 9
+       NN_V4_10M             random      coliseo 100.0% de 2
+       NN_V4_10M             random         itam  93.8% de 16
+       NN_V4_10M             random   plataforma 100.0% de 7
+       NN_V4_10M             random       templo 100.0% de 5
+       NN_V4_10M             random   trajineras 100.0% de 8
+       NN_V4_10M             random       volcan 100.0% de 7
+       NN_V5_10M          brawler:1       azotea  85.7% de 7
+       NN_V5_10M          brawler:1     barranca   0.0% de 8
+       NN_V5_10M          brawler:1       cenote  83.3% de 6
+       NN_V5_10M          brawler:1      coliseo  60.0% de 10
+       NN_V5_10M          brawler:1         itam  58.3% de 12
+       NN_V5_10M          brawler:1   plataforma  70.0% de 10
+       NN_V5_10M          brawler:1       templo 100.0% de 3
+       NN_V5_10M          brawler:1   trajineras  66.7% de 6
+       NN_V5_10M          brawler:1       volcan  40.0% de 10
+       NN_V5_10M          brawler:2       azotea  66.7% de 6
+       NN_V5_10M          brawler:2     barranca  20.0% de 5
+       NN_V5_10M          brawler:2       cenote  63.2% de 19
+       NN_V5_10M          brawler:2      coliseo  75.0% de 4
+       NN_V5_10M          brawler:2         itam  75.0% de 16
+       NN_V5_10M          brawler:2   plataforma  71.4% de 7
+       NN_V5_10M          brawler:2       templo  50.0% de 4
+       NN_V5_10M          brawler:2   trajineras   0.0% de 1
+       NN_V5_10M          brawler:2       volcan  40.0% de 10
+       NN_V5_10M          brawler:3     barranca   0.0% de 7
+       NN_V5_10M          brawler:3       cenote  64.3% de 14
+       NN_V5_10M          brawler:3      coliseo  16.7% de 6
+       NN_V5_10M          brawler:3         itam  70.0% de 10
+       NN_V5_10M          brawler:3   plataforma  75.0% de 8
+       NN_V5_10M          brawler:3       templo 100.0% de 3
+       NN_V5_10M          brawler:3   trajineras  37.5% de 8
+       NN_V5_10M          brawler:3       volcan  68.8% de 16
+       NN_V5_10M              chase       azotea  80.0% de 5
+       NN_V5_10M              chase     barranca   0.0% de 4
+       NN_V5_10M              chase       cenote  91.7% de 12
+       NN_V5_10M              chase      coliseo  50.0% de 4
+       NN_V5_10M              chase         itam  92.3% de 13
+       NN_V5_10M              chase   plataforma 100.0% de 8
+       NN_V5_10M              chase       templo  80.0% de 5
+       NN_V5_10M              chase   trajineras  44.4% de 9
+       NN_V5_10M              chase       volcan  75.0% de 12
+       NN_V5_10M               edge     barranca  42.9% de 7
+       NN_V5_10M               edge       cenote  70.0% de 10
+       NN_V5_10M               edge      coliseo  40.0% de 5
+       NN_V5_10M               edge         itam  75.0% de 20
+       NN_V5_10M               edge   plataforma  90.0% de 10
+       NN_V5_10M               edge       templo  50.0% de 8
+       NN_V5_10M               edge   trajineras  40.0% de 5
+       NN_V5_10M               edge       volcan  57.1% de 7
+       NN_V5_10M      genetic:Duelo       azotea 100.0% de 5
+       NN_V5_10M      genetic:Duelo     barranca  36.4% de 11
+       NN_V5_10M      genetic:Duelo       cenote  64.3% de 14
+       NN_V5_10M      genetic:Duelo      coliseo 100.0% de 4
+       NN_V5_10M      genetic:Duelo         itam  84.6% de 13
+       NN_V5_10M      genetic:Duelo   plataforma  77.8% de 9
+       NN_V5_10M      genetic:Duelo       templo   0.0% de 2
+       NN_V5_10M      genetic:Duelo   trajineras  66.7% de 3
+       NN_V5_10M      genetic:Duelo       volcan  90.9% de 11
+       NN_V5_10M      genetic:Grupo       azotea 100.0% de 2
+       NN_V5_10M      genetic:Grupo     barranca  12.5% de 8
+       NN_V5_10M      genetic:Grupo       cenote  50.0% de 12
+       NN_V5_10M      genetic:Grupo      coliseo 100.0% de 3
+       NN_V5_10M      genetic:Grupo         itam  66.7% de 15
+       NN_V5_10M      genetic:Grupo   plataforma 100.0% de 4
+       NN_V5_10M      genetic:Grupo       templo  33.3% de 6
+       NN_V5_10M      genetic:Grupo   trajineras  37.5% de 8
+       NN_V5_10M      genetic:Grupo       volcan  71.4% de 14
+       NN_V5_10M    minizero-policy       azotea 100.0% de 6
+       NN_V5_10M    minizero-policy     barranca   0.0% de 3
+       NN_V5_10M    minizero-policy       cenote 100.0% de 14
+       NN_V5_10M    minizero-policy      coliseo 100.0% de 3
+       NN_V5_10M    minizero-policy         itam  91.7% de 12
+       NN_V5_10M    minizero-policy   plataforma 100.0% de 11
+       NN_V5_10M    minizero-policy       templo 100.0% de 2
+       NN_V5_10M    minizero-policy   trajineras  11.1% de 9
+       NN_V5_10M    minizero-policy       volcan  75.0% de 12
+       NN_V5_10M minizero-v2-policy       azotea  85.7% de 7
+       NN_V5_10M minizero-v2-policy     barranca  16.7% de 6
+       NN_V5_10M minizero-v2-policy       cenote  90.9% de 11
+       NN_V5_10M minizero-v2-policy      coliseo  80.0% de 5
+       NN_V5_10M minizero-v2-policy         itam  89.5% de 19
+       NN_V5_10M minizero-v2-policy   plataforma  87.5% de 8
+       NN_V5_10M minizero-v2-policy       templo  75.0% de 4
+       NN_V5_10M minizero-v2-policy   trajineras  75.0% de 4
+       NN_V5_10M minizero-v2-policy       volcan  75.0% de 8
+       NN_V5_10M minizero-v3-policy       azotea  85.7% de 7
+       NN_V5_10M minizero-v3-policy     barranca  25.0% de 16
+       NN_V5_10M minizero-v3-policy       cenote 100.0% de 1
+       NN_V5_10M minizero-v3-policy      coliseo 100.0% de 4
+       NN_V5_10M minizero-v3-policy         itam 100.0% de 14
+       NN_V5_10M minizero-v3-policy   plataforma 100.0% de 10
+       NN_V5_10M minizero-v3-policy       templo  66.7% de 6
+       NN_V5_10M minizero-v3-policy   trajineras  80.0% de 5
+       NN_V5_10M minizero-v3-policy       volcan  66.7% de 9
+       NN_V5_10M            passive       azotea  40.0% de 5
+       NN_V5_10M            passive     barranca   0.0% de 4
+       NN_V5_10M            passive       cenote  60.0% de 10
+       NN_V5_10M            passive      coliseo 100.0% de 5
+       NN_V5_10M            passive         itam 100.0% de 13
+       NN_V5_10M            passive   plataforma  90.0% de 10
+       NN_V5_10M            passive       templo 100.0% de 7
+       NN_V5_10M            passive   trajineras  14.3% de 7
+       NN_V5_10M            passive       volcan  63.6% de 11
+       NN_V5_10M             random       azotea 100.0% de 5
+       NN_V5_10M             random     barranca  42.9% de 7
+       NN_V5_10M             random       cenote 100.0% de 8
+       NN_V5_10M             random      coliseo 100.0% de 6
+       NN_V5_10M             random         itam 100.0% de 13
+       NN_V5_10M             random   plataforma 100.0% de 6
+       NN_V5_10M             random       templo 100.0% de 4
+       NN_V5_10M             random   trajineras 100.0% de 9
+       NN_V5_10M             random       volcan 100.0% de 14
+          OZY_NN         NN18860266       azotea  40.0% de 5
+          OZY_NN         NN18860266     barranca  50.0% de 6
+          OZY_NN         NN18860266       cenote  38.9% de 18
+          OZY_NN         NN18860266      coliseo  50.0% de 4
+          OZY_NN         NN18860266         itam  66.7% de 15
+          OZY_NN         NN18860266   plataforma  45.5% de 11
+          OZY_NN         NN18860266       templo  50.0% de 2
+          OZY_NN         NN18860266       volcan  63.6% de 11
+          OZY_NN          NN_V4_10M       azotea  11.1% de 9
+          OZY_NN          NN_V4_10M     barranca  60.0% de 5
+          OZY_NN          NN_V4_10M       cenote  15.4% de 13
+          OZY_NN          NN_V4_10M      coliseo  28.6% de 7
+          OZY_NN          NN_V4_10M         itam  30.8% de 13
+          OZY_NN          NN_V4_10M   plataforma  10.0% de 10
+          OZY_NN          NN_V4_10M       templo  33.3% de 3
+          OZY_NN          NN_V4_10M   trajineras   0.0% de 2
+          OZY_NN          NN_V4_10M       volcan  20.0% de 10
+          OZY_NN          NN_V5_10M       azotea  14.3% de 7
+          OZY_NN          NN_V5_10M     barranca  33.3% de 6
+          OZY_NN          NN_V5_10M       cenote   9.1% de 11
+          OZY_NN          NN_V5_10M      coliseo   0.0% de 3
+          OZY_NN          NN_V5_10M         itam  35.3% de 17
+          OZY_NN          NN_V5_10M   plataforma  16.7% de 6
+          OZY_NN          NN_V5_10M       templo  16.7% de 6
+          OZY_NN          NN_V5_10M   trajineras  33.3% de 6
+          OZY_NN          NN_V5_10M       volcan  30.0% de 10
+          OZY_NN          brawler:1       azotea  25.0% de 4
+          OZY_NN          brawler:1     barranca   0.0% de 3
+          OZY_NN          brawler:1       cenote  35.7% de 14
+          OZY_NN          brawler:1      coliseo   0.0% de 2
+          OZY_NN          brawler:1         itam  17.6% de 17
+          OZY_NN          brawler:1   plataforma   0.0% de 10
+          OZY_NN          brawler:1       templo  33.3% de 6
+          OZY_NN          brawler:1   trajineras  14.3% de 7
+          OZY_NN          brawler:1       volcan  22.2% de 9
+          OZY_NN          brawler:2       azotea   0.0% de 4
+          OZY_NN          brawler:2     barranca   0.0% de 1
+          OZY_NN          brawler:2       cenote  38.9% de 18
+          OZY_NN          brawler:2      coliseo   0.0% de 4
+          OZY_NN          brawler:2         itam  30.0% de 20
+          OZY_NN          brawler:2   plataforma   9.1% de 11
+          OZY_NN          brawler:2       templo  12.5% de 8
+          OZY_NN          brawler:2   trajineras   0.0% de 1
+          OZY_NN          brawler:2       volcan  20.0% de 5
+          OZY_NN          brawler:3       azotea  33.3% de 6
+          OZY_NN          brawler:3     barranca   0.0% de 5
+          OZY_NN          brawler:3       cenote  55.6% de 18
+          OZY_NN          brawler:3      coliseo   0.0% de 2
+          OZY_NN          brawler:3         itam  25.0% de 12
+          OZY_NN          brawler:3   plataforma  25.0% de 12
+          OZY_NN          brawler:3       templo   0.0% de 3
+          OZY_NN          brawler:3   trajineras  60.0% de 5
+          OZY_NN          brawler:3       volcan  33.3% de 9
+          OZY_NN              chase       azotea  60.0% de 5
+          OZY_NN              chase     barranca   0.0% de 8
+          OZY_NN              chase       cenote  60.0% de 10
+          OZY_NN              chase      coliseo  50.0% de 4
+          OZY_NN              chase         itam  54.5% de 11
+          OZY_NN              chase   plataforma  33.3% de 9
+          OZY_NN              chase       templo  50.0% de 8
+          OZY_NN              chase   trajineras  33.3% de 3
+          OZY_NN              chase       volcan  50.0% de 14
+          OZY_NN               edge       azotea  20.0% de 5
+          OZY_NN               edge     barranca   0.0% de 6
+          OZY_NN               edge       cenote  31.6% de 19
+          OZY_NN               edge      coliseo  20.0% de 5
+          OZY_NN               edge         itam  77.8% de 9
+          OZY_NN               edge   plataforma  40.0% de 10
+          OZY_NN               edge       templo  20.0% de 5
+          OZY_NN               edge   trajineras   0.0% de 2
+          OZY_NN               edge       volcan  27.3% de 11
+          OZY_NN      genetic:Duelo       azotea   0.0% de 6
+          OZY_NN      genetic:Duelo     barranca   0.0% de 4
+          OZY_NN      genetic:Duelo       cenote  61.9% de 21
+          OZY_NN      genetic:Duelo      coliseo  50.0% de 4
+          OZY_NN      genetic:Duelo         itam  50.0% de 14
+          OZY_NN      genetic:Duelo   plataforma  42.9% de 7
+          OZY_NN      genetic:Duelo       templo  75.0% de 4
+          OZY_NN      genetic:Duelo   trajineras  33.3% de 3
+          OZY_NN      genetic:Duelo       volcan  66.7% de 9
+          OZY_NN      genetic:Grupo       azotea   0.0% de 2
+          OZY_NN      genetic:Grupo     barranca   9.1% de 11
+          OZY_NN      genetic:Grupo       cenote  35.7% de 14
+          OZY_NN      genetic:Grupo      coliseo  25.0% de 4
+          OZY_NN      genetic:Grupo         itam  18.8% de 16
+          OZY_NN      genetic:Grupo   plataforma   0.0% de 7
+          OZY_NN      genetic:Grupo       templo   0.0% de 3
+          OZY_NN      genetic:Grupo   trajineras   0.0% de 5
+          OZY_NN      genetic:Grupo       volcan  50.0% de 10
+          OZY_NN    minizero-policy       azotea  55.6% de 9
+          OZY_NN    minizero-policy     barranca   0.0% de 6
+          OZY_NN    minizero-policy       cenote  45.5% de 11
+          OZY_NN    minizero-policy      coliseo  33.3% de 3
+          OZY_NN    minizero-policy         itam  27.8% de 18
+          OZY_NN    minizero-policy   plataforma  80.0% de 5
+          OZY_NN    minizero-policy       templo  75.0% de 4
+          OZY_NN    minizero-policy   trajineras  12.5% de 8
+          OZY_NN    minizero-policy       volcan  50.0% de 8
+          OZY_NN minizero-v2-policy       azotea  44.4% de 9
+          OZY_NN minizero-v2-policy     barranca  25.0% de 8
+          OZY_NN minizero-v2-policy       cenote  60.0% de 5
+          OZY_NN minizero-v2-policy      coliseo  66.7% de 6
+          OZY_NN minizero-v2-policy         itam   0.0% de 12
+          OZY_NN minizero-v2-policy   plataforma  25.0% de 8
+          OZY_NN minizero-v2-policy       templo  20.0% de 5
+          OZY_NN minizero-v2-policy   trajineras  14.3% de 7
+          OZY_NN minizero-v2-policy       volcan  41.7% de 12
+          OZY_NN minizero-v3-policy       azotea  20.0% de 5
+          OZY_NN minizero-v3-policy     barranca  54.5% de 11
+          OZY_NN minizero-v3-policy       cenote  22.2% de 9
+          OZY_NN minizero-v3-policy      coliseo  28.6% de 7
+          OZY_NN minizero-v3-policy         itam  42.9% de 7
+          OZY_NN minizero-v3-policy   plataforma  38.5% de 13
+          OZY_NN minizero-v3-policy       templo  85.7% de 7
+          OZY_NN minizero-v3-policy   trajineras  50.0% de 4
+          OZY_NN minizero-v3-policy       volcan  44.4% de 9
+          OZY_NN            passive       azotea   0.0% de 5
+          OZY_NN            passive     barranca   0.0% de 7
+          OZY_NN            passive       cenote  18.2% de 22
+          OZY_NN            passive      coliseo  33.3% de 3
+          OZY_NN            passive         itam  40.0% de 15
+          OZY_NN            passive   plataforma  66.7% de 6
+          OZY_NN            passive       templo  83.3% de 6
+          OZY_NN            passive   trajineras   0.0% de 4
+          OZY_NN            passive       volcan   0.0% de 4
+          OZY_NN             random       azotea 100.0% de 4
+          OZY_NN             random     barranca  50.0% de 8
+          OZY_NN             random       cenote 100.0% de 13
+          OZY_NN             random      coliseo 100.0% de 3
+          OZY_NN             random         itam  91.7% de 12
+          OZY_NN             random   plataforma 100.0% de 7
+          OZY_NN             random       templo 100.0% de 7
+          OZY_NN             random   trajineras  80.0% de 5
+          OZY_NN             random       volcan  84.6% de 13
+       brawler:1          brawler:2       azotea   0.0% de 2
+       brawler:1          brawler:2     barranca  25.0% de 4
+       brawler:1          brawler:2       cenote  44.4% de 9
+       brawler:1          brawler:2      coliseo  37.5% de 8
+       brawler:1          brawler:2         itam  44.4% de 18
+       brawler:1          brawler:2   plataforma  25.0% de 8
+       brawler:1          brawler:2       templo  33.3% de 3
+       brawler:1          brawler:2   trajineras  50.0% de 6
+       brawler:1          brawler:2       volcan  57.1% de 14
+       brawler:1          brawler:3       azotea  75.0% de 4
+       brawler:1          brawler:3     barranca  77.8% de 9
+       brawler:1          brawler:3       cenote  50.0% de 8
+       brawler:1          brawler:3      coliseo  28.6% de 7
+       brawler:1          brawler:3         itam  52.6% de 19
+       brawler:1          brawler:3   plataforma  16.7% de 6
+       brawler:1          brawler:3       templo  50.0% de 2
+       brawler:1          brawler:3   trajineras  57.1% de 7
+       brawler:1          brawler:3       volcan  30.0% de 10
+       brawler:1              chase       azotea 100.0% de 4
+       brawler:1              chase     barranca  60.0% de 10
+       brawler:1              chase       cenote  73.3% de 15
+       brawler:1              chase      coliseo 100.0% de 7
+       brawler:1              chase         itam 100.0% de 15
+       brawler:1              chase   plataforma  88.9% de 9
+       brawler:1              chase       templo 100.0% de 1
+       brawler:1              chase   trajineras  33.3% de 6
+       brawler:1              chase       volcan  80.0% de 5
+       brawler:1               edge       azotea 100.0% de 3
+       brawler:1               edge     barranca  62.5% de 8
+       brawler:1               edge       cenote 100.0% de 10
+       brawler:1               edge      coliseo 100.0% de 5
+       brawler:1               edge         itam  86.7% de 15
+       brawler:1               edge   plataforma 100.0% de 7
+       brawler:1               edge       templo  66.7% de 6
+       brawler:1               edge   trajineras  63.6% de 11
+       brawler:1               edge       volcan 100.0% de 7
+       brawler:1      genetic:Duelo       azotea  50.0% de 4
+       brawler:1      genetic:Duelo     barranca  25.0% de 4
+       brawler:1      genetic:Duelo       cenote  69.2% de 13
+       brawler:1      genetic:Duelo      coliseo 100.0% de 6
+       brawler:1      genetic:Duelo         itam  70.0% de 10
+       brawler:1      genetic:Duelo   plataforma  72.7% de 11
+       brawler:1      genetic:Duelo       templo  16.7% de 6
+       brawler:1      genetic:Duelo   trajineras  80.0% de 10
+       brawler:1      genetic:Duelo       volcan  87.5% de 8
+       brawler:1      genetic:Grupo       azotea  33.3% de 3
+       brawler:1      genetic:Grupo     barranca   0.0% de 7
+       brawler:1      genetic:Grupo       cenote  57.1% de 14
+       brawler:1      genetic:Grupo      coliseo  80.0% de 5
+       brawler:1      genetic:Grupo         itam  58.3% de 12
+       brawler:1      genetic:Grupo   plataforma  50.0% de 8
+       brawler:1      genetic:Grupo       templo  42.9% de 7
+       brawler:1      genetic:Grupo   trajineras  66.7% de 6
+       brawler:1      genetic:Grupo       volcan  30.0% de 10
+       brawler:1    minizero-policy       azotea 100.0% de 2
+       brawler:1    minizero-policy     barranca 100.0% de 7
+       brawler:1    minizero-policy       cenote 100.0% de 8
+       brawler:1    minizero-policy      coliseo 100.0% de 4
+       brawler:1    minizero-policy         itam 100.0% de 13
+       brawler:1    minizero-policy   plataforma 100.0% de 8
+       brawler:1    minizero-policy       templo 100.0% de 5
+       brawler:1    minizero-policy   trajineras 100.0% de 5
+       brawler:1    minizero-policy       volcan  90.0% de 20
+       brawler:1 minizero-v2-policy       azotea  88.9% de 9
+       brawler:1 minizero-v2-policy     barranca  66.7% de 6
+       brawler:1 minizero-v2-policy       cenote  50.0% de 16
+       brawler:1 minizero-v2-policy      coliseo 100.0% de 4
+       brawler:1 minizero-v2-policy         itam  92.9% de 14
+       brawler:1 minizero-v2-policy   plataforma  80.0% de 5
+       brawler:1 minizero-v2-policy       templo  50.0% de 4
+       brawler:1 minizero-v2-policy   trajineras 100.0% de 6
+       brawler:1 minizero-v2-policy       volcan  37.5% de 8
+       brawler:1 minizero-v3-policy       azotea 100.0% de 4
+       brawler:1 minizero-v3-policy     barranca  75.0% de 8
+       brawler:1 minizero-v3-policy       cenote  85.7% de 14
+       brawler:1 minizero-v3-policy      coliseo 100.0% de 6
+       brawler:1 minizero-v3-policy         itam  90.0% de 10
+       brawler:1 minizero-v3-policy   plataforma  75.0% de 8
+       brawler:1 minizero-v3-policy       templo  75.0% de 4
+       brawler:1 minizero-v3-policy   trajineras  80.0% de 10
+       brawler:1 minizero-v3-policy       volcan 100.0% de 8
+       brawler:1            passive       azotea  85.7% de 7
+       brawler:1            passive     barranca  66.7% de 3
+       brawler:1            passive       cenote 100.0% de 9
+       brawler:1            passive      coliseo 100.0% de 7
+       brawler:1            passive         itam 100.0% de 17
+       brawler:1            passive   plataforma 100.0% de 7
+       brawler:1            passive       templo 100.0% de 6
+       brawler:1            passive   trajineras 100.0% de 4
+       brawler:1            passive       volcan 100.0% de 12
+       brawler:1             random       azotea 100.0% de 6
+       brawler:1             random     barranca 100.0% de 4
+       brawler:1             random       cenote  75.0% de 12
+       brawler:1             random      coliseo 100.0% de 2
+       brawler:1             random         itam  94.1% de 17
+       brawler:1             random   plataforma  71.4% de 7
+       brawler:1             random       templo 100.0% de 2
+       brawler:1             random   trajineras  91.7% de 12
+       brawler:1             random       volcan  90.0% de 10
+       brawler:2          brawler:3       azotea 100.0% de 4
+       brawler:2          brawler:3     barranca  40.0% de 5
+       brawler:2          brawler:3       cenote  31.8% de 22
+       brawler:2          brawler:3      coliseo  75.0% de 4
+       brawler:2          brawler:3         itam  75.0% de 12
+       brawler:2          brawler:3   plataforma  42.9% de 7
+       brawler:2          brawler:3       templo  66.7% de 3
+       brawler:2          brawler:3   trajineras  66.7% de 3
+       brawler:2          brawler:3       volcan  91.7% de 12
+       brawler:2              chase       azotea 100.0% de 5
+       brawler:2              chase     barranca  30.0% de 10
+       brawler:2              chase       cenote  83.3% de 6
+       brawler:2              chase      coliseo 100.0% de 7
+       brawler:2              chase         itam 100.0% de 18
+       brawler:2              chase   plataforma  71.4% de 7
+       brawler:2              chase       templo  66.7% de 3
+       brawler:2              chase   trajineras  60.0% de 5
+       brawler:2              chase       volcan  72.7% de 11
+       brawler:2               edge       azotea  80.0% de 5
+       brawler:2               edge     barranca  50.0% de 6
+       brawler:2               edge       cenote  80.0% de 10
+       brawler:2               edge      coliseo 100.0% de 7
+       brawler:2               edge         itam  86.7% de 15
+       brawler:2               edge   plataforma 100.0% de 5
+       brawler:2               edge       templo  33.3% de 3
+       brawler:2               edge   trajineras  80.0% de 5
+       brawler:2               edge       volcan  75.0% de 16
+       brawler:2      genetic:Duelo       azotea  75.0% de 4
+       brawler:2      genetic:Duelo     barranca  40.0% de 5
+       brawler:2      genetic:Duelo       cenote  61.5% de 13
+       brawler:2      genetic:Duelo      coliseo  88.9% de 9
+       brawler:2      genetic:Duelo         itam  87.5% de 16
+       brawler:2      genetic:Duelo   plataforma  40.0% de 10
+       brawler:2      genetic:Duelo       templo  50.0% de 4
+       brawler:2      genetic:Duelo   trajineras  50.0% de 4
+       brawler:2      genetic:Duelo       volcan  85.7% de 7
+       brawler:2      genetic:Grupo       azotea  50.0% de 6
+       brawler:2      genetic:Grupo     barranca  33.3% de 3
+       brawler:2      genetic:Grupo       cenote  29.4% de 17
+       brawler:2      genetic:Grupo      coliseo 100.0% de 4
+       brawler:2      genetic:Grupo         itam  28.6% de 14
+       brawler:2      genetic:Grupo   plataforma  20.0% de 5
+       brawler:2      genetic:Grupo       templo  50.0% de 2
+       brawler:2      genetic:Grupo   trajineras  40.0% de 10
+       brawler:2      genetic:Grupo       volcan  54.5% de 11
+       brawler:2    minizero-policy       azotea 100.0% de 4
+       brawler:2    minizero-policy     barranca  33.3% de 6
+       brawler:2    minizero-policy       cenote  92.9% de 14
+       brawler:2    minizero-policy      coliseo 100.0% de 6
+       brawler:2    minizero-policy         itam  92.9% de 14
+       brawler:2    minizero-policy   plataforma 100.0% de 7
+       brawler:2    minizero-policy       templo  71.4% de 7
+       brawler:2    minizero-policy   trajineras  80.0% de 5
+       brawler:2    minizero-policy       volcan  88.9% de 9
+       brawler:2 minizero-v2-policy       azotea 100.0% de 1
+       brawler:2 minizero-v2-policy     barranca 100.0% de 2
+       brawler:2 minizero-v2-policy       cenote  72.7% de 11
+       brawler:2 minizero-v2-policy      coliseo 100.0% de 4
+       brawler:2 minizero-v2-policy         itam  88.2% de 17
+       brawler:2 minizero-v2-policy   plataforma  80.0% de 10
+       brawler:2 minizero-v2-policy       templo  42.9% de 7
+       brawler:2 minizero-v2-policy   trajineras  66.7% de 6
+       brawler:2 minizero-v2-policy       volcan  57.1% de 14
+       brawler:2 minizero-v3-policy       azotea 100.0% de 5
+       brawler:2 minizero-v3-policy     barranca  33.3% de 6
+       brawler:2 minizero-v3-policy       cenote  64.3% de 14
+       brawler:2 minizero-v3-policy      coliseo 100.0% de 5
+       brawler:2 minizero-v3-policy         itam  78.6% de 14
+       brawler:2 minizero-v3-policy   plataforma  66.7% de 9
+       brawler:2 minizero-v3-policy       templo 100.0% de 6
+       brawler:2 minizero-v3-policy   trajineras  50.0% de 2
+       brawler:2 minizero-v3-policy       volcan  90.9% de 11
+       brawler:2            passive       azotea 100.0% de 7
+       brawler:2            passive     barranca 100.0% de 3
+       brawler:2            passive       cenote  80.0% de 10
+       brawler:2            passive      coliseo 100.0% de 8
+       brawler:2            passive         itam 100.0% de 19
+       brawler:2            passive   plataforma  87.5% de 8
+       brawler:2            passive       templo 100.0% de 5
+       brawler:2            passive   trajineras  60.0% de 5
+       brawler:2            passive       volcan  71.4% de 7
+       brawler:2             random       azotea  87.5% de 8
+       brawler:2             random     barranca 100.0% de 1
+       brawler:2             random       cenote  85.7% de 14
+       brawler:2             random      coliseo  83.3% de 6
+       brawler:2             random         itam  71.4% de 14
+       brawler:2             random   plataforma  60.0% de 5
+       brawler:2             random       templo 100.0% de 4
+       brawler:2             random   trajineras 100.0% de 7
+       brawler:2             random       volcan  92.3% de 13
+       brawler:3              chase       azotea 100.0% de 5
+       brawler:3              chase     barranca   0.0% de 2
+       brawler:3              chase       cenote  92.3% de 13
+       brawler:3              chase      coliseo 100.0% de 3
+       brawler:3              chase         itam  73.3% de 15
+       brawler:3              chase   plataforma  85.7% de 14
+       brawler:3              chase       templo  66.7% de 3
+       brawler:3              chase   trajineras  60.0% de 5
+       brawler:3              chase       volcan  66.7% de 12
+       brawler:3               edge       azotea 100.0% de 7
+       brawler:3               edge     barranca  50.0% de 2
+       brawler:3               edge       cenote  91.7% de 12
+       brawler:3               edge      coliseo 100.0% de 6
+       brawler:3               edge         itam  88.2% de 17
+       brawler:3               edge   plataforma 100.0% de 3
+       brawler:3               edge       templo  83.3% de 6
+       brawler:3               edge   trajineras  80.0% de 5
+       brawler:3               edge       volcan  85.7% de 14
+       brawler:3      genetic:Duelo       azotea 100.0% de 3
+       brawler:3      genetic:Duelo     barranca   0.0% de 4
+       brawler:3      genetic:Duelo       cenote  88.9% de 9
+       brawler:3      genetic:Duelo      coliseo 100.0% de 4
+       brawler:3      genetic:Duelo         itam  72.2% de 18
+       brawler:3      genetic:Duelo   plataforma  36.4% de 11
+       brawler:3      genetic:Duelo       templo  75.0% de 4
+       brawler:3      genetic:Duelo   trajineras  50.0% de 2
+       brawler:3      genetic:Duelo       volcan  70.6% de 17
+       brawler:3      genetic:Grupo       azotea  75.0% de 4
+       brawler:3      genetic:Grupo     barranca   0.0% de 4
+       brawler:3      genetic:Grupo       cenote  66.7% de 15
+       brawler:3      genetic:Grupo      coliseo 100.0% de 3
+       brawler:3      genetic:Grupo         itam  50.0% de 14
+       brawler:3      genetic:Grupo   plataforma  42.9% de 7
+       brawler:3      genetic:Grupo       templo  42.9% de 7
+       brawler:3      genetic:Grupo   trajineras  33.3% de 6
+       brawler:3      genetic:Grupo       volcan  58.3% de 12
+       brawler:3    minizero-policy       azotea 100.0% de 4
+       brawler:3    minizero-policy     barranca 100.0% de 7
+       brawler:3    minizero-policy       cenote  90.9% de 11
+       brawler:3    minizero-policy      coliseo 100.0% de 7
+       brawler:3    minizero-policy         itam 100.0% de 13
+       brawler:3    minizero-policy   plataforma 100.0% de 5
+       brawler:3    minizero-policy       templo 100.0% de 8
+       brawler:3    minizero-policy   trajineras 100.0% de 6
+       brawler:3    minizero-policy       volcan  90.9% de 11
+       brawler:3 minizero-v2-policy       azotea  71.4% de 7
+       brawler:3 minizero-v2-policy     barranca  75.0% de 4
+       brawler:3 minizero-v2-policy       cenote  70.0% de 20
+       brawler:3 minizero-v2-policy      coliseo 100.0% de 5
+       brawler:3 minizero-v2-policy         itam  76.9% de 13
+       brawler:3 minizero-v2-policy   plataforma  87.5% de 8
+       brawler:3 minizero-v2-policy       templo  33.3% de 6
+       brawler:3 minizero-v2-policy   trajineras 100.0% de 2
+       brawler:3 minizero-v2-policy       volcan  57.1% de 7
+       brawler:3 minizero-v3-policy       azotea  87.5% de 8
+       brawler:3 minizero-v3-policy     barranca  40.0% de 5
+       brawler:3 minizero-v3-policy       cenote  90.9% de 11
+       brawler:3 minizero-v3-policy      coliseo 100.0% de 6
+       brawler:3 minizero-v3-policy         itam  94.1% de 17
+       brawler:3 minizero-v3-policy   plataforma  66.7% de 9
+       brawler:3 minizero-v3-policy       templo 100.0% de 2
+       brawler:3 minizero-v3-policy   trajineras  50.0% de 6
+       brawler:3 minizero-v3-policy       volcan 100.0% de 8
+       brawler:3            passive       azotea 100.0% de 2
+       brawler:3            passive     barranca  66.7% de 3
+       brawler:3            passive       cenote  77.8% de 18
+       brawler:3            passive      coliseo 100.0% de 6
+       brawler:3            passive         itam  94.4% de 18
+       brawler:3            passive   plataforma 100.0% de 9
+       brawler:3            passive       templo  75.0% de 4
+       brawler:3            passive   trajineras 100.0% de 2
+       brawler:3            passive       volcan  80.0% de 10
+       brawler:3             random       azotea  80.0% de 5
+       brawler:3             random       cenote  76.9% de 13
+       brawler:3             random      coliseo 100.0% de 4
+       brawler:3             random         itam  77.3% de 22
+       brawler:3             random   plataforma  85.7% de 7
+       brawler:3             random       templo  75.0% de 4
+       brawler:3             random   trajineras 100.0% de 6
+       brawler:3             random       volcan  72.7% de 11
+           chase               edge       azotea   0.0% de 7
+           chase               edge     barranca 100.0% de 2
+           chase               edge       cenote  16.7% de 18
+           chase               edge      coliseo   0.0% de 6
+           chase               edge         itam  41.7% de 12
+           chase               edge   plataforma  22.2% de 9
+           chase               edge       templo   0.0% de 6
+           chase               edge   trajineras  71.4% de 7
+           chase               edge       volcan  80.0% de 5
+           chase    minizero-policy       azotea 100.0% de 5
+           chase    minizero-policy     barranca   0.0% de 1
+           chase    minizero-policy       cenote  90.0% de 10
+           chase    minizero-policy      coliseo  66.7% de 3
+           chase    minizero-policy         itam  94.1% de 17
+           chase    minizero-policy   plataforma 100.0% de 9
+           chase    minizero-policy       templo  66.7% de 9
+           chase    minizero-policy   trajineras  85.7% de 7
+           chase    minizero-policy       volcan  54.5% de 11
+           chase minizero-v2-policy       azotea  50.0% de 4
+           chase minizero-v2-policy     barranca 100.0% de 1
+           chase minizero-v2-policy       cenote  72.2% de 18
+           chase minizero-v2-policy      coliseo   0.0% de 2
+           chase minizero-v2-policy         itam  40.0% de 20
+           chase minizero-v2-policy   plataforma  54.5% de 11
+           chase minizero-v2-policy       templo  33.3% de 3
+           chase minizero-v2-policy   trajineras 100.0% de 5
+           chase minizero-v2-policy       volcan  62.5% de 8
+           chase minizero-v3-policy       azotea  66.7% de 3
+           chase minizero-v3-policy     barranca  50.0% de 6
+           chase minizero-v3-policy       cenote  75.0% de 12
+           chase minizero-v3-policy      coliseo  33.3% de 6
+           chase minizero-v3-policy         itam  43.8% de 16
+           chase minizero-v3-policy   plataforma  20.0% de 10
+           chase minizero-v3-policy       templo  28.6% de 7
+           chase minizero-v3-policy   trajineras  50.0% de 4
+           chase minizero-v3-policy       volcan  62.5% de 8
+           chase            passive       azotea 100.0% de 3
+           chase            passive     barranca   0.0% de 6
+           chase            passive       cenote 100.0% de 14
+           chase            passive      coliseo 100.0% de 2
+           chase            passive         itam  88.9% de 18
+           chase            passive   plataforma  88.9% de 9
+           chase            passive       templo  66.7% de 6
+           chase            passive   trajineras 100.0% de 4
+           chase            passive       volcan 100.0% de 10
+           chase             random       azotea  75.0% de 4
+           chase             random     barranca  66.7% de 6
+           chase             random       cenote  75.0% de 16
+           chase             random      coliseo 100.0% de 6
+           chase             random         itam 100.0% de 12
+           chase             random   plataforma  66.7% de 6
+           chase             random       templo  62.5% de 8
+           chase             random   trajineras 100.0% de 4
+           chase             random       volcan  90.0% de 10
+            edge    minizero-policy       azotea  16.7% de 6
+            edge    minizero-policy     barranca  33.3% de 3
+            edge    minizero-policy       cenote  41.7% de 12
+            edge    minizero-policy      coliseo 100.0% de 4
+            edge    minizero-policy         itam  35.3% de 17
+            edge    minizero-policy   plataforma  86.7% de 15
+            edge    minizero-policy       templo  83.3% de 6
+            edge    minizero-policy   trajineras 100.0% de 4
+            edge    minizero-policy       volcan   0.0% de 5
+            edge minizero-v2-policy       azotea 100.0% de 3
+            edge minizero-v2-policy     barranca   0.0% de 8
+            edge minizero-v2-policy       cenote  62.5% de 16
+            edge minizero-v2-policy      coliseo 100.0% de 2
+            edge minizero-v2-policy         itam  14.3% de 14
+            edge minizero-v2-policy   plataforma 100.0% de 9
+            edge minizero-v2-policy       templo  33.3% de 6
+            edge minizero-v2-policy   trajineras  50.0% de 8
+            edge minizero-v2-policy       volcan  16.7% de 6
+            edge minizero-v3-policy       azotea  40.0% de 5
+            edge minizero-v3-policy     barranca  40.0% de 5
+            edge minizero-v3-policy       cenote  75.0% de 12
+            edge minizero-v3-policy      coliseo 100.0% de 5
+            edge minizero-v3-policy         itam  50.0% de 14
+            edge minizero-v3-policy   plataforma  80.0% de 10
+            edge minizero-v3-policy       templo  71.4% de 7
+            edge minizero-v3-policy   trajineras   0.0% de 1
+            edge minizero-v3-policy       volcan  30.8% de 13
+            edge            passive       azotea   0.0% de 4
+            edge            passive     barranca   0.0% de 7
+            edge            passive       cenote  63.2% de 19
+            edge            passive      coliseo  33.3% de 3
+            edge            passive         itam  44.4% de 9
+            edge            passive   plataforma  71.4% de 7
+            edge            passive       templo  83.3% de 6
+            edge            passive   trajineras  80.0% de 5
+            edge            passive       volcan  41.7% de 12
+            edge             random       azotea 100.0% de 6
+            edge             random     barranca 100.0% de 5
+            edge             random       cenote  93.3% de 15
+            edge             random      coliseo 100.0% de 4
+            edge             random         itam  75.0% de 12
+            edge             random   plataforma  90.0% de 10
+            edge             random       templo 100.0% de 5
+            edge             random   trajineras 100.0% de 7
+            edge             random       volcan  75.0% de 8
+   genetic:Duelo              chase       azotea  50.0% de 2
+   genetic:Duelo              chase     barranca  33.3% de 6
+   genetic:Duelo              chase       cenote  43.8% de 16
+   genetic:Duelo              chase      coliseo 100.0% de 4
+   genetic:Duelo              chase         itam  46.7% de 15
+   genetic:Duelo              chase   plataforma  66.7% de 6
+   genetic:Duelo              chase       templo  50.0% de 4
+   genetic:Duelo              chase   trajineras  50.0% de 6
+   genetic:Duelo              chase       volcan  30.8% de 13
+   genetic:Duelo               edge       azotea   0.0% de 1
+   genetic:Duelo               edge     barranca   0.0% de 5
+   genetic:Duelo               edge       cenote  27.8% de 18
+   genetic:Duelo               edge      coliseo   0.0% de 6
+   genetic:Duelo               edge         itam  23.5% de 17
+   genetic:Duelo               edge   plataforma  77.8% de 9
+   genetic:Duelo               edge       templo  50.0% de 6
+   genetic:Duelo               edge   trajineras   0.0% de 2
+   genetic:Duelo               edge       volcan   0.0% de 8
+   genetic:Duelo      genetic:Grupo       azotea  66.7% de 6
+   genetic:Duelo      genetic:Grupo     barranca  20.0% de 5
+   genetic:Duelo      genetic:Grupo       cenote  15.4% de 13
+   genetic:Duelo      genetic:Grupo      coliseo  66.7% de 9
+   genetic:Duelo      genetic:Grupo         itam  27.3% de 11
+   genetic:Duelo      genetic:Grupo   plataforma  66.7% de 6
+   genetic:Duelo      genetic:Grupo       templo  33.3% de 3
+   genetic:Duelo      genetic:Grupo   trajineras  14.3% de 7
+   genetic:Duelo      genetic:Grupo       volcan  33.3% de 12
+   genetic:Duelo    minizero-policy       azotea  57.1% de 7
+   genetic:Duelo    minizero-policy     barranca   0.0% de 4
+   genetic:Duelo    minizero-policy       cenote  23.1% de 13
+   genetic:Duelo    minizero-policy      coliseo  55.6% de 9
+   genetic:Duelo    minizero-policy         itam  31.2% de 16
+   genetic:Duelo    minizero-policy   plataforma  75.0% de 4
+   genetic:Duelo    minizero-policy       templo 100.0% de 4
+   genetic:Duelo    minizero-policy   trajineras   0.0% de 3
+   genetic:Duelo    minizero-policy       volcan  16.7% de 12
+   genetic:Duelo minizero-v2-policy       azotea  50.0% de 4
+   genetic:Duelo minizero-v2-policy     barranca  50.0% de 4
+   genetic:Duelo minizero-v2-policy       cenote   7.7% de 13
+   genetic:Duelo minizero-v2-policy      coliseo  75.0% de 4
+   genetic:Duelo minizero-v2-policy         itam  35.7% de 14
+   genetic:Duelo minizero-v2-policy   plataforma  57.1% de 7
+   genetic:Duelo minizero-v2-policy       templo  80.0% de 5
+   genetic:Duelo minizero-v2-policy   trajineras  25.0% de 4
+   genetic:Duelo minizero-v2-policy       volcan  35.3% de 17
+   genetic:Duelo minizero-v3-policy       azotea 100.0% de 2
+   genetic:Duelo minizero-v3-policy     barranca   0.0% de 4
+   genetic:Duelo minizero-v3-policy       cenote  44.4% de 9
+   genetic:Duelo minizero-v3-policy      coliseo  16.7% de 6
+   genetic:Duelo minizero-v3-policy         itam  22.7% de 22
+   genetic:Duelo minizero-v3-policy   plataforma  75.0% de 8
+   genetic:Duelo minizero-v3-policy       templo 100.0% de 6
+   genetic:Duelo minizero-v3-policy   trajineras  25.0% de 8
+   genetic:Duelo minizero-v3-policy       volcan  42.9% de 7
+   genetic:Duelo            passive       azotea   0.0% de 7
+   genetic:Duelo            passive     barranca   0.0% de 2
+   genetic:Duelo            passive       cenote   7.7% de 13
+   genetic:Duelo            passive      coliseo  33.3% de 6
+   genetic:Duelo            passive         itam  40.0% de 15
+   genetic:Duelo            passive   plataforma  66.7% de 6
+   genetic:Duelo            passive       templo  83.3% de 6
+   genetic:Duelo            passive   trajineras  60.0% de 5
+   genetic:Duelo            passive       volcan  33.3% de 12
+   genetic:Duelo             random       azotea 100.0% de 3
+   genetic:Duelo             random     barranca 100.0% de 6
+   genetic:Duelo             random       cenote  87.5% de 16
+   genetic:Duelo             random      coliseo  80.0% de 5
+   genetic:Duelo             random         itam  76.5% de 17
+   genetic:Duelo             random   plataforma  87.5% de 8
+   genetic:Duelo             random       templo 100.0% de 3
+   genetic:Duelo             random   trajineras 100.0% de 1
+   genetic:Duelo             random       volcan  69.2% de 13
+   genetic:Grupo              chase       azotea  66.7% de 3
+   genetic:Grupo              chase     barranca  50.0% de 2
+   genetic:Grupo              chase       cenote  88.9% de 18
+   genetic:Grupo              chase      coliseo   0.0% de 8
+   genetic:Grupo              chase         itam  83.3% de 6
+   genetic:Grupo              chase   plataforma  80.0% de 10
+   genetic:Grupo              chase       templo  75.0% de 8
+   genetic:Grupo              chase   trajineras 100.0% de 4
+   genetic:Grupo              chase       volcan  76.9% de 13
+   genetic:Grupo               edge       azotea  83.3% de 6
+   genetic:Grupo               edge     barranca 100.0% de 4
+   genetic:Grupo               edge       cenote  50.0% de 4
+   genetic:Grupo               edge      coliseo  14.3% de 7
+   genetic:Grupo               edge         itam  89.5% de 19
+   genetic:Grupo               edge   plataforma  72.7% de 11
+   genetic:Grupo               edge       templo  75.0% de 4
+   genetic:Grupo               edge   trajineras  87.5% de 8
+   genetic:Grupo               edge       volcan  66.7% de 9
+   genetic:Grupo    minizero-policy       azotea  60.0% de 5
+   genetic:Grupo    minizero-policy     barranca  33.3% de 6
+   genetic:Grupo    minizero-policy       cenote  69.2% de 13
+   genetic:Grupo    minizero-policy      coliseo  16.7% de 6
+   genetic:Grupo    minizero-policy         itam 100.0% de 15
+   genetic:Grupo    minizero-policy   plataforma 100.0% de 7
+   genetic:Grupo    minizero-policy       templo 100.0% de 3
+   genetic:Grupo    minizero-policy   trajineras 100.0% de 4
+   genetic:Grupo    minizero-policy       volcan  61.5% de 13
+   genetic:Grupo minizero-v2-policy       azotea   0.0% de 4
+   genetic:Grupo minizero-v2-policy     barranca   0.0% de 1
+   genetic:Grupo minizero-v2-policy       cenote  76.5% de 17
+   genetic:Grupo minizero-v2-policy      coliseo   0.0% de 4
+   genetic:Grupo minizero-v2-policy         itam  75.0% de 12
+   genetic:Grupo minizero-v2-policy   plataforma  90.0% de 10
+   genetic:Grupo minizero-v2-policy       templo  75.0% de 4
+   genetic:Grupo minizero-v2-policy   trajineras  50.0% de 4
+   genetic:Grupo minizero-v2-policy       volcan  68.8% de 16
+   genetic:Grupo minizero-v3-policy       azotea  60.0% de 5
+   genetic:Grupo minizero-v3-policy     barranca   0.0% de 1
+   genetic:Grupo minizero-v3-policy       cenote  72.2% de 18
+   genetic:Grupo minizero-v3-policy      coliseo   0.0% de 8
+   genetic:Grupo minizero-v3-policy         itam  80.0% de 20
+   genetic:Grupo minizero-v3-policy   plataforma  50.0% de 6
+   genetic:Grupo minizero-v3-policy       templo  66.7% de 3
+   genetic:Grupo minizero-v3-policy   trajineras  50.0% de 6
+   genetic:Grupo minizero-v3-policy       volcan  80.0% de 5
+   genetic:Grupo            passive       azotea  80.0% de 5
+   genetic:Grupo            passive     barranca   0.0% de 6
+   genetic:Grupo            passive       cenote  84.6% de 13
+   genetic:Grupo            passive      coliseo   0.0% de 2
+   genetic:Grupo            passive         itam  88.9% de 18
+   genetic:Grupo            passive   plataforma 100.0% de 11
+   genetic:Grupo            passive       templo 100.0% de 5
+   genetic:Grupo            passive   trajineras 100.0% de 5
+   genetic:Grupo            passive       volcan 100.0% de 7
+   genetic:Grupo             random       azotea  77.8% de 9
+   genetic:Grupo             random     barranca 100.0% de 1
+   genetic:Grupo             random       cenote  72.7% de 11
+   genetic:Grupo             random      coliseo  83.3% de 6
+   genetic:Grupo             random         itam  81.2% de 16
+   genetic:Grupo             random   plataforma  91.7% de 12
+   genetic:Grupo             random       templo  75.0% de 4
+   genetic:Grupo             random   trajineras  90.9% de 11
+   genetic:Grupo             random       volcan 100.0% de 2
+ minizero-policy            passive       azotea  25.0% de 4
+ minizero-policy            passive     barranca   0.0% de 3
+ minizero-policy            passive       cenote  46.7% de 15
+ minizero-policy            passive      coliseo  50.0% de 8
+ minizero-policy            passive         itam  41.7% de 12
+ minizero-policy            passive   plataforma  50.0% de 10
+ minizero-policy            passive       templo  60.0% de 5
+ minizero-policy            passive   trajineras  75.0% de 4
+ minizero-policy            passive       volcan  72.7% de 11
+ minizero-policy             random       azotea 100.0% de 6
+ minizero-policy             random     barranca 100.0% de 3
+ minizero-policy             random       cenote 100.0% de 19
+ minizero-policy             random      coliseo 100.0% de 6
+ minizero-policy             random         itam 100.0% de 11
+ minizero-policy             random   plataforma 100.0% de 12
+ minizero-policy             random       templo 100.0% de 5
+ minizero-policy             random   trajineras 100.0% de 1
+ minizero-policy             random       volcan 100.0% de 9
+minizero-v2-policy    minizero-policy       azotea  66.7% de 3
+minizero-v2-policy    minizero-policy     barranca   0.0% de 5
+minizero-v2-policy    minizero-policy       cenote  89.5% de 19
+minizero-v2-policy    minizero-policy      coliseo  83.3% de 6
+minizero-v2-policy    minizero-policy         itam  88.2% de 17
+minizero-v2-policy    minizero-policy   plataforma  80.0% de 5
+minizero-v2-policy    minizero-policy       templo  50.0% de 6
+minizero-v2-policy    minizero-policy   trajineras  50.0% de 4
+minizero-v2-policy    minizero-policy       volcan  42.9% de 7
+minizero-v2-policy            passive       azotea  75.0% de 4
+minizero-v2-policy            passive     barranca   0.0% de 5
+minizero-v2-policy            passive       cenote  54.5% de 11
+minizero-v2-policy            passive      coliseo  33.3% de 3
+minizero-v2-policy            passive         itam  86.7% de 15
+minizero-v2-policy            passive   plataforma  90.0% de 10
+minizero-v2-policy            passive       templo  80.0% de 5
+minizero-v2-policy            passive   trajineras  60.0% de 5
+minizero-v2-policy            passive       volcan  42.9% de 14
+minizero-v2-policy             random       azotea 100.0% de 7
+minizero-v2-policy             random     barranca 100.0% de 2
+minizero-v2-policy             random       cenote  50.0% de 12
+minizero-v2-policy             random      coliseo 100.0% de 3
+minizero-v2-policy             random         itam  75.0% de 20
+minizero-v2-policy             random   plataforma  62.5% de 8
+minizero-v2-policy             random       templo 100.0% de 3
+minizero-v2-policy             random   trajineras 100.0% de 6
+minizero-v2-policy             random       volcan  90.9% de 11
+minizero-v3-policy    minizero-policy       azotea  66.7% de 3
+minizero-v3-policy    minizero-policy     barranca   0.0% de 4
+minizero-v3-policy    minizero-policy       cenote  90.9% de 11
+minizero-v3-policy    minizero-policy      coliseo  33.3% de 3
+minizero-v3-policy    minizero-policy         itam  93.3% de 15
+minizero-v3-policy    minizero-policy   plataforma  91.7% de 12
+minizero-v3-policy    minizero-policy       templo  55.6% de 9
+minizero-v3-policy    minizero-policy   trajineras  25.0% de 4
+minizero-v3-policy    minizero-policy       volcan  81.8% de 11
+minizero-v3-policy minizero-v2-policy       azotea  71.4% de 7
+minizero-v3-policy minizero-v2-policy     barranca  33.3% de 3
+minizero-v3-policy minizero-v2-policy       cenote  50.0% de 10
+minizero-v3-policy minizero-v2-policy      coliseo  16.7% de 6
+minizero-v3-policy minizero-v2-policy         itam  40.0% de 10
+minizero-v3-policy minizero-v2-policy   plataforma  83.3% de 12
+minizero-v3-policy minizero-v2-policy       templo  42.9% de 7
+minizero-v3-policy minizero-v2-policy   trajineras  33.3% de 6
+minizero-v3-policy minizero-v2-policy       volcan  72.7% de 11
+minizero-v3-policy            passive       azotea  40.0% de 5
+minizero-v3-policy            passive     barranca   0.0% de 3
+minizero-v3-policy            passive       cenote  95.5% de 22
+minizero-v3-policy            passive      coliseo  50.0% de 6
+minizero-v3-policy            passive         itam 100.0% de 11
+minizero-v3-policy            passive   plataforma 100.0% de 8
+minizero-v3-policy            passive       templo 100.0% de 5
+minizero-v3-policy            passive   trajineras  75.0% de 4
+minizero-v3-policy            passive       volcan  75.0% de 8
+minizero-v3-policy             random       azotea 100.0% de 3
+minizero-v3-policy             random     barranca   0.0% de 2
+minizero-v3-policy             random       cenote 100.0% de 8
+minizero-v3-policy             random      coliseo 100.0% de 6
+minizero-v3-policy             random         itam  81.2% de 16
+minizero-v3-policy             random   plataforma  57.1% de 7
+minizero-v3-policy             random       templo  62.5% de 8
+minizero-v3-policy             random   trajineras  75.0% de 4
+minizero-v3-policy             random       volcan  88.9% de 18
+          random            passive       azotea   0.0% de 2
+          random            passive     barranca   0.0% de 5
+          random            passive       cenote   0.0% de 18
+          random            passive      coliseo   0.0% de 1
+          random            passive         itam   0.0% de 20
+          random            passive   plataforma   0.0% de 6
+          random            passive       templo   0.0% de 5
+          random            passive   trajineras   0.0% de 2
+          random            passive       volcan   0.0% de 13

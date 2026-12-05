@@ -1,0 +1,2 @@
+model:LSTM10000050       gana 15/72 a brawler:3 en 9 escenario(s), 14.1 s por ronda
+model:Lstm128            gana 3/72 a brawler:3 en 9 escenario(s), 3.5 s por ronda

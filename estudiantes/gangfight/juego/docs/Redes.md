@@ -1,0 +1,55 @@
+# Las redes neuronales de GangFight, en orden
+
+El repositorio tenía **248 archivos de redes** y solo **145 son distintos**. Los otros 103 son copias exactas. Ninguna red se editó, movió ni borró al hacer esta lista.
+
+- La lista completa, archivo por archivo, está en [Redes.csv](Redes.csv). Ya incluye a Jaguar, así que son 249. La columna `copia_exacta_de` dice cuáles sobran.
+- Se vuelve a generar con `python3 training/inventario_redes.py`.
+
+## Las que se pueden jugar, de más fuerte a más débil
+
+Un torneo de todos contra todos en los nueve escenarios, con la física real de las partidas: 8,640 rondas, 1,080 por rival. Los porcentajes son victorias contra los otros 15 rivales, donde están también las CPU, los bots genéticos y los bots simples. Las dos LSTM tienen memoria y se midieron aparte, contra la CPU difícil. [Resultados completos](../training/dojo/resultados/torneo-base.txt)
+
+| Red | Archivo | Entrenó | Entradas y parámetros | Victorias | ¿En el menú? |
+| --- | --- | --- | --- | ---: | :---: |
+| **Jaguar** | `Jaguar/Jaguar.onnx` | Esta entrega | 343 · 709,648 | **97.6 %** en su propia prueba | Sí |
+| **NN V5 +10 M** | `V5/NN_V5_10M.onnx` | Ozy | 565 · 824,348 | 69.2 % | Sí |
+| **NN V4 +10 M** | `V4/NN_V4_10M.onnx` | Ozy | 526 · 804,380 | 65.7 % | Sí |
+| MiniZero v3 | `MiniZero/V3Selected.txt` | Paris | 24 · 689 | 47.0 % | Sí |
+| MiniZero v2 | `MiniZero/V2Seed42.txt` | Paris | 24 · 689 | 46.6 % | No |
+| NN 18.86 M | `V4/NN18860266.onnx` | Ozy | 526 · 804,380 | 36.7 % | Sí |
+| OZY_NN 5 M | `V4/OZY_NN.onnx` | Ozy | 526 · 804,380 | 36.5 % | No |
+| MiniZero v1 | `MiniZero/Seed41.txt` | Paris | 24 · 689 | 32.6 % | No |
+| LSTM 10 M | `V4/LSTM10000050.onnx` | Ozy | 526 · 863,516 | 15 de 72 | Sí |
+| LSTM piloto | `V4/Lstm128.onnx` | Ozy | 526 · 863,516 | 3 de 72 | No |
+
+Para comparar, en el mismo torneo la CPU del juego ganó entre 68 % y 69 %, Genético grupo 64.1 %, `chase` 46.3 %, `edge` 46.5 % y los controles al azar 12.6 %.
+
+## Lo que conviene cambiar
+
+Son recomendaciones. Las redes las entrenaron tus compañeros, así que confírmalo con quien la hizo antes de borrar.
+
+### No sirven
+
+| Red | Por qué | Qué pasa si se quita |
+| --- | --- | --- |
+| `V4/Lstm128.onnx` · 3.5 MB | Fue una prueba técnica de 32,834 decisiones. Ganó 3 de 72 rondas a la CPU difícil y casi siempre se cae sola | Nada en el juego: no sale en el menú. Hay que borrar su mención en `FighterAgent.cs` y en el README |
+| `V4/OZY_NN.onnx` · 3.2 MB | Es la versión vieja de NN 18.86 M y juega igual que ella | Nada en el menú. La usan `FighterAgent.cs` y el README |
+| `V4/NN18860266.onnx` · 3.2 MB | Perdió contra sus dos hijas, NN V4 y V5 +10 M, 72 % y 74 % de las veces, y también contra los bots simples | Sale del menú |
+| `V4/LSTM10000050.onnx` · 3.5 MB | Ganó 15 de 72 rondas a la CPU difícil | Sale del menú |
+
+### Se repiten
+
+- **NN V4 +10 M y NN V5 +10 M** juegan igual de bien: en 72 rondas directas quedaron 35 a 36. Con una basta. Yo dejaría la V5, que además ve los objetos.
+
+### Copias exactas
+
+| Dónde | Archivos | ¿Se pueden borrar? |
+| --- | ---: | --- |
+| `results/benchmark-*`, redes V3 | 68 · 62.6 MB | **Sí, todas.** Tienen 86 entradas y el juego actual ya no las puede cargar. Los informes de velocidad solo usan los resúmenes que están junto a ellas |
+| `results/pilot-*`, redes V3 | 14 · 6.0 MB | Se puede, pero `compare_timed.py` ya no podría rehacer su informe |
+| `results/`, copias de redes V4, V5 y LSTM | 6 · 16.9 MB | Mejor no: cuatro las leen los scripts del experimento de objetos |
+| `training/minizero/`, MiniZero y Albatross | 60 copias · 0.5 MB | **No.** Las pruebas automáticas las comparan con las del juego |
+
+### Un detalle que encontré de paso
+
+La CPU **fácil** gana lo mismo que la difícil cuando pelean entre ellas: en 72 rondas directas quedaron 35 a 37. Los tres niveles casi no se distinguen en fuerza.

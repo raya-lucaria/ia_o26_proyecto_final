@@ -39,7 +39,9 @@ namespace GangFight
         public bool ReplayAgent, InteractiveLayout;
         public int ReplayRound, SeatOffset;
         public bool BrawlSmoke;
-        public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke;
+        // Gimnasio de entrenamiento propio (Runtime/Dojo): simula sin ML-Agents y con la física completa de pelea.
+        public bool Dojo;
+        public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke && !Dojo;
 
         internal static RunOptions Parse(string[] args, bool inPlayScene)
         {
@@ -49,6 +51,7 @@ namespace GangFight
             options.Evaluate = mode == "evaluate";
             options.Smoke = mode == "smoke";
             options.BrawlSmoke = mode == "brawlsmoke";
+            options.Dojo = mode == "dojo";
             options.SelfPlay = mode == "selfplay";
             options.EventFile = Read(args, "--gf-events");
             options.ReplayFile = Read(args, "--gf-replay");
@@ -67,7 +70,7 @@ namespace GangFight
             options.FrameDirectory = Read(args, "--gf-frame-dir");
             options.FrameWidth = Integer(args, "--gf-frame-width", options.FrameWidth, 320, 1920);
             options.FrameHeight = Integer(args, "--gf-frame-height", options.FrameHeight, 180, 1080);
-            options.Arenas = Integer(args, "--gf-arenas", 1, 1, 8);
+            options.Arenas = Integer(args, "--gf-arenas", 1, 1, options.Dojo ? 64 : 8);
             options.Timeout = Number(args, "--gf-timeout", 60, 1, 600);
             options.HalfSize = Number(args, "--gf-half-size", DefaultHalfSize, 2.7f, 8);
             options.SpawnRadius = Number(args, "--gf-spawn-radius", options.SpawnRadius, .5f, 3.84f);
@@ -77,7 +80,7 @@ namespace GangFight
                 throw new ArgumentException($"Escenario desconocido: {options.Stage}. Usa {string.Join(", ", StageIds)}.");
             if (options.PerturbedProp >= 0 && (options.Stage != "cenote" || !options.PlacementSeed.HasValue))
                 throw new ArgumentException("--gf-perturb-prop-id requiere Cenote y --gf-placement-seed.");
-            options.Brawl = options.Session || options.BrawlSmoke || Array.IndexOf(args, "--gf-brawl") >= 0;
+            options.Brawl = options.Session || options.BrawlSmoke || options.Dojo || Array.IndexOf(args, "--gf-brawl") >= 0;
             options.ThrowMultiplier = Number(args, "--gf-throw-multiplier", options.ThrowMultiplier, 1, 3);
             if (options.Shaping && mode != "passive")
                 throw new ArgumentException("--gf-shaping requiere --gf-mode passive.");
@@ -94,6 +97,9 @@ namespace GangFight
                     break;
                 case "brawlsmoke":
                     options.Roles = new[] { "passive", "passive" };
+                    break;
+                case "dojo":
+                    options.Roles = new[] { "dojo", "dojo" };
                     break;
                 case "selfplay":
                     options.Roles = new[] { "learn", "learn" };
@@ -146,9 +152,9 @@ namespace GangFight
         }
 
         private static bool ValidRole(string role) => role is
-            "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or
+            "keyboard" or "learn" or "dojo" or "passive" or "random" or "chase" or "edge" or "brawler" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
-            "minizero-v2-policy" or "minizero-v3-policy" ||
+            "minizero-v2-policy" or "minizero-v3-policy" or "jaguar" ||
             ModelRoles.IsModelRole(role) ||
             // Bot de reglas con genes evolucionados: carga Resources/Genomes/<Nombre>.json.
             role.StartsWith("genetic:", StringComparison.Ordinal) && role.Length > 8;

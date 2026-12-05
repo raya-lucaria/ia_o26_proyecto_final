@@ -42,6 +42,11 @@ namespace GangFight
             {
                 string[] args = Environment.GetCommandLineArgs();
                 options = RunOptions.Parse(args, playable);
+                if (options.Dojo)
+                {
+                    gameObject.AddComponent<Dojo.DojoRunner>().Begin(options, args);
+                    return false;
+                }
                 previousSimulation = Physics.simulationMode;
                 Physics.simulationMode = SimulationMode.Script;
                 configured = true;

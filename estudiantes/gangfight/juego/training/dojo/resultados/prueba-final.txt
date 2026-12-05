@@ -1,0 +1,143 @@
+         primero            segundo   gana          95 % pierde   seg golpes    ko combos lanza remata  dist quieto limpias
+           fase6         NN18860266  97.1%  95.8%–98.0%   2.9%   5.1   10.6  1.06   1.14  0.99   0.87   2.6     6%     93%
+           fase6             OZY_NN  98.2%  97.1%–98.9%   1.8%   5.6   10.2  1.08   1.25  0.96   0.89   2.5     5%     95%
+           fase6          brawler:1  98.8%  97.8%–99.3%   1.2%   4.9   10.9  1.10   1.15  1.11   0.96   2.8     5%     96%
+           fase6               edge  98.4%  97.4%–99.1%   1.4%   5.0   10.6  1.08   1.11  1.07   0.94   2.8     6%     95%
+           fase6      genetic:Duelo  98.0%  96.9%–98.7%   1.9%   5.2    9.9  1.07   1.19  1.06   0.93   2.8     7%     95%
+           fase6          NN_V4_10M  93.9%  92.1%–95.3%   6.0%   5.0   10.3  1.04   1.14  0.97   0.88   2.7     4%     96%
+           fase6              chase  99.1%  98.3%–99.5%   0.8%   5.0   10.2  1.07   1.14  1.08   0.94   2.9     9%     96%
+           fase6      genetic:Grupo  98.4%  97.4%–99.1%   1.4%   4.8   10.9  1.07   1.14  1.07   0.94   2.8     4%     95%
+           fase6 minizero-v3-policy  99.3%  98.6%–99.7%   0.7%   4.5   10.4  1.07   1.13  1.09   0.96   2.9     4%     97%
+           fase6          brawler:3  98.1%  97.0%–98.8%   1.9%   4.9   11.7  1.10   1.15  1.03   0.93   2.8     4%     94%
+           fase6            passive  97.8%  96.6%–98.6%   2.0%   5.8    8.6  1.05   1.04  0.95   0.92   3.0    12%     96%
+           fase6          NN_V5_10M  93.3%  91.5%–94.8%   6.6%   5.0   10.3  1.06   1.14  0.96   0.88   2.7     4%     96%
+           fase6          brawler:2  98.2%  97.1%–98.9%   1.8%   5.0   11.7  1.11   1.16  1.01   0.92   2.8     5%     95%
+           fase6             random  98.1%  97.0%–98.8%   1.9%   4.3    6.2  0.62   0.73  0.44   0.49   3.1     5%     94%
+
+Por escenario (victorias del primero):
+           fase6         NN18860266       azotea 100.0% de 82
+           fase6         NN18860266     barranca  98.4% de 63
+           fase6         NN18860266       cenote  96.7% de 120
+           fase6         NN18860266      coliseo  99.1% de 108
+           fase6         NN18860266         itam  97.2% de 107
+           fase6         NN18860266   plataforma  99.1% de 115
+           fase6         NN18860266       templo  95.9% de 73
+           fase6         NN18860266   trajineras  89.4% de 94
+           fase6         NN18860266       volcan  97.8% de 138
+           fase6          NN_V4_10M       azotea  95.8% de 95
+           fase6          NN_V4_10M     barranca  95.1% de 61
+           fase6          NN_V4_10M       cenote  92.2% de 116
+           fase6          NN_V4_10M      coliseo  96.4% de 111
+           fase6          NN_V4_10M         itam  95.1% de 123
+           fase6          NN_V4_10M   plataforma  94.7% de 114
+           fase6          NN_V4_10M       templo  92.0% de 75
+           fase6          NN_V4_10M   trajineras  89.3% de 84
+           fase6          NN_V4_10M       volcan  93.4% de 121
+           fase6          NN_V5_10M       azotea  95.2% de 84
+           fase6          NN_V5_10M     barranca  97.2% de 71
+           fase6          NN_V5_10M       cenote  90.0% de 130
+           fase6          NN_V5_10M      coliseo  97.2% de 106
+           fase6          NN_V5_10M         itam  89.9% de 138
+           fase6          NN_V5_10M   plataforma  93.3% de 104
+           fase6          NN_V5_10M       templo  97.0% de 66
+           fase6          NN_V5_10M   trajineras  90.7% de 75
+           fase6          NN_V5_10M       volcan  93.7% de 126
+           fase6             OZY_NN       azotea 100.0% de 82
+           fase6             OZY_NN     barranca 100.0% de 66
+           fase6             OZY_NN       cenote  97.0% de 135
+           fase6             OZY_NN      coliseo 100.0% de 98
+           fase6             OZY_NN         itam  97.6% de 125
+           fase6             OZY_NN   plataforma 100.0% de 114
+           fase6             OZY_NN       templo  97.3% de 73
+           fase6             OZY_NN   trajineras  97.5% de 80
+           fase6             OZY_NN       volcan  96.1% de 127
+           fase6          brawler:1       azotea  98.8% de 83
+           fase6          brawler:1     barranca  95.2% de 62
+           fase6          brawler:1       cenote  99.2% de 126
+           fase6          brawler:1      coliseo  99.1% de 109
+           fase6          brawler:1         itam  99.2% de 118
+           fase6          brawler:1   plataforma  98.2% de 113
+           fase6          brawler:1       templo 100.0% de 88
+           fase6          brawler:1   trajineras  98.8% de 83
+           fase6          brawler:1       volcan  99.2% de 118
+           fase6          brawler:2       azotea  98.7% de 78
+           fase6          brawler:2     barranca  92.1% de 76
+           fase6          brawler:2       cenote 100.0% de 130
+           fase6          brawler:2      coliseo 100.0% de 100
+           fase6          brawler:2         itam  98.4% de 128
+           fase6          brawler:2   plataforma  97.1% de 103
+           fase6          brawler:2       templo  98.7% de 79
+           fase6          brawler:2   trajineras  97.1% de 70
+           fase6          brawler:2       volcan  99.3% de 136
+           fase6          brawler:3       azotea  96.6% de 88
+           fase6          brawler:3     barranca  94.9% de 79
+           fase6          brawler:3       cenote  99.3% de 145
+           fase6          brawler:3      coliseo 100.0% de 96
+           fase6          brawler:3         itam  98.6% de 144
+           fase6          brawler:3   plataforma 100.0% de 110
+           fase6          brawler:3       templo  94.0% de 67
+           fase6          brawler:3   trajineras  96.1% de 76
+           fase6          brawler:3       volcan 100.0% de 95
+           fase6              chase       azotea 100.0% de 79
+           fase6              chase     barranca 100.0% de 67
+           fase6              chase       cenote  98.5% de 131
+           fase6              chase      coliseo 100.0% de 104
+           fase6              chase         itam 100.0% de 131
+           fase6              chase   plataforma 100.0% de 109
+           fase6              chase       templo  97.3% de 75
+           fase6              chase   trajineras  95.5% de 89
+           fase6              chase       volcan 100.0% de 115
+           fase6               edge       azotea 100.0% de 83
+           fase6               edge     barranca  95.1% de 82
+           fase6               edge       cenote  98.4% de 128
+           fase6               edge      coliseo 100.0% de 97
+           fase6               edge         itam 100.0% de 128
+           fase6               edge   plataforma 100.0% de 101
+           fase6               edge       templo  96.1% de 76
+           fase6               edge   trajineras  93.9% de 82
+           fase6               edge       volcan 100.0% de 123
+           fase6      genetic:Duelo       azotea  97.2% de 71
+           fase6      genetic:Duelo     barranca  98.3% de 59
+           fase6      genetic:Duelo       cenote  97.5% de 122
+           fase6      genetic:Duelo      coliseo 100.0% de 112
+           fase6      genetic:Duelo         itam  99.3% de 137
+           fase6      genetic:Duelo   plataforma  96.6% de 116
+           fase6      genetic:Duelo       templo  97.8% de 90
+           fase6      genetic:Duelo   trajineras  94.4% de 72
+           fase6      genetic:Duelo       volcan  99.2% de 121
+           fase6      genetic:Grupo       azotea 100.0% de 66
+           fase6      genetic:Grupo     barranca  95.2% de 62
+           fase6      genetic:Grupo       cenote  99.2% de 132
+           fase6      genetic:Grupo      coliseo 100.0% de 114
+           fase6      genetic:Grupo         itam  98.5% de 130
+           fase6      genetic:Grupo   plataforma  99.2% de 123
+           fase6      genetic:Grupo       templo  97.4% de 78
+           fase6      genetic:Grupo   trajineras  96.1% de 77
+           fase6      genetic:Grupo       volcan  98.3% de 118
+           fase6 minizero-v3-policy       azotea 100.0% de 79
+           fase6 minizero-v3-policy     barranca  97.0% de 66
+           fase6 minizero-v3-policy       cenote 100.0% de 128
+           fase6 minizero-v3-policy      coliseo 100.0% de 107
+           fase6 minizero-v3-policy         itam  99.3% de 148
+           fase6 minizero-v3-policy   plataforma 100.0% de 114
+           fase6 minizero-v3-policy       templo 100.0% de 72
+           fase6 minizero-v3-policy   trajineras  96.9% de 65
+           fase6 minizero-v3-policy       volcan  99.2% de 121
+           fase6            passive       azotea  98.6% de 73
+           fase6            passive     barranca  98.6% de 73
+           fase6            passive       cenote  97.0% de 100
+           fase6            passive      coliseo 100.0% de 107
+           fase6            passive         itam 100.0% de 135
+           fase6            passive   plataforma 100.0% de 109
+           fase6            passive       templo  98.9% de 90
+           fase6            passive   trajineras  90.8% de 87
+           fase6            passive       volcan  95.2% de 126
+           fase6             random       azotea 100.0% de 73
+           fase6             random     barranca  96.2% de 78
+           fase6             random       cenote  94.5% de 110
+           fase6             random      coliseo 100.0% de 108
+           fase6             random         itam  97.9% de 144
+           fase6             random   plataforma  99.0% de 105
+           fase6             random       templo  98.7% de 76
+           fase6             random   trajineras  97.5% de 79
+           fase6             random       volcan  99.2% de 127
