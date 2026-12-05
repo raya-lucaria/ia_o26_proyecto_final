@@ -1,0 +1,18 @@
+{
+  "save": "test1",
+  "year": 5,
+  "barrel": {
+    "job_id": 10,
+    "new_item_id": 659,
+    "before": {"tick": 23626, "wood": 13, "barrels": 15, "empty_barrels": 0},
+    "after": {"tick": 24626, "wood": 12, "barrels": 16, "empty_barrels": 1}
+  },
+  "brew": {
+    "job_id": 11,
+    "plant_item_id": 72,
+    "barrel_item_id": 659,
+    "drink_item_id": 662,
+    "before": {"tick": 24626, "plants": 30, "drinks": 60, "seeds": 30, "empty_barrels": 1, "occupied_barrels": 15},
+    "after": {"tick": 26126, "plants": 25, "drinks": 85, "seeds": 35, "empty_barrels": 0, "occupied_barrels": 16, "new_drink_units": 25}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "scenario": "scarce_food",
+  "embark": "forest",
+  "difficulty": "normal",
+  "enemies": "low",
+  "economy": "normal",
+  "water": "limited",
+  "years": 2,
+  "seed": 20261203,
+  "population": 7,
+  "decision_days": 1,
+  "randomized_start": false,
+  "initial": {
+    "FOOD": 12,
+    "PLANT": 12,
+    "SEEDS": 8,
+    "drinks": 45,
+    "barrels": 8
+  },
+  "crop_growth_days": 24,
+  "brew_days": 2,
+  "barrel_days": 2,
+  "hunger_death_days": 16,
+  "thirst_death_days": 8
+}
