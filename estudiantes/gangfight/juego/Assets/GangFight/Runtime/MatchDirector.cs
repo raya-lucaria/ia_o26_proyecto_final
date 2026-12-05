@@ -948,7 +948,7 @@ namespace GangFight
             if (MiniZero.MiniZeroBot.AvailableV3)
                 options.Insert(rivals, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = SessionMiniZeroRole });
             if (JaguarBrain.Available)
-                options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 3, Role = JaguarBrain.Role });
+                options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = JaguarBrain.Role });
             int current = options.FindIndex(o => o.Kind == Seats[seat].Kind && o.Role == Seats[seat].Role &&
                 (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level) && (o.Kind != SeatKind.Remote || o.Remote == Seats[seat].Remote));
             int next = (Math.Max(0, current) + delta + options.Count) % options.Count;

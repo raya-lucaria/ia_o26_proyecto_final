@@ -158,7 +158,7 @@ Todo se genera por código: mallas, texturas de los escenarios, sonidos y músic
 
 ## Jaguar: la red campeona
 
-**Jaguar** es el rival más fuerte del juego. Es una red neuronal que aprendió sola a encadenar golpes, noquear, alzar y lanzar fuera del escenario. En 12.600 rondas de prueba ganó el 97,6 %, y el 98,1 % contra la CPU difícil. Sale en el selector después de las CPU y juega en todos los escenarios con 2, 3 o 4 luchadores. Para empezar directo contra ella:
+**Jaguar** es el rival más fuerte del juego. Es una red neuronal que aprendió sola a encadenar golpes, noquear, alzar y lanzar fuera del escenario. En 12.600 rondas de prueba, ya con los luchadores de masa, ganó el 97,4 %, y el 97,7 % contra la CPU difícil. Sale en el selector después de las CPU y juega en todos los escenarios con 2, 3 o 4 luchadores. Para empezar directo contra ella:
 
 ```
 --gf-play --gf-seats keyboard,jaguar
