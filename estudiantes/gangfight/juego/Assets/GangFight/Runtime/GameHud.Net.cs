@@ -13,11 +13,15 @@ namespace GangFight
     {
         private const int NetRows = 5;
         private GameObject networkScreen, clientLayer;
-        private Text netTitle, netInfo, netStatus, netLobby, netHint, setupNet, pauseNote, resultsNote, matchNotice;
-        private Image netLobbyBack;
-        private readonly (Image back, Text label)[] netButtons = new (Image, Text)[NetRows];
+        private Text netTitle, netInfo, netStatus, netLobby, setupNet, pauseNote, resultsNote, matchNotice;
+        private Piece netLobbyBack, netInfoPlate, netStatusPlate, setupNetPlate, matchNoticePlate;
+        private HintBar netHints;
+        private readonly Piece[] netButtons = new Piece[NetRows];
         private readonly List<(string label, Action action)> netEntries = new();
-        private (Image back, Text label)[] clientButtons;
+        private Piece[] clientButtons;
+        private RectTransform clientSign;
+        private float clientOpenedAt;
+        private bool clientWasOpen;
         private int netRow, clientChoice;
         private bool addressPrefilled;
 
@@ -27,57 +31,90 @@ namespace GangFight
         {
             networkScreen = Stretch("Red", root).gameObject;
             Transform t = networkScreen.transform;
-            netTitle = Label(t, new Vector2(.5f, 1), new Vector2(0, -80), new Vector2(1600, 90), "JUGAR EN RED", 66, TextColor, TextAnchor.MiddleCenter, 4);
-            Label(t, new Vector2(.5f, 1), new Vector2(0, -150), new Vector2(1600, 40),
-                "Las dos computadoras deben estar en el mismo Wi-Fi o en el hotspot de un celular.", 26, Muted, TextAnchor.MiddleCenter, 1.5f);
-            netLobbyBack = Box(t, new Vector2(.5f, 1), new Vector2(0, -470), new Vector2(1120, 480), Panel);
-            netLobby = Label(netLobbyBack.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1040, 440), "", 30, TextColor, TextAnchor.MiddleLeft, 1.5f);
+            netTitle = Heading(t, new Vector2(.5f, 1), new Vector2(0, -96), new Vector2(1700, 140), "JUGAR EN RED", 100, Paper, 14);
+            netTitle.rectTransform.localRotation = Quaternion.Euler(0, 0, -1.5f);
+            Piece note = Sheet(t, new Vector2(.5f, 1), new Vector2(0, -196), new Vector2(1060, 46), Ink, plain, 0, 6, 0, "Nota");
+            note.Drop.effectColor = Hot;
+            Label(note.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(1040, 46),
+                "Las dos computadoras deben estar en el mismo Wi-Fi o en el hotspot de un celular.", 24, Paper);
+            // The waiting room of a joining computer: what the host is preparing, on a taped sheet.
+            netLobbyBack = Sheet(t, new Vector2(.5f, 1), new Vector2(0, -486), new Vector2(1120, 470), Paper, plain, 3, 12, -.5f, "Sala");
+            Tape(netLobbyBack.Rect, new Vector2(0, 1), new Vector2(50, 0), -22);
+            Tape(netLobbyBack.Rect, new Vector2(1, 1), new Vector2(-50, 0), 22);
+            netLobby = Label(netLobbyBack.Rect, new Vector2(.5f, .5f), Vector2.zero, new Vector2(1040, 430), "", 30, Ink, TextAnchor.MiddleLeft);
             netLobby.lineSpacing = 1.15f;
             for (int i = 0; i < NetRows; i++)
             {
                 int row = i;
-                netButtons[i] = Button(t, new Vector2(.5f, 1), new Vector2(0, -290 - i * 96), new Vector2(980, 80), "", 32, () =>
+                netButtons[i] = Ticket(t, new Vector2(.5f, 1), new Vector2(0, -306 - i * 96), new Vector2(1000, 80), "", 36, () =>
                 {
                     netRow = row;
                     ActivateNetRow();
-                });
-                netButtons[i].label.resizeTextForBestFit = true;
-                netButtons[i].label.resizeTextMinSize = 18;
-                netButtons[i].label.resizeTextMaxSize = 32;
+                }, i % 2 == 0 ? -.6f : .6f);
             }
-            netInfo = Label(t, new Vector2(.5f, 0), new Vector2(0, 200), new Vector2(1700, 50), "", 30, Gold, TextAnchor.MiddleCenter, 2);
-            netStatus = Label(t, new Vector2(.5f, 0), new Vector2(0, 135), new Vector2(1700, 70), "", 26, Pink, TextAnchor.MiddleCenter, 1.5f);
-            netHint = Label(t, new Vector2(.5f, 0), new Vector2(0, 50), new Vector2(1700, 40), "", 24, Muted, TextAnchor.MiddleCenter, 1.5f);
+            netInfoPlate = Sheet(t, new Vector2(.5f, 0), new Vector2(0, 208), new Vector2(900, 58), Ink, plain, 0, 7, 0, "Tu IP");
+            netInfoPlate.Drop.effectColor = Hot;
+            netInfo = Label(netInfoPlate.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(1700, 58), "", 30, Sun);
+            netInfo.horizontalOverflow = HorizontalWrapMode.Overflow;
+            netStatusPlate = Sheet(t, new Vector2(.5f, 0), new Vector2(0, 132), new Vector2(900, 56), Hot, plain, 3, 6, 0, "Aviso");
+            netStatus = Label(netStatusPlate.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(1700, 56), "", 26, Paper);
+            netStatus.horizontalOverflow = HorizontalWrapMode.Overflow;
+            netHints = Hints(t, new Vector2(.5f, 0), new Vector2(0, 50), 24, Paper, plate: true);
+            Enter(netTitle.rectTransform, networkScreen, new Vector2(0, 320), 0);
+            Enter(note.Rect, networkScreen, new Vector2(-1400, 0), .1f);
         }
 
         // Pieces added to the other screens: the hosting line in the setup and the joining computer's menus.
         private void BuildNetworkExtras()
         {
-            setupNet = Label(setupScreen.transform, new Vector2(.5f, 0), new Vector2(0, 112), new Vector2(1760, 44), "", 26, Gold, TextAnchor.MiddleCenter, 1.5f);
-            pauseNote = Label(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -330), new Vector2(1400, 50),
-                "La otra computadora pausó la pelea", 32, Gold, TextAnchor.MiddleCenter, 2);
-            resultsNote = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -765), new Vector2(1200, 50),
-                "La otra computadora elige revancha o menú", 28, Muted, TextAnchor.MiddleCenter, 1.5f);
+            setupNetPlate = Sheet(setupScreen.transform, new Vector2(.5f, 0), new Vector2(0, 146), new Vector2(1320, 44), Ink, plain, 0, 6, 0, "En red");
+            setupNetPlate.Drop.effectColor = Hot;
+            setupNet = Label(setupNetPlate.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(1300, 44), "", 24, Sun);
+            setupNet.horizontalOverflow = HorizontalWrapMode.Overflow;
+            pauseNote = Label(pauseLayer.transform, new Vector2(.5f, 1), new Vector2(0, -340), new Vector2(1400, 56),
+                "La otra computadora pausó la pelea", 40, Sun, TextAnchor.MiddleCenter, 2.5f, display);
+            resultsNote = Label(resultsLayer.transform, new Vector2(.5f, 1), new Vector2(0, -862), new Vector2(1200, 50),
+                "La otra computadora elige revancha o menú", 28, Paper, TextAnchor.MiddleCenter, 2);
             // Connection news during a match, such as the other computer leaving.
-            matchNotice = Label(matchScreen.transform, new Vector2(.5f, 1), new Vector2(0, -112), new Vector2(1500, 44), "", 28, Gold,
-                TextAnchor.MiddleCenter, 2);
+            matchNoticePlate = Sheet(matchScreen.transform, new Vector2(.5f, 1), new Vector2(0, -128), new Vector2(900, 48), Ink, plain, 0, 6, 0, "Noticia");
+            matchNoticePlate.Drop.effectColor = Hot;
+            matchNotice = Label(matchNoticePlate.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(1600, 48), "", 26, Sun);
+            matchNotice.horizontalOverflow = HorizontalWrapMode.Overflow;
 
             clientLayer = Stretch("Menú en red", matchScreen.transform).gameObject;
-            var dim = clientLayer.AddComponent<Image>();
-            dim.color = new Color(.03f, .02f, .06f, .55f);
-            Label(clientLayer.transform, new Vector2(.5f, 1), new Vector2(0, -230), new Vector2(1200, 110), "EN RED", 90, TextColor, TextAnchor.MiddleCenter, 5);
-            Label(clientLayer.transform, new Vector2(.5f, 1), new Vector2(0, -310), new Vector2(1400, 44),
-                "La pelea sigue mientras este menú está abierto", 26, Muted, TextAnchor.MiddleCenter, 1.5f);
-            clientButtons = new (Image, Text)[ClientItems.Length];
+            clientLayer.AddComponent<Image>().color = new Color(Scrim.r, Scrim.g, Scrim.b, .56f);
+            clientSign = Node("Letrero", clientLayer.transform, new Vector2(.5f, 1), Vector2.zero, new Vector2(10, 10));
+            Box(clientSign, new Vector2(.5f, .5f), new Vector2(-200, -60), new Vector2(5, 120), Ink, plain, "Cuerda");
+            Box(clientSign, new Vector2(.5f, .5f), new Vector2(200, -60), new Vector2(5, 120), Ink, plain, "Cuerda");
+            Piece board = Sheet(clientSign, new Vector2(.5f, .5f), new Vector2(0, -176), new Vector2(540, 150), Paper, plain, 4, 11, 0, "Tablero");
+            Heading(board.Rect, new Vector2(.5f, .5f), new Vector2(-4, 8), new Vector2(520, 150), "EN RED", 120, Ink, 9, block: Cobalt);
+            Label(clientLayer.transform, new Vector2(.5f, 1), new Vector2(0, -306), new Vector2(1400, 44),
+                "La pelea sigue mientras este menú está abierto", 26, Paper, TextAnchor.MiddleCenter, 1.5f);
+            RectTransform options = Node("Opciones", clientLayer.transform, new Vector2(.5f, 1), Vector2.zero, new Vector2(10, 10));
+            clientButtons = new Piece[ClientItems.Length];
             for (int i = 0; i < ClientItems.Length; i++)
             {
                 int index = i;
-                clientButtons[i] = Button(clientLayer.transform, new Vector2(.5f, 1), new Vector2(0, -400 - i * 86), new Vector2(520, 72), ClientItems[i], 30, () =>
+                clientButtons[i] = Ticket(options, new Vector2(.5f, .5f), new Vector2(0, -396 - i * 84), new Vector2(520, 70), ClientItems[i], 36, () =>
                 {
                     clientChoice = index;
                     ActivateClient();
-                });
+                }, i % 2 == 0 ? -.8f : .8f);
             }
+            Enter(clientSign, clientLayer, new Vector2(0, 340), 0);
+            Enter(options, clientLayer, new Vector2(0, -700), .06f);
+        }
+
+        // An ink plate hugs its text: it is shown only with something to say and grows with the words.
+        private static void Fit(Piece plate, Text label, string text, float padding = 60)
+        {
+            bool shown = !string.IsNullOrEmpty(text);
+            if (plate.Rect.gameObject.activeSelf != shown)
+                plate.Rect.gameObject.SetActive(shown);
+            if (!shown || label.text == text)
+                return;
+            label.text = text;
+            plate.Rect.sizeDelta = new Vector2(Mathf.Ceil(label.preferredWidth) + padding, plate.Rect.sizeDelta.y);
         }
 
         // ---------- Network screen ----------
@@ -167,10 +204,11 @@ namespace GangFight
             if (netRow < 0 || netRow >= netEntries.Count)
                 return;
             director.Confirm();
+            Punch(netButtons[netRow]);
             netEntries[netRow].action();
         }
 
-        private void RefreshNetwork()
+        private void RefreshNetwork(Scheme scheme)
         {
             if (!addressPrefilled)
             {
@@ -185,51 +223,56 @@ namespace GangFight
             ListNetworkEntries();
             NetClient client = director.Client;
             bool lobby = client != null && client.Connected;
-            netLobbyBack.gameObject.SetActive(lobby);
+            if (netLobbyBack.Rect.gameObject.activeSelf != lobby)
+                netLobbyBack.Rect.gameObject.SetActive(lobby);
             for (int i = 0; i < NetRows; i++)
             {
                 bool shown = i < netEntries.Count;
-                if (netButtons[i].back.gameObject.activeSelf != shown)
-                    netButtons[i].back.gameObject.SetActive(shown);
+                if (netButtons[i].Rect.gameObject.activeSelf != shown)
+                    netButtons[i].Rect.gameObject.SetActive(shown);
                 if (!shown)
                     continue;
-                netButtons[i].label.text = netEntries[i].label;
-                netButtons[i].back.color = Highlight(i == netRow);
+                Write(netButtons[i].Label, netEntries[i].label);
                 // The waiting room leaves room for the seat list; its only button sits below it.
-                netButtons[i].back.rectTransform.anchoredPosition = new Vector2(0, lobby ? -770 : -290 - i * 96);
+                netButtons[i].Home = new Vector2(0, lobby ? -790 : -306 - i * 96);
+                Style(netButtons[i], i == netRow);
             }
 
             string mineText = director.LocalAddresses.Count > 0 ? string.Join("  ·  ", director.LocalAddresses) : "sin red";
             string problem = director.Notice ?? director.Discovery?.Problem;
+            string info;
             if (director.Hosting)
             {
-                netTitle.text = "ERES LA ANFITRIONA";
-                netInfo.text = director.HostConnected
+                Write(netTitle, "ERES LA ANFITRIONA");
+                info = director.HostConnected
                     ? $"Conectada la otra computadora ({director.HostPeer}) · Tu IP: {mineText}"
                     : $"Tu IP: {mineText} · En la otra computadora entra a EN RED y escribe esta IP";
             }
             else if (client == null)
             {
-                netTitle.text = "JUGAR EN RED";
-                netInfo.text = $"Tu IP: {mineText}";
+                Write(netTitle, "JUGAR EN RED");
+                info = $"Tu IP: {mineText}";
             }
             else if (!client.Connected)
             {
-                netTitle.text = "CONECTANDO…";
-                netInfo.text = $"Buscando la partida en {client.Server.Address}";
+                Write(netTitle, "CONECTANDO…");
+                info = $"Buscando la partida en {client.Server.Address}";
             }
             else
             {
-                netTitle.text = $"CONECTADA A {client.Server.Address}";
-                netInfo.text = client.HasLobby && client.HostPhase is MatchDirector.Phase.Setup
+                Write(netTitle, $"CONECTADA A {client.Server.Address}");
+                info = client.HasLobby && client.HostPhase is MatchDirector.Phase.Setup
                     ? "La otra computadora está preparando la pelea…"
                     : "Esperando a que la otra computadora empiece la pelea…";
-                netLobby.text = LobbyText(client);
+                Write(netLobby, LobbyText(client));
             }
-            netStatus.text = problem ?? "";
-            netHint.text = client != null ? "Enter o Esc: desconectar"
-                : director.Hosting ? "Flechas: elegir · Enter: aceptar · Esc: volver"
-                : "Flechas: elegir · Enter: aceptar · Escribe la IP con los números del teclado · Esc: volver";
+            Fit(netInfoPlate, netInfo, info);
+            Fit(netStatusPlate, netStatus, problem);
+            string spec = client != null ? KeyOrPad(scheme, "[Enter] o [Esc] desconectar", "{South} o {East} desconectar")
+                : director.Hosting ? KeyOrPad(scheme, "[Flechas] elegir      [Enter] aceptar      [Esc] volver", "{Dpad} elegir      {South} aceptar      {East} volver")
+                : KeyOrPad(scheme, "[Flechas] elegir      [Enter] aceptar      escribe la IP con los números      [Esc] volver",
+                    "{Dpad} elegir      {South} aceptar      {East} volver");
+            SetHints(netHints, spec, scheme.Family);
         }
 
         private string LobbyText(NetClient client)
@@ -238,7 +281,7 @@ namespace GangFight
                 return "Recibiendo la preparación…";
             var lines = new List<string>
             {
-                $"<color=#FFC93C>ESCENARIO</color>  {Stage.TitleOf(client.HostStage).ToUpperInvariant()}   ·   {client.HostRounds} RONDAS PARA GANAR",
+                $"<color=#2D5BE3>ESCENARIO</color>  {Stage.TitleOf(client.HostStage).ToUpperInvariant()}   ·   {client.HostRounds} RONDAS PARA GANAR",
                 ""
             };
             bool mine = false;
@@ -249,10 +292,10 @@ namespace GangFight
                 if (seat.Kind == MatchDirector.SeatKind.Remote)
                 {
                     mine = true;
-                    lines.Add($"<color=#FF5A8A>J{i + 1} · TÚ</color>  {name} · {DeviceName(seat.Remote)}: {Keys(client, i, seat.Remote)}");
+                    lines.Add($"<color=#D6145F>J{i + 1} · TÚ</color>  {name} · {DeviceName(seat.Remote)}: {Keys(client, i, seat.Remote)}");
                 }
                 else if (seat.Kind == MatchDirector.SeatKind.Empty)
-                    lines.Add($"<color=#8A84A0>J{i + 1} · VACÍO</color>");
+                    lines.Add($"<color=#8C8296>J{i + 1} · VACÍO</color>");
                 else
                     lines.Add($"J{i + 1} · {KindText(seat)}  {name}");
             }
@@ -314,15 +357,17 @@ namespace GangFight
         private void RefreshSetupNetwork()
         {
             bool hosting = director.Hosting;
-            setupNet.enabled = hosting;
             if (!hosting)
+            {
+                Fit(setupNetPlate, setupNet, null);
                 return;
+            }
             string mine = director.LocalAddresses.Count > 0 ? director.LocalAddresses[0] : "sin red";
             int seat = Array.FindIndex(director.Seats, s => s.Kind == MatchDirector.SeatKind.Remote);
-            setupNet.text = !director.HostConnected ? $"EN RED · esperando a la otra computadora · tu IP: {mine}"
+            Fit(setupNetPlate, setupNet, !director.HostConnected ? $"EN RED · esperando a la otra computadora · tu IP: {mine}"
                 : seat >= 0 ? $"EN RED · conectada la otra computadora ({director.HostPeer}) · juega como J{seat + 1}"
-                : $"EN RED · conectada la otra computadora ({director.HostPeer}) · cambia un lugar a EN RED para ella";
-            setupNet.color = director.HostConnected ? Gold : Muted;
+                : $"EN RED · conectada la otra computadora ({director.HostPeer}) · cambia un lugar a EN RED para ella");
+            Tint(setupNet, director.HostConnected ? Sun : Muted);
         }
 
         // ---------- Joining computer during a match ----------
@@ -346,6 +391,7 @@ namespace GangFight
 
         private void ActivateClient()
         {
+            Punch(clientButtons[clientChoice]);
             switch (clientChoice)
             {
                 case 0:
@@ -367,27 +413,31 @@ namespace GangFight
         private void RefreshMatchNetwork()
         {
             bool mirroring = director.Mirroring;
-            string news = director.Hosting || mirroring ? director.Notice : null;
-            matchNotice.enabled = news != null;
-            if (news != null)
-                matchNotice.text = news;
-            Show(clientLayer, mirroring && director.ClientMenu);
-            if (mirroring && director.ClientMenu)
+            Fit(matchNoticePlate, matchNotice, director.Hosting || mirroring ? director.Notice : null);
+            bool menu = mirroring && director.ClientMenu;
+            if (menu && !clientWasOpen)
+                clientOpenedAt = Time.unscaledTime;
+            clientWasOpen = menu;
+            Show(clientLayer, menu);
+            if (menu)
             {
-                clientButtons[1].label.text = director.MusicOn ? "MÚSICA: SÍ" : "MÚSICA: NO";
-                clientButtons[2].label.text = UnityEngine.Screen.fullScreen ? "VENTANA" : "PANTALLA COMPLETA";
+                // The sign swings after it drops, like the pause's.
+                float since = Time.unscaledTime - clientOpenedAt;
+                clientSign.localRotation = Quaternion.Euler(0, 0, 7 * Mathf.Exp(-2.6f * since) * Mathf.Sin(9 * since) + Mathf.Sin(Time.unscaledTime * 1.3f) * .6f);
+                Write(clientButtons[1].Label, director.MusicOn ? "MÚSICA: SÍ" : "MÚSICA: NO");
+                Write(clientButtons[2].Label, UnityEngine.Screen.fullScreen ? "VENTANA" : "PANTALLA COMPLETA");
                 for (int i = 0; i < clientButtons.Length; i++)
-                    clientButtons[i].back.color = Highlight(i == clientChoice);
+                    Style(clientButtons[i], i == clientChoice);
             }
             // The host's pause shows here without its buttons: only the host can choose.
             pauseNote.enabled = mirroring;
-            foreach (var (back, _) in pauseButtons)
-                if (back.gameObject.activeSelf == mirroring)
-                    back.gameObject.SetActive(!mirroring);
+            foreach (Piece button in pauseButtons)
+                if (button.Rect.gameObject.activeSelf == mirroring)
+                    button.Rect.gameObject.SetActive(!mirroring);
             resultsNote.enabled = mirroring;
-            foreach (var (back, _) in resultButtons)
-                if (back.gameObject.activeSelf == mirroring)
-                    back.gameObject.SetActive(!mirroring);
+            foreach (Piece button in resultButtons)
+                if (button.Rect.gameObject.activeSelf == mirroring)
+                    button.Rect.gameObject.SetActive(!mirroring);
         }
     }
 }

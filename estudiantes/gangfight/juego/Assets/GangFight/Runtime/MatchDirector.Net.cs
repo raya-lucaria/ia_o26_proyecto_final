@@ -269,7 +269,7 @@ namespace GangFight
             {
                 if (InMenu && !Mirroring)
                     ShowAttract();
-            });
+            }, true);
         }
 
         internal void AfterPhysicsStep() => host?.AfterStep(this);

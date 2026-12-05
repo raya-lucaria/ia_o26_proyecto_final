@@ -109,6 +109,52 @@ namespace GangFight
             }, tile: false);
         }
 
+        // The title's canvas: the same worn cloth with the game's name printed across it in two lines, red over a navy
+        // block shadow, with a belt of stars between them.
+        public static Surface NamedCanvas(TextureKit.Stamp first, TextureKit.Stamp second)
+        {
+            Color red = H("B8222C"), navy = H("1C2350"), gold = H("D9A42E"), cloth = C(.9f, .9f, .88f);
+            Rect top = Fit(first, .5f, .5f + 1.42f / 7.5f, .8f, 1), low = Fit(second, .5f, .5f - 1.42f / 7.5f, .88f, 1);
+            return Surfaces.Bake("coliseo-lona-nombre", 2048, 7.5f, (float u, float v, ref Texel t) =>
+            {
+                float x = (u - .5f) * 7.5f, y = (v - .5f) * 7.5f;
+                float r = Mathf.Sqrt(x * x + y * y);
+                float weave = Surfaces.Fbm(u, v, 220, 1101, 1);
+                float broad = Surfaces.Fbm(u, v, 5, 1102, 4);
+                float scuffs = S(.56f, .8f, Surfaces.Fbm(u, v, 9, 1103, 4)) * S(3.8f, 1.2f, r);
+                float sweat = S(.6f, .78f, Surfaces.Fbm(u, v, 6, 1104, 4)) * S(3.4f, .8f, r);
+                float seam = Mathf.Min(Mathf.Abs(x + 1.25f), Mathf.Abs(x - 1.25f));
+                float stitch = (1 - S(.004f, .009f, seam)) * (Mathf.Repeat(y * 40, 1) < .6f ? 1 : .4f);
+                Color c = Shade(cloth, .93f + (weave - .5f) * .05f + (broad - .5f) * .06f);
+                // Boots wear the print off in the middle; flecks of cloth show through everywhere.
+                float flecks = S(.6f, .72f, Surfaces.Fbm(u, v, 60, 1110, 3)) * .35f;
+                float ink = 1 - Mathf.Clamp01(scuffs * .5f + flecks + S(1.5f, 0, r) * .15f);
+                float edge = Mathf.Max(Mathf.Abs(x), Mathf.Abs(y));
+                float line = 1 - S(.018f, .03f, Mathf.Abs(edge - 3.28f));
+                float thin = 1 - S(.008f, .018f, Mathf.Abs(edge - 3.17f));
+                c = Mix(c, Shade(navy, 1), line * ink * .9f);
+                c = Mix(c, Shade(red, 1), thin * ink * .9f);
+                // A navy belt with stars between the two lines.
+                float belt = S(.31f, .29f, Mathf.Abs(y)) * S(3.17f, 3.14f, Mathf.Abs(x));
+                c = Mix(c, Shade(navy, 1 + broad * .1f), belt * ink * .95f);
+                float cell = Mathf.Repeat(x / .78f + .5f, 1) - .5f;
+                float star = Mathf.Clamp01(.5f - TextureKit.StarDistance(new Vector2(cell * .78f, y), .17f, .45f) / .012f);
+                c = Mix(c, Shade(gold, 1), star * belt * ink);
+                const float drop = .0125f;
+                float shadow = Mathf.Max(first.Sample(u - drop, v + drop, top), second.Sample(u - drop, v + drop, low));
+                float name = Mathf.Max(first.Sample(u, v, top), second.Sample(u, v, low));
+                c = Mix(c, Shade(navy, 1), shadow * ink * .96f);
+                c = Mix(c, Shade(red, .97f + broad * .1f), name * ink * .97f);
+                c = Mix(c, Shade(c, .82f), sweat * .45f);
+                c = Mix(c, C(.5f, .5f, .52f), scuffs * .3f);
+                c = Mix(c, Shade(c, .72f), S(3.35f, 3.75f, edge) * .7f);
+                c = Mix(c, Shade(c, .7f), stitch);
+                t.Color = c;
+                t.Height = weave * .0004f - stitch * .0008f + broad * .002f;
+                t.Smoothness = .18f + sweat * .14f + name * ink * .08f;
+            }, tile: false);
+        }
+
         // ---------- Apron skirt (one face, 7.75 x 1.1 m) ----------
 
         public static Texture2D Skirt()
