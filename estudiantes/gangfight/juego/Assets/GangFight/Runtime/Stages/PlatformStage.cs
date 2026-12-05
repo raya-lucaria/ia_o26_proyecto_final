@@ -56,7 +56,7 @@ namespace GangFight
                 Solid(fan, "Motor del ventilador", new Vector3(0, .62f, -2.115f), new Vector3(.44f, .44f, .45f), layer: 0);
             }
 
-            if (options.Session || options.InteractiveLayout || options.Smoke)
+            if (options.Session || options.InteractiveLayout || options.Smoke || options.Dojo)
             {
                 var host = new GameObject("Bloque agarrable");
                 host.transform.SetParent(root, false);

@@ -1,0 +1,250 @@
+archivo,familia,en_el_juego,bytes,copia_exacta_de,sha256
+Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx,Jaguar,sí,2839108,,c71952a53f754c66452a6e978a31e06916b389deeaaf8b156aa321e06aa6e91a
+Assets/GangFight/Resources/Policies/MiniZero/Seed41.txt,MiniZero,sí,8319,,6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759
+Assets/GangFight/Resources/Policies/MiniZero/V2Seed42.txt,MiniZero,sí,8361,,bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a
+Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,MiniZero,sí,8308,,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx,LSTM,sí,3476795,,ee3bc835ff7ba0ea2a2d14f2f9581c4cf63335d571f3f3c4c97efb2738238829
+Assets/GangFight/Resources/Policies/V4/Lstm128.onnx,LSTM,sí,3476795,,4aa56775979e97a03bd0399f2ce14f5256f725717496dbbded3d9f6db49a468f
+Assets/GangFight/Resources/Policies/V4/NN18860266.onnx,NN V4 (526 entradas),sí,3239207,,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
+Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx,NN V4 (526 entradas),sí,3239207,,d635704d38ea96e736427982fadc49da8c0c4a8d8271ddef9aea5cb3f962053b
+Assets/GangFight/Resources/Policies/V4/OZY_NN.onnx,NN V4 (526 entradas),sí,3239207,,adc5fcc55accd9eca33e5e59120a30385efb24a6f159d2a92bd9ab57a25daa80
+Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx,NN V5 (565 entradas),sí,3319079,,77fee30503700a507994c9c137e2fdf33bddb8e0eb3541152dd6e6ff5f450e23
+results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
+results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
+results/benchmark-baseline-native/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-baseline-native/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-baseline-native/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
+results/benchmark-baseline-native/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
+results/benchmark-optimized-t1/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-optimized-t1/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-optimized-t1/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
+results/benchmark-optimized-t1/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
+results/benchmark-optimized-t1/128x2-a2/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,b8ef4f8ca94942665e2b1c7db42978b9bfa867ef0603bb674c056053a5f03055
+results/benchmark-optimized-t1/128x2-a2/GangFightFighterV3/GangFightFighterV3-24626.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-optimized-t1/128x2-a2/GangFightFighterV3.onnx,b8ef4f8ca94942665e2b1c7db42978b9bfa867ef0603bb674c056053a5f03055
+results/benchmark-optimized-t1/128x2-a2/GangFightFighterV3/GangFightFighterV3-24626.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,32a9a2287474d295614a18ef431317112d052d22bc380487dc22389926f60586
+results/benchmark-optimized-t1/128x2-a2/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,7c74436f1cc4cc0a644fdd214ddef007d910d95db44596df6677bd48b5203698
+results/benchmark-optimized-t1/128x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,337d6bce4133bbbed103a131c06883cffd33cfb3444693760bd9103db7ac142b
+results/benchmark-optimized-t1/128x2-a4/GangFightFighterV3/GangFightFighterV3-24601.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-optimized-t1/128x2-a4/GangFightFighterV3.onnx,337d6bce4133bbbed103a131c06883cffd33cfb3444693760bd9103db7ac142b
+results/benchmark-optimized-t1/128x2-a4/GangFightFighterV3/GangFightFighterV3-24601.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,de25422918e607c0e55411d56a3b37ca41de5dbc1b9b2c4b07c7c4338f933e6a
+results/benchmark-optimized-t1/128x2-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,b58df2454d1397bf453472ea11bcbc469afa91dc4d2cebc0a0e2c685624df2c4
+results/benchmark-optimized-t1/128x2-a8/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,5438e08adbc2702f1f0a322ea384b72f21b6a9887a7533560539bba37fa6858c
+results/benchmark-optimized-t1/128x2-a8/GangFightFighterV3/GangFightFighterV3-24668.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-optimized-t1/128x2-a8/GangFightFighterV3.onnx,5438e08adbc2702f1f0a322ea384b72f21b6a9887a7533560539bba37fa6858c
+results/benchmark-optimized-t1/128x2-a8/GangFightFighterV3/GangFightFighterV3-24668.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,843fb2f63403130c22cb9e9c459c8d84dee07e6f69dcc37e0c9d88da0d17d05e
+results/benchmark-optimized-t1/128x2-a8/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,2dd76c76cb2efa34fc758f89c364b1d308dd33d13e9d5d36a7f5659db72692e3
+results/benchmark-optimized-t1/256x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,391543,,03740e0ff982d3684661ce79b97be81eed85f4c68f81bcbf04e4e1e09387ca4a
+results/benchmark-optimized-t1/256x2-a4/GangFightFighterV3/GangFightFighterV3-24680.onnx,"V3 (86 entradas, interfaz retirada)",no,391543,results/benchmark-optimized-t1/256x2-a4/GangFightFighterV3.onnx,03740e0ff982d3684661ce79b97be81eed85f4c68f81bcbf04e4e1e09387ca4a
+results/benchmark-optimized-t1/256x2-a4/GangFightFighterV3/GangFightFighterV3-24680.pt,"V3 (86 entradas, interfaz retirada)",no,2208183,,a28390bf5e74d275fb16ab361af8126967a7f19e26a03714b956ba050849a499
+results/benchmark-optimized-t1/256x2-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,2206509,,62005493dd16a8e5c8209294c238cf1cd717d2f6ed19027c1c099555a10b2edd
+results/benchmark-optimized-t1/512x3-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,2338085,,98cbb752a0db19180055dcf529f8328eaa0308f2f0bb4203dffdf2eab94a0fcd
+results/benchmark-optimized-t1/512x3-a4/GangFightFighterV3/GangFightFighterV3-24811.onnx,"V3 (86 entradas, interfaz retirada)",no,2338085,results/benchmark-optimized-t1/512x3-a4/GangFightFighterV3.onnx,98cbb752a0db19180055dcf529f8328eaa0308f2f0bb4203dffdf2eab94a0fcd
+results/benchmark-optimized-t1/512x3-a4/GangFightFighterV3/GangFightFighterV3-24811.pt,"V3 (86 entradas, interfaz retirada)",no,13834599,,d8e4ae1654c5b5fac71b653d6c153b9d6f58ec32570263b10de0bae046cd656e
+results/benchmark-optimized-t1/512x3-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,13832701,,dab8614b769693b77f9a11c0be401919bbbbe3818231630ea399e2b00eeb2b46
+results/benchmark-optimized-t1/64x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,64362,,77a567a55c5b8cfb001f9609a4a2122e454528524217bb56d3100554d120428f
+results/benchmark-optimized-t1/64x2-a4/GangFightFighterV3/GangFightFighterV3-24583.onnx,"V3 (86 entradas, interfaz retirada)",no,64362,results/benchmark-optimized-t1/64x2-a4/GangFightFighterV3.onnx,77a567a55c5b8cfb001f9609a4a2122e454528524217bb56d3100554d120428f
+results/benchmark-optimized-t1/64x2-a4/GangFightFighterV3/GangFightFighterV3-24583.pt,"V3 (86 entradas, interfaz retirada)",no,284215,,3c7a3aec9aa5ca9d73cf228429a5f87ed598839af9396394240187aa0d21e9f5
+results/benchmark-optimized-t1/64x2-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,282541,,ce632c5bdfc466b525e81f76204ec8278f60aa977ed245364292b29e9fc6679b
+results/benchmark-optimized-t4/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-optimized-t4/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-optimized-t4/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
+results/benchmark-optimized-t4/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
+results/benchmark-p2/128x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,51de8bd38fb61478a668946cd64729d530d1d1a14726aef9a3893f27cd4f5ba6
+results/benchmark-p2/128x2-a4/GangFightFighterV3/GangFightFighterV3-24622.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-p2/128x2-a4/GangFightFighterV3.onnx,51de8bd38fb61478a668946cd64729d530d1d1a14726aef9a3893f27cd4f5ba6
+results/benchmark-p2/128x2-a4/GangFightFighterV3/GangFightFighterV3-24622.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,4a5c05b2b9b110a9e255a65ef790f55325e3c5e5f8c3c4b636bae1a4ee3ec6be
+results/benchmark-p2/128x2-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,b823155420bcda41bc8921565b7e10d21dd5566c4b857b56088055946d81ca95
+results/benchmark-p4/128x2-a2/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,f818b939102dff07d7ed12e9dd3995ddcb47edda882ab1f54fc622caf608f647
+results/benchmark-p4/128x2-a2/GangFightFighterV3/GangFightFighterV3-24611.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-p4/128x2-a2/GangFightFighterV3.onnx,f818b939102dff07d7ed12e9dd3995ddcb47edda882ab1f54fc622caf608f647
+results/benchmark-p4/128x2-a2/GangFightFighterV3/GangFightFighterV3-24611.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,ede12ac5343b9bff42fb548c7fdf8f0f324e18edb7d1be2edaf6634712da0637
+results/benchmark-p4/128x2-a2/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,ba388d590016ebe2b49d19c2af01046e11608acd58c8a39720860fa39ee25cb6
+results/benchmark-p8/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,905ad8356e58ae14da92b94ea7948fb3317b870157ed01c314f8cd40a8c3bc52
+results/benchmark-p8/128x2-a1/GangFightFighterV3/GangFightFighterV3-24586.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-p8/128x2-a1/GangFightFighterV3.onnx,905ad8356e58ae14da92b94ea7948fb3317b870157ed01c314f8cd40a8c3bc52
+results/benchmark-p8/128x2-a1/GangFightFighterV3/GangFightFighterV3-24586.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,8ed52c74242399ffff945130ee77450f5ec5e3cf31408360cce8807bdce18b1d
+results/benchmark-p8/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,ad6c5100b51987b5f2855594513f92ec5bac1b4556c2de2cf173cc1ce860abb1
+results/benchmark-reference-free/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-reference-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-reference-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
+results/benchmark-reference-free/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
+results/benchmark-selfplay/128x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,09b42664bc5e4cc4889b1ddf50aded825dda57a28cb18a0dd5f6db7aebd5e6f5
+results/benchmark-selfplay/128x2-a4/GangFightFighterV3/GangFightFighterV3-24652.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-selfplay/128x2-a4/GangFightFighterV3.onnx,09b42664bc5e4cc4889b1ddf50aded825dda57a28cb18a0dd5f6db7aebd5e6f5
+results/benchmark-selfplay/128x2-a4/GangFightFighterV3/GangFightFighterV3-24652.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,1c2a071842d76bc6ee766a600e668e9c271504399dc5cb00739cb23eff42f027
+results/benchmark-selfplay/128x2-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,167d7e3f52ccd5e114ebe176c76e2adb0dd7a227d0a12aae63efd78aee3a3d43
+results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
+results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
+results/benchmark-t4-free/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-t4-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
+results/benchmark-t4-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
+results/benchmark-t4-free/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
+results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/00M-0.onnx,NN V4 (526 entradas),no,3239207,Assets/GangFight/Resources/Policies/V4/NN18860266.onnx,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
+results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/02M-2000030.onnx,NN V4 (526 entradas),no,3239207,,c1eea206e4bb785dcc1caa34d197e44b3c55e45b7caa656dd36ae9381bf9f03f
+results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/05M-5000070.onnx,NN V4 (526 entradas),no,3239207,,e0af2256447ebc619b470b6033052586cf9ceb13497382997ffb9f9798214200
+results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/10M-10000153.onnx,NN V4 (526 entradas),no,3239207,Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx,d635704d38ea96e736427982fadc49da8c0c4a8d8271ddef9aea5cb3f962053b
+results/nn-v4-v5-objetos-2026-12-01/nn-v4/run/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,19241776,,852136ffe049aee64fb4152558fa487a4ae04f61af28c7add55dad04f1d94bcd
+results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/00M-0.onnx,NN V5 (565 entradas),no,3319079,,03d4956146f9d10d059b680d0466e71d2aa69b517a53821967dae82c346c886d
+results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/02M-2000099.onnx,NN V5 (565 entradas),no,3319079,,ca26a20d48e0bf4f73e8202539aa576877eb37db964141ad017568712fdbfc67
+results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/05M-5000094.onnx,NN V5 (565 entradas),no,3319079,,2aeb7557bdbd20dc95bf0e61c4da4f6633d769933951eb916a0d4d8ad183b2a5
+results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/10M-10000242.onnx,NN V5 (565 entradas),no,3319079,Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx,77fee30503700a507994c9c137e2fdf33bddb8e0eb3541152dd6e6ff5f450e23
+results/nn-v4-v5-objetos-2026-12-01/nn-v5/run/GangFightFighterV5/checkpoint.pt,NN V5 (565 entradas),no,19721008,,087dd415908102c10d700d8b8b285539d814f9044f4c2e402d203a29690d901b
+results/observations-v4-integration/128x2-a4/GangFightFighterV4.onnx,NN V4 (526 entradas),no,365945,,80e3a71e9999899a60507e14683601595fbb2acdbfd7884231996b2763823760
+results/observations-v4-integration/128x2-a4/GangFightFighterV4/GangFightFighterV4-8200.onnx,NN V4 (526 entradas),no,365945,results/observations-v4-integration/128x2-a4/GangFightFighterV4.onnx,80e3a71e9999899a60507e14683601595fbb2acdbfd7884231996b2763823760
+results/observations-v4-integration/128x2-a4/GangFightFighterV4/GangFightFighterV4-8200.pt,NN V4 (526 entradas),no,2080516,,a15cbef8801cee430f7ed02ccd7c1f6c291cf574c8318d072c56a8b5b93bfba7
+results/observations-v4-integration/128x2-a4/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,2078893,,f7d43308a70f2bca92c82b88d7a380db61c5a427a9950203dcba3a58ab6f0e14
+results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx,LSTM,no,3476795,Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx,ee3bc835ff7ba0ea2a2d14f2f9581c4cf63335d571f3f3c4c97efb2738238829
+results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4/checkpoint.pt,LSTM,no,20743952,,12a646c25ae6668ab4776dc660d4b94ddb53c22529582c86251d73bede14d06e
+results/overnight-2026-11-30-10m-10m/nn/hitos/08M-16860129.onnx,NN V4 (526 entradas),no,3239207,,472694afc6e9436980b1f3289573e2745c17b38a4483b75c8b826466692c5fbb
+results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4.onnx,NN V4 (526 entradas),no,3239207,Assets/GangFight/Resources/Policies/V4/NN18860266.onnx,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
+results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,19241776,,e2849b6116309c035125ee751fec9181efd08a05a88e9e8d232b423c3ab16ec6
+results/pilot-1000s/128x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,b5a0fa373dabb2760a6bbadeb8594f6ed8b2bf7334c737813f4586a8c2f2cc87
+results/pilot-1000s/128x2-a4/GangFightFighterV3/GangFightFighterV3-1099744.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,da501e3578189870d83f60fae0e0de2b38e8e32f718d7768ddbb4b8e262b359c
+results/pilot-1000s/128x2-a4/GangFightFighterV3/GangFightFighterV3-1099744.pt,"V3 (86 entradas, interfaz retirada)",no,729117,,a4c5b639045d536e51ce6d58a91de32bc805315eaf77bd3665a30b8fcc47fb69
+results/pilot-1000s/128x2-a4/GangFightFighterV3/GangFightFighterV3-1104244.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/pilot-1000s/128x2-a4/GangFightFighterV3.onnx,b5a0fa373dabb2760a6bbadeb8594f6ed8b2bf7334c737813f4586a8c2f2cc87
+results/pilot-1000s/128x2-a4/GangFightFighterV3/GangFightFighterV3-1104244.pt,"V3 (86 entradas, interfaz retirada)",no,729117,,721de96a24f4405019bd337b27af01d9ea99fa2e1aaedf3ad757ffeaf32fe332
+results/pilot-1000s/128x2-a4/GangFightFighterV3/GangFightFighterV3-999780.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,5898eee912db3e4e992c151e9b7db38755a4fe28ee30c4171a87e82773b1a9c3
+results/pilot-1000s/128x2-a4/GangFightFighterV3/GangFightFighterV3-999780.pt,"V3 (86 entradas, interfaz retirada)",no,729002,,8a8fea8ee3a057ea23dce094c953a556f661b7df845eef1d70a5974e5509d63f
+results/pilot-1000s/128x2-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,0d06196e813aa093ff81ad43446c7005c8f058b0cbc5b99a7f7041dc3f2d2dba
+results/pilot-1000s/control-100k/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,220075c1fa741b5186039943f6b58d6f2a5e97beab6ff906fd66d7de5445ff75
+results/pilot-1000s/control-100k/GangFightFighterV3.pt,"V3 (86 entradas, interfaz retirada)",no,728887,,b046c57cfbf1284c326a24dcfd1460cdf234d9ef8af165800690227c2f4d859d
+results/pilot-100k/128x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,a4394df4e442272bc949a5eebefb87f9a796ff1d22196fe2815ba10396d22bf7
+results/pilot-100k/128x2-a4/GangFightFighterV3/GangFightFighterV3-100140.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/pilot-100k/128x2-a4/GangFightFighterV3.onnx,a4394df4e442272bc949a5eebefb87f9a796ff1d22196fe2815ba10396d22bf7
+results/pilot-100k/128x2-a4/GangFightFighterV3/GangFightFighterV3-100140.pt,"V3 (86 entradas, interfaz retirada)",no,729002,,e6e6ef7c15a6a6e666da66b6482030b4510e901161df2488c5e8c7b210af8339
+results/pilot-100k/128x2-a4/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,,ecd83340f04565b1b544d74f40a449045ff8ecd5d6bed95880e369fc314ba003
+results/v1-512x3-25min-2026-11-25-s41/initial/GangFightFighterV4.pt,NN V4 (526 entradas),no,3228778,,372b16277eac4ad0d7f31e2bf29715411e4d2112cd5ca5fe005ab98805d089d5
+results/v1-512x3-25min-2026-11-25-s41/v1-512x3/GangFightFighterV4/GangFightFighterV4-666978.pt,NN V4 (526 entradas),no,19241514,,d4c80fc4d97fd9c64934b487fb46930369daceb27ec5521354df5c4ace02bb81
+results/v1-512x3-25min-2026-11-25-s41/v1-512x3/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,19239421,,bf1f77900ac107aa703670c3fca68f9c7f154bedf63969cf9d20b58056bf35d7
+results/v1-512x3-continuacion-68min-2026-11-25-s41/v1-512x3/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,19239421,,8fecc1fbf970b4570c1fcfb9506eb2d00f1b76659b4914f9dfc0ff4940b2739c
+results/v1-pasos-2-y-3-2026-11-26-s41/easy/v1-512x3/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,19239421,,11929dd0922268b30b46dc28e2f594d5ca9549dfb4d8f82931310157cd87dafe
+results/v1-pasos-2-y-3-2026-11-26-s41/v1_512x2_control/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,12930861,,0e1d8ff16095e91906129a0f003348cfb88de52b3d1eeaa1604e49115939b1a1
+results/v1-pasos-2-y-3-2026-11-26-s41/v1_512x2_lstm128/GangFightFighterV4/checkpoint.pt,LSTM,no,20741389,,5f1669fdbdce38cce3e7f11e6c294e2b0e0b70de5c898fe8d49d541a146ba4ca
+training/minizero/albatross-contact-horizons-v1/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-contact-horizons-v1/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-contact-horizons-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-continuation-v2/initial-proxy.txt,Albatross,no,8510,training/minizero/albatross-pilot-v1/proxy-frozen.txt,b77cc3a3db0ac0360a28974de84d6e746377c14d535366e5e50a84b516cd72f5
+training/minizero/albatross-continuation-v2/initial-response.txt,Albatross,no,8515,training/minizero/albatross-pilot-v1/response-frozen.txt,4fd1af1885f5342904471270312965dff4e6b19c1cab165e1ca0addc3da9a53e
+training/minizero/albatross-continuation-v2/proxy-checkpoint-01.txt,Albatross,no,8552,,1739da2b0269dbe2bf82b4a492fbe7fa0dda720014c407ce54f37778de987e87
+training/minizero/albatross-continuation-v2/proxy-checkpoint-02.txt,Albatross,no,8556,,94e1a01bc633c28281f3026f5b13b51e40f2697cb88822cee1e72c7b6f7cd2e0
+training/minizero/albatross-continuation-v2/proxy-checkpoint-03.txt,Albatross,no,8558,,bac77ea0216ebfd6f1f56991fa35e8a0c483543a25c6c55be72ca3315a1e58f0
+training/minizero/albatross-continuation-v2/proxy-checkpoint-04.txt,Albatross,no,8533,,a301fc9f53a41be27dafef1cd0b6d7c1724c45779920f2d46e4570d1bad771c4
+training/minizero/albatross-continuation-v2/proxy-checkpoint-05.txt,Albatross,no,8540,,9fbf0bf97a13986e4022e5490f719dc65705270c381fa4eaa0308868e267aca1
+training/minizero/albatross-continuation-v2/proxy-checkpoint-06.txt,Albatross,no,8567,,6fd6dc858ae57db300a1123075bdbbd5bca2c9044f3bca95fa6b28d9a18716fd
+training/minizero/albatross-continuation-v2/proxy-checkpoint-07.txt,Albatross,no,8486,,a94751fed6424141920906ea6a21f1d3d43f3dcfdcd909b93ff8198d7cfe3c94
+training/minizero/albatross-continuation-v2/proxy-checkpoint-08.txt,Albatross,no,8549,,d2e230b087c25128d536bebd16538675bf060fbf0bf8fac0f28acde728006384
+training/minizero/albatross-continuation-v2/proxy-checkpoint-09.txt,Albatross,no,8542,,17409ed018e760a778ba9e791a349035af0091faaa20b9a8ecae3a0fc751d840
+training/minizero/albatross-continuation-v2/proxy-checkpoint-10.txt,Albatross,no,8537,,0670e46812de3b623250f0411990ace7e90a5e3ad2d937f074dfbb69c4116b71
+training/minizero/albatross-continuation-v2/proxy-checkpoint-11.txt,Albatross,no,8530,,71b610a5582be01cfdc6ba25b4b54b5e77cb5ec3981f32767afeed9730eddd8f
+training/minizero/albatross-continuation-v2/proxy-checkpoint-12.txt,Albatross,no,8567,,e275645ecafc7900a397240f43b5686f95baae3cc563f37faf0a36c3691570f0
+training/minizero/albatross-continuation-v2/proxy-checkpoint-13.txt,Albatross,no,8512,,a34850fc1b361ca0c65dc5f6bae441ef4121d2ee71ab9837a53f477b92d4326a
+training/minizero/albatross-continuation-v2/proxy-checkpoint-14.txt,Albatross,no,8537,,45b63e4a4a9bc00d507b06b4e10c776b221fcee3aa77787d99187a18bc663ed8
+training/minizero/albatross-continuation-v2/proxy-checkpoint-15.txt,Albatross,no,8500,,786a8d6ab79ea221d517e56f97aa9ab302e1431cd2ac99ab8f9c187b1f9ee67f
+training/minizero/albatross-continuation-v2/proxy-checkpoint-16.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-continuation-v2/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-continuation-v2/response-checkpoint-01.txt,Albatross,no,8491,,a3684b2ad7603e8fa3d276aa5a9938f735b4ea4f0d0c9b6a63a51bcf73812bde
+training/minizero/albatross-continuation-v2/response-checkpoint-02.txt,Albatross,no,8513,,e569d7951d872f662957f5941255ce5c4e6ca95c314e4bd281257a1e9a692f8f
+training/minizero/albatross-continuation-v2/response-checkpoint-03.txt,Albatross,no,8512,,d1ae466ba09624dc4ee4d1368ab42e64284fda8e2a58f544fbc1591b7efb033c
+training/minizero/albatross-continuation-v2/response-checkpoint-04.txt,Albatross,no,8559,,af008c35e7c1374a63b91ddbc66e0bafc684e2ec934933b88a7cb573df925a95
+training/minizero/albatross-continuation-v2/response-checkpoint-05.txt,Albatross,no,8539,,47ad3d3dc7276a4792efc65a8086b9bff36ae5057ef7a580ee4caef1bfd35a3a
+training/minizero/albatross-continuation-v2/response-checkpoint-06.txt,Albatross,no,8511,,40f55f2db8a86f828b10786419d5a2b7adaf79ce020b28f54dc78c108c5a707e
+training/minizero/albatross-continuation-v2/response-checkpoint-07.txt,Albatross,no,8555,,486e631a81b0d97cf656a93754839c88d664e853ca8ea86c6c9279c2c127c968
+training/minizero/albatross-continuation-v2/response-checkpoint-08.txt,Albatross,no,8545,,0fff7d4c02161802c1b3a89c42e1f6160f3a3bc534d90560029b108b0b28d622
+training/minizero/albatross-continuation-v2/response-checkpoint-09.txt,Albatross,no,8534,,8d4bd1637ad74f29efff44ab612a9eeb801b8899405e5cb4097121cfda55ce8d
+training/minizero/albatross-continuation-v2/response-checkpoint-10.txt,Albatross,no,8536,,134900d093b0b874d6de14ebc14cace57fb8c124d88dad4471469677e64b2f49
+training/minizero/albatross-continuation-v2/response-checkpoint-11.txt,Albatross,no,8530,,76f9b23d7dbdceda3a08b238056cfd05c80bd6fcf997febe53264d22f5496b97
+training/minizero/albatross-continuation-v2/response-checkpoint-12.txt,Albatross,no,8548,,3466fa3b2a5cac27e30725bdbf555080d2d678248c71e3bbde058e68d68fe50a
+training/minizero/albatross-continuation-v2/response-checkpoint-13.txt,Albatross,no,8548,,4a65f74840f346cf5819ee7c4f8e79962858ba36da514d91e6bb5837ca7e1ebc
+training/minizero/albatross-continuation-v2/response-checkpoint-14.txt,Albatross,no,8519,,0e812994b076df925d4333c6f6899fd5a4612804c50f140ecadbff021a246ed5
+training/minizero/albatross-continuation-v2/response-checkpoint-15.txt,Albatross,no,8500,,fb17e52067fc43ed576da3f27bff6e83df8bca5e1015669319f12b38962e0ee5
+training/minizero/albatross-continuation-v2/response-checkpoint-16.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-continuation-v2/response-frozen.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-continuation-v2/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-expanded-training-v1/candidate-frozen.txt,Albatross,no,8529,,da2188d25194d5f9278e404320425901fd090c4ebd1537bba6731d5caf9b3582
+training/minizero/albatross-expanded-training-v1/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-expanded-training-v1/previous-candidate.txt,Albatross,no,8543,training/minizero/albatross-focused-training-v1/candidate-frozen.txt,dfd30ea010a4cf5f849de4b6ad75d429b07cfebdce45474c58e025379e668616
+training/minizero/albatross-expanded-training-v1/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-expanded-training-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-focused-training-v1/candidate-frozen.txt,Albatross,no,8543,,dfd30ea010a4cf5f849de4b6ad75d429b07cfebdce45474c58e025379e668616
+training/minizero/albatross-focused-training-v1/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-focused-training-v1/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-focused-training-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-oracle-v1/initial-proxy.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-oracle-v1/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-oracle-v1/proxy-frozen.txt,Albatross,no,8497,,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-oracle-v1/response-frozen.txt,Albatross,no,8506,,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-oracle-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-pilot-v1/proxy-checkpoint-01.txt,Albatross,no,8380,,a50ed5aa8b34d28508b993e9f07ade02ced1918498ced5123b1ece3323dc4cb0
+training/minizero/albatross-pilot-v1/proxy-checkpoint-02.txt,Albatross,no,8356,,0f2832e9e72b9c30dea52689dcbe477f59bce1fbaa4ed248f0af70d188484445
+training/minizero/albatross-pilot-v1/proxy-checkpoint-03.txt,Albatross,no,8533,,e73e7524747f824f9cb71f9216cc014205ed785f75b5c52e226fa0fa95f255d9
+training/minizero/albatross-pilot-v1/proxy-checkpoint-04.txt,Albatross,no,8535,,df1ac774bf77d54c88c0743446168730b8cd8d36397f0048695957eadfe0899a
+training/minizero/albatross-pilot-v1/proxy-checkpoint-05.txt,Albatross,no,8551,,8dad571fb6bb3104c9f52a8a14e25395bfec691c57f7e204110b86866e5ae5c1
+training/minizero/albatross-pilot-v1/proxy-checkpoint-06.txt,Albatross,no,8543,,0ec8375a84664d253136bca44d43498885f8d6350fa27120d451ef1ed1cd6c29
+training/minizero/albatross-pilot-v1/proxy-checkpoint-07.txt,Albatross,no,8537,,8f62b38d33bf909891fba97574b02c3f4f429030b160c62f6b606c1dc970fdcc
+training/minizero/albatross-pilot-v1/proxy-checkpoint-08.txt,Albatross,no,8510,training/minizero/albatross-pilot-v1/proxy-frozen.txt,b77cc3a3db0ac0360a28974de84d6e746377c14d535366e5e50a84b516cd72f5
+training/minizero/albatross-pilot-v1/proxy-frozen.txt,Albatross,no,8510,,b77cc3a3db0ac0360a28974de84d6e746377c14d535366e5e50a84b516cd72f5
+training/minizero/albatross-pilot-v1/response-checkpoint-01.txt,Albatross,no,8493,,421c698acf3366a133eaa32fbf2224f25a1da3f794cd78c4d9fe303b8c8f6ddb
+training/minizero/albatross-pilot-v1/response-checkpoint-02.txt,Albatross,no,8516,,f203fa5a185ac8126c8b65e6783ff710fe797fc6564293bb6a67d7f7516ec11c
+training/minizero/albatross-pilot-v1/response-checkpoint-03.txt,Albatross,no,8513,,c696507b6272f23f4d73b4a89e0876daa1b8dbf00e8bc0a9ca168b5486cd2e47
+training/minizero/albatross-pilot-v1/response-checkpoint-04.txt,Albatross,no,8506,,7c726f7f2f01ef95c98690abfd797fa35a14c2b74e84cd3c36cbc5a606dd3f51
+training/minizero/albatross-pilot-v1/response-checkpoint-05.txt,Albatross,no,8550,,cab69b23c1dc52106c07120c29fb8939a43cb1ca81dbea8e52e2f52d5711a912
+training/minizero/albatross-pilot-v1/response-checkpoint-06.txt,Albatross,no,8508,,0bf0b4315e292ebb9712d33a6a901ee54cafeafa2aaf70cbc64761a6b24deed3
+training/minizero/albatross-pilot-v1/response-checkpoint-07.txt,Albatross,no,8550,,459e04f6ff85f38698d963b6762667fdd73cd24580a71037602ba358aa104501
+training/minizero/albatross-pilot-v1/response-checkpoint-08.txt,Albatross,no,8515,training/minizero/albatross-pilot-v1/response-frozen.txt,4fd1af1885f5342904471270312965dff4e6b19c1cab165e1ca0addc3da9a53e
+training/minizero/albatross-pilot-v1/response-frozen.txt,Albatross,no,8515,,4fd1af1885f5342904471270312965dff4e6b19c1cab165e1ca0addc3da9a53e
+training/minizero/albatross-pilot-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-replanning-replicated-v1/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-replanning-replicated-v1/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-replanning-replicated-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-replanning-v1/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-replanning-v1/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-replanning-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-response-study-v1/candidate-frozen.txt,Albatross,no,8535,,e1022c47ef645a4f4d51f3e84188e3ab37e0429158f49d3cad5419abf4f7b576
+training/minizero/albatross-response-study-v1/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-response-study-v1/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-response-study-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-response-study-v2/candidate-frozen.txt,Albatross,no,8522,,f4f57e3cfcb9bc9317a2350fb0509f7b1010f357ceb6b0be2cbe4c4470ea02b0
+training/minizero/albatross-response-study-v2/initial-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-response-study-v2/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-response-study-v2/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/albatross-validation-selection-v1/checkpoints/00000.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-validation-selection-v1/checkpoints/00512.txt,Albatross,no,8547,,ce7d4df5f183a3c454093ce164dc3aec2533b72d973e3e792ad027c864ca2d8c
+training/minizero/albatross-validation-selection-v1/checkpoints/01024.txt,Albatross,no,8555,,5804df068638755aefd4892a4ed6871ba7b70fb3bbea67f590641da52418bd3e
+training/minizero/albatross-validation-selection-v1/checkpoints/02048.txt,Albatross,no,8564,,5ec6bdc79edca4376062937e2dc552c244bae04794c1c0cfa4c485d180cf18ee
+training/minizero/albatross-validation-selection-v1/checkpoints/04096.txt,Albatross,no,8516,,b8fe74917b778c13f8426b4d5a4cc0dd525b388ec0c246e404f2c1fd93676af2
+training/minizero/albatross-validation-selection-v1/checkpoints/06144.txt,Albatross,no,8505,,bc27d6037c6b88f011d472792cd08c8ac227a71606b44f322580ec965e7c228f
+training/minizero/albatross-validation-selection-v1/checkpoints/08192.txt,Albatross,no,8529,training/minizero/albatross-expanded-training-v1/candidate-frozen.txt,da2188d25194d5f9278e404320425901fd090c4ebd1537bba6731d5caf9b3582
+training/minizero/albatross-validation-selection-v1/parent-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-validation-selection-v1/proxy-frozen.txt,Albatross,no,8497,training/minizero/albatross-oracle-v1/proxy-frozen.txt,0c3b928544828c09623736f9e31bf9a3efb1d0470f3e7d211f9ce96687046cb8
+training/minizero/albatross-validation-selection-v1/selected-response.txt,Albatross,no,8506,training/minizero/albatross-oracle-v1/response-frozen.txt,e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882
+training/minizero/albatross-validation-selection-v1/source-frozen.txt,Albatross,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/measured-surrogate/frozen-model.txt,MiniZero,no,8319,Assets/GangFight/Resources/Policies/MiniZero/Seed41.txt,6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759
+training/minizero/measured-unity-editor-v1/frozen-model.txt,MiniZero,no,8319,Assets/GangFight/Resources/Policies/MiniZero/Seed41.txt,6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759
+training/minizero/physx-v2-seed42/checkpoint-0128.txt,MiniZero,no,8328,,4d9e0e9dca099d125d7ed8d90fcf0d1483dd509f0c5aa0e9f3af88cdd2df2bed
+training/minizero/physx-v2-seed42/checkpoint-0256.txt,MiniZero,no,8301,,53216cb4bcb732a8b2d184dcd8ab257dee65b1b0a4244796cc322941540a335d
+training/minizero/physx-v2-seed42/checkpoint-0384.txt,MiniZero,no,8265,,9804ad56166342e387f538ee8c9882b2d841dc7c0f19f4b5c7f976172a7c72b6
+training/minizero/physx-v2-seed42/checkpoint-0512.txt,MiniZero,no,8361,Assets/GangFight/Resources/Policies/MiniZero/V2Seed42.txt,bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a
+training/minizero/physx-v2-seed42/v1-frozen.txt,MiniZero,no,8319,Assets/GangFight/Resources/Policies/MiniZero/Seed41.txt,6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759
+training/minizero/physx-v2-seed42/v2-frozen.txt,MiniZero,no,8361,Assets/GangFight/Resources/Policies/MiniZero/V2Seed42.txt,bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a
+training/minizero/physx-v3-mixed/run-0-checkpoint-0256.txt,MiniZero,no,8328,,645c7ba599516c54a2bdf0841fc7b375123f925f0585178306a49761a67272e6
+training/minizero/physx-v3-mixed/run-0-checkpoint-0512.txt,MiniZero,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/physx-v3-mixed/run-0-checkpoint-0768.txt,MiniZero,no,8328,,4d9b5997fadeb3bd6701aadca745e7f37cabe3f73002190d38f3e57e9e84f4e6
+training/minizero/physx-v3-mixed/run-0-selected.txt,MiniZero,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/physx-v3-mixed/run-1-checkpoint-0256.txt,MiniZero,no,8331,,f27724fa31a71a3c65f837c78da811d97cf7365a5428d7ac46b3bd2fb0e4fe06
+training/minizero/physx-v3-mixed/run-1-checkpoint-0512.txt,MiniZero,no,8333,training/minizero/physx-v3-mixed/run-1-selected.txt,dc8b9d1e2e2a1e94dfcfc95390949616bbf9c42eff9eaf05401bff72c1100f58
+training/minizero/physx-v3-mixed/run-1-checkpoint-0768.txt,MiniZero,no,8371,,d29241ffad6dce2832e2402335e68bd84f445bc971f36f807bc82558957a0d5b
+training/minizero/physx-v3-mixed/run-1-selected.txt,MiniZero,no,8333,,dc8b9d1e2e2a1e94dfcfc95390949616bbf9c42eff9eaf05401bff72c1100f58
+training/minizero/physx-v3-mixed/run-2-checkpoint-0256.txt,MiniZero,no,8299,,75b67321ffdea7f5cf462e2135dc30b2184a7d517a3b1acebbdfc733e2956e4b
+training/minizero/physx-v3-mixed/run-2-checkpoint-0512.txt,MiniZero,no,8304,,d43f0ac879b1c34d5321dcd36a6b42915777602862eedde36cb627fda021d17f
+training/minizero/physx-v3-mixed/run-2-checkpoint-0768.txt,MiniZero,no,8338,training/minizero/physx-v3-mixed/run-2-selected.txt,cb79ca0bb45323d0fd5d0e2bf479c5e0f43e4a037a11caeefa290e8e5d4413b9
+training/minizero/physx-v3-mixed/run-2-selected.txt,MiniZero,no,8338,,cb79ca0bb45323d0fd5d0e2bf479c5e0f43e4a037a11caeefa290e8e5d4413b9
+training/minizero/physx-v3-mixed/v2-frozen.txt,MiniZero,no,8361,Assets/GangFight/Resources/Policies/MiniZero/V2Seed42.txt,bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a
+training/minizero/physx-v3-mixed/v3-frozen.txt,MiniZero,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/planning-cooperative-evaluated/candidate-frozen.txt,MiniZero,no,8328,training/minizero/planning-cooperative-rejected/checkpoint-03.txt,906c18a259b0e789f398a480beca115f2215a0344de3a74517d3cc4409d2ea8c
+training/minizero/planning-cooperative-evaluated/checkpoint-01.txt,MiniZero,no,8317,training/minizero/planning-cooperative-rejected/checkpoint-01.txt,e24edd5197340ee89e3c57c91bb7b35cb8fc9236a3b03f42112719b71d43ec70
+training/minizero/planning-cooperative-evaluated/checkpoint-02.txt,MiniZero,no,8301,training/minizero/planning-cooperative-rejected/checkpoint-02.txt,907b9beef98731ec159cb9d0c4c772182c19273a78fe557d4e2cfd32e5f5343e
+training/minizero/planning-cooperative-evaluated/checkpoint-03.txt,MiniZero,no,8328,training/minizero/planning-cooperative-rejected/checkpoint-03.txt,906c18a259b0e789f398a480beca115f2215a0344de3a74517d3cc4409d2ea8c
+training/minizero/planning-cooperative-evaluated/source-frozen.txt,MiniZero,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/planning-cooperative-rejected/checkpoint-01.txt,MiniZero,no,8317,,e24edd5197340ee89e3c57c91bb7b35cb8fc9236a3b03f42112719b71d43ec70
+training/minizero/planning-cooperative-rejected/checkpoint-02.txt,MiniZero,no,8301,,907b9beef98731ec159cb9d0c4c772182c19273a78fe557d4e2cfd32e5f5343e
+training/minizero/planning-cooperative-rejected/checkpoint-03.txt,MiniZero,no,8328,,906c18a259b0e789f398a480beca115f2215a0344de3a74517d3cc4409d2ea8c
+training/minizero/planning-cooperative-rejected/source-frozen.txt,MiniZero,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/planning-partial-fresh-scene/source-frozen.txt,MiniZero,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
+training/minizero/planning-rejected-reused-scene/source-frozen.txt,MiniZero,no,8308,Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975

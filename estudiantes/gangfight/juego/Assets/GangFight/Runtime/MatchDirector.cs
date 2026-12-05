@@ -79,8 +79,11 @@ namespace GangFight
             ("genetic:Grupo", "Genético grupo", "Genes evolucionados para 3 y 4"),
         };
 
-        internal static string GeneticName(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Name;
-        internal static string GeneticHint(string role) => Array.Find(GeneticRivals, rival => rival.Role == role).Hint;
+        // Jaguar, la red campeona, se presenta en el selector igual que los rivales con nombre propio.
+        internal static string GeneticName(string role) =>
+            role == JaguarBrain.Role ? "Jaguar" : Array.Find(GeneticRivals, rival => rival.Role == role).Name;
+        internal static string GeneticHint(string role) =>
+            role == JaguarBrain.Role ? "Red de combos" : Array.Find(GeneticRivals, rival => rival.Role == role).Hint;
 
         // Why the setup cannot start a match yet, or null when it can.
         internal string SetupProblem =>
@@ -300,8 +303,8 @@ namespace GangFight
                     "cpu3" => new Seat { Kind = SeatKind.Cpu, Level = 3 },
                     "cpu" or "cpu2" => new Seat { Kind = SeatKind.Cpu, Level = 2 },
                     // Cualquier bot o modelo por su rol, p. ej. --gf-seats genetic:Duelo,cpu3,genetic:Grupo,cpu
-                    _ when part.StartsWith("genetic:", StringComparison.Ordinal) || FighterAgent.IsModelRole(part) || MiniZeroName(part) != null
-                        => new Seat { Kind = SeatKind.Cpu, Level = 2, Role = part },
+                    _ when part.StartsWith("genetic:", StringComparison.Ordinal) || FighterAgent.IsModelRole(part) || MiniZeroName(part) != null ||
+                        part == JaguarBrain.Role => new Seat { Kind = SeatKind.Cpu, Level = 2, Role = part },
                     _ => new Seat { Kind = SeatKind.Empty, Level = 2 }
                 };
                 Seats[i].Look = look;
@@ -944,6 +947,8 @@ namespace GangFight
                     options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
             if (MiniZero.MiniZeroBot.AvailableV3)
                 options.Insert(rivals, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = SessionMiniZeroRole });
+            if (JaguarBrain.Available)
+                options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = JaguarBrain.Role });
             int current = options.FindIndex(o => o.Kind == Seats[seat].Kind && o.Role == Seats[seat].Role &&
                 (o.Kind != SeatKind.Cpu || o.Level == Seats[seat].Level) && (o.Kind != SeatKind.Remote || o.Remote == Seats[seat].Remote));
             int next = (Math.Max(0, current) + delta + options.Count) % options.Count;

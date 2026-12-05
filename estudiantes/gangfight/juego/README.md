@@ -156,6 +156,16 @@ El menú **GangFight → Compilar** genera jugadores locales. Para macOS se conf
 
 Todo se genera por código: mallas, texturas de los escenarios, sonidos y música. Los luchadores son una sola malla suave con huesos (`DoughBody.cs`, modelada con las formas de `Clay.cs`) que sigue a los cuerpos físicos y dobla codos y rodillas cada cuadro (`DoughFigure.cs`). La ropa y el pelo (`Outfits.cs`) se cortan de esa misma forma, así que tienen volumen y se doblan con el cuerpo; faldas y capas se mecen con las piernas y la carrera. Ojos, máscaras y pintura de catrina son capas delgadas pegadas a la cabeza. Los retratos de la interfaz son fotos del mismo modelo tomadas en un estudio con luz propia (`Portraits.cs`), con fondo transparente. Usan el shader `Resources/Shaders/GangFightGummy.shader` ajustado como masa y tela mate: sobre la iluminación PBR de URP, la luz envuelve el lado en sombra con un tono más cálido y la tela tiene un brillo suave en la orilla. Los materiales de los escenarios son PBR procedurales (`Runtime/Stages/Surfaces.cs`): concreto, impermeabilizante, yeso pintado, madera con pintura descarapelada, cantera, tezontle, talavera, roca, metal oxidado, lava, corteza y suelo, cada uno con mapa de normales y rugosidad, generados en paralelo al cargar el escenario (menos de 1.3 s por escenario). El render usa URP con sombras suaves, oclusión ambiental, luz ambiental con rebote de color, una sonda de reflejos capturada al armar cada escenario, cielo con nubes iluminadas, luna y vía láctea, agua con reflejo plano en tiempo real y refracción, neblina, haces de luz con polvo, cáusticas, público animado por shader, bloom con suciedad de lente, tonemapping ACES, viraje de color, grano y aberración cromática por escenario. Los archivos del pipeline están en `Assets/GangFight/Settings` (incluye un renderizador sin oclusión ambiental para la cámara del reflejo del agua), los shaders en `Assets/GangFight/Resources/Shaders` y las plantillas de material en `Assets/GangFight/Resources/Materials`; `GangFight → Configurar gráficos y controles` las vuelve a crear.
 
+## Jaguar: la red campeona
+
+**Jaguar** es el rival más fuerte del juego. Es una red neuronal que aprendió sola a encadenar golpes, noquear, alzar y lanzar fuera del escenario. En 12.600 rondas de prueba, ya con los luchadores de masa, ganó el 97,4 %, y el 97,7 % contra la CPU difícil. Sale en el selector después de las CPU y juega en todos los escenarios con 2, 3 o 4 luchadores. Para empezar directo contra ella:
+
+```
+--gf-play --gf-seats keyboard,jaguar
+```
+
+Se entrena con un simulador propio (`--gf-mode dojo`, sin ML-Agents) y PyTorch. La explicación completa, con la bitácora y las pruebas, está en [docs/Jaguar.md](docs/Jaguar.md). La lista de todas las redes del proyecto, en orden de fuerza, está en [docs/Redes.md](docs/Redes.md).
+
 ## Bot genético: reglas con genes evolucionados
 
 Los lugares de CPU incluyen dos bots entrenados con un algoritmo genético: **Genético duelo** (`genetic:Duelo`) y **Genético grupo** (`genetic:Grupo`). No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras.

@@ -96,6 +96,7 @@ namespace GangFight
         private int round, roundStart, learnerDecisions;
         private bool wonPreviousRound;
         private MiniZero.MiniZeroBot miniZero, miniZeroV2, miniZeroV3;
+        private JaguarBrain jaguar;
         public bool HasMiniZeroV3 => fighters.Length == 2 && MiniZero.MiniZeroBot.AvailableV3;
         public bool HasMiniZeroV2 => fighters.Length == 2 && MiniZero.MiniZeroBot.AvailableV2;
         internal int ElapsedTicks => Tick - roundStart;
@@ -250,6 +251,11 @@ namespace GangFight
 
         private void LoadModel(string role, bool required = true)
         {
+            if (role == JaguarBrain.Role)
+            {
+                jaguar = jaguar ? jaguar : JaguarBrain.Attach(this, options.Seed);
+                return;
+            }
             if (role == "minizero-v3-policy")
             {
                 miniZeroV3 ??= new MiniZero.MiniZeroBot(MiniZero.MiniZeroBot.ResourceV3);
@@ -289,6 +295,20 @@ namespace GangFight
                 brains[slot] ??= new BrawlerBot(this, fighters[slot], BrawlerBot.LevelOf(role), options.Seed + slot * 7919);
             LoadGenome(slot, role);
         }
+
+        // El Dojo cambia de rivales entre rondas y mueve él mismo a los luchadores que juegan las redes.
+        internal void Recast(int slot, string role)
+        {
+            if (roles[slot] == role)
+                return;
+            brains[slot] = null;
+            if (!FighterAgent.IsModelRole(role))
+                LoadModel(role);
+            AssignRole(slot, role);
+        }
+
+        internal FighterCommand ScriptedCommand(int slot) =>
+            controllers[slot] != null ? controllers[slot].Decide(BuildPerception(slot), ElapsedTicks / DecisionPeriod) : Bot(slot);
 
         private void LoadGenome(int slot, string role) =>
             controllers[slot] = role.StartsWith("genetic:", StringComparison.Ordinal)
@@ -580,6 +600,8 @@ namespace GangFight
                 brain?.Reset();
             for (int i = 0; i < controllers.Length; i++)
                 controllers[i]?.Reset(ControllerSeed(i));
+            if (jaguar)
+                jaguar.StartRound();
             miniZero?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV2?.Reset(unchecked(options.Seed + round * 1087));
             miniZeroV3?.Reset(unchecked(options.Seed + round * 1087));
@@ -599,6 +621,8 @@ namespace GangFight
             if ((Tick - roundStart) % DecisionPeriod != 0)
                 return;
             ShapeReward(false);
+            if (jaguar)
+                jaguar.Look();
             for (int i = 0; i < fighters.Length; i++)
             {
                 if (fighters[i].Eliminated || i == manualSlot)
@@ -608,6 +632,8 @@ namespace GangFight
                     Command(i, replay.Read(Tick - roundStart, i, options.ReplayAgent));
                 else if (UsesAgent(i))
                     agents[i].RequestDecision();
+                else if (roles[i] == JaguarBrain.Role && !IsHuman(i))
+                    Command(i, jaguar.Decide(i));
                 else if (controllers[i] != null && !IsHuman(i))
                     Command(i, controllers[i].Decide(BuildPerception(i), (Tick - roundStart) / DecisionPeriod));
                 else

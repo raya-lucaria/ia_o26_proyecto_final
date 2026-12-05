@@ -1,6 +1,6 @@
 # Registro de entrenamiento de GangFight
 
-Actualizado el 1 de diciembre de 2026.
+Actualizado el 5 de diciembre de 2026.
 
 | Línea | Base acordada | Última versión disponible | Presupuesto medido |
 | --- | --- | --- | --- |
@@ -8,6 +8,8 @@ Actualizado el 1 de diciembre de 2026.
 | **NN + LSTM · PPO, 2×512 Swish + LSTM de 128** | Transferencia de las dos primeras capas de **OZY_NN de 5 M** al actor y al crítico recurrentes | **NN + LSTM 10 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4/checkpoint.pt) | **10.000.050 decisiones nuevas** en **2 h 58 min 35 s** de proceso durante la corrida nocturna |
 | **MiniZero · familia AlphaZero adaptada** | Genealogía propia. La v3 continúa los pesos de MiniZero v2 | **MiniZero v3** en Unity, [V3Selected.txt](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt). El [piloto de planificación](training/minizero/planning-cooperative-evaluated/RESULTADOS.md) es la iteración experimental posterior de esta rama | **4 min 13 s** de trabajo medido para v3, incluido entrenamiento, validación y prueba. Se entrenaron **3 × 768 episodios** y se publicó el checkpoint de 512 episodios de la semilla 43 |
 | **Algoritmo genético · reglas con genes y maniobras** | Semillas de `chase` y `edge`, más maniobras al azar. La próxima corrida parte de **Genético duelo** y **Genético grupo** | [Duelo.json](Assets/GangFight/Resources/Genomes/Duelo.json) y [Grupo.json](Assets/GangFight/Resources/Genomes/Grupo.json) en Unity. Cada genoma es el estado completo: no hay checkpoint aparte | **4 h 51 min** de evolución en dos corridas, **588.800 rondas** simuladas |
+
+| **Jaguar · PPO con autojuego y LoRA, 3×512 Swish** | Pesos aleatorios, con entradas nuevas (343). Las redes anteriores entrenaron como rivales | **Jaguar** en Unity, [Jaguar.onnx](Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx). Explicación y bitácora en [docs/Jaguar.md](docs/Jaguar.md) | **302.531.942 decisiones** en **5 h 9 min**, semilla 41 |
 
 En PPO contamos **decisiones del entrenador**, una observación y una acción por muestra. Los tiempos de la corrida nocturna suman los procesos de entrenamiento, incluidos arranque, pausas y exportación. El trabajo de la noche sumó **5 h 52 min 27 s** para **20.000.197 decisiones nuevas**. Ambas corridas usaron el mismo jugador V4 del 25 de noviembre en un Mac ARM64 de 32 GB, semilla 41, dos simuladores con cuatro arenas cada uno y un hilo de PyTorch. Las configuraciones están guardadas con los modelos. [NN](results/overnight-2026-11-30-10m-10m/nn/config.yaml) · [NN + LSTM](results/overnight-2026-11-30-10m-10m/nn-lstm/config.yaml)
 
@@ -246,12 +248,31 @@ Los hitos de esta familia se registran por episodio o actualización del optimiz
 | **Generación 400 de s41** | Embestida aprendida: avanzar mientras patea, da un cabezazo, alza los brazos y agarra, todo en una decisión, a 1,4–1,9 m del rival | `Duelo.json` | `genetico_s41_g400_embestida.mp4` · pendiente |
 | **Generación 750 de s44** | Margen al borde de 0,92 m (1,91 m cuando carga a alguien) y suelta los agarres tras 8 decisiones. Gana 43 % en peleas de 4 | `Grupo.json` | `genetico_s44_g750_grupo.mp4` · pendiente |
 
+## Jaguar
+
+Red densa de 709.648 parámetros entrenada el 4 y el 5 de diciembre de 2026 en una MacBook Air M4 de 16 GB, con la física completa de pelea: las fases 1 a 6 sobre el juego del commit `5018c07` y la fase 7 sobre `affddde`, que trajo los luchadores de masa. Usa un simulador propio, `--gf-mode dojo`, que llega a unas 37.000 decisiones por segundo. La explicación, la bitácora con lo que salió mal y los límites están en [docs/Jaguar.md](docs/Jaguar.md).
+
+| Fase | Punto de partida | Decisiones nuevas | Total | Tiempo | Qué buscaba |
+| --- | --- | ---: | ---: | ---: | --- |
+| 1 · Duelos | Pesos aleatorios | 26.277.581 | 26.277.581 | 27 min | Pelear en los nueve escenarios |
+| 2 · Iniciativa y grupos | Fase 1, en 24,1 M | 62.235.242 | 86.348.225 | 60 min | Dejar de esperar quieta |
+| 3 · Victorias limpias | Fase 2 | 70.747.395 | 157.095.620 | 70 min | No tirarse con el rival |
+| 4 · Defensa | Fase 3 | 47.786.442 | 204.882.062 | 45 min | Cerrar los huecos que encontraron dos redes cazadoras |
+| 5 · Estilo con LoRA | Fase 4 congelada, rango 32 | 20.173.279 | 225.055.341 | 22 min | Cadenas de golpes más largas |
+| 6 · Defensa con estilo | Fase 5 fundida en los pesos, λ = 0,75 | 32.804.263 | 257.859.604 | 45 min | Cerrar el hueco que encontró el cuarto cazador |
+| 7 · Luchadores de masa | Fase 6 | 44.672.338 | 302.531.942 | 40 min | Aprender la física nueva: brazos y cabeza sueltos |
+
+**Prueba final.** 12.600 rondas con la semilla nueva 9501 contra 14 rivales en los nueve escenarios, ya con los luchadores de masa: **97,4 %** de victorias, 97,7 % contra la CPU difícil y 93,9 % contra NN V5 +10 M. Con la física de antes, la fase 6 había ganado 97,6 %. [Resultados](training/dojo/resultados/prueba-final.txt)
+
+Los puntos de control quedan en esta computadora, en `results/jaguar-2026-12-03/fase7-masa/punto.pt` (la publicada), `fase6/punto.pt` (la anterior, con la física de antes), `fase4/punto.pt` (sin estilo) y `fase6-lora/punto.pt` (con el adaptador aparte). El ONNX publicado tiene SHA-256 `c71952a53f754c66452a6e978a31e06916b389deeaaf8b156aa321e06aa6e91a`.
+
 ## Rivales del selector de CPU
 
-El selector de partidas ofrece **10 opciones**. A los tres niveles de CPU se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
+El selector de partidas ofrece **11 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
 
 | Rival | Modelo incluido en la compilación |
 | --- | --- |
+| Jaguar | Red de 303 millones de decisiones con estilo de combos, ya entrenada con los luchadores de masa. [ONNX jugable](Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx) |
 | NN 18,86 M | Política densa de **18.860.266 decisiones**. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN18860266.onnx) |
 | LSTM 10 M | Política recurrente de **10.000.050 decisiones** tras la transferencia de pesos. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx) |
 | NN V4 +10 M | Control de **10.000.153 decisiones nuevas** con 526 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx) |

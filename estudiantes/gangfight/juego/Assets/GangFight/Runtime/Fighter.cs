@@ -241,6 +241,12 @@ namespace GangFight
         private bool Ready => !Eliminated && KoTime <= 0 && recovery <= 0;
         internal Arena Arena => arena;
         internal Rigidbody BodyAt(int index) => limbs[index].Body;
+        // Lecturas para los sentidos de la red Jaguar (Senses.cs).
+        internal float RecoveryFraction => recovery / RecoveryDuration;
+        internal FighterCommand LastCommand => command;
+        internal int NextKick => 1 - kickSide;
+        // Qué agarra una mano: 0 nada, 1 un rival, 2 un objeto, 3 el escenario.
+        internal int GripKind(int side) => !grips[side].Joint ? 0 : grips[side].Rival != null ? 1 : grips[side].World ? 3 : 2;
         internal bool Gripping => LeftGrip || RightGrip;
         // Holding on to the scenery without standing on anything.
         public bool Hanging => mirror != null ? mirror.Value.Hanging :
