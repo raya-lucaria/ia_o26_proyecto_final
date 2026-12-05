@@ -8,7 +8,6 @@ namespace GangFight
     // graphics device, so training and headless tests never build visuals.
     internal static class Visuals
     {
-        static readonly Color[] Suits = { Hex("E8452C"), Hex("13B5B8"), Hex("F6B93B"), Hex("9B6CF2") };
         private static readonly bool device = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
         // Tools that rebuild arenas in hidden physics scenes switch the visuals off.
         internal static bool Suppressed;
@@ -17,7 +16,6 @@ namespace GangFight
         private static readonly Dictionary<string, Material> shared = new();
         private static Material ink;
         public static Material Ink => ink ? ink : ink = Paint(new Color(.042f, .055f, .092f), .2f);
-        public static Color ColorFor(int slot) => Suits[slot % Suits.Length];
 
         private static Material Template(ref Material field, string name)
         {
@@ -80,25 +78,19 @@ namespace GangFight
                 $"{(emission ? emission.GetInstanceID() : 0)}-{emissionColor}", Build);
         }
 
-        private static Material gummy, gummyMapped;
+        private static Material gummy;
 
-        // Gummy candy (GangFight/Gummy) for the luchadores: physically based lighting plus light scattered through
-        // the jelly. scatter tints that inner light; translucency is the glow when lit from behind, wrap how far
-        // light reaches past the terminator, rim the fresnel sheen and inner the ambient glow from inside. With a
-        // map, smoothness comes from its alpha and normals add relief. Each call makes a new material, so a
+        // The luchadores' soft look (GangFight/Gummy): physically based lighting plus light scattered through the dough.
+        // scatter tints that inner light; translucency is the glow when lit from behind, wrap how far light reaches past the
+        // terminator, rim the fresnel sheen and inner the ambient glow from inside. Each call makes a new material, so a
         // fighter can flash on its own. sparkle adds a tight wet glint where the surface is glossy.
         public static Material Gummy(Color color, float smoothness, Color scatter, float translucency = .8f, float wrap = .5f,
-            float rim = .35f, float inner = .15f, Texture map = null, Texture normals = null, float sparkle = .8f)
+            float rim = .35f, float inner = .15f, float sparkle = .8f)
         {
             if (!Enabled)
                 return null;
-            bool mapped = map || normals;
-            var material = new Material(mapped ? Template(ref gummyMapped, "GummyMapped") : Template(ref gummy, "Gummy"));
+            var material = new Material(Template(ref gummy, "Gummy"));
             material.SetColor("_BaseColor", color);
-            if (map)
-                material.SetTexture("_BaseMap", map);
-            if (normals)
-                material.SetTexture("_BumpMap", normals);
             material.SetFloat("_Smoothness", smoothness);
             material.SetColor("_Scatter", scatter);
             material.SetFloat("_Translucency", translucency);

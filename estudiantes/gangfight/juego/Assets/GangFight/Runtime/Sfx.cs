@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace GangFight
@@ -88,7 +87,8 @@ namespace GangFight
             float target = Now < duckUntil ? duckTarget : 0;
             duck = Mathf.MoveTowards(duck, target, Delta * (target > duck ? 16 : 2.4f));
             bool paused = director.Paused, slow = Time.timeScale is > .2f and < .7f;
-            voices.Tick(Time.timeScale, paused);
+            // What a pause froze goes on only with its own fight, not in the lobby or over a new countdown.
+            voices.Tick(Time.timeScale, paused, Fighting);
             jukebox.Tick(1 - duck * Mix.Of("baja"), paused || slow, director.InMenu || director.State == MatchDirector.Phase.Results);
             surroundings.Tick(1 - duck * .6f, paused);
             crowd.Tick(director.InMenu ? .35f : 1 - duck * .6f, paused);
@@ -107,32 +107,8 @@ namespace GangFight
                 source.mute = source.transform.name != "Música";
         }
 
-        // ---------- What the match director asks for ----------
-        // It asks for the sounds the game used to have. Fights, countdowns and bells are followed directly (ArenaSounds and
-        // MatchSounds), so only its menus are heard here, and which sound that is depends on what the player was doing.
-        public readonly string Punch, Kick, Whoosh, Jump, Land, Grab, Knockout, Splash, Fall, Cheer, Beep, Go, Bell, Click, Throw, Quake, Boom, Sizzle;
-
-        public void Play(string cue, float volume = 1, float pitch = 1, float variation = 0, [CallerMemberName] string action = null)
-        {
-            string name = action switch
-            {
-                "Confirm" => "elegir",
-                "ChangeLook" => "luchador",
-                "ChangeColor" => "color",
-                "ChangeSkin" => "masa",
-                "ChangeStage" => "escenario",
-                "ChangeSeat" or "ChangeRounds" or "ToggleMusic" or "ToggleFullscreen" => "cambiar",
-                "JoinPad" or "UpdatePads" => "unirse",
-                "TogglePause" => director.Paused ? "pausa" : "sigue",
-                "UpdateNetwork" => pitch > 1 ? "unirse" : "regresar",
-                _ => null
-            };
-            if (name != null)
-                match.Menu(name);
-        }
-
-        public void PlayMusic(bool on) { }
-        public void Crowd(float volume) { }
-        public void Ambience(string stage) { }
+        // A menu action, named after its sound in Resources/Sonidos/menu. Fights, countdowns and bells are followed directly
+        // (ArenaSounds and MatchSounds).
+        public void Menu(string name) => match.Menu(name);
     }
 }

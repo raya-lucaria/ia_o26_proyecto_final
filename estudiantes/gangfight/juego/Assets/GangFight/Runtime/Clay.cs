@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -23,8 +24,6 @@ namespace GangFight
         }
 
         // ---------- Shapes ----------
-
-        public static float Ball(Vector3 p, Vector3 center, float radius) => (p - center).magnitude - radius;
 
         public static float Egg(Vector3 p, Vector3 center, Vector3 radii)
         {
@@ -256,17 +255,28 @@ namespace GangFight
 
         // ---------- Background work ----------
 
-        private static readonly Dictionary<string, Task<Solid>> carving = new();
+        private static readonly Dictionary<string, Task> work = new();
+        private static volatile bool closing;
 
-        // Carves a shape on worker threads, once per key.
-        public static Task<Solid> Start(string key, Func<Vector3, float> shape, Vector3 min, Vector3 max, float cell)
+        // Makes something on worker threads, once per key.
+        public static Task<T> Start<T>(string key, Func<T> make)
         {
-            lock (carving)
+            lock (work)
             {
-                if (!carving.TryGetValue(key, out Task<Solid> task))
-                    carving[key] = task = Task.Run(() => Carve(shape, min, max, cell));
-                return task;
+                if (!work.TryGetValue(key, out Task task))
+                    work[key] = task = Task.Run(() => closing ? default : make());
+                return (Task<T>)task;
             }
+        }
+
+        // The game can hang on exit while its worker threads are busy: drop what has not started and wait for the rest.
+        public static void Close()
+        {
+            closing = true;
+            Task[] unfinished;
+            lock (work)
+                unfinished = work.Values.Where(task => !task.IsCompleted).ToArray();
+            Task.WaitAny(Task.WhenAll(unfinished), Task.Delay(5000));
         }
     }
 }

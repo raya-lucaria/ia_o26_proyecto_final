@@ -6,7 +6,7 @@ namespace Sonido;
 //   dotnet run -c Release --project sonido            everything
 //   dotnet run -c Release --project sonido golpes     only the paths that contain "golpes"
 //   ... --out FOLDER                                  somewhere else (the default is the game's Resources)
-//   ... --wav                                         leaves WAV files, to look at them with ver.py and mide.py
+//   ... --wav --out FOLDER                            leaves WAV files, to look at them with ver.py and mide.py
 //   ... instrumento --wav --out FOLDER                single notes of every instrument (never part of the game)
 // With ffmpeg at hand, effects are stored as FLAC and music and ambience as OGG; without it everything stays in WAV.
 static class Program
@@ -17,7 +17,12 @@ static class Program
     {
         wave.Save(path + ".wav");
         if (wav || Ffmpeg == null)
+        {
+            // The game loads every file it finds: an older compressed take must not stay beside this one.
+            File.Delete(path + ".flac");
+            File.Delete(path + ".ogg");
             return;
+        }
         // Loops long enough to matter are compressed; Unity keeps the exact length of both formats.
         bool loop = path.Contains("/musica/") || path.Contains("/ambiente/");
         string target = path + (loop ? ".ogg" : ".flac");
@@ -51,6 +56,11 @@ static class Program
                 wav = true;
             else
                 filter = args[i];
+        if (wav && !args.Contains("--out"))
+        {
+            Console.WriteLine("--wav necesita --out CARPETA: en la carpeta del juego reemplazaría los sonidos comprimidos.");
+            return;
+        }
 
         string[] force = { "suave", "medio", "fuerte" };
         for (int f = 0; f < 3; f++)

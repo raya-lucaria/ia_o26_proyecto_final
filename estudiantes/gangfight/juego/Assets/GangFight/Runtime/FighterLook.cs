@@ -78,14 +78,14 @@ namespace GangFight
         private readonly System.Random random;
 
         public Palette Palette { get; }
-        public Texture Portrait => Portraits.Of(costume, Expression.Normal);
 
         // Renders the interface portraits a few per frame so the menus never hitch.
         public static System.Collections.IEnumerator Prewarm()
         {
             // Clothes are cut on worker threads from the start; the first match rarely has to wait for them.
-            foreach (Palette palette in Palette.All)
-                Wardrobe.Cut(palette.Outfit);
+            if (Visuals.Enabled)
+                foreach (Palette palette in Palette.All)
+                    Wardrobe.Cut(palette.Outfit);
             return Portraits.Prewarm();
         }
 

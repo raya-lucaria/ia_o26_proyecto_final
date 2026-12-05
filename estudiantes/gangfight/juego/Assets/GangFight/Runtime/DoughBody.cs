@@ -93,13 +93,6 @@ namespace GangFight
             return Mathf.Min(Clay.Min(trunk, MeasureArm(at, p), .1f), Clay.Min(trunk, Leg(at, p), .07f));
         }
 
-        // How far along an arm a point is, from the shoulder; far below zero for points that belong to the trunk.
-        public static float AlongArm(Vector3 p)
-        {
-            p.x = Mathf.Abs(p.x);
-            return Arm(p) < Trunk(p) ? Vector3.Dot(p - joints.Shoulder, joints.Axis) : -1;
-        }
-
         public static float WristAt => ArmSegment * 2;
 
         // ---------- Places on the surface ----------

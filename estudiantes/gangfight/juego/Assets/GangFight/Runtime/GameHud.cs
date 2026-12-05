@@ -175,12 +175,7 @@ namespace GangFight
                         if (setupRow == 6)
                             BeginFight();
                         else if (setupRow >= 1 && setupRow <= 4 && director.Seats[setupRow - 1].Kind != MatchDirector.SeatKind.Empty)
-                        {
-                            // A on a seat opens its dressing room.
-                            dressing = setupRow - 1;
-                            dressRow = 0;
-                            director.Confirm();
-                        }
+                            ToggleDressing(setupRow - 1);
                         else
                             setupRow = 6;
                     }
@@ -232,6 +227,17 @@ namespace GangFight
             }
         }
 
+        // A on a seat, or a click on its name, opens its dressing room or closes it.
+        private void ToggleDressing(int seat)
+        {
+            if (director.Seats[seat].Kind == MatchDirector.SeatKind.Empty)
+                return;
+            dressing = dressing == seat ? -1 : seat;
+            dressRow = 0;
+            setupRow = seat + 1;
+            director.Confirm();
+        }
+
         // In a dressing room: up and down pick the row, left and right change it, A or B closes it.
         private void DressInput(Vector2Int nav)
         {
@@ -245,10 +251,7 @@ namespace GangFight
             if (nav.x != 0)
                 Dress(dressing, dressRow, nav.x);
             if (MenuInput.Back() || MenuInput.Confirm())
-            {
-                dressing = -1;
-                director.Confirm();
-            }
+                ToggleDressing(dressing);
         }
 
         private void BeginFight()
@@ -400,17 +403,6 @@ namespace GangFight
             return label;
         }
 
-        // A square portrait window: an ink border, a colored ground with faint rays, and the face.
-        private RawImage Face(Transform parent, Vector2 anchor, Vector2 position, float size, out Image border, out Image ground)
-        {
-            border = Box(parent, anchor, position, new Vector2(size + 12, size + 12), Ink, plain, "Marco");
-            ground = Box(border.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(size, size), Paper, plain, "Fondo");
-            Icon(ground.transform, new Vector2(.5f, .5f), Vector2.zero, size, rays, new Color(1, 1, 1, .26f), "Rayos");
-            var face = Node("Retrato", ground.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(size, size)).gameObject.AddComponent<RawImage>();
-            face.raycastTarget = false;
-            return face;
-        }
-
         // Every portrait the interface shows is read here: a photo of the fighter's own figure in its costume.
         private static void ShowPortrait(RawImage image, Costume costume, Expression expression)
         {
@@ -532,6 +524,7 @@ namespace GangFight
             Transform c = card.Sheet.Rect;
             card.Stripes = Stripes(c, new Color(Ink.r, Ink.g, Ink.b, .07f));
             card.Band = Box(c, new Vector2(.5f, 1), new Vector2(0, -36), new Vector2(276, 54), Paper, plain, "Banda");
+            Clickable(card.Band, () => ToggleDressing(seat));
             card.Number = Label(c, new Vector2(0, 1), new Vector2(24 + 50, -37), new Vector2(100, 54), $"J{seat + 1}", 42, Ink, TextAnchor.MiddleLeft, 0, display);
             card.Name = Label(c, new Vector2(1, 1), new Vector2(-24 - 95, -37), new Vector2(190, 54), "", 30, Ink, TextAnchor.MiddleRight, 0, display);
             card.Name.resizeTextForBestFit = true;
@@ -585,24 +578,6 @@ namespace GangFight
             return card;
         }
 
-        // A pennant over a fighter's head, `width` wide; the text is set when it is shown.
-        private NameTag Tag(Transform parent, int fontSize, float height)
-        {
-            var tag = new NameTag();
-            tag.Rect = Node("Etiqueta", parent, new Vector2(.5f, .5f), Vector2.zero, new Vector2(84, height));
-            tag.Arrow = Icon(tag.Rect, new Vector2(.5f, 0), new Vector2(0, -8), height * .66f, chevron, Color.white, "Punta");
-            tag.Arrow.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
-            Inked(tag.Arrow, 2, Vector2.zero);
-            tag.Back = Stretch("Fondo", tag.Rect).gameObject.AddComponent<Image>();
-            tag.Back.sprite = plain;
-            tag.Back.type = Image.Type.Sliced;
-            tag.Back.raycastTarget = false;
-            Inked(tag.Back, 2.5f, new Vector2(3, -4));
-            tag.Label = Label(tag.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(84, height), "", fontSize, Ink, TextAnchor.MiddleCenter, 0, display);
-            tag.Label.horizontalOverflow = HorizontalWrapMode.Overflow;
-            return tag;
-        }
-
         // A change in a seat's dressing room: the luchador, the outfit's color or the dough's tone.
         private void Dress(int seat, int row, int delta)
         {
@@ -612,10 +587,6 @@ namespace GangFight
             else if (row == 1) director.ChangeColor(seat, delta);
             else director.ChangeSkin(seat, delta);
         }
-
-        // Swatches of the costume a seat picked: the outfit's main color and the dough's tone.
-        private static Color OutfitSwatch(int look, int color) => Costume.Swatch(look, color);
-        private static Color DoughSwatch(int look, int skin) => Costume.SkinSwatch(look, skin);
 
         private void BuildControls()
         {
@@ -702,7 +673,7 @@ namespace GangFight
             stageLabel.resizeTextMinSize = 12;
             stageLabel.resizeTextMaxSize = 19;
             roundLabel = Label(round.Rect, new Vector2(0, 1), new Vector2(22 + 140, -60), new Vector2(280, 50), "", 46, Paper, TextAnchor.MiddleLeft, 0, display);
-            matchHints = Hints(t, new Vector2(1, 0), new Vector2(-28, 36), 20, Paper, 1, true);
+            matchHints = Hints(t, new Vector2(1, 1), new Vector2(-28, -54), 20, Paper, 1, true);
             tipHints = Hints(t, new Vector2(.5f, 1), new Vector2(0, -54), 26, Paper, plate: true);
             tipHints.Group = tipHints.Rect.gameObject.AddComponent<CanvasGroup>();
             tags = new NameTag[4];
@@ -1050,10 +1021,10 @@ namespace GangFight
                     Tint(card.DressMarks[row], on ? new Color(Hot.r, Hot.g, Hot.b, .2f) : new Color(0, 0, 0, 0));
                 }
                 Write(card.DressValues[0], UpperNames[seat.Look]);
-                Write(card.DressValues[1], seat.Color == 0 ? "ORIGINAL" : $"{seat.Color + 1} / {MatchDirector.CostumeColors}");
-                Write(card.DressValues[2], seat.Skin == 0 ? "ORIGINAL" : $"{seat.Skin + 1} / {MatchDirector.CostumeSkins}");
-                Tint(card.DressOutfit, OutfitSwatch(seat.Look, seat.Color));
-                Tint(card.DressDough, DoughSwatch(seat.Look, seat.Skin));
+                Write(card.DressValues[1], seat.Color == 0 ? "ORIGINAL" : $"{seat.Color + 1} / {Costume.Colors}");
+                Write(card.DressValues[2], seat.Skin == 0 ? "ORIGINAL" : $"{seat.Skin + 1} / {Costume.Skins}");
+                Tint(card.DressOutfit, Costume.Swatch(seat.Look, seat.Color));
+                Tint(card.DressDough, Costume.SkinSwatch(seat.Look, seat.Skin));
                 SetHints(dressHints[i], KeyOrPad(scheme, "[Flechas] cambiar   [Enter] listo", "{Dpad} cambiar   {South} listo"), scheme.Family);
                 return;
             }
@@ -1065,8 +1036,8 @@ namespace GangFight
                 card.Outfit.enabled = card.Dough.enabled = dots;
             if (dots)
             {
-                Tint(card.Outfit, OutfitSwatch(seat.Look, seat.Color));
-                Tint(card.Dough, DoughSwatch(seat.Look, seat.Skin));
+                Tint(card.Outfit, Costume.Swatch(seat.Look, seat.Color));
+                Tint(card.Dough, Costume.SkinSwatch(seat.Look, seat.Skin));
             }
             string spec = SeatSpec(seat, picked, scheme) ?? (i == joinSeat ? $"Pulsa {{South@{Pads.FamilyOf(free)}}} para entrar" : seat.Kind switch
             {
@@ -1170,7 +1141,6 @@ namespace GangFight
             bool out_ = fighter.Eliminated && !won;
             // The champion's screen already shows everybody's numbers.
             Show(card.Rect.gameObject, director.State != MatchDirector.Phase.Results);
-            int look = arena.PaletteOf(slot);
             Tint(card.Back, out_ ? PaperDim : Paper);
             Expression face = out_ ? Expression.Blink : fighter.KoTime > 0 ? Expression.Knockout :
                 fighter.HitFlashTime > .25f ? Expression.Hurt : won ? Expression.Happy : Expression.Normal;

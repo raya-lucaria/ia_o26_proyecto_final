@@ -121,6 +121,9 @@ namespace GangFight
                     if (arena.Stage.HasWater)
                         Play("caida/agua", Weight.Motion, e.Position, .3f, 1.35f);
                     break;
+                case "prop_knock":
+                    Play($"cosas/{PropAt(e.Position)}-{(e.Impulse > 3.6f ? "fuerte" : "suave")}", Weight.Motion, e.Position, Mathf.Clamp(e.Impulse * .13f, .22f, .7f), 1, .07f);
+                    break;
                 // The volcano rumbles, throws its rocks, and they land.
                 case "retumbo":
                     voices.Play(bank["volcan/retumbo"].Next(), Weight.Moment, .5f * sfx.WorldVolume);
@@ -236,7 +239,7 @@ namespace GangFight
             return nearest ? MaterialOf(nearest.name) : "caja";
         }
 
-        internal static string MaterialOf(string prop) => prop switch
+        private static string MaterialOf(string prop) => prop switch
         {
             "Caja" => "caja",
             "Cántaro" => "barro",

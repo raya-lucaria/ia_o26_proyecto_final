@@ -992,8 +992,8 @@ namespace GangFight
         private Vector3 PositionOf(int slot) => slot >= 0 && slot < fighters.Length ? fighters[slot].Position : Center;
 
         // Presentation-only events: they never reach the event log.
-        internal void Notify(string type, int slot, int other, Vector3 position) =>
-            Happened?.Invoke(new ArenaEvent(type, slot, other, position));
+        internal void Notify(string type, int slot, int other, Vector3 position, float impulse = 0) =>
+            Happened?.Invoke(new ArenaEvent(type, slot, other, position, impulse));
 
         // ---------- Network play ----------
         private Rigidbody[] netBodies;

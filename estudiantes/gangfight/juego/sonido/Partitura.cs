@@ -26,7 +26,7 @@ sealed class Partitura
 
     private sealed class Bus
     {
-        public double Level, Pan, Room, Width;
+        public double Level, Pan, Room;
         public Func<Wave, Wave> Effects;
         public readonly List<(double beat, double gain, double pan, int seed, Func<Rng, Wave> make)> Notes = new();
     }

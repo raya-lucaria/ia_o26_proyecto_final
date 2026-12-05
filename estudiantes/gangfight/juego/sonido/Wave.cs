@@ -43,20 +43,6 @@ sealed class Wave
         return this;
     }
 
-    // Calls `make` with the time of every sample and adds the result.
-    public Wave Fill(Func<double, double> make, double at = 0, double seconds = -1)
-    {
-        int start = Dsp.N(at), count = seconds < 0 ? Length - start : Math.Min(Length - start, Dsp.N(seconds));
-        for (int i = 0; i < count; i++)
-        {
-            float v = (float)make((double)i / Dsp.Rate);
-            L[start + i] += v;
-            if (R != null)
-                R[start + i] += v;
-        }
-        return this;
-    }
-
     // Mixes another sound in; pan -1 is left, 1 is right (constant power).
     public Wave Add(Wave other, double at = 0, double gain = 1, double pan = 0)
     {
@@ -152,13 +138,6 @@ sealed class Wave
         return this;
     }
 
-    public Wave Reverse()
-    {
-        foreach (float[] c in Channels)
-            Array.Reverse(c);
-        return this;
-    }
-
     public double Peak()
     {
         double peak = 0;
@@ -172,32 +151,6 @@ sealed class Wave
     {
         double peak = Peak();
         return peak > 1e-9 ? Gain(Dsp.Db(db) / peak) : this;
-    }
-
-    // Plays the sound `ratio` times faster (and higher), with windowed-sinc interpolation.
-    public Wave Speed(double ratio)
-    {
-        var result = new Wave((int)(Length / ratio), Stereo);
-        double cut = Math.Min(1, 1 / ratio);
-        const int half = 16;
-        for (int ch = 0; ch < (Stereo ? 2 : 1); ch++)
-        {
-            float[] from = ch == 0 ? L : R, to = ch == 0 ? result.L : result.R;
-            for (int i = 0; i < to.Length; i++)
-            {
-                double x = i * ratio, sum = 0;
-                int center = (int)x;
-                for (int k = center - half + 1; k <= center + half; k++)
-                {
-                    if (k < 0 || k >= from.Length)
-                        continue;
-                    double d = x - k, w = .5 + .5 * Math.Cos(Math.PI * d / half), p = Math.PI * d * cut;
-                    sum += from[k] * w * cut * (Math.Abs(p) < 1e-9 ? 1 : Math.Sin(p) / p);
-                }
-                to[i] = (float)sum;
-            }
-        }
-        return result;
     }
 
     // Cuts the silent tail below `db` (relative to full scale) and fades what is left.
@@ -238,40 +191,5 @@ sealed class Wave
                 else
                     file.Write((short)Math.Clamp(Math.Round(v * 32766 + dither.Unit() - dither.Unit()), -32768, 32767));
             }
-    }
-
-    public static Wave Load(string path)
-    {
-        using var file = new BinaryReader(new FileStream(path, FileMode.Open, FileAccess.Read));
-        file.ReadBytes(12);
-        int format = 1, channels = 1, bits = 16;
-        while (true)
-        {
-            string id = new(file.ReadChars(4));
-            int size = file.ReadInt32();
-            if (id == "fmt ")
-            {
-                format = file.ReadInt16();
-                channels = file.ReadInt16();
-                file.ReadBytes(10);
-                bits = file.ReadInt16();
-                file.ReadBytes(size - 16);
-            }
-            else if (id == "data")
-            {
-                int count = size / (bits / 8) / channels;
-                var wave = new Wave(count, channels > 1);
-                for (int i = 0; i < count; i++)
-                    for (int ch = 0; ch < channels; ch++)
-                    {
-                        float v = format == 3 ? file.ReadSingle() : file.ReadInt16() / 32768f;
-                        if (ch == 0) wave.L[i] = v;
-                        else if (ch == 1) wave.R[i] = v;
-                    }
-                return wave;
-            }
-            else
-                file.ReadBytes(size);
-        }
     }
 }

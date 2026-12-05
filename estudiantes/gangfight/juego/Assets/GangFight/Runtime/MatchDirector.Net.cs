@@ -15,6 +15,8 @@ namespace GangFight
         private NetDiscovery discovery;
         private int netPort = NetProtocol.Port;
         private bool scriptedPad, startWhenConnected, hostWasConnected;
+        // This computer's own lobby, while the seats show the host's.
+        private Seat[] ownSeats;
         private string notice;
         private float noticeUntil, mirrorFade, addressesAt = -10, nextNetTrace;
         private List<string> addresses = new();
@@ -99,7 +101,7 @@ namespace GangFight
         {
             for (int i = 0; i < Seats.Length; i++)
                 if (Seats[i].Kind == SeatKind.Remote)
-                    Seats[i] = new Seat { Kind = SeatKind.Cpu, Level = 2, Look = Seats[i].Look };
+                    Seats[i] = Seats[i].PlayedBy(new Seat { Kind = SeatKind.Cpu, Level = 2 });
         }
 
         internal void OpenNetwork()
@@ -193,7 +195,7 @@ namespace GangFight
                 {
                     hostWasConnected = connected;
                     Tell(connected ? $"Se conectó la otra computadora ({host.PeerAddress})." : "Se desconectó la otra computadora.");
-                    sound.Play(sound.Click, .7f, connected ? 1.4f : .7f, 0);
+                    sound.Menu(connected ? "unirse" : "regresar");
                     if (connected)
                         SeatOtherComputer();
                 }
@@ -255,7 +257,7 @@ namespace GangFight
                 return;
             int seat = Array.FindIndex(Seats, s => s.Kind is SeatKind.Cpu or SeatKind.Empty);
             if (seat >= 0)
-                Seats[seat] = new Seat { Kind = SeatKind.Remote, Remote = SeatKind.Keyboard, Level = 2, Look = Seats[seat].Look };
+                Seats[seat] = Seats[seat].PlayedBy(new Seat { Kind = SeatKind.Remote, Remote = SeatKind.Keyboard, Level = 2 });
         }
 
         // The joining computer shows the host's stage behind its waiting screen.
@@ -302,6 +304,7 @@ namespace GangFight
         internal Arena BuildMirror(NetMatchInfo info)
         {
             StageIndex = Math.Max(0, Array.IndexOf(Stage.Ids, info.Stage));
+            ownSeats ??= (Seat[])Seats.Clone();
             Array.Copy(info.Seats, Seats, Seats.Length);
             for (int i = 0; i < SeatOfSlot.Length; i++)
                 SeatOfSlot[i] = i < info.Fighters ? info.SeatOfSlot[i] : i;
@@ -343,15 +346,16 @@ namespace GangFight
             hitstopUntil = 0;
             Time.timeScale = baseScale;
             humans = null;
+            ownSeats?.CopyTo(Seats, 0);
+            ownSeats = null;
             ShowAttract();
             State = Phase.Network;
         }
 
-        // Copies the host's match flow at the playhead and plays the sounds its transitions make on the host.
+        // Copies the host's match flow at the playhead and throws the confetti its transitions throw on the host.
         internal void ApplyMirror(NetSnapshot a, NetSnapshot b, float t, NetSnapshot newest)
         {
             Phase previous = State;
-            float before = Timer;
             if (a.Phase is Phase.Countdown or Phase.Fight or Phase.RoundOver or Phase.Results)
                 State = a.Phase;
             Timer = b != null && b.Phase == a.Phase ? Mathf.Lerp(a.Timer, b.Timer, t) : a.Timer;
@@ -370,29 +374,10 @@ namespace GangFight
             mirrorFade = a.Fade;
             Time.timeScale = Paused ? 0 : a.TimeScale;
 
-            if (State == Phase.Countdown && previous == Phase.Countdown)
-            {
-                int was = Mathf.FloorToInt(before / .8f), now = Mathf.FloorToInt(Timer / .8f);
-                if (now != was && now <= 2)
-                    sound.Play(sound.Beep, .6f, 1, 0);
-            }
-            else if (State == Phase.Fight && previous == Phase.Countdown)
-                sound.Play(sound.Go, .7f, 1, 0);
-            if (State == Phase.Fight && previous == Phase.Fight && before < SuddenDeathAt && Timer >= SuddenDeathAt)
-                sound.Play(sound.Go, .6f, .7f, 0);
-            if (State == Phase.RoundOver && previous == Phase.Fight)
-            {
-                if (RoundWinner >= 0 && RoundWinner < Arena.Count)
-                    effects.Confetti(Arena.Get(RoundWinner).Position);
-                sound.Play(sound.Bell, .6f, 1, 0);
-                sound.Play(sound.Cheer, .45f, 1, .05f);
-            }
-            if (State == Phase.Results && previous == Phase.RoundOver)
-            {
-                if (Champion >= 0 && Champion < Arena.Count)
-                    effects.Confetti(Arena.Get(Champion).Position);
-                sound.Play(sound.Cheer, .7f, 1.05f, 0);
-            }
+            if (State == Phase.RoundOver && previous == Phase.Fight && RoundWinner >= 0 && RoundWinner < Arena.Count)
+                effects.Confetti(Arena.Get(RoundWinner).Position);
+            if (State == Phase.Results && previous == Phase.RoundOver && Champion >= 0 && Champion < Arena.Count)
+                effects.Confetti(Arena.Get(Champion).Position);
         }
 
         private void UpdateMirror()

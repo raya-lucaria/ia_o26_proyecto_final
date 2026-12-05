@@ -67,7 +67,7 @@ namespace GangFight
         // Pieces added to the other screens: the hosting line in the setup and the joining computer's menus.
         private void BuildNetworkExtras()
         {
-            setupNetPlate = Sheet(setupScreen.transform, new Vector2(.5f, 0), new Vector2(0, 146), new Vector2(1320, 44), Ink, plain, 0, 6, 0, "En red");
+            setupNetPlate = Sheet(setupScreen.transform, new Vector2(.5f, 1), new Vector2(270, -60), new Vector2(1320, 44), Ink, plain, 0, 6, 0, "En red");
             setupNetPlate.Drop.effectColor = Hot;
             setupNet = Label(setupNetPlate.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), new Vector2(1300, 44), "", 24, Sun);
             setupNet.horizontalOverflow = HorizontalWrapMode.Overflow;

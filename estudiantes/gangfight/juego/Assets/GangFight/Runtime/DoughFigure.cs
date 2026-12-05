@@ -89,7 +89,6 @@ namespace GangFight
             public BoneWeight[] Weights;
         }
 
-        private static readonly Dictionary<string, System.Threading.Tasks.Task<Cloth>> cutting = new();
         private static readonly Dictionary<string, Mesh> sewn = new();
         private static readonly Vector3 SkinMin = new(-.95f, -.01f, -.3f), SkinMax = new(.95f, 1.45f, .34f);
 
@@ -97,28 +96,19 @@ namespace GangFight
         static Wardrobe()
         {
             QualitySettings.skinWeights = SkinWeights.FourBones;
+            Application.quitting += Clay.Close;
         }
 
-        private static System.Threading.Tasks.Task<Cloth> Start(string key, Func<Cloth> cut)
-        {
-            lock (cutting)
-            {
-                if (!cutting.TryGetValue(key, out var task))
-                    cutting[key] = task = System.Threading.Tasks.Task.Run(cut);
-                return task;
-            }
-        }
-
-        private static System.Threading.Tasks.Task<Cloth> Piece(Outfit outfit, Garment garment) => Start($"{outfit.Name}-{garment.Name}", () =>
+        private static System.Threading.Tasks.Task<Cloth> Piece(Outfit outfit, Garment garment) => Clay.Start($"{outfit.Name}-{garment.Name}", () =>
         {
             Clay.Solid solid = garment.Sheet != null ? garment.Sheet() : Clay.Carve(garment.Shape, garment.Min, garment.Max, garment.Cell);
             return new Cloth { Solid = solid, Weights = Weigh(solid.Vertices, garment.Weights ?? DoughBody.Weigh) };
         });
 
         // The skin an outfit leaves showing: what lies well under the clothes is dropped, so it can never poke through them.
-        private static System.Threading.Tasks.Task<Cloth> Skin(Outfit outfit) => Start($"{outfit.Name}-piel", () =>
+        private static System.Threading.Tasks.Task<Cloth> Skin(Outfit outfit) => Clay.Start($"{outfit.Name}-piel", () =>
         {
-            Clay.Solid whole = Clay.Start("piel", DoughBody.Skin, SkinMin, SkinMax, .015f).Result;
+            Clay.Solid whole = Clay.Start("piel", () => Clay.Carve(DoughBody.Skin, SkinMin, SkinMax, .015f)).Result;
             var hidden = new bool[whole.Vertices.Length];
             System.Threading.Tasks.Parallel.For(0, hidden.Length, i =>
             {
@@ -155,7 +145,7 @@ namespace GangFight
             foreach (Garment garment in outfit.Clothes)
                 Piece(outfit, garment);
             foreach (Garment garment in outfit.Crown)
-                Clay.Start($"{outfit.Name}-{garment.Name}", garment.Shape, garment.Min, garment.Max, garment.Cell);
+                Rigid(outfit, garment);
         }
 
         public static Mesh SkinMesh(Outfit outfit) => Sew($"{outfit.Name}-piel", () => Skin(outfit).Result);
@@ -163,8 +153,10 @@ namespace GangFight
         public static Mesh GarmentMesh(Outfit outfit, Garment garment) => Sew($"{outfit.Name}-{garment.Name}", () => Piece(outfit, garment).Result);
 
         // Hair and other shapes that ride rigidly on the head.
-        public static Mesh HeadMesh(Outfit outfit, Garment garment) => Sew($"{outfit.Name}-{garment.Name}", () =>
-            new Cloth { Solid = Clay.Start($"{outfit.Name}-{garment.Name}", garment.Shape, garment.Min, garment.Max, garment.Cell).Result });
+        private static System.Threading.Tasks.Task<Cloth> Rigid(Outfit outfit, Garment garment) => Clay.Start($"{outfit.Name}-{garment.Name}", () =>
+            new Cloth { Solid = Clay.Carve(garment.Shape, garment.Min, garment.Max, garment.Cell) });
+
+        public static Mesh HeadMesh(Outfit outfit, Garment garment) => Sew($"{outfit.Name}-{garment.Name}", () => Rigid(outfit, garment).Result);
 
         private static Mesh Sew(string key, Func<Cloth> cut)
         {
@@ -235,7 +227,7 @@ namespace GangFight
         private const float HandReach = .085f;
         private const float LegRestBend = 8;
         private readonly Rig rig;
-        private readonly Transform trunk, head, limbs, body, standing, face, hat;
+        private readonly Transform head, limbs, body, standing, face, hat;
         private readonly Transform[] arms, legs;
         private readonly Transform[] bones = new Transform[(int)Bone.Count];
         private readonly float legHalf;
@@ -244,7 +236,7 @@ namespace GangFight
         private readonly Vector3[] shoves = new Vector3[2];
         private Vector3? lastNape;
         private Vector2 cape;
-        private float flutter;
+        private float flutter, capeWave;
         private Flop headFlop;
         private Vector3 hatTilt, hatSpeed;
         private float squash, squashSpeed, breath;
@@ -259,15 +251,11 @@ namespace GangFight
         private readonly List<Mesh> frozen = new();
         private float flashShown = -1;
 
-        public Outfit Outfit { get; }
-
         public DoughFigure(Outfit outfit, Rig rig, Transform container, Transform trunk, Transform head, Transform[] arms, Transform[] legs,
             string label, Dictionary<Paint, Paint> recolor = null)
         {
-            Outfit = outfit;
             this.recolor = recolor;
             this.rig = rig;
-            this.trunk = trunk;
             this.head = head;
             this.arms = arms;
             this.legs = legs;
@@ -462,7 +450,7 @@ namespace GangFight
                 slack[side] = Approach(slack[side], stance.Limp ? 1.06f : 1, dt * 8);
                 Vector3 shoulder = standing.TransformPoint(DoughBody.Shoulder(sign));
                 Vector3 wrist = arms[side].TransformPoint(rig.Wrist[side]);
-                float segment = DoughBody.ArmSegment * (dt > 0 ? slack[side] : 1);
+                float segment = DoughBody.ArmSegment * slack[side];
                 float bend = Mathf.Acos(Mathf.Clamp01(Vector3.Distance(shoulder, wrist) / (2 * segment))) * Mathf.Rad2Deg;
                 Vector3 elbow = Bend(shoulder, wrist, bend, torso * new Vector3(sign * .5f, -.2f, -1));
                 elbow += Wobble(ref elbows[side], elbow, dt, 150, 9, .065f, .55f);
@@ -478,7 +466,7 @@ namespace GangFight
                 hand.SetPositionAndRotation(wrist, foreTurn);
                 bool fist = side == 0 ? stance.FistLeft : stance.FistRight;
                 Vector3 grip = fist ? new Vector3(1.12f, .86f, .92f) : Vector3.one;
-                hand.localScale = dt > 0 ? Vector3.Lerp(hand.localScale, grip, 1 - Mathf.Exp(-dt * 18)) : grip;
+                hand.localScale = Vector3.Lerp(hand.localScale, grip, 1 - Mathf.Exp(-dt * 18));
 
                 // Leg: the hip and ankle ride on the rigid physical leg; the knee bends forward, more while the foot swings
                 // ahead (a step) or in the air (tucked).
@@ -502,13 +490,17 @@ namespace GangFight
             }
             Sway(dt, torso);
             Vector3 nape = standing.TransformPoint(DoughBody.CapePivot);
-            Vector3 drag = dt > 0 && lastNape.HasValue ? Quaternion.Inverse(torso) * (nape - lastNape.Value) / dt : Vector3.zero;
+            // A pause holds the cape as it was.
+            if (dt > 0)
+            {
+                Vector3 drag = lastNape.HasValue ? Quaternion.Inverse(torso) * (nape - lastNape.Value) / dt : Vector3.zero;
+                // Running lifts the cape behind, and falling throws it up.
+                cape = Vector2.Lerp(cape, new Vector2(Mathf.Clamp(drag.z * 9 - drag.y * 5, -6, 70), Mathf.Clamp(-drag.x * 7, -30, 30)), 1 - Mathf.Exp(-dt * 6));
+                flutter += dt * (3 + drag.magnitude * 1.6f);
+                capeWave = Mathf.Sin(flutter) * (1.2f + Mathf.Min(drag.magnitude, 8) * .7f);
+            }
             lastNape = nape;
-            // Running lifts the cape behind, and falling throws it up.
-            cape = dt > 0 ? Vector2.Lerp(cape, new Vector2(Mathf.Clamp(drag.z * 9 - drag.y * 5, -6, 70), Mathf.Clamp(-drag.x * 7, -30, 30)), 1 - Mathf.Exp(-dt * 6)) : Vector2.zero;
-            flutter += dt * (3 + drag.magnitude * 1.6f);
-            float wave = Mathf.Sin(flutter) * (1.2f + Mathf.Min(drag.magnitude, 8) * .7f);
-            Set(Bone.Cape, nape, torso * Quaternion.Euler(Mathf.Max(0, cape.x + wave), 0, cape.y), 1);
+            Set(Bone.Cape, nape, torso * Quaternion.Euler(Mathf.Max(0, cape.x + capeWave), 0, cape.y), 1);
             Jiggle(dt, stance);
         }
 

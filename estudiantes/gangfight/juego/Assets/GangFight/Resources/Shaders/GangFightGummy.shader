@@ -1,11 +1,9 @@
 Shader "GangFight/Gummy"
 {
-    // The luchadores are gummy candy: URP's physically based lighting plus light that scatters through the
-    // jelly. Past the terminator the lit side wraps around in the candy's own deeper color, thin parts glow
-    // when the sun is behind them and a soft fresnel sheen picks up the sky. The same shader dresses the mask,
-    // trunks and boots with the scattering turned down, so the whole fighter is lit as one material family.
-    // Smoothness can come from the albedo alpha (glossy eyes on a satin mask) and the mask has a normal map
-    // for its seams and stitching.
+    // The luchadores' soft look: URP's physically based lighting plus light that scatters through the dough. Past
+    // the terminator the lit side wraps around in the dough's own deeper color, thin parts glow when the sun is
+    // behind them and a soft fresnel sheen picks up the sky. The same shader dresses their clothes and eyes with
+    // the scattering turned down, so the whole fighter is lit as one material family.
     Properties
     {
         [MainTexture] _BaseMap("Color", 2D) = "white" {}
@@ -64,9 +62,7 @@ Shader "GangFight/Gummy"
             #pragma vertex LitPassVertex
             #pragma fragment GummyFragment
 
-            #pragma shader_feature_local _NORMALMAP
             #pragma shader_feature_local_fragment _EMISSION
-            #pragma shader_feature_local_fragment _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
 
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS

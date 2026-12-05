@@ -82,8 +82,8 @@ namespace GangFight
                 Look = Mathf.Clamp(r.Byte(), 0, Palette.All.Length - 1)
             };
             int costume = r.Byte();
-            seat.Color = Mathf.Clamp(costume & 15, 0, MatchDirector.CostumeColors - 1);
-            seat.Skin = Mathf.Clamp(costume >> 4, 0, MatchDirector.CostumeSkins - 1);
+            seat.Color = Mathf.Clamp(costume & 15, 0, Costume.Colors - 1);
+            seat.Skin = Mathf.Clamp(costume >> 4, 0, Costume.Skins - 1);
             string role = r.String();
             seat.Role = role.Length > 0 ? role : null;
             if (!Enum.IsDefined(typeof(MatchDirector.SeatKind), seat.Kind))
@@ -97,7 +97,7 @@ namespace GangFight
     {
         public bool Eliminated, Grounded, Hanging, Attacking, LeftGrip, RightGrip, Lifting, ReachLeft, ReachRight;
         public float KoTime, HitFlash, Stagger;
-        public Vector3 Velocity;
+        public Vector3 Velocity, FloorVelocity;
 
         public static NetFighter Of(Fighter fighter) => new()
         {
@@ -113,7 +113,8 @@ namespace GangFight
             KoTime = fighter.KoTime,
             HitFlash = fighter.HitFlashTime,
             Stagger = fighter.Stagger,
-            Velocity = fighter.Velocity
+            Velocity = fighter.Velocity,
+            FloorVelocity = fighter.FloorVelocity
         };
 
         public void Write(NetWriter w)
@@ -125,6 +126,7 @@ namespace GangFight
             w.Float(HitFlash);
             w.Byte((byte)Mathf.RoundToInt(Mathf.Clamp01(Stagger) * 255));
             w.Vector(Velocity);
+            w.Vector(FloorVelocity);
         }
 
         public static NetFighter Read(NetReader r)
@@ -144,7 +146,8 @@ namespace GangFight
                 KoTime = r.Finite(),
                 HitFlash = r.Finite(),
                 Stagger = r.Byte() / 255f,
-                Velocity = new Vector3(r.Finite(), r.Finite(), r.Finite())
+                Velocity = new Vector3(r.Finite(), r.Finite(), r.Finite()),
+                FloorVelocity = new Vector3(r.Finite(), r.Finite(), r.Finite())
             };
         }
 
@@ -156,6 +159,7 @@ namespace GangFight
             result.HitFlash = Mathf.Lerp(a.HitFlash, b.HitFlash, t);
             result.Stagger = Mathf.Lerp(a.Stagger, b.Stagger, t);
             result.Velocity = Vector3.Lerp(a.Velocity, b.Velocity, t);
+            result.FloorVelocity = Vector3.Lerp(a.FloorVelocity, b.FloorVelocity, t);
             return result;
         }
     }

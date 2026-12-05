@@ -190,18 +190,10 @@ namespace GangFight.Editor
                 material.doubleSidedGI = true;
                 material.enableInstancing = true;
             });
-            // The luchadores' gummy candy: plain for the jelly body and costume, mapped for masks with glossy eyes.
+            // The luchadores' dough, clothes and eyes.
             Template("Gummy", "GangFight/Gummy", material =>
             {
                 material.EnableKeyword("_EMISSION");
-                material.SetColor("_EmissionColor", Color.black);
-                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-            });
-            Template("GummyMapped", "GangFight/Gummy", material =>
-            {
-                material.EnableKeyword("_EMISSION");
-                material.EnableKeyword("_NORMALMAP");
-                material.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
                 material.SetColor("_EmissionColor", Color.black);
                 material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
             });

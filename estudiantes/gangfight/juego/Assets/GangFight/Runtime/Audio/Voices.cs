@@ -82,7 +82,7 @@ namespace GangFight
         }
 
         // Slow motion drags the pitch of everything in the world with it, and a pause holds its breath.
-        public void Tick(float timeScale, bool pause)
+        public void Tick(float timeScale, bool pause, bool fighting)
         {
             if (pause != paused)
             {
@@ -90,8 +90,10 @@ namespace GangFight
                 foreach (Voice voice in voices)
                     if (voice.World && pause)
                         voice.Source.Pause();
-                    else if (voice.World)
+                    else if (voice.World && fighting)
                         voice.Source.UnPause();
+                    else if (voice.World)
+                        voice.Source.Stop();
             }
             float next = Mathf.MoveTowards(slow, timeScale is > .2f and < .7f ? .62f : 1, Sfx.Delta * 3.5f);
             if (next == slow)

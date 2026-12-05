@@ -293,8 +293,8 @@ namespace GangFight
             width = texture.width;
             height = texture.height;
             RenderTexture target = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
-            Graphics.Blit(texture, target);
             RenderTexture previous = RenderTexture.active;
+            Graphics.Blit(texture, target);
             RenderTexture.active = target;
             var copy = new Texture2D(width, height, TextureFormat.RGBA32, false, true);
             copy.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);

@@ -82,9 +82,9 @@ namespace GangFight
             int seat = JoinSeat;
             if (seat < 0)
                 return;
-            Seats[seat] = new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2, Look = Seats[seat].Look, Color = Seats[seat].Color, Skin = Seats[seat].Skin };
+            Seats[seat] = Seats[seat].PlayedBy(new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2 });
             KeepLookUnique(seat);
-            sound.Play(sound.Grab, .6f, 1.2f, 0);
+            sound.Menu("unirse");
         }
 
         // "JUGAR" picked with a pad: that pad is player 1. It takes over the keyboard seat the game starts with, so
@@ -95,7 +95,7 @@ namespace GangFight
             {
                 bool padSeats = Array.Exists(Seats, s => s.Kind == SeatKind.Gamepad);
                 if (!padSeats && Seats[0].Kind == SeatKind.Keyboard)
-                    Seats[0] = new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2, Look = Seats[0].Look, Color = Seats[0].Color, Skin = Seats[0].Skin };
+                    Seats[0] = Seats[0].PlayedBy(new Seat { Kind = SeatKind.Gamepad, Device = pad, Level = 2 });
                 else
                     JoinPad(pad);
             }
@@ -138,7 +138,7 @@ namespace GangFight
                 {
                     commands.Rebind(pad);
                     Seats[SeatOfSlot[slot]].Device = pad;
-                    sound.Play(sound.Grab, .6f, 1.2f, 0);
+                    sound.Menu("unirse");
                     Debug.Log($"GANGFIGHT_PAD_CLAIM slot={slot} pad={Pads.NameOf(pad)}");
                     return true;
                 }

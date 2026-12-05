@@ -17,6 +17,9 @@ namespace GangFight
             foreach (Rigidbody prop in Arena.Stage.Props)
                 if (prop)
                     prop.gameObject.SetActive(false);
+            // The fighters, still where a fight would start, stay out of the search: it looks only at the stage.
+            for (int slot = 0; slot < Arena.Count; slot++)
+                Arena.Get(slot).PrepareForRoundReset();
             // The row goes where it suits everybody best, as near the middle as it can.
             float best = float.MaxValue;
             for (int x = -3; x <= 3; x++)
@@ -111,7 +114,8 @@ namespace GangFight
             Quaternion turn = Quaternion.Euler(0, lobbyTurn, 0);
             // Cards J1 and J2 open on the left, so their fighter stands right of the middle; J3 and J4 the other way around.
             target = chest - Arena.Center + turn * Vector3.right * (seat < 2 ? -.5f : .5f);
-            return target + turn * new Vector3(0, .25f, -4.9f);
+            // From above the ropes at the ring.
+            return target + turn * new Vector3(0, Arena.Stage.Id == "coliseo" ? 1.85f : .25f, -4.9f);
         }
 
         // The least turn toward the middle of the stage that leaves nothing between the camera and the fighter.

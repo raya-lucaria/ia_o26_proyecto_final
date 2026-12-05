@@ -104,7 +104,8 @@ namespace GangFight
             if (jolt < 1.3f || Time.time < objectAt[i] || arena.HeldByAnother(body, null))
                 return;
             objectAt[i] = Time.time + .12f;
-            sounds.Play($"cosas/{ArenaSounds.MaterialOf(body.name)}-{(jolt > 3.6f ? "fuerte" : "suave")}", Weight.Motion, body.position, Mathf.Clamp(jolt * .13f, .22f, .7f), 1, .07f);
+            // As an event it also reaches a joining computer, where objects are only shown and have no speed.
+            arena.Notify("prop_knock", -1, -1, body.position, jolt);
         }
     }
 }

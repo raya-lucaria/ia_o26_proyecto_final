@@ -258,8 +258,6 @@ namespace GangFight
             }
         }
         internal bool Reaching(int side) => mirror != null ? side == 0 ? mirror.Value.ReachLeft : mirror.Value.ReachRight : hands[side].Reaching;
-        // Throwing a punch with that hand (only known where the physics runs).
-        internal bool Punching(int side) => mirror == null && punches[side].Running(arena.Tick);
 
         // Network play: on the joining computer this fighter only shows what the host simulated. Its physics
         // never run there, so the state that the visuals and the interface read comes from the host.
@@ -279,6 +277,7 @@ namespace GangFight
             Lifting = state.Lifting;
             stagger = state.Stagger * KnockoutThreshold;
             core.Body.linearVelocity = state.Velocity;
+            FloorVelocity = state.FloorVelocity;
         }
 
         // Leg and boot shapes, so elastic stage ropes can let legs pass instead of snagging them.

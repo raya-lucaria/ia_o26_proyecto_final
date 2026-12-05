@@ -8,16 +8,13 @@ static class Cuerdas
     private static readonly (double, double, double)[] GuitarBody = { (104, 4, 5), (198, 4, 4), (292, 3, 2), (410, 3, 2), (620, 2, 1.5), (1150, 1.2, -2), (2600, 1, 1.5) };
     private static readonly (double, double, double)[] SmallBody = { (185, 4, 3), (310, 4, 5), (470, 3, 4), (760, 2.5, 3), (1400, 1.2, 2), (2900, 1, 2.5) };
     private static readonly (double, double, double)[] BigBody = { (72, 3, 5), (118, 3, 5), (190, 3, 3), (270, 2.5, 2), (500, 1.5, -1), (1500, 1, -2) };
-    private static readonly (double, double, double)[] HarpBody = { (150, 3, 3), (260, 3, 3), (440, 2.5, 2.5), (900, 1.5, 1), (2300, 1, 2) };
     private static readonly (double, double, double)[] Solid = { (900, .8, 1.5), (3200, 1.1, 4) };
 
     public static readonly String Guitar = new(5200, 3.2, .18, .0012, .00002, GuitarBody, 75, 11000);
     // Short, bright and dry: strummed five strings at a time.
     public static readonly String Vihuela = new(7200, 1.3, .12, .0008, .00001, SmallBody, 150, 12500, .08);
-    public static readonly String Jarana = new(7800, 1.0, .1, .0007, .00001, SmallBody, 180, 13000, .1);
     // Plucked in octaves; the bass of a mariachi.
     public static readonly String Guitarron = new(1700, 1.5, .28, .0025, 0, BigBody, 35, 5200, .04);
-    public static readonly String Harp = new(5600, 3.6, .33, .0014, .00001, HarpBody, 60, 12000, .02);
     public static readonly String Requinto = new(6400, 1.7, .08, .0006, .00001, SmallBody, 120, 12500, .12);
     // Twelve steel strings of northern Mexico.
     public static readonly String BajoSexto = new(8200, 3.0, .13, .0007, .00004, GuitarBody, 60, 13500, .08);
@@ -92,7 +89,4 @@ static class Cuerdas
         }
         return w;
     }
-
-    // Damped strum: mostly percussion.
-    public static Wave Chop(Rng r, String s, double[] notes, double velocity) => Strum(r, s, notes, .022, velocity, true, .006, .012);
 }

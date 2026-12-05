@@ -11,7 +11,6 @@ static class Dsp
     public static double Hz(double midi) => 440 * Math.Pow(2, (midi - 69) / 12);
     public static double Semis(double n) => Math.Pow(2, n / 12);
     public static double Clamp01(double x) => Math.Clamp(x, 0, 1);
-    public static double Lerp(double a, double b, double t) => a + (b - a) * t;
     public static double Smooth(double x)
     {
         x = Clamp01(x);
@@ -19,7 +18,6 @@ static class Dsp
     }
     // Decay constant of something that falls 60 dB in `seconds`.
     public static double Tau(double seconds) => seconds / 6.9078;
-    public static double Decay(double t, double tau) => t < 0 ? 0 : Math.Exp(-t / tau);
 
     private const int SineSize = 1 << 14;
     private static readonly double[] Sine = Enumerable.Range(0, SineSize + 1).Select(i => Math.Sin(2 * Math.PI * i / SineSize)).ToArray();
@@ -164,19 +162,6 @@ struct Svf
         Band = v1 * k;
         High = x - k * v1 - v2;
     }
-}
-
-struct OnePole
-{
-    private double z;
-    private readonly double a;
-    public OnePole(double hz)
-    {
-        a = 1 - Math.Exp(-2 * Math.PI * hz / Dsp.Rate);
-        z = 0;
-    }
-    public double Low(double x) => z += a * (x - z);
-    public double High(double x) => x - Low(x);
 }
 
 // Smooth saturation with first-order antiderivative anti-aliasing, so drive adds harmonics and not whistles.

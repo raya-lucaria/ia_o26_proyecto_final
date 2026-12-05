@@ -13,6 +13,8 @@ namespace GangFight
         private readonly Crowd crowd;
         private readonly Jukebox jukebox;
         private readonly int[] looks = { -1, -1, -1, -1 };
+        private readonly float[] greetAt = new float[4];
+        private bool clientMenu;
         private MatchDirector.Phase phase = (MatchDirector.Phase)(-1);
         private float timer, curtain;
         private int step, menuFrame = -1;
@@ -30,9 +32,11 @@ namespace GangFight
 
         private void Flat(AudioClip clip, float volume, float delay = 0, float pan = 0) => voices.Play(clip, Weight.Moment, volume, 1, pan, 0, false, delay);
 
-        // A menu action, named after its sound.
+        // A menu action, named after its sound. Opening a screen can confirm twice in the same frame.
         public void Menu(string name, float volume = .75f)
         {
+            if (name == lastMenu && menuFrame == Time.frameCount)
+                return;
             menuFrame = Time.frameCount;
             lastMenu = name;
             voices.Play(bank["menu/" + name].Next(), Weight.Moment, volume, Random.Range(.985f, 1.015f), 0, 0, false);
@@ -68,8 +72,13 @@ namespace GangFight
             Curtain();
             if (director.InMenu)
                 Dressing();
+            // A joining computer cannot pause: it has a small menu of its own, and only there has something to choose.
+            if (director.Mirroring && director.ClientMenu != clientMenu)
+                Menu(director.ClientMenu ? "pausa" : "sigue");
+            clientMenu = director.ClientMenu;
+            bool choosing = director.InMenu || (director.Mirroring ? clientMenu : director.Paused || now == MatchDirector.Phase.Results);
             // Moving around a menu ticks, unless the move already made a sound of its own.
-            if (MenuInput.MovedAt == Time.frameCount && menuFrame != Time.frameCount && (director.InMenu || director.Paused || now == MatchDirector.Phase.Results))
+            if (MenuInput.MovedAt == Time.frameCount && menuFrame != Time.frameCount && choosing)
                 Menu("mover", 1);
         }
 
@@ -119,10 +128,9 @@ namespace GangFight
             float fade = director.Fade;
             if (fade > .02f && curtain <= .02f && fade < .9f)
             {
-                // Starting the fight from the lobby or the champion screen gets the whole press; picking a stage already rustled.
-                bool recent = Time.frameCount - menuFrame < 30;
-                bool fight = recent && lastMenu == "elegir" && phase is MatchDirector.Phase.Setup or MatchDirector.Phase.Results;
-                if (fight || !recent || lastMenu != "escenario")
+                // Starting the fight gets the whole press; picking a stage already rustled.
+                bool fight = director.StartingMatch, rustled = lastMenu == "escenario" && Time.frameCount - menuFrame < 30;
+                if (fight || !rustled)
                     voices.Play(bank[fight ? "menu/listo" : "menu/cierra"].Next(), Weight.Moment, fight ? .8f : .5f, 1, 0, 0, false);
             }
             else if (fade < .98f && curtain >= .98f)
@@ -130,15 +138,21 @@ namespace GangFight
             curtain = fade;
         }
 
-        // A luchador says hello when somebody picks it.
+        // A luchador says hello when somebody picks it: the one the choice rests on, not every one a held arrow runs past.
         private void Dressing()
         {
             for (int seat = 0; seat < looks.Length; seat++)
             {
                 MatchDirector.Seat chosen = director.Seats[seat];
                 int look = chosen.Kind == MatchDirector.SeatKind.Empty ? -1 : chosen.Look;
-                if (look >= 0 && looks[seat] >= 0 && look != looks[seat] && phase == MatchDirector.Phase.Setup)
-                    Flat(bank[$"voz/{ArenaSounds.NameOf(look)}-hola"].Next(), .7f, .09f, seat * .3f - .45f);
+                if (look != looks[seat])
+                    greetAt[seat] = look >= 0 && looks[seat] >= 0 && phase == MatchDirector.Phase.Setup ? Sfx.Now + .2f : 0;
+                else if (greetAt[seat] > 0 && Sfx.Now >= greetAt[seat])
+                {
+                    greetAt[seat] = 0;
+                    if (phase == MatchDirector.Phase.Setup)
+                        Flat(bank[$"voz/{ArenaSounds.NameOf(look)}-hola"].Next(), .7f, 0, seat * .3f - .45f);
+                }
                 looks[seat] = look;
             }
         }

@@ -25,8 +25,6 @@ namespace GangFight
         private static Light key, rim;
         private static RenderTexture work;
 
-        public static Texture Of(int look, Expression expression) => Of(new Costume(look), expression);
-
         public static Texture Of(Costume costume, Expression expression)
         {
             if (!Visuals.Enabled)

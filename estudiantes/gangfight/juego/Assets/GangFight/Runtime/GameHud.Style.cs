@@ -21,8 +21,7 @@ namespace GangFight
         private static readonly Color Sun = Visuals.Hex("FFC93C");
         private static readonly Color Cobalt = Visuals.Hex("2D5BE3");
         private static readonly Color Scrim = new(.07f, .05f, .1f, .64f);
-        // Light text over the stage or over ink, and its quieter version.
-        private static readonly Color TextColor = Paper;
+        // Quiet light text over the stage or over ink.
         private static readonly Color Muted = new(.84f, .8f, .87f);
 
         // Texts built once, so refreshing the screens every frame does not allocate.
@@ -221,16 +220,22 @@ namespace GangFight
             return piece;
         }
 
+        // Makes a picture answer to the mouse; keyboards and pads move through the menus on their own.
+        private static void Clickable(Image face, Action onClick)
+        {
+            face.raycastTarget = true;
+            var button = face.gameObject.AddComponent<UnityEngine.UI.Button>();
+            button.targetGraphic = face;
+            button.transition = Selectable.Transition.None;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            button.onClick.AddListener(() => onClick());
+        }
+
         private Piece Ticket(Transform parent, Vector2 anchor, Vector2 position, Vector2 size, string text, int fontSize, Action onClick,
             float rest = 0)
         {
             Piece piece = Sheet(parent, anchor, position, size, Paper, ticket, 3, 7, rest, "Botón");
-            piece.Face.raycastTarget = true;
-            var button = piece.Face.gameObject.AddComponent<UnityEngine.UI.Button>();
-            button.targetGraphic = piece.Face;
-            button.transition = Selectable.Transition.None;
-            button.navigation = new Navigation { mode = Navigation.Mode.None };
-            button.onClick.AddListener(() => onClick());
+            Clickable(piece.Face, onClick);
             piece.Label = Label(piece.Rect, new Vector2(.5f, .5f), new Vector2(0, 1), size - new Vector2(28, 4), text, fontSize, Ink,
                 TextAnchor.MiddleCenter, 0, display);
             piece.Label.resizeTextForBestFit = true;
@@ -340,15 +345,10 @@ namespace GangFight
             string name = "Flecha")
         {
             Image back = Icon(parent, anchor, position, size, bigDisc, Ink, name);
-            back.raycastTarget = true;
+            Clickable(back, onClick);
             var shadow = back.gameObject.AddComponent<Shadow>();
             shadow.effectColor = new Color(Ink.r, Ink.g, Ink.b, .5f);
             shadow.effectDistance = new Vector2(3, -4);
-            var button = back.gameObject.AddComponent<UnityEngine.UI.Button>();
-            button.targetGraphic = back;
-            button.transition = Selectable.Transition.None;
-            button.navigation = new Navigation { mode = Navigation.Mode.None };
-            button.onClick.AddListener(() => onClick());
             Image mark = Icon(back.transform, new Vector2(.5f, .5f), symbol == chevron ? new Vector2(size * .04f, 0) : Vector2.zero,
                 size * (symbol == chevron ? .56f : .5f), symbol, Paper, "Símbolo");
             mark.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);

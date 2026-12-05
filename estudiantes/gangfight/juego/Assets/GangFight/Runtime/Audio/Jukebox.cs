@@ -50,12 +50,7 @@ namespace GangFight
                 return clip;
             clip = Resources.Load<AudioClip>("Sonidos/musica/" + name);
             if (clip)
-            {
                 clip.LoadAudioData();
-                // The trailer recorders find the music by this name. In the editor it would rename the asset itself.
-                if (!Application.isEditor)
-                    clip.name = "música";
-            }
             return pieces[name] = clip;
         }
 
