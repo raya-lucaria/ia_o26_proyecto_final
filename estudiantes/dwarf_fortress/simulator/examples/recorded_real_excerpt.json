@@ -1,0 +1,218 @@
+{
+  "buildings": [
+    {
+      "build_stage": 3,
+      "id": 0,
+      "max_build_stage": 3,
+      "type": "Wagon"
+    }
+  ],
+  "citizens": [
+    {
+      "alive": true,
+      "id": 90
+    },
+    {
+      "alive": true,
+      "id": 91
+    },
+    {
+      "alive": true,
+      "id": 92
+    },
+    {
+      "alive": true,
+      "id": 93
+    },
+    {
+      "alive": true,
+      "id": 94
+    },
+    {
+      "alive": true,
+      "id": 95
+    },
+    {
+      "alive": true,
+      "id": 96
+    }
+  ],
+  "df_version": "v0.53.17 win64 ITCH",
+  "dfhack_version": "53.17-r1",
+  "fort": true,
+  "global_year_tick": 16801,
+  "items": [
+    {
+      "contained_stacks": 0,
+      "container_id": 726,
+      "forbidden": false,
+      "id": 62,
+      "in_job": false,
+      "material": "PLANT:GRASS_WHEAT_CAVE:DRINK",
+      "rotten": false,
+      "subtype": -1,
+      "type": "DRINK",
+      "units": 5
+    },
+    {
+      "contained_stacks": 0,
+      "container_id": 740,
+      "forbidden": false,
+      "id": 73,
+      "in_job": false,
+      "material": "PLANT:MUSHROOM_HELMET_PLUMP:STRUCTURAL",
+      "rotten": false,
+      "subtype": -1,
+      "type": "PLANT",
+      "units": 5
+    },
+    {
+      "contained_stacks": 1,
+      "forbidden": false,
+      "id": 726,
+      "in_job": false,
+      "material": "PLANT:WILLOW:WOOD",
+      "rotten": false,
+      "subtype": -1,
+      "type": "BARREL",
+      "units": 1
+    }
+  ],
+  "map": true,
+  "orders": [],
+  "paused": true,
+  "unit_status": [
+    {
+      "alive": true,
+      "id": 90
+    },
+    {
+      "alive": true,
+      "id": 91
+    },
+    {
+      "alive": true,
+      "id": 92
+    },
+    {
+      "alive": true,
+      "id": 93
+    },
+    {
+      "alive": true,
+      "id": 94
+    },
+    {
+      "alive": true,
+      "id": 95
+    },
+    {
+      "alive": true,
+      "id": 96
+    },
+    {
+      "alive": true,
+      "id": 97
+    },
+    {
+      "alive": true,
+      "id": 98
+    },
+    {
+      "alive": true,
+      "id": 99
+    },
+    {
+      "alive": true,
+      "id": 100
+    },
+    {
+      "alive": true,
+      "id": 101
+    },
+    {
+      "alive": true,
+      "id": 102
+    },
+    {
+      "alive": true,
+      "id": 103
+    },
+    {
+      "alive": true,
+      "id": 104
+    },
+    {
+      "alive": true,
+      "id": 105
+    },
+    {
+      "alive": true,
+      "id": 106
+    },
+    {
+      "alive": true,
+      "id": 107
+    },
+    {
+      "alive": true,
+      "id": 108
+    },
+    {
+      "alive": true,
+      "id": 109
+    },
+    {
+      "alive": true,
+      "id": 110
+    },
+    {
+      "alive": true,
+      "id": 111
+    },
+    {
+      "alive": true,
+      "id": 112
+    },
+    {
+      "alive": true,
+      "id": 113
+    },
+    {
+      "alive": true,
+      "id": 114
+    },
+    {
+      "alive": true,
+      "id": 115
+    },
+    {
+      "alive": true,
+      "id": 116
+    },
+    {
+      "alive": true,
+      "id": 117
+    }
+  ],
+  "unsupported": [
+    "path_accessibility",
+    "original_citizens_before_baseline",
+    "ongoing_jobs",
+    "completed_job_history",
+    "job_start_finish_times",
+    "workshop_subtypes",
+    "food_classification"
+  ],
+  "world": true,
+  "world_folder": "region2",
+  "year": 5,
+  "year_tick": 16801,
+  "schema_version": 1,
+  "source": "real_dfhack_read_only",
+  "captured_at": "2026-12-04T17:33:17.040368+00:00",
+  "clock_basis": "year_and_year_relative_tick",
+  "items_partial": true,
+  "recorded_full_item_count": 744,
+  "source_snapshot_sha256": "2b2dc3ff36c4e337a780871d028c54fbcce77bbf5a627379023a359499a66baf"
+}

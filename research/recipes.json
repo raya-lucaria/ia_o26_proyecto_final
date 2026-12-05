@@ -1,0 +1,12 @@
+{
+  "version": "DF Classic 53.17 / DFHack 53.17-r1 source; live game version pending",
+  "entries": [
+    {"id":"BREW_DRINK_FROM_PLANT","kind":"production","inputs":["PLANT with DRINK_MAT, unrotten, amount 1","empty BARREL or nonabsorbing TOOL with FOOD_STORAGE"],"outputs":["DRINK product token amount 5","SEEDS product token amount 1"],"reusable":["container, preserved but filled"],"workstation":"completed Still","skill":"BREWING","job":"CustomReaction","quantity_caveat":"stack multiplier per job unverified","source":"data/vanilla/vanilla_reactions/objects/reaction_other.txt:265-280","confidence":"VERIFIED_SOURCE"},
+    {"id":"MUSHROOM_HELMET_PLUMP","kind":"crop","inputs":["seed, suitable farm tile, farmer labor"],"outputs":["raw edible plant; brewable; seed through brewing"],"season":"all","growth_raw":"GROWDUR:300; CLUSTERSIZE:5 is not measured harvest yield","source":"data/vanilla/vanilla_plants/objects/plant_standard.txt:5-53","confidence":"VERIFIED_SOURCE"},
+    {"id":"ITEM_TOOL_LARGE_POT","kind":"container","item_type":"TOOL","property":"FOOD_STORAGE","availability":"not measured; two generic TOOL items in live fort","source":"data/vanilla/vanilla_items/objects/item_tool.txt:161-166","confidence":"VERIFIED_SOURCE"},
+    {"id":"BARREL","kind":"container","item_type":"BARREL","availability":"15 total, all 15 occupied, zero empty; reachability unverified","source":"read-only live dfhack.items.getContainedItems loop, 2026-11-28","confidence":"VERIFIED_LIVE"},
+    {"id":"wooden_barrel","kind":"production","job":"MakeBarrel","inputs":["wood log and carpenter labor, exact amount unverified"],"outputs":["barrel, exact yield unverified"],"workstation":"Carpenters workshop","source":"hack/lua/dfhack/workshops.lua:213-221; hack/lua/plugins/stockflow.lua:629","confidence":"VERIFIED_SOURCE"},
+    {"id":"stone_large_pot","kind":"optional production","job":"UNKNOWN","inputs":["stone and craft labor, exact recipe unverified"],"outputs":["TOOL:ITEM_TOOL_LARGE_POT if suitable material"],"source":"data/vanilla/vanilla_items/objects/item_tool.txt:161-166; production route pending","confidence":"UNKNOWN"},
+    {"id":"farm_workshop_storage_investment","kind":"capacity","job":"UNKNOWN","inputs":["footprint, materials, labor and construction time unverified"],"outputs":["completed capacity only after normal construction"],"source":"pending live building/designation inspection","confidence":"UNKNOWN"}
+  ]
+}

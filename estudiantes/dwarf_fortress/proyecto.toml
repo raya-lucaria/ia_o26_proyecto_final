@@ -1,0 +1,10 @@
+
+estado = "propuesta"
+
+titulo = "Dwarf Fortress: gestión inteligente de inventarios e inversión"
+
+tema = "Desarrollo y evaluación de un agente de IA para la gestión de inventarios y la inversión en infraestructura dentro de Dwarf Fortress, utilizando planificación secuencial, toma de decisiones bajo restricciones y comparación de estrategias."
+
+equipo = ["ariadnaquijano", "alo54", "benbenutoravioli"]
+
+demo = ""

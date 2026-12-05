@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+results/
+*.egg-info/
+.env
+.dwarf_sim_session.json
+.dwarf_sim_*.json
