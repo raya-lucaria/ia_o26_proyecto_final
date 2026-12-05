@@ -1,0 +1,27 @@
+{
+  "name": "chemberta_aleatorio",
+  "file": "chemberta_aleatorio.npy",
+  "shape": [
+    7260,
+    384
+  ],
+  "dtype": "float32",
+  "model_id": "DeepChem/ChemBERTa-77M-MTR",
+  "model_revision": "66b895cab8adebea0cb59a8effa66b2020f204ca",
+  "random_init": true,
+  "seed": 0,
+  "pooling": "mean over attention-masked tokens (incl. <s>, </s>)",
+  "layer": "last_hidden_state",
+  "max_length": 512,
+  "n_truncated": 0,
+  "molecule_list_checksum": "3575e74c8e95cbdc0d29bf6dbd035d7d9c3e4505571e06880b068dc0bc85be21",
+  "checksum_formula": "sha256('\\n'.join(inchikeys_en_orden))",
+  "n_molecules": 7260,
+  "limit_used": null,
+  "matrix_sha256": "2ed078762113627fbc7d4d5f17fcb6ed952901cdbfd3ff777e691a18edd6f866",
+  "padding_invariance_maxdiff": 3.5762786865234375e-07,
+  "device": "mps",
+  "torch": "2.15.0",
+  "transformers": "5.26.0",
+  "created": "2026-12-04"
+}

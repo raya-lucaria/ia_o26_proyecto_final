@@ -1,0 +1,5 @@
+estado = "propuesta"
+titulo = "Predicción de paso de la barrera hematoencefálica"
+tema = "Clasificar si una molécula (SMILES) atraviesa la barrera hematoencefálica con BBBP; compara separación al azar vs. por estructura base (unidad 9) y una red sobre grafos (unidad 10)"
+equipo = ["militomtzc-lang", "santilopq"]
+demo = ""

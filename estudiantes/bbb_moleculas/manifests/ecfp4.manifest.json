@@ -1,0 +1,11 @@
+{
+  "capa": null,
+  "checksum_moleculas": "3575e74c8e95cbdc0d29bf6dbd035d7d9c3e4505571e06880b068dc0bc85be21",
+  "formula_checksum": "sha256('\\n'.join(inchikeys_en_orden))",
+  "n_columnas": 2048,
+  "n_moleculas": 7260,
+  "nombre": "ecfp4",
+  "nota": "Morgan contada, radio 2, 2048 bits, uint16",
+  "pooling": null,
+  "revision_modelo": "rdkit"
+}
