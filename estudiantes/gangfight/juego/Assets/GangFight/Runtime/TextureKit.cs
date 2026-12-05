@@ -6,12 +6,9 @@ namespace GangFight
 {
     internal enum Expression { Normal, Blink, Angry, Hurt, Knockout, Happy, Scared }
 
-    // Procedural textures: luchador masks with expressions (TextureKit.Masks.cs), surfaces, signs and particle sprites.
+    // Procedural textures: surfaces, signs and particle sprites. The fighters' faces are geometry (see Faces).
     internal static partial class TextureKit
     {
-        private static readonly Color Ink = new(.05f, .04f, .07f);
-        private static readonly Color Mouth = new(.24f, .04f, .07f);
-        private static readonly Color Tongue = new(.94f, .42f, .52f);
         private static readonly Dictionary<string, Texture2D> cache = new();
 
         private static Texture2D Make(int width, int height, Color[] pixels, bool mipmaps = true,
@@ -88,28 +85,6 @@ namespace GangFight
         // ---------- Signed distance helpers (in the caller's units) ----------
         private static float Circle(Vector2 p, Vector2 c, float r) => (p - c).magnitude - r;
 
-        private static float Ellipse(Vector2 p, Vector2 c, Vector2 radii, float angle = 0)
-        {
-            Vector2 d = Rotate(p - c, -angle);
-            float k = new Vector2(d.x / radii.x, d.y / radii.y).magnitude;
-            return (k - 1) * Mathf.Min(radii.x, radii.y);
-        }
-
-        private static float Segment(Vector2 p, Vector2 a, Vector2 b, float r)
-        {
-            Vector2 pa = p - a, ba = b - a;
-            float h = Mathf.Clamp01(Vector2.Dot(pa, ba) / Mathf.Max(1e-6f, ba.sqrMagnitude));
-            return (pa - ba * h).magnitude - r;
-        }
-
-        private static float Polyline(Vector2 p, Vector2[] points, float r)
-        {
-            float d = float.MaxValue;
-            for (int i = 0; i < points.Length - 1; i++)
-                d = Mathf.Min(d, Segment(p, points[i], points[i + 1], r));
-            return d;
-        }
-
         private static float StarShape(Vector2 p, Vector2 c, float r, float inner, int points = 5, float rotation = 0)
         {
             Vector2 d = Rotate(p - c, -rotation);
@@ -121,22 +96,11 @@ namespace GangFight
             return d.magnitude - edge;
         }
 
-        private static float Heart(Vector2 p, Vector2 c, float size)
-        {
-            Vector2 q = (p - c) / size;
-            q.y -= .25f;
-            float a = Circle(new Vector2(Mathf.Abs(q.x), q.y), new Vector2(.28f, .18f), .3f);
-            float b = Segment(new Vector2(Mathf.Abs(q.x), q.y), new Vector2(.22f, .05f), new Vector2(0, -.62f), .2f);
-            return Mathf.Min(a, b) * size;
-        }
-
         private static Vector2 Rotate(Vector2 v, float angle)
         {
             float c = Mathf.Cos(angle), s = Mathf.Sin(angle);
             return new Vector2(c * v.x - s * v.y, s * v.x + c * v.y);
         }
-
-        private static float Coverage(float distance, float pixel) => Mathf.Clamp01(.5f - distance / pixel);
 
         // Shared shapes for the surface recipes.
         internal static float StarDistance(Vector2 p, float radius, float inner, int points = 5) =>
