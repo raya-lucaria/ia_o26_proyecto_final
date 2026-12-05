@@ -189,6 +189,13 @@ namespace GangFight
         private int standUpUntil = -1;
         private const int StandUpTicks = 30;
         private const float StandUpSpeed = .9f;
+        // Brawl feel: an arm doing nothing hangs loose and swings with the body like a pendulum, the head bobs, the walk
+        // waddles side to side, and a long fall throws the arms up. Training keeps its stiffer limbs.
+        // Looser than this (damper 4.5 or less) and a carrier that lets go mid-turn rocks over: the 72-run brawlsmoke sweep
+        // failed half its runs.
+        private const float LooseArmSpring = 45, LooseArmDamper = 6, LooseArmSwing = .9f, LooseArmReach = 55;
+        private const float LooseHeadSpring = 40, LooseHeadDamper = 2.5f;
+        private const float WaddleTorque = 6, FlailFallSpeed = 7;
 
         public GameObject Root { get; }
         public int Slot { get; }
@@ -239,6 +246,8 @@ namespace GangFight
             }
         }
         internal bool Reaching(int side) => mirror != null ? side == 0 ? mirror.Value.ReachLeft : mirror.Value.ReachRight : hands[side].Reaching;
+        // Throwing a punch with that hand (only known where the physics runs).
+        internal bool Punching(int side) => mirror == null && punches[side].Running(arena.Tick);
 
         // Network play: on the joining computer this fighter only shows what the host simulated. Its physics
         // never run there, so the state that the visuals and the interface read comes from the host.
@@ -292,11 +301,11 @@ namespace GangFight
             Root = new GameObject($"Luchador {slot + 1}");
             Root.transform.SetParent(arena.Root.transform, false);
             strikes = new[] { punches[0], punches[1], headbutt, kick };
-            core = MakeLimb("Tronco", UpperBodyPoint(0, 1.04f, 0), 5.2f + 3.2f);
+            core = MakeLimb("Tronco", TrunkRest, 5.2f + 3.2f);
             MakeShape(core, "Pelvis", PrimitiveType.Capsule, core.Rest, new(.50f, .82f, .44f));
             MakeShape(core, "Torso", PrimitiveType.Capsule, UpperBodyPoint(0, 1.40f, 0), new(.70f, .96f, .49f));
 
-            head = MakeLimb("Casco", UpperBodyPoint(0, 1.84f, .01f), 1.5f, UpperBodyPoint(0, 1.62f, .015f),
+            head = MakeLimb("Casco", HeadRest, 1.5f, UpperBodyPoint(0, 1.62f, .015f),
                 -76, 75);
             head.Contact = MakeShape(head, "Casco", PrimitiveType.Sphere, head.Rest, new(.53f, .52f, .52f));
 
@@ -305,22 +314,35 @@ namespace GangFight
                 float sign = side == 0 ? -1 : 1;
                 Vector3 shoulder = ArmShoulder(sign);
                 Vector3 fist = ArmFist(sign);
-                Limb arm = arms[side] = MakeLimb($"Brazo {side}", UpperBodyPoint(sign * .413f, 1.22f, .025f),
+                Limb arm = arms[side] = MakeLimb($"Brazo {side}", ArmRest(sign),
                     1f + .8f + .55f, shoulder, -65, 178);
                 MakeShape(arm, "Brazo", PrimitiveType.Capsule, arm.Rest, new(.24f, arena.Brawl ? .87f : .59f, .24f));
                 arm.Contact = MakeShape(arm, "Puño", PrimitiveType.Sphere, fist, new(.25f, .25f, .25f));
 
-                Limb leg = legs[side] = MakeLimb($"Pierna {side}", LegPoint(sign * .188f, .55f, -.01f),
-                    1.5f + 1.1f + .85f, LegPoint(sign * .185f, OriginalHipHeight, 0), -98, 63);
+                Limb leg = legs[side] = MakeLimb($"Pierna {side}", LegRest(sign),
+                    1.5f + 1.1f + .85f, HipPoint(sign), -98, 63);
                 MakeShape(leg, "Pierna", PrimitiveType.Capsule, leg.Rest, LegPoint(.25f, .78f, .25f));
-                leg.Contact = MakeShape(leg, "Bota", PrimitiveType.Cube, LegPoint(sign * .191f, .155f, .066f),
-                    LegPoint(.27f, .23f, .38f));
+                leg.Contact = MakeShape(leg, "Bota", PrimitiveType.Cube, BootPoint(sign),
+                    LegPoint(.27f, BootHeight, .38f));
             }
             IgnoreSelfCollisions();
         }
 
-        internal Vector3 ArmShoulder(float sign) => UpperBodyPoint(sign * .374f, arena.Brawl ? 1.70f : 1.56f, .02f);
-        internal Vector3 ArmFist(float sign) => UpperBodyPoint(sign * .428f, arena.Brawl ? .79f : .94f, .05f);
+        internal Vector3 ArmShoulder(float sign) => ShoulderPoint(sign, arena.Brawl);
+        internal Vector3 ArmFist(float sign) => FistPoint(sign, arena.Brawl);
+
+        // Where each body rests and where its joints are, in the standing fighter's space (soles near y = 0); the visible
+        // figure is built on the same points (see DoughFigure.Rig).
+        internal static Vector3 TrunkRest => UpperBodyPoint(0, 1.04f, 0);
+        internal static Vector3 HeadRest => UpperBodyPoint(0, 1.84f, .01f);
+        internal static Vector3 ArmRest(float sign) => UpperBodyPoint(sign * .413f, 1.22f, .025f);
+        internal static Vector3 LegRest(float sign) => LegPoint(sign * .188f, .55f, -.01f);
+        internal static Vector3 ShoulderPoint(float sign, bool brawl) => UpperBodyPoint(sign * .374f, brawl ? 1.70f : 1.56f, .02f);
+        internal static Vector3 FistPoint(float sign, bool brawl) => UpperBodyPoint(sign * .428f, brawl ? .79f : .94f, .05f);
+        internal static Vector3 HipPoint(float sign) => LegPoint(sign * .185f, OriginalHipHeight, 0);
+        internal static Vector3 BootPoint(float sign) => LegPoint(sign * .191f, .155f, .066f);
+        private const float BootHeight = .23f;
+        internal const float BootHalfHeight = BootHeight * LegLengthScale * .5f;
 
         internal static Vector3 UpperBodyPoint(float x, float y, float z) => new(x, y - UpperBodyDrop, z);
         internal static Vector3 LegPoint(float x, float y, float z) => new(x, y * LegLengthScale, z);
@@ -815,10 +837,15 @@ namespace GangFight
             float torsoPitch = airKick ? -42 : airKickWindup ? -26 :
                 headActive ? 76 : headWindup ? -18 : headbutt.Running(tick) ? -21 : 0;
             Balance(torsoPitch, motor, dt);
-            Pose(head, new(headActive ? 84 : headWindup ? -37 : 0, 0, 0),
-                (headActive || headWindup ? 110 : 55) * motor);
+            bool nodding = headActive || headWindup;
+            if (arena.Brawl && !nodding)
+                Pose(head, Vector3.zero, LooseHeadSpring * motor, LooseHeadDamper);
+            else
+                Pose(head, new(headActive ? 84 : headWindup ? -37 : 0, 0, 0), (nodding ? 110 : 55) * motor);
 
             gait += dt * move.magnitude * 11;
+            if (arena.Brawl && Grounded && move.sqrMagnitude > .01f)
+                core.Body.AddTorque(Facing * (Mathf.Sin(gait) * WaddleTorque * move.magnitude * motor), ForceMode.Acceleration);
             for (int side = 0; side < 2; side++)
             {
                 float swing = Mathf.Sin(gait + side * Mathf.PI) * 25 * move.magnitude;
@@ -830,10 +857,19 @@ namespace GangFight
                 arm.RaisePitch = raise ? Mathf.MoveTowards(arm.RaisePitch, -174, 1100 * dt) : reaching ? -80 : 0;
                 float inward = side == 0 ? 1 : -1;
                 bool hanging = Anchored(grips[side]) && Hanging;
+                bool idle = arena.Brawl && !punching && !punchWindup && !hanging && !raise && !reaching;
+                bool flail = idle && !Grounded && fallSpeed > FlailFallSpeed;
+                // Loose only while the arm hangs near its side: one still up from a raise or a punch gets the firm spring
+                // back down first.
+                bool loose = flail || idle &&
+                    Vector3.Angle(arm.Body.rotation * Vector3.down, core.Body.rotation * Vector3.down) < LooseArmReach;
                 float pitch = punching ? -104 : punchWindup ? 10 : hanging ? (climbing && Position.y > AnchorPoint().y - .1f ? 20 : -168) :
-                    raise ? arm.RaisePitch : reaching ? -80 : -swing * .62f;
-                Pose(arm, new(pitch, punching ? 30 * inward : 0, (raise ? -6 : 9) * inward),
-                    (punching ? 175 : hanging ? 130 : raise ? 145 : 80) * motor);
+                    raise ? arm.RaisePitch : reaching ? -80 : flail ? -150 : -swing * (idle ? LooseArmSwing : .62f);
+                Vector3 angles = new(pitch, punching ? 30 * inward : 0, (raise ? -6 : 9) * inward);
+                if (loose)
+                    Pose(arm, angles, LooseArmSpring * motor, LooseArmDamper);
+                else
+                    Pose(arm, angles, (punching ? 175 : hanging ? 130 : raise ? 145 : 80) * motor);
                 if (punching)
                     arms[side].Body.AddForceAtPosition(punches[side].Direction * 55,
                         arms[side].Contact.bounds.center, ForceMode.Force);
@@ -1011,7 +1047,7 @@ namespace GangFight
             return axis * (Mathf.DeltaAngle(0, angle) * Mathf.Deg2Rad);
         }
 
-        private static void Pose(Limb limb, Vector3 angles, float spring)
+        private static void Pose(Limb limb, Vector3 angles, float spring, float damper = 10)
         {
             if (!limb.Joint)
                 return;
@@ -1019,7 +1055,7 @@ namespace GangFight
             limb.Joint.slerpDrive = new JointDrive
             {
                 positionSpring = spring,
-                positionDamper = spring > 0 ? 10 : 1.4f,
+                positionDamper = spring > 0 ? damper : 1.4f,
                 maximumForce = spring > 0 ? spring * 2.6f : 4
             };
         }

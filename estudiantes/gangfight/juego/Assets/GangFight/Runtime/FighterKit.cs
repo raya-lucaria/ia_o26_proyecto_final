@@ -1,21 +1,51 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace GangFight
 {
-    // Shapes for the gummy luchadores: soft tapered limbs and the candy decoration each one wears on the head,
-    // which gives every fighter a silhouette of its own even from the high match camera.
+    // Rigid pieces for the dough fighters' outfits: hats turned on a lathe, leaves and petals, and the thin shells that hug
+    // the head (eyes, masks and face paint), so they stay crisp from the high match camera and never float off the surface.
+    // The body and its clothes are modeled in DoughBody and Outfits.
     internal static class FighterKit
     {
-        // Head sphere of the mask in the head's local space (see FighterLook).
-        internal static readonly Vector3 HeadCenter = new(0, .055f, .015f);
-        internal static readonly Vector3 HeadRadii = new(.4f, .38f, .39f);
+        // The visible head: a big round head, a little larger than the physical one (a sphere of radius .265 at the head
+        // body's origin) and sitting right on the shoulders, with the arms tucked under its sides. In the head body's space.
+        internal static readonly Vector3 HeadCenter = new(0, .056f, .01f);
+        internal static readonly Vector3 HeadRadii = new(.305f, .32f, .3f);
+
+        private static readonly Dictionary<string, Mesh> cache = new();
+
+        private static Mesh Cached(string key, Func<Mesh> build)
+        {
+            if (cache.TryGetValue(key, out Mesh mesh) && mesh)
+                return mesh;
+            mesh = build();
+            mesh.name = key;
+            cache[key] = mesh;
+            return mesh;
+        }
+
+        private static Mesh Build(List<Vector3> vertices, List<Vector3> normals, List<int> triangles, List<Vector2> uvs = null)
+        {
+            var mesh = new Mesh();
+            mesh.SetVertices(vertices);
+            if (normals != null)
+                mesh.SetNormals(normals);
+            if (uvs != null)
+                mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            if (normals == null)
+                mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            return mesh;
+        }
 
         // A capsule along +Y from 0 to length whose radius goes from r0 at the bottom to r1 at the top.
-        public static Mesh Limb(float r0, float r1, float length, int segments = 28)
+        public static Mesh Limb(float r0, float r1, float length, int segments = 24)
         {
             var profile = new List<Vector2>();
-            const int rings = 7;
+            const int rings = 6;
             for (int i = 0; i <= rings; i++)
             {
                 float a = -Mathf.PI / 2 + Mathf.PI / 2 * i / rings;
@@ -26,10 +56,10 @@ namespace GangFight
                 float a = Mathf.PI / 2 * i / rings;
                 profile.Add(new Vector2(length + Mathf.Sin(a) * r1, Mathf.Cos(a) * r1));
             }
-            return MeshKit.Lathe($"extremidad-{r0:F3}-{r1:F3}-{length:F3}", profile.ToArray(), segments);
+            return Revolve($"extremidad-{r0:F3}-{r1:F3}-{length:F3}", profile.ToArray(), segments);
         }
 
-        // A spindle flattened front to back: leaves, petals, husks and scales.
+        // A spindle flattened front to back: leaves, petals and feathers.
         public static Mesh Leaf(float length, float width, float thickness)
         {
             var profile = MeshKit.SmoothProfile(new[]
@@ -40,181 +70,236 @@ namespace GangFight
             return MeshKit.Lathe($"hoja-{length:F3}-{width:F3}-{thickness:F3}", profile, 16, thickness / width);
         }
 
-        // Point on the mask sphere at a compass angle around the head (0 = forward) and elevation, with its normal.
+        // Surface of revolution of an outline of (height, radius) points around +Y. Normals come from the outline itself:
+        // smooth where it turns gently and creased where it turns sharply, so brims and hems keep a crisp edge. from and
+        // to limit it to a slice of the circle (degrees clockwise from the front seen from above), for aprons and collars.
+        public static Mesh Revolve(string key, Vector2[] profile, int segments = 40, float depth = 1, float from = 0, float to = 360) =>
+            Cached($"vuelta-{key}-{segments}-{depth:F2}-{from:F0}-{to:F0}", () =>
+        {
+            // One ring per outline point, two where the outline creases.
+            var rings = new List<(Vector2 point, Vector2 normal, float v)>();
+            float length = 0;
+            for (int i = 1; i < profile.Length; i++)
+                length += Vector2.Distance(profile[i], profile[i - 1]);
+            float walked = 0;
+            for (int i = 0; i < profile.Length; i++)
+            {
+                if (i > 0)
+                    walked += Vector2.Distance(profile[i], profile[i - 1]);
+                Vector2 before = i > 0 ? SideNormal(profile[i - 1], profile[i]) : Vector2.zero;
+                Vector2 after = i < profile.Length - 1 ? SideNormal(profile[i], profile[i + 1]) : Vector2.zero;
+                float v = length > 0 ? walked / length : 0;
+                if (i == 0)
+                    rings.Add((profile[i], after, v));
+                else if (i == profile.Length - 1)
+                    rings.Add((profile[i], before, v));
+                else if (Vector2.Angle(before, after) > 50)
+                {
+                    rings.Add((profile[i], before, v));
+                    rings.Add((profile[i], after, v));
+                }
+                else
+                    rings.Add((profile[i], (before + after).normalized, v));
+            }
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+            bool closed = Mathf.Approximately(to - from, 360);
+            int columns = segments + 1;
+            foreach (var (point, normal, v) in rings)
+                for (int s = 0; s < columns; s++)
+                {
+                    float angle = Mathf.Lerp(from, to, (float)s / segments) * Mathf.Deg2Rad;
+                    float sin = Mathf.Sin(angle), cos = Mathf.Cos(angle);
+                    vertices.Add(new Vector3(sin * point.y, point.x, cos * point.y * depth));
+                    normals.Add(new Vector3(sin * normal.y, normal.x, cos * normal.y / depth).normalized);
+                    uvs.Add(new Vector2(closed ? (float)s / segments : s / (float)segments, v));
+                }
+            for (int r = 0; r < rings.Count - 1; r++)
+            {
+                // A creased point's two rings sit on top of each other: no band between them.
+                if (rings[r].point == rings[r + 1].point)
+                    continue;
+                for (int s = 0; s < segments; s++)
+                {
+                    int a = r * columns + s, b = a + columns;
+                    triangles.AddRange(new[] { a, a + 1, b, a + 1, b + 1, b });
+                }
+            }
+            // A slice of a turn is open at both ends: close them with the outline itself.
+            for (int end = 0; end < 2 && !closed; end++)
+            {
+                float angle = (end == 0 ? from : to) * Mathf.Deg2Rad;
+                var out_ = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle) * depth);
+                Vector3 side = new Vector3(Mathf.Cos(angle), 0, -Mathf.Sin(angle)) * (end == 0 ? -1 : 1);
+                int first = vertices.Count;
+                foreach (Vector2 point in profile)
+                {
+                    vertices.Add(out_ * point.y + Vector3.up * point.x);
+                    normals.Add(side);
+                    uvs.Add(Vector2.zero);
+                }
+                for (int i = 1; i < profile.Length - 1; i++)
+                {
+                    Vector3 facing = Vector3.Cross(vertices[first + i] - vertices[first], vertices[first + i + 1] - vertices[first]);
+                    bool right = Vector3.Dot(facing, side) >= 0;
+                    triangles.AddRange(right ? new[] { first, first + i, first + i + 1 } : new[] { first, first + i + 1, first + i });
+                }
+            }
+            return Build(vertices, normals, triangles, uvs);
+        });
+
+        // The outward side of an outline segment in (height, radius): up along the outside when the outline climbs.
+        private static Vector2 SideNormal(Vector2 a, Vector2 b)
+        {
+            Vector2 t = b - a;
+            return new Vector2(-t.y, t.x).normalized;
+        }
+
+        // ---------- The head ----------
+
+        // Point on the head egg at a compass angle around the head (0 = forward, positive to the fighter's right) and an
+        // elevation, with its normal, lifted off the surface along the normal.
         public static Vector3 OnHead(float azimuth, float elevation, out Vector3 normal, float lift = 0)
         {
             float a = azimuth * Mathf.Deg2Rad, e = elevation * Mathf.Deg2Rad;
             var unit = new Vector3(Mathf.Sin(a) * Mathf.Cos(e), Mathf.Sin(e), Mathf.Cos(a) * Mathf.Cos(e));
+            return OnHead(unit, out normal, lift);
+        }
+
+        private static Vector3 OnHead(Vector3 unit, out Vector3 normal, float lift)
+        {
             normal = new Vector3(unit.x / HeadRadii.x, unit.y / HeadRadii.y, unit.z / HeadRadii.z).normalized;
             return HeadCenter + Vector3.Scale(unit, HeadRadii) + normal * lift;
         }
 
-        // Five to many petals around a bead, cupped upward along +Y.
-        private static void Flower(Decor.Batch batch, Material petals, Material heart, Vector3 at, Quaternion facing, float size,
-            int count, float cup, float rings = 1, Material inner = null)
+        // A thin shell lying on the head around (azimuth, elevation). shape is a signed distance in metres on the face
+        // plane (x to the fighter's right, y up), negative inside; hole, when given, cuts a hole the same way. dome bulges
+        // the middle (eyes). The outline is found by marching out from the center, so shapes must be star-shaped about it.
+        public static Mesh Decal(string key, float azimuth, float elevation, Func<Vector2, float> shape, float lift, float dome = 0,
+            Func<Vector2, float> hole = null, int segments = 36, int rings = 4) =>
+            Cached($"calca-{key}-{azimuth:F1}-{elevation:F1}-{lift:F4}-{dome:F4}", () =>
         {
-            Mesh petal = Leaf(.5f, .26f, .06f);
-            for (int ring = 0; ring < rings; ring++)
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            AddDecal(vertices, triangles, azimuth, elevation, shape, lift, dome, hole, segments, rings);
+            return Build(vertices, null, triangles);
+        });
+
+        // Several shells in one mesh, each (azimuth, elevation, shape, hole).
+        public static Mesh Decals(string key, float lift, float dome, params (float azimuth, float elevation, Func<Vector2, float> shape, Func<Vector2, float> hole)[] parts) =>
+            Cached($"calcas-{key}-{lift:F4}-{dome:F4}", () =>
+        {
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            foreach (var (azimuth, elevation, shape, hole) in parts)
+                AddDecal(vertices, triangles, azimuth, elevation, shape, lift, dome, hole, 36, 4);
+            return Build(vertices, null, triangles);
+        });
+
+        private static void AddDecal(List<Vector3> vertices, List<int> triangles, float azimuth, float elevation, Func<Vector2, float> shape,
+            float lift, float dome, Func<Vector2, float> hole, int segments, int rings)
+        {
+            float a = azimuth * Mathf.Deg2Rad, e = elevation * Mathf.Deg2Rad;
+            var center = new Vector3(Mathf.Sin(a) * Mathf.Cos(e), Mathf.Sin(e), Mathf.Cos(a) * Mathf.Cos(e));
+            Vector3 east = Vector3.Cross(Vector3.up, center);
+            east = east.sqrMagnitude < 1e-4f ? Vector3.right : east.normalized;
+            Vector3 north = Vector3.Cross(center, east).normalized;
+            // Metres on the face plane to radians on the unit head.
+            float scale = 1 / ((HeadRadii.x + HeadRadii.z) * .5f);
+            int start = vertices.Count;
+            int columns = segments;
+            var outer = new float[segments];
+            var inner = new float[segments];
+            for (int s = 0; s < segments; s++)
             {
-                float shrink = 1 - ring * .24f;
-                float lift = cup + ring * 16;
-                Material material = ring > 0 && inner ? inner : petals;
-                for (int i = 0; i < count; i++)
+                float angle = s * 2 * Mathf.PI / segments;
+                var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                outer[s] = March(shape, direction, false);
+                inner[s] = hole != null ? Mathf.Min(outer[s] * .98f, March(hole, direction, true)) : 0;
+            }
+            for (int r = 0; r <= rings; r++)
+            {
+                float t = (float)r / rings;
+                for (int s = 0; s < segments; s++)
                 {
-                    float spin = i * 360f / count + ring * (180f / count);
-                    Quaternion r = facing * Quaternion.Euler(0, spin, 0) * Quaternion.Euler(90 - lift, 0, 0);
-                    batch.Add(petal, material, at + facing * Vector3.up * (ring * .02f * size / .2f), r, Vector3.one * size * shrink);
+                    float angle = s * 2 * Mathf.PI / segments;
+                    var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                    float rho = Mathf.Lerp(inner[s], outer[s], t);
+                    Vector2 p = direction * rho;
+                    Vector3 unit = (center + (east * p.x + north * p.y) * scale).normalized;
+                    float edge = outer[s] > 0 ? rho / outer[s] : 0;
+                    float height = lift + dome * Mathf.Max(0, 1 - edge * edge);
+                    vertices.Add(OnHead(unit, out _, height));
                 }
             }
-            batch.Add(MeshKit.Sphere(16, 10), heart, at + facing * Vector3.up * (.03f * size / .2f), facing, new Vector3(.32f, .22f, .32f) * size);
+            // Without a hole the first ring sits on the center, so the rings cover the middle too. Seen from outside,
+            // the angle grows clockwise, so these triangles face out.
+            for (int r = 0; r < rings; r++)
+                for (int s = 0; s < segments; s++)
+                {
+                    int s1 = (s + 1) % segments;
+                    int i0 = start + r * columns + s, i1 = start + r * columns + s1;
+                    int o0 = i0 + columns, o1 = i1 + columns;
+                    triangles.AddRange(new[] { i0, o0, i1, i1, o0, o1 });
+                }
         }
 
-        // The candy decoration of each luchador, in the head's local space under the given parent.
-        public static void Crest(int index, Transform parent)
+        // Distance from the center to where a shape's signed distance crosses zero along a direction. For a hole the
+        // center is inside the hole too, so the same march finds the inner edge.
+        private static float March(Func<Vector2, float> shape, Vector2 direction, bool hole)
         {
-            var batch = new Decor.Batch();
-            Material Candy(string hex, float translucency = .6f, float smoothness = .72f)
+            float lo = 0, hi = .02f;
+            while (shape(direction * hi) < 0 && hi < .6f)
             {
-                Color c = Visuals.Hex(hex);
-                return Visuals.Gummy(c, smoothness, Color.Lerp(c, Color.white, .15f), translucency, .5f, .4f, .18f);
+                lo = hi;
+                hi *= 1.5f;
             }
-            Vector3 top = OnHead(0, 90, out _);
-            switch (index % 8)
+            for (int i = 0; i < 24; i++)
             {
-                case 0: // Chile: a crest of candy flames, hot orange outside and yellow at the heart.
-                {
-                    Material outer = Candy("FF4E1A", 1.5f, .8f);
-                    Material inner = Candy("FFC93A", 1.3f, .8f);
-                    var tongues = new[] { (0f, 0f, 1f), (-30f, -14f, .78f), (30f, 14f, .78f), (0f, 180f, .62f) };
-                    foreach (var (roll, yaw, size) in tongues)
-                    {
-                        Quaternion r = Quaternion.Euler(0, yaw, 0) * Quaternion.Euler(-12, 0, roll);
-                        batch.Add(Leaf(.56f, .3f, .12f), outer, top + new Vector3(0, -.06f, 0), r, Vector3.one * size);
-                        batch.Add(Leaf(.34f, .18f, .12f), inner, top + new Vector3(0, -.04f, .02f), r, Vector3.one * size);
-                    }
-                    break;
-                }
-                case 1: // Marea: a breaking wave crest with foam at its lip.
-                {
-                    Material water = Candy("39C7D8", 1.2f, .88f);
-                    Material foam = Candy("F2FBFF", .4f, .6f);
-                    var path = new[]
-                    {
-                        OnHead(180, 42, out _, -.03f), OnHead(180, 72, out _, .02f), top + new Vector3(0, .15f, -.02f),
-                        top + new Vector3(0, .21f, .11f), top + new Vector3(0, .15f, .23f), top + new Vector3(0, .06f, .2f),
-                        top + new Vector3(0, .05f, .12f)
-                    };
-                    batch.Add(MeshKit.Tube("ola-marea-grande", path, .095f, 14, .03f), water, Vector3.zero, Quaternion.identity, Vector3.one);
-                    batch.Add(MeshKit.Sphere(14, 10), foam, top + new Vector3(0, .205f, .16f), Quaternion.identity, new Vector3(.15f, .11f, .13f));
-                    batch.Add(MeshKit.Sphere(14, 10), foam, top + new Vector3(.045f, .15f, .23f), Quaternion.identity, new Vector3(.09f, .08f, .09f));
-                    batch.Add(MeshKit.Sphere(14, 10), foam, top + new Vector3(-.05f, .17f, .21f), Quaternion.identity, new Vector3(.08f, .07f, .08f));
-                    batch.Add(MeshKit.Sphere(14, 10), foam, top + new Vector3(0, .09f, .235f), Quaternion.identity, new Vector3(.07f, .06f, .07f));
-                    break;
-                }
-                case 2: // Elote: husks peeled back down the sides and a tuft of silk on top.
-                {
-                    Material husk = Candy("9CC94A", .7f, .6f);
-                    Material dry = Candy("D8C27A", .6f, .55f);
-                    Material silk = Candy("D9A441", .5f, .5f);
-                    foreach (float azimuth in new[] { 105f, 150f, 210f, 255f })
-                    {
-                        Vector3 root = OnHead(azimuth, 76, out _, -.01f);
-                        Vector3 tip = OnHead(azimuth, 5, out Vector3 tipNormal, .07f);
-                        // The husk runs from root to tip with its flat side lying against the head.
-                        Vector3 along = (tip - root).normalized;
-                        Vector3 outward = (tipNormal - Vector3.Dot(tipNormal, along) * along).normalized;
-                        Quaternion r = Quaternion.LookRotation(outward, along);
-                        float length = (tip - root).magnitude;
-                        batch.Add(Leaf(length, .3f, .045f), azimuth < 180 ? husk : dry, root, r, Vector3.one);
-                    }
-                    for (int i = 0; i < 7; i++)
-                    {
-                        float yaw = i * 51 * Mathf.Deg2Rad;
-                        var drift = new Vector3(Mathf.Sin(yaw), 0, Mathf.Cos(yaw));
-                        batch.Add(MeshKit.Tube($"pelo-elote-{i}", new[]
-                        {
-                            top + Vector3.down * .02f, top + Vector3.up * .12f + drift * .02f, top + Vector3.up * .22f + drift * .09f,
-                            top + Vector3.up * .2f + drift * .18f
-                        }, .016f, 6, .008f), silk, Vector3.zero, Quaternion.identity, Vector3.one);
-                    }
-                    break;
-                }
-                case 3: // Jacaranda: a crown of lilac blossoms.
-                {
-                    Material petals = Candy("B98CFF", .9f, .7f);
-                    Material heart = Candy("FFF1A8", .4f, .6f);
-                    foreach (float azimuth in new[] { -150f, -100f, -45f, 45f, 100f, 150f, 180f })
-                    {
-                        Vector3 at = OnHead(azimuth, 52, out Vector3 normal, .005f);
-                        Flower(batch, petals, heart, at, Quaternion.FromToRotation(Vector3.up, normal), .21f, 5, 25);
-                    }
-                    break;
-                }
-                case 4: // Nopal: two cactus pads with a pink prickly pear flower.
-                {
-                    Material pad = Candy("4E9E3F", .6f, .55f);
-                    Material spines = Visuals.Paint(Visuals.Hex("F4EBC8"), .5f);
-                    Material bloom = Candy("FF5FA8", .9f, .7f);
-                    Material heart = Candy("FFE066", .4f, .6f);
-                    for (int side = -1; side <= 1; side += 2)
-                    {
-                        Vector3 at = OnHead(side * 35, 62, out _, -.02f) + Vector3.up * .1f;
-                        Quaternion tilt = Quaternion.Euler(0, 0, -side * 24) * Quaternion.Euler(0, side * 12, 0);
-                        batch.Add(MeshKit.Sphere(20, 14), pad, at, tilt, new Vector3(.23f, .31f, .075f));
-                        for (int s = 0; s < 6; s++)
-                        {
-                            var spot = new Vector3(((s % 3) - 1) * .055f, (s / 3 - .5f) * .1f, .035f);
-                            batch.Add(MeshKit.Sphere(6, 4), spines, at + tilt * spot, tilt, Vector3.one * .018f);
-                            batch.Add(MeshKit.Sphere(6, 4), spines, at + tilt * new Vector3(spot.x, spot.y, -spot.z), tilt, Vector3.one * .018f);
-                        }
-                    }
-                    Vector3 flower = OnHead(35, 62, out _, -.02f) + Vector3.up * .1f + Quaternion.Euler(0, 0, -24) * Vector3.up * .14f;
-                    Flower(batch, bloom, heart, flower, Quaternion.Euler(0, 0, -20), .12f, 7, 35);
-                    break;
-                }
-                case 5: // Pitaya: dragon fruit scales along the crest, pink with green tips.
-                {
-                    Material pink = Candy("FF3F86", .9f, .75f);
-                    Material tip = Candy("7CCB3A", .6f, .65f);
-                    for (int i = 0; i < 5; i++)
-                    {
-                        float elevation = 34 + i * 28;
-                        Vector3 at = OnHead(0, elevation, out Vector3 normal, -.01f);
-                        Quaternion up = Quaternion.LookRotation(Vector3.Cross(Vector3.right, normal), normal);
-                        Quaternion lean = up * Quaternion.Euler(-35, 0, 0);
-                        float size = (i == 2 ? 1.1f : i == 0 || i == 4 ? .75f : .95f) * 1.35f;
-                        batch.Add(Leaf(.24f, .15f, .04f), pink, at, lean, Vector3.one * size);
-                        batch.Add(Leaf(.09f, .06f, .03f), tip, at + lean * Vector3.up * .2f * size, lean * Quaternion.Euler(-20, 0, 0), Vector3.one * size);
-                    }
-                    break;
-                }
-                case 6: // Obsidiana: shards of volcanic glass with embers inside.
-                {
-                    Material glass = Visuals.Paint(Visuals.Hex("17141C"), .96f, .2f);
-                    Material ember = Visuals.Glow(Visuals.Hex("FF5A2A"), 4.5f);
-                    var shards = new[] { (0f, 72f, .4f, 0f), (-38f, 58f, .28f, 18f), (40f, 60f, .3f, -16f), (180f, 70f, .22f, 0f) };
-                    foreach (var (azimuth, elevation, height, roll) in shards)
-                    {
-                        Vector3 at = OnHead(azimuth, elevation, out Vector3 normal, -.03f);
-                        Quaternion r = Quaternion.FromToRotation(Vector3.up, normal) * Quaternion.Euler(0, azimuth, roll);
-                        batch.Add(MeshKit.Cylinder(5, true, 0), glass, at + normal * height * .5f, r, new Vector3(.14f, height, .13f));
-                        batch.Add(MeshKit.Cylinder(5, true, 0), ember, at + normal * height * .2f, r, new Vector3(.05f, height * .45f, .045f), false);
-                    }
-                    break;
-                }
-                default: // Cempasúchil: a big marigold over one ear and a bud.
-                {
-                    Material outer = Candy("FF7A12", .8f, .62f);
-                    Material inner = Candy("FFB020", .8f, .62f);
-                    Material heart = Candy("B8480E", .3f, .5f);
-                    Vector3 at = OnHead(48, 52, out Vector3 normal, .03f);
-                    Flower(batch, outer, heart, at, Quaternion.FromToRotation(Vector3.up, normal), .42f, 15, 16, 4, inner);
-                    Vector3 bud = OnHead(-40, 62, out Vector3 budNormal, .02f);
-                    Flower(batch, inner, heart, bud, Quaternion.FromToRotation(Vector3.up, budNormal), .25f, 12, 28, 3, outer);
-                    break;
-                }
+                float mid = (lo + hi) * .5f;
+                if (shape(direction * mid) < 0)
+                    lo = mid;
+                else
+                    hi = mid;
             }
-            batch.Build(parent, "Adorno");
+            return (lo + hi) * .5f;
+        }
+
+        // ---------- 2D shapes for decals (signed distances, metres) ----------
+
+        public static Func<Vector2, float> Ellipse(float width, float height, float angle = 0) => p =>
+        {
+            Vector2 q = Rotate(p, -angle);
+            // Approximate distance: scaled circle, good enough near the edge.
+            float k = new Vector2(q.x / width, q.y / height).magnitude;
+            return (k - 1) * Mathf.Min(width, height);
+        };
+
+        // A rounded stroke centered on the origin, along x after turning by angle (degrees).
+        public static Func<Vector2, float> Stroke(float halfLength, float radius, float angle = 0, Vector2 offset = default) => p =>
+        {
+            Vector2 q = Rotate(p - offset, -angle);
+            q.x = Mathf.Max(0, Mathf.Abs(q.x) - halfLength);
+            return q.magnitude - radius;
+        };
+
+        public static Func<Vector2, float> Star(float radius, float inner, int points = 5, float angle = 90) => p =>
+            TextureKit.StarDistance(Rotate(p, -(angle - 90)), radius, inner, points);
+
+        public static Func<Vector2, float> Union(params Func<Vector2, float>[] shapes) => p =>
+        {
+            float d = float.MaxValue;
+            foreach (var shape in shapes)
+                d = Mathf.Min(d, shape(p));
+            return d;
+        };
+
+        private static Vector2 Rotate(Vector2 v, float degrees)
+        {
+            float r = degrees * Mathf.Deg2Rad, c = Mathf.Cos(r), s = Mathf.Sin(r);
+            return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
         }
     }
 }

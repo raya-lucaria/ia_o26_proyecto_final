@@ -77,6 +77,8 @@ namespace GangFight
         private readonly Action<string> output;
         private readonly ICommandSource[] humans;
         private readonly int[] palettes;
+        // The lobby's costume per slot (luchador, color, dough tone); without them each slot wears its palette's original look.
+        private readonly Costume[] costumes;
         private readonly CommandReplay replay;
         private float nextRound, potential;
         private int round, roundStart, learnerDecisions;
@@ -108,7 +110,9 @@ namespace GangFight
         internal FighterLook LookOf(int slot) => looks?[slot];
         internal BrawlerBot BrainOf(int slot) => brains[slot];
         // Which luchador (palette) each slot wears; slot order by default.
-        internal int PaletteOf(int slot) => palettes != null && slot < palettes.Length ? palettes[slot] : slot;
+        internal int PaletteOf(int slot) => costumes != null && slot < costumes.Length ? costumes[slot].Fighter
+            : palettes != null && slot < palettes.Length ? palettes[slot] : slot;
+        internal Costume CostumeOf(int slot) => costumes != null && slot < costumes.Length ? costumes[slot] : new Costume(PaletteOf(slot));
         internal int RoundTicks => Tick - roundStart;
 
         internal bool IsCarried(Fighter fighter)
@@ -132,9 +136,10 @@ namespace GangFight
         public string RivalRole => roles[1];
 
         internal Arena(Transform parent, Vector3 center, RunOptions options, int arenaIndex, Action<string> output,
-            ICommandSource[] humans = null, CommandReplay replay = null, int[] palettes = null)
+            ICommandSource[] humans = null, CommandReplay replay = null, int[] palettes = null, Costume[] costumes = null)
         {
             this.palettes = palettes;
+            this.costumes = costumes;
             this.options = options;
             this.humans = humans;
             this.replay = replay;
@@ -213,7 +218,7 @@ namespace GangFight
             {
                 looks = new FighterLook[fighters.Length];
                 for (int i = 0; i < fighters.Length; i++)
-                    looks[i] = new FighterLook(this, fighters[i], i, PaletteOf(i));
+                    looks[i] = new FighterLook(this, fighters[i], i, CostumeOf(i));
             }
             Reset();
         }

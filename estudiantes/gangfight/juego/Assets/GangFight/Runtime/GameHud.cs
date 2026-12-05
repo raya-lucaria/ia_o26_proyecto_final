@@ -18,7 +18,8 @@ namespace GangFight
         private static readonly Color Gold = Visuals.Hex("FFC93C");
         private static readonly Color Pink = Visuals.Hex("FF5A8A");
         private static readonly Color Ink = new(.06f, .03f, .12f, .9f);
-        private static readonly Rect FaceArea = new(.385f, .29f, .23f, .48f);
+        // Portraits are rendered head and shoulders on a transparent background (see Portraits).
+        private static readonly Rect FaceArea = new(0, 0, 1, 1);
         private static readonly string[] TitleItems = { "JUGAR", "EN RED", "CONTROLES", "SALIR" };
         private static readonly string[] PauseItems = { "CONTINUAR", "REINICIAR RONDA", "MÚSICA: SÍ", "PANTALLA COMPLETA", "MENÚ DE PELEA", "SALIR DEL JUEGO" };
         private static readonly string[] ResultItems = { "REVANCHA", "MENÚ DE PELEA" };
@@ -719,7 +720,7 @@ namespace GangFight
                 float luminance = .2126f * look.Suit.r + .7152f * look.Suit.g + .0722f * look.Suit.b;
                 card.Name.color = empty ? Muted : luminance < .28f ? look.Trim : look.Suit;
                 card.Underline.enabled = selected;
-                card.Face.texture = FighterLook.Masks(seat.Look)[(int)(empty ? Expression.Blink : selected ? Expression.Happy : Expression.Normal)];
+                card.Face.texture = Portraits.Of(seat.Look, empty ? Expression.Blink : selected ? Expression.Happy : Expression.Normal);
                 card.Face.color = empty ? new Color(1, 1, 1, .3f) : Color.white;
                 card.Number.color = empty ? Muted : TextColor;
                 card.Kind.text = KindText(seat);
@@ -803,7 +804,7 @@ namespace GangFight
                 card.Back.color = out_ ? new Color(.05f, .04f, .08f, .55f) : Panel;
                 Expression face = out_ ? Expression.Blink : fighter.KoTime > 0 ? Expression.Knockout :
                     fighter.HitFlashTime > .25f ? Expression.Hurt : arena.Finished && arena.Winner == slot ? Expression.Happy : Expression.Normal;
-                card.Face.texture = FighterLook.Masks(arena.PaletteOf(slot))[(int)face];
+                card.Face.texture = Portraits.Of(arena.PaletteOf(slot), face);
                 card.Face.color = out_ ? new Color(1, 1, 1, .45f) : Color.white;
                 card.Name.text = names[slot];
                 card.Name.color = out_ ? Muted : TextColor;
@@ -950,7 +951,7 @@ namespace GangFight
             int champion = director.Champion;
             if (champion >= 0)
             {
-                championFace.texture = FighterLook.Masks(arena.PaletteOf(champion))[(int)Expression.Happy];
+                championFace.texture = Portraits.Of(arena.PaletteOf(champion), Expression.Happy);
                 championName.text = director.NameOf(champion).ToUpperInvariant();
                 championName.color = Color.Lerp(director.AccentOf(champion), Color.white, .1f);
             }

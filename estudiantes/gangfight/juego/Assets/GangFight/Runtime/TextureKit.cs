@@ -6,12 +6,9 @@ namespace GangFight
 {
     internal enum Expression { Normal, Blink, Angry, Hurt, Knockout, Happy, Scared }
 
-    // Procedural textures: luchador masks with expressions (TextureKit.Masks.cs), surfaces, signs and particle sprites.
+    // Procedural textures: surfaces, signs and particle sprites. The fighters' faces are geometry (see Faces).
     internal static partial class TextureKit
     {
-        private static readonly Color Ink = new(.05f, .04f, .07f);
-        private static readonly Color Mouth = new(.24f, .04f, .07f);
-        private static readonly Color Tongue = new(.94f, .42f, .52f);
         private static readonly Dictionary<string, Texture2D> cache = new();
 
         private static Texture2D Make(int width, int height, Color[] pixels, bool mipmaps = true,
