@@ -249,9 +249,9 @@ namespace GangFight
         // The tips shown during the first round, for pads and for each keyboard layout (Full, Left, Right).
         private static readonly string[] PadTips =
         {
-            "Toca {LeftTrigger} o {RightTrigger} para golpear · mantenlos para agarrar",
-            "Agarra con {LeftTrigger} {RightTrigger} y alza los brazos con {North} para levantar",
-            "Suelta con los brazos arriba para lanzar lejos · mantén {East} para girar",
+            "Toca {LeftShoulder} o {RightShoulder} para golpear · mantenlos para agarrar",
+            "Agarra con {LeftShoulder} {RightShoulder} y alza los brazos con {North} para levantar",
+            "Suelta con los brazos arriba para lanzar lejos · gira con {LeftStick}",
             "¿Te avientan? Mantén las manos: te cuelgas del borde",
             "Colgado: mantén {North} para trepar o {South} para impulsarte"
         };
@@ -280,7 +280,7 @@ namespace GangFight
             if (seat.Device != null && seat.Device.added)
             {
                 PadFamily family = Pads.FamilyOf(seat.Device);
-                return $"{{LeftTrigger@{family}}} {{RightTrigger@{family}}} manos  {{South@{family}}} salto";
+                return $"{{LeftShoulder@{family}}} {{RightShoulder@{family}}} manos  {{South@{family}}} salto";
             }
             if (seat.Device != null)
                 return "Desconectado: reconéctalo";

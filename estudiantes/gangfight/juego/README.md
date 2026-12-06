@@ -30,12 +30,12 @@ La interfaz se ve como un cartel de pelea impreso: papel crema, tinta casi negra
 |---|---|---|---|---|---|
 | Moverse | W A S D | W A S D | Flechas | Stick izq. o cruceta | Stick izq. o cruceta |
 | Saltar | Espacio | Espacio | Shift der. o Enter | A | ✕ |
-| Mano izquierda | J | Q | J | LT | L2 |
-| Mano derecha | L | E | L | RT | R2 |
+| Mano izquierda | J | Q | J | LB | L1 |
+| Mano derecha | L | E | L | RB | R1 |
 | Alzar brazos · trepar | I | R | I | Y | △ |
-| Cabezazo | K | F | K | RB o LB | R1 o L1 |
+| Cabezazo | K | F | K | B | ○ |
 | Patada | , | C | , | X | □ |
-| Girar para lanzar (mantener) | E | X | . | B | ○ |
+| Girar para lanzar | E (mantener) | X (mantener) | . (mantener) | Stick izquierdo | Stick izquierdo |
 | Pausa | Esc o P | Esc o P | Esc o P | Menú (Start) | Options |
 
 **M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa.
@@ -75,18 +75,18 @@ Funcionan los mandos de Xbox One y Series, de PS5 (DualSense y DualSense Edge) y
 
 - **Quién juega:** si eliges **Jugar** con un mando, ese mando es J1 y toma el lugar del teclado. En la preparación, otro mando entra con **A**/**✕** en un lugar libre o en el de una CPU. Cada lugar queda ligado a su mando, aunque otros se conecten o desconecten.
 - **Movimiento:** el stick y la cruceta mueven en ocho direcciones medidas respecto a la cámara, así que arriba en el stick es arriba en la pantalla aunque la cámara del escenario esté girada. Si sostienes el stick justo entre dos direcciones, el luchador no titubea entre ellas.
-- **Manos:** los gatillos agarran con menos de un tercio de su recorrido y sueltan un poco por debajo de donde agarraron, para que un dedo apoyado no abra y cierre la mano. Un toque rápido golpea.
-- **Cabezazo con cualquier bumper:** RB o LB (R1 o L1), para dar cabezazos con la mano que no está agarrando.
-- **Pausa:** Start/Options o Esc pausan; **B**/**○** o CONTINUAR regresan a la pelea. El botón con el que sales de la pausa no hace saltar ni girar al luchador.
+- **Distribución de combate estilo Gang Beasts:** **A** salta, **X** patea, **B** da un cabezazo y **Y** alza los brazos o levanta lo agarrado. En PlayStation corresponden a **✕**, **□**, **○** y **△**.
+- **Manos:** **LB/RB** (**L1/R1**) controlan por separado la mano izquierda y derecha: toca para golpear y mantén para agarrar. Mantén ambas y **Y/△** para levantar. LT/RT no tienen acción de combate asignada.
+- **Pausa:** Start/Options o Esc pausan; **B**/**○** o CONTINUAR regresan a la pelea. El botón con el que sales de la pausa no hace saltar ni dar un cabezazo al luchador.
 - **Si se desconecta un mando** a media pelea, el juego se pausa y dice qué jugador se quedó sin mando. Al reconectarlo vuelve solo a su luchador; también puedes pulsar **A**/**✕** en otro mando libre para tomar su lugar. La preparación no deja empezar si un lugar de mando no tiene mando conectado. En una partida en red, la computadora que se une no pausa la pelea: ese luchador suelta todo hasta que su mando vuelve o se conecta otro, que lo toma solo.
 - **Vibración y luces:** los mandos vibran con los golpes, las caídas y el volcán. En los de PlayStation, la barra de luz toma el color de tu luchador, y las luces de jugador del DualSense marcan J1 a J4. Unity solo envía la vibración y la luz del DualSense por USB; por Bluetooth el juego manda él mismo el reporte Bluetooth del DualSense (0x31 con CRC32). En Mac, los mandos de Xbox por Bluetooth vibran con su reporte HID; por cable usan la vibración de Unity, que en Mac puede no funcionar.
 - **Diagnóstico:** la pantalla **Controles** lista los mandos que el juego detecta. Si un mando no aparece ahí, el problema está en la conexión (emparejamiento, cable o permisos del sistema), no en el juego.
 
-Para lanzar girando, agarra un rival u objeto con uno o ambos gatillos, mantén **B** (**○**) y suelta los gatillos durante el giro. En teclado se gira con **E**, **X** o **.** según la mitad. Con un objeto en las manos, el luchador gira sobre su sitio y el objeto pasa alrededor de su torso. Al soltarlo durante el giro, sale en la dirección que llevaba en ese momento.
+Para lanzar, agarra al rival u objeto con **LB/RB**, alza los brazos con **Y** y suelta las manos para lanzarlo. Da impulso y gira cambiando la dirección del stick izquierdo mientras lo sujetas; **B** siempre es cabezazo y no activa un giro automático. En teclado se conserva el giro automático manteniendo **E**, **X** o **.** según la mitad. Esta distribución adapta los controles básicos de combate de Gang Beasts a las acciones que ya ofrece GangFight; no añade sus mecánicas de correr, agacharse ni cambio de cámara.
 
-La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o sufrir un KO, suelta los botones y gatillos antes de volver a usarlos. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico. El proyecto usa **Input System 1.19** con ambos sistemas de entrada activos; Unity descarga el paquete al abrir el proyecto, y si estaba abierto durante el cambio hay que cerrarlo y volver a abrirlo.
+La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o sufrir un KO, suelta los botones antes de volver a usarlos. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico. El proyecto usa **Input System 1.19** con ambos sistemas de entrada activos; Unity descarga el paquete al abrir el proyecto, y si estaba abierto durante el cambio hay que cerrarlo y volver a abrirlo.
 
-La comprobación **GangFight → Pruebas → Controles de mando** usa mandos virtuales (genérico, DualSense, Xbox y Switch Pro) para revisar botones, toques rápidos, agarres independientes con su histéresis, zona muerta, las ocho direcciones con la cámara, el cabezazo con LB, el giro, el botón que sale de la pausa, la desconexión y que cada mando siga con su luchador cuando otro se va. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`.
+La comprobación **GangFight → Pruebas → Controles de mando** usa mandos virtuales (genérico, DualSense, Xbox y Switch Pro) para revisar botones, toques rápidos, agarres independientes con LB/RB, zona muerta, las ocho direcciones con la cámara, el cabezazo con B sin giro automático, el botón que sale de la pausa, la desconexión y que cada mando siga con su luchador cuando otro se va. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`.
 
 Para revisar el flujo completo sin hardware, `--gf-pad-script` (con `-batchmode`) juega con un DualSense y un Xbox virtuales: abre Controles, entra con ✕ como J1, se une el Xbox, camina, pausa y reanuda sin saltar, desconecta el Xbox y otro mando toma su lugar. Imprime `GANGFIGHT_PADS_OK`, y con `--gf-capture DIR --gf-capture-at 9999` guarda una captura de cada pantalla. `dotnet run --project tests/Rules.csproj` prueba además las direcciones del stick, la mezcla de vibración y los reportes HID (el CRC32 se compara con zlib). La vibración, la barra de luz y las luces de jugador solo se pueden comprobar con mandos físicos.
 

@@ -59,60 +59,58 @@ namespace GangFight.Editor
                 Require(controls.Read().Buttons == (FighterButtons.Jump | FighterButtons.Kick), "A jumps and X kicks, even on fast taps");
                 Require(controls.Read().Buttons == 0, "fast taps release on the next decision");
 
-                Send(new GamepadState { leftTrigger = 1, rightTrigger = 1 });
-                Require(controls.Read().Buttons == (FighterButtons.LeftGrip | FighterButtons.RightGrip), "LT and RT act independently");
-                Send(new GamepadState { rightTrigger = 1 });
+                Send(new GamepadState().WithButton(GamepadButton.LeftShoulder).WithButton(GamepadButton.RightShoulder));
+                Require(controls.Read().Buttons == (FighterButtons.LeftGrip | FighterButtons.RightGrip), "LB and RB control independent hands");
+                Send(new GamepadState().WithButton(GamepadButton.RightShoulder));
                 Require(controls.Read().Buttons == FighterButtons.RightGrip, "left release preserves right grip");
                 controls.Clear();
-                Require(controls.Read().Buttons == 0, "round reset suppresses a held trigger");
+                Require(controls.Read().Buttons == 0, "round reset suppresses a held bumper");
                 Send(default);
-                Send(new GamepadState { rightTrigger = 1 });
-                Require(controls.Read().Has(FighterButtons.RightGrip), "trigger rearms after release");
-                Send(default);
-                controls.Read();
-
-                // A grip catches at under a third of the travel and only lets go below where it caught.
-                Send(new GamepadState { leftTrigger = .25f });
-                Require(!controls.Read().Has(FighterButtons.LeftGrip), "a resting finger does not grip");
-                Send(new GamepadState { leftTrigger = .4f });
-                Require(controls.Read().Has(FighterButtons.LeftGrip), "a light pull grips");
-                Send(new GamepadState { leftTrigger = .22f });
-                Require(controls.Read().Has(FighterButtons.LeftGrip), "easing off a little keeps the grip");
-                Send(new GamepadState { leftTrigger = .1f });
-                Require(!controls.Read().Has(FighterButtons.LeftGrip), "letting go opens the hand");
-                Send(default);
-                controls.Read();
-
-                Send(new GamepadState().WithButton(GamepadButton.East));
-                var first = controls.Read();
-                Require(first.X == 0 && first.Z == 1, "B begins rotation");
-                for (int i = 1; i < 16; i++)
-                {
-                    var step = controls.Read();
-                    Require(step.X != 0 || step.Z != 0, "spin keeps steering");
-                }
-                var again = controls.Read();
-                Require(again.X == first.X && again.Z == first.Z, "B completes a repeatable revolution");
-                controls.Clear();
-                Require(controls.Read().X == 0 && controls.Read().Z == 0, "held B cannot restart rotation after round reset");
-                Send(default);
-                Send(new GamepadState().WithButton(GamepadButton.East));
-                Require(controls.Read().Z == 1, "B rearms after release");
-                Send(default);
-                Require(controls.Read().X == 0 && controls.Read().Z == 0, "releasing B stops automatic steering");
-
-                Send(new GamepadState().WithButton(GamepadButton.North).WithButton(GamepadButton.RightShoulder));
-                Require(controls.Read().Buttons == (FighterButtons.RaiseArms | FighterButtons.Headbutt), "Y raises arms and RB headbutts");
-                Send(default);
-                controls.Read();
-                // LB headbutts too, so the hand that is not gripping can do it; one bumper let go while the other is
-                // down is not a release.
-                Send(new GamepadState().WithButton(GamepadButton.LeftShoulder));
-                Require(controls.Read().Buttons == FighterButtons.Headbutt, "LB headbutts");
-                Send(new GamepadState().WithButton(GamepadButton.LeftShoulder).WithButton(GamepadButton.RightShoulder));
                 Send(new GamepadState().WithButton(GamepadButton.RightShoulder));
-                Require(controls.Read().Buttons == FighterButtons.Headbutt && controls.Read().Buttons == FighterButtons.Headbutt,
-                    "swapping bumpers keeps one headbutt");
+                Require(controls.Read().Has(FighterButtons.RightGrip), "bumper rearms after release");
+                Send(default);
+                controls.Read();
+
+                // Both edges in one input update must survive until the next decision.
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.LeftShoulder));
+                InputSystem.QueueStateEvent(pad, new GamepadState());
+                InputSystem.Update();
+                controls.Poll();
+                Require(controls.Read().Buttons == FighterButtons.LeftGrip, "same-update LB tap is retained");
+                Require(controls.Read().Buttons == 0, "same-update LB tap releases");
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.RightShoulder));
+                InputSystem.QueueStateEvent(pad, new GamepadState());
+                InputSystem.Update();
+                controls.Poll();
+                Require(controls.Read().Buttons == FighterButtons.RightGrip, "same-update RB tap is retained");
+                Require(controls.Read().Buttons == 0, "same-update RB tap releases");
+
+                Send(new GamepadState { leftTrigger = 1, rightTrigger = 1 });
+                Require(controls.Read().Buttons == 0, "triggers no longer grab or headbutt");
+                Send(default);
+                controls.Read();
+
+                Send(new GamepadState().WithButton(GamepadButton.East));
+                for (int i = 0; i < 16; i++)
+                {
+                    var command = controls.Read();
+                    Require(command.Has(FighterButtons.Headbutt) && !command.Has(FighterButtons.Spin), "B headbutts without automatic spin");
+                    Require(Same(command, 0, 0), "B does not steer the fighter");
+                }
+                Send(new GamepadState { leftStick = Vector2.right }.WithButton(GamepadButton.East));
+                Require(Same(controls.Read(), 1, 0), "B preserves the stick direction");
+                controls.Clear();
+                Require(controls.Read().Buttons == 0, "held B waits for release after reset");
+                Send(default);
+                Send(new GamepadState().WithButton(GamepadButton.East));
+                Require(controls.Read().Buttons == FighterButtons.Headbutt, "B rearms after release");
+                Send(default);
+                controls.Read();
+
+                Send(new GamepadState().WithButton(GamepadButton.North).WithButton(GamepadButton.LeftShoulder).WithButton(GamepadButton.RightShoulder));
+                Require(controls.Read().Buttons == (FighterButtons.RaiseArms | FighterButtons.LeftGrip | FighterButtons.RightGrip), "LB+RB+Y lifts with both hands");
+                Send(new GamepadState().WithButton(GamepadButton.East).WithButton(GamepadButton.RightShoulder));
+                Require(controls.Read().Buttons == (FighterButtons.Headbutt | FighterButtons.RightGrip), "B can headbutt while RB keeps holding");
                 Send(default);
                 controls.Read();
 
@@ -133,8 +131,19 @@ namespace GangFight.Editor
                 Send(new GamepadState().WithButton(GamepadButton.Start));
                 Require(pad.startButton.isPressed && controls.Read().Buttons == 0, "Start stays free for the pause menu");
                 Send(default);
-                Send(new GamepadState { leftTrigger = 1 });
-                Require(controls.Read().Has(FighterButtons.LeftGrip), "LT grips before the disconnect");
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.East));
+                InputSystem.Update();
+                controls.Resume();
+                Send(new GamepadState().WithButton(GamepadButton.East));
+                Require(!controls.Read().Has(FighterButtons.Headbutt), "B leaving pause cannot headbutt");
+                Send(default);
+                Send(new GamepadState().WithButton(GamepadButton.East));
+                Require(controls.Read().Has(FighterButtons.Headbutt), "B works again after release following pause");
+                Send(default);
+                controls.Read();
+
+                Send(new GamepadState().WithButton(GamepadButton.LeftShoulder));
+                Require(controls.Read().Has(FighterButtons.LeftGrip), "LB grips before the disconnect");
                 InputSystem.RemoveDevice(pad);
                 InputSystem.Update();
                 controls.Poll();
@@ -167,18 +176,18 @@ namespace GangFight.Editor
                 Require(PadLabels.Of(PadFamily.PlayStation, PadControl.RightTrigger) == "R2" &&
                     PadLabels.Of(PadFamily.Xbox, PadControl.RightTrigger) == "RT", "triggers are named per family");
 
-                // The DualSense reads like any pad: Cross jumps and R2 grips.
+                // The DualSense reads like any pad: Cross jumps and R1 grips.
                 var controls = new GamepadCommands(sense);
                 using (StateEvent.From(sense, out var eventPtr))
                 {
                     sense.leftStick.WriteValueIntoEvent(Vector2.zero, eventPtr);
-                    sense.rightTrigger.WriteValueIntoEvent(1f, eventPtr);
+                    sense.rightShoulder.WriteValueIntoEvent(1f, eventPtr);
                     sense.buttonSouth.WriteValueIntoEvent(1f, eventPtr);
                     InputSystem.QueueEvent(eventPtr);
                 }
                 InputSystem.Update();
                 controls.Poll();
-                Require(controls.Read().Buttons == (FighterButtons.Jump | FighterButtons.RightGrip), "Cross jumps and R2 grips on a DualSense");
+                Require(controls.Read().Buttons == (FighterButtons.Jump | FighterButtons.RightGrip), "Cross jumps and R1 grips on a DualSense");
             }
             finally
             {

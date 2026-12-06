@@ -596,7 +596,7 @@ namespace GangFight
             Transform s = sheet.Rect;
             Tape(s, new Vector2(1, 1), new Vector2(-70, 2), 22);
             Tape(s, new Vector2(0, 0), new Vector2(60, 4), 26);
-            string[] actions = { "Moverse", "Saltar", "Mano izquierda", "Mano derecha", "Alzar brazos · trepar", "Cabezazo", "Patada", "Girar (mantener)" };
+            string[] actions = { "Moverse", "Saltar", "Mano izquierda", "Mano derecha", "Alzar brazos · trepar", "Cabezazo", "Patada", "Girar · dar impulso" };
             string[][] keyboards =
             {
                 new[] { "TECLADO", "W A S D", "Espacio", "J", "L", "I", "K", ", (coma)", "E" },
@@ -604,7 +604,7 @@ namespace GangFight
                 new[] { "TECLADO DER.", "Flechas", "Shift der.", "J", "L", "I", "K", ", (coma)", ". (punto)" }
             };
             // Both pads by position: the same thumb does the same thing on Xbox and PlayStation.
-            string[] pad = { "{LeftStick} {Dpad}", "{South}", "{LeftTrigger}", "{RightTrigger}", "{North}", "{RightShoulder} {LeftShoulder}", "{West}", "{East}" };
+            string[] pad = { "{LeftStick} {Dpad}", "{South}", "{LeftShoulder}", "{RightShoulder}", "{North}", "{East}", "{West}", "{LeftStick}" };
             (string title, PadFamily family)[] pads = { ("XBOX", PadFamily.Xbox), ("PLAYSTATION", PadFamily.PlayStation) };
             for (int row = 0; row < actions.Length; row++)
             {
