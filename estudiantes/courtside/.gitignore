@@ -1,0 +1,22 @@
+# Lo pesado se queda en tu computadora. El README dice cómo conseguirlo.
+datos/
+modelos/
+
+# Secretos: nunca se suben. Sube un .env.example sin valores.
+.env
+.env.*
+!.env.example
+
+# Agrega aquí lo tuyo (resultados, cachés, etc.)
+
+# COURTSIDE external resources
+data/
+models/
+assets/players/
+
+# Local configuration and caches
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
