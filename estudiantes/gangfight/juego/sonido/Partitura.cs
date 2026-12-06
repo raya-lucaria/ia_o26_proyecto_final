@@ -32,7 +32,16 @@ sealed class Partitura
     }
 
     public readonly double Beat, Beats;
-    public double Loose = .005, Swing, Bar = 4;
+    public double Loose = .005, Bar = 4;
+    // The octave balance the mix is steered to (null keeps the instruments' own), how hard it is glued and driven.
+    public double[] Octaves = Balance;
+    public double Glue = 1.8, Drive = 1.15;
+    // A hall of the piece's own instead of the shared one.
+    public Wave Space;
+    // Seconds at a beat, for pieces that breathe (rubato); null keeps a steady tempo.
+    public Func<double, double> Clock;
+    // A sustain pedal: beats a melody note written at `beat` and `length` beats long keeps sounding.
+    public Func<double, double, double> Pedal;
     // Chords by beat, to warn about melody notes that grate against them.
     private readonly List<(double beat, string chord)> harmony = new();
     private readonly string name;
@@ -46,6 +55,9 @@ sealed class Partitura
         Beats = beats;
         rng = Rng.Named(name);
     }
+
+    // How long `beats` beats starting at `beat` last, in seconds.
+    public double Seconds(double beat, double beats) => Clock != null ? Clock(beat + beats) - Clock(beat) : beats * Beat;
 
     // `level` is the bus loudness in LUFS; `room` how much of it goes to the hall.
     public void Add(string bus, double level, double pan = 0, double room = .15, Func<Wave, Wave> effects = null) =>
@@ -82,11 +94,7 @@ sealed class Partitura
     {
         if (beat >= Beats - 1e-6)
             return;
-        // Swing delays the second half of every beat.
-        double whole = Math.Floor(beat), part = beat - whole;
-        if (Swing > 0)
-            part = part < .5 ? part * (1 + Swing) : .5 * (1 + Swing) + (part - .5) * (1 - Swing);
-        buses[bus].Notes.Add((whole + part, gain * rng.Range(.9, 1.05), pan, rng.Int(1 << 30), make));
+        buses[bus].Notes.Add((beat, gain * rng.Range(.9, 1.05), pan, rng.Int(1 << 30), make));
     }
 
     // Steps of `grid` beats: x is a hit, o a soft one, X an accent; anything else is silence.
@@ -129,7 +137,7 @@ sealed class Partitura
             if (note != "r")
                 foreach (string one in note.Split('+'))
                 {
-                    double midi = Midi(one) + transpose, seconds = length * Beat * hold, v = velocity;
+                    double midi = Midi(one) + transpose, seconds = Pedal != null ? Seconds(beat, Pedal(beat, length)) : length * Beat * hold, v = velocity;
                     Check(bus, beat, midi, length);
                     Put(bus, beat, r => play(r, midi, seconds, v), gain, pan);
                 }
@@ -148,7 +156,8 @@ sealed class Partitura
         int[] tones = name[i..] switch
         {
             "m" => new[] { 0, 3, 7 }, "7" => new[] { 0, 4, 7, 10 }, "m7" => new[] { 0, 3, 7, 10 }, "6" => new[] { 0, 4, 7, 9 }, "m6" => new[] { 0, 3, 7, 9 },
-            "dim" => new[] { 0, 3, 6, 9 }, "9" => new[] { 0, 4, 10, 14 }, "maj7" => new[] { 0, 4, 7, 11 }, "5" => new[] { 0, 7 }, "sus" => new[] { 0, 5, 7 }, _ => new[] { 0, 4, 7 }
+            "dim" => new[] { 0, 3, 6, 9 }, "9" => new[] { 0, 4, 10, 14 }, "maj7" => new[] { 0, 4, 7, 11 }, "5" => new[] { 0, 7 }, "sus" => new[] { 0, 5, 7 },
+            "m9" => new[] { 0, 3, 7, 10, 14 }, _ => new[] { 0, 4, 7 }
         };
         // Every chord tone from `low` up, within an octave and a bit, so neighbouring chords share their notes.
         return Enumerable.Range((int)low, 16).Where(n => tones.Any(t => ((n - root - t) % 12 + 12) % 12 == 0)).Select(n => (double)n).ToArray();
@@ -187,7 +196,7 @@ sealed class Partitura
 
     public Wave Render(double lufs = -17)
     {
-        double length = Beats * Beat, total = length + Tail;
+        double length = Clock != null ? Clock(Beats) : Beats * Beat, total = length + Tail;
         if (Environment.GetEnvironmentVariable("COMPASES") != null)
             return new Wave(.1, true);
         Wave mix = new(total, true), send = new(total, true);
@@ -198,7 +207,7 @@ sealed class Partitura
             var sounds = bus.Notes.AsParallel().AsOrdered().Select(n =>
             {
                 var r = new Rng(n.seed);
-                return (wave: n.make(r), at: Math.Max(0, n.beat * Beat + r.Gauss() * Loose), n.gain, n.pan);
+                return (wave: n.make(r), at: Math.Max(0, (Clock != null ? Clock(n.beat) : n.beat * Beat) + r.Gauss() * Loose), n.gain, n.pan);
             }).ToList();
             var dry = new Wave(total, true);
             foreach (var (wave, at, gain, pan) in sounds)
@@ -210,11 +219,15 @@ sealed class Partitura
             if (bus.Room > 0)
                 send.Add(dry.Resize(Math.Min(dry.Length, send.Length)), 0, bus.Room);
         }
-        mix.Add(send.Through(Hall.Value).Resize(mix.Length));
+        mix.Add(send.Through(Space ?? Hall.Value).Resize(mix.Length));
         mix.Resize(Dsp.N(total));
         // Glue, a notch where punches live, and a fade for the very end of the tail.
-        mix.Filter(Biquad.High(38)).Tone(Balance, total, 6).Normalize(-5)
-            .Compress(-16, 1.8, .025, .16).Saturate(1.15).Gain(1);
+        mix.Filter(Biquad.High(38));
+        if (Octaves != null)
+            mix.Tone(Octaves, total, 6);
+        mix.Normalize(-5).Compress(-16, Glue, .025, .16);
+        if (Drive > 0)
+            mix.Saturate(Drive);
         mix.Gain(Dsp.Db(lufs - Master.Integrated(mix))).Limit(-1.2, .002, .09).FadeOut(.9);
         return mix;
     }
