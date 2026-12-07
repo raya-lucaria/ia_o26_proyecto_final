@@ -51,7 +51,8 @@ namespace GangFight
             FighterAgent.RecurrentRole => "LSTM 10 M",
             FighterAgent.ExperimentV4Role => "NN V4 +10 M",
             FighterAgent.ExperimentV5Role => "NN V5 +10 M",
-            _ => role.Substring(FighterAgent.IsObjectModel(role) ? 7 : 6)
+            FighterAgent.CompleteRewardRole => "Recompensa completa",
+            _ => role.Substring(role.IndexOf(':') + 1)
         };
 
         internal static string ModelHint(string role) => role switch
@@ -59,6 +60,7 @@ namespace GangFight
             FighterAgent.LstmRole or FighterAgent.RecurrentRole => "Red recurrente",
             FighterAgent.ExperimentV4Role => "Control · 526 entradas",
             FighterAgent.ExperimentV5Role => "Objetos · 565 entradas",
+            FighterAgent.CompleteRewardRole => "Red recurrente · 566 entradas",
             _ => "Red densa"
         };
 

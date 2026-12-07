@@ -279,7 +279,7 @@ def parse_round(events, case, plan):
     }
 
 
-def unity_command(case, player, events, log, plan, frame_directory=None):
+def unity_command(case, player, events, log, plan, frame_directory=None, *, extra_args=()):
     physics = plan["physics"]
     command = [str(player), "-batchmode", "-job-worker-count", "1",
                "-logFile", str(log), "--gf-mode", "evaluate", "--gf-stage", case.stage,
@@ -296,10 +296,10 @@ def unity_command(case, player, events, log, plan, frame_directory=None):
         command.extend(["--gf-placement-seed", str(case.placement_seed)])
     if case.variant == "moved":
         command.extend(["--gf-perturb-prop-id", str(plan["perturbation"]["prop_id"])])
-    return command
+    return [*command, *extra_args]
 
 
-def run_round(case, player, output, plan, fingerprint):
+def run_round(case, player, output, plan, fingerprint, *, parser=parse_round, extra_args=()):
     directory = case.directory(output)
     directory.mkdir(parents=True, exist_ok=True)
     stored = directory / "result.json"
@@ -311,10 +311,10 @@ def run_round(case, player, output, plan, fingerprint):
     attempt = Path(mkdtemp(prefix="run-", dir=directory))
     events = attempt / "events.jsonl"
     log = attempt / "unity.log"
-    command = unity_command(case, player, events, log, plan)
+    command = unity_command(case, player, events, log, plan, extra_args=extra_args)
     try:
         subprocess.run(command, check=True, timeout=180, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        row = parse_round(read_events(events), case, plan)
+        row = parser(read_events(events), case, plan)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as error:
         raise RuntimeError(f"Falló {case}; consulta {log} y {events}.") from error
     row["events"] = str(events.relative_to(output))

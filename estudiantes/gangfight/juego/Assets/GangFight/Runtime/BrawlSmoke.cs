@@ -20,7 +20,7 @@ namespace GangFight
 
         internal BrawlSmoke(Transform parent) => this.parent = parent;
 
-        private void Use(string stage)
+        private void Use(string stage, DuelRewardProfile? profile = null)
         {
             if (arena != null)
             {
@@ -34,6 +34,7 @@ namespace GangFight
                 Smoke = true,
                 Brawl = true,
                 Stage = stage,
+                DuelProfile = profile,
                 Roles = new[] { "passive", "passive" },
                 Fighters = 2
             };
@@ -81,6 +82,17 @@ namespace GangFight
             CheckRopes();
             CheckSlackRopes();
             Debug.Log("GANGFIGHT_BRAWL_OK");
+        }
+
+        internal void CheckDuelRelease()
+        {
+            Use("plataforma", DuelRewardProfile.Completa);
+            CheckSplitToss();
+            Require(Count("fighter_throw") == 1 && events.Single(line =>
+                line.Contains("\"type\":\"fighter_throw\"")).Contains("\"was_ko\":false"),
+                "a split release emits one active launch");
+            arena.Root.SetActive(false);
+            UnityEngine.Object.Destroy(arena.Root);
         }
 
         // Puts the player outside the east edge, facing the platform with both hands up and holding.

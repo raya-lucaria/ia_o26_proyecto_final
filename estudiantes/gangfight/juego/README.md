@@ -166,6 +166,16 @@ Todo se genera por código: mallas, texturas de los escenarios, sonidos y músic
 
 Se entrena con un simulador propio (`--gf-mode dojo`, sin ML-Agents) y PyTorch. La explicación completa, con la bitácora y las pruebas, está en [docs/Jaguar.md](docs/Jaguar.md). La lista de todas las redes del proyecto, en orden de fuerza, está en [docs/Redes.md](docs/Redes.md).
 
+## Recompensa completa
+
+El selector de CPU incluye **Recompensa completa**, la política recurrente V6 del piloto Brawl. Puedes iniciar un duelo directo en macOS desde el repositorio.
+
+```sh
+builds/macOS/GangFight.app/Contents/MacOS/GangFight --gf-opponents model6:RecompensaCompleta --gf-stage plataforma
+```
+
+Los pesos de la semilla 41 se eligieron dentro de este perfil por validación. El registro incluye los cuatro perfiles y las semillas 41, 51 y 61. [Resultados del piloto](entrenamientos.md#ppo--recompensas-en-duelos-brawl--5-y-6-de-diciembre-de-2026)
+
 ## Bot genético: reglas con genes evolucionados
 
 Los lugares de CPU incluyen dos bots entrenados con un algoritmo genético: **Genético duelo** (`genetic:Duelo`) y **Genético grupo** (`genetic:Grupo`). No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras.

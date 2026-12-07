@@ -1412,7 +1412,11 @@ namespace GangFight
                 Grip otherHand = grips[1 - side];
                 arena.RecordPropGrab(target, Slot, side, otherHand.Joint && otherHand.Body == target);
             }
-            rival?.Touch(this);
+            if (rival != null)
+            {
+                rival.Touch(this);
+                arena.Duel?.Invalidate(rival.Slot, "regrab");
+            }
             arena.Record(side == 0 ? "grab_left" : "grab_right", Slot, rival?.Slot ?? -1);
         }
 
@@ -1569,6 +1573,7 @@ namespace GangFight
             {
                 if (arena.Brawl)
                     rival.DetachForThrow(this);
+                arena.Duel?.Throw(this, rival, impulse);
                 rival.ChangeVelocity(impulse);
             }
             else
@@ -1609,6 +1614,7 @@ namespace GangFight
             Fighter other = OwnerOf(collision.rigidbody);
             if (other == null)
             {
+                arena.Duel?.Support(Slot, collision);
                 arena.CheckPropImpact(this, collision);
                 return;
             }
@@ -1644,6 +1650,7 @@ namespace GangFight
         {
             if (Eliminated)
                 return;
+            arena.Duel?.Invalidate(Slot, prop ? "prop_impact" : "hit");
             float before = Stagger;
             LatestHit = type;
             HitFlashTime = .5f;
@@ -1693,12 +1700,12 @@ namespace GangFight
             return best;
         }
 
-        public int EjectionCredit(int tick)
+        public int EjectionCredit(int tick, int thrower = -1, int throwTick = 0)
         {
             int source = -1;
             for (int slot = 0; slot < touchTicks.Length; slot++)
             {
-                if (tick - (long)touchTicks[slot] > 100)
+                if (tick - (long)(slot == thrower ? Math.Max(throwTick, touchTicks[slot]) : touchTicks[slot]) > 100)
                     continue;
                 if (source >= 0)
                     return -2;

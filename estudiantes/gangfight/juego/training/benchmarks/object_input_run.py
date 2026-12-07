@@ -283,17 +283,22 @@ def watch(output, phase, attempt, child, resources, state, arenas):
 
 def phase_command(output, phase, attempt, plan, port):
     stage = output / phase
-    return [
-        "/usr/bin/nice", "-n", "8", sys.executable, str(output / "runtime" / WORKER_NAME), "train",
-        str(stage), str(attempt), "--target", str(plan["decisions_per_phase"]), str(stage / "config.yaml"),
+    settings = plan.get("phase_settings", {}).get(phase, {})
+    command = [
+        "/usr/bin/nice", "-n", "8", sys.executable, str(output / "runtime" / plan.get("worker", WORKER_NAME)), "train",
+        str(stage), str(attempt), "--target", str(settings.get("target", plan["decisions_per_phase"])), str(stage / "config.yaml"),
         "--env", plan["player"], "--run-id", "run", "--results-dir", str(stage), "--resume",
-        "--num-envs", str(plan["simulators"]), "--seed", str(plan["training_seed"]), "--base-port", str(port),
+        "--num-envs", str(plan["simulators"]), "--seed", str(settings.get("seed", plan["training_seed"])), "--base-port", str(port),
         "--timeout-wait", "600", "--max-lifetime-restarts", "0", "--torch-device", "cpu", "--no-graphics",
         "--env-args", "-job-worker-count", "1", "--gf-mode", "ffa", "--gf-opponents", plan["opponents"][0],
         "--gf-opponent-pool", ",".join(plan["opponents"]), "--gf-brawl", "--gf-fan", "0",
-        "--gf-timeout", "45", "--gf-throw-multiplier", "1.2", "--gf-arenas", str(plan["arenas_per_simulator"]),
-        "--gf-observations", phase[-1], "--gf-placement-seed", str(plan["placement_seed"]),
+        "--gf-timeout", "45", "--gf-throw-multiplier", str(plan.get("throw_multiplier", 1.2)),
+        "--gf-arenas", str(plan["arenas_per_simulator"]),
+        "--gf-observations", str(settings.get("observations", phase[-1])), "--gf-placement-seed",
+        str(settings.get("placement_seed", plan["placement_seed"])),
     ]
+    command.extend(settings.get("unity_args", []))
+    return command
 
 
 def run_phase(output, phase, plan, state, resources):
@@ -354,7 +359,16 @@ def supervise(output, lock_fd):
         plan = read_json(output / "plan.json")
         if state.get("process_group") and signal_group(state["process_group"], 0):
             raise RuntimeError(f"El grupo anterior {state['process_group']} sigue activo.")
-        if all(phase["status"] == "completa" for phase in state["stages"].values()):
+        selection = output / "solicitud.json"
+        if selection.is_file():
+            requested = read_json(selection)
+            plan["phases"] = list(requested)
+            for phase, target in requested.items():
+                plan["phase_settings"][phase]["target"] = target
+                entry = state["stages"][phase]
+                if target > entry["target"]:
+                    entry.update(target=target, status="pendiente")
+        if all(state["stages"][phase]["status"] == "completa" for phase in plan["phases"]):
             return
         state.update(sequence="ejecutando", supervisor_pid=os.getpid(), error=None, process_group=None,
                      cpu_policy=dict(pause_percent=PAUSE_CPU, resume_percent=RESUME_CPU,
@@ -396,10 +410,15 @@ def supervise(output, lock_fd):
             write_json(output / "estado.json", state)
 
 
-def launch(output):
+def launch(output, selection=None):
     with (output / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         (output / "detener").unlink(missing_ok=True)
+        request = output / "solicitud.json"
+        if selection is None:
+            request.unlink(missing_ok=True)
+        else:
+            write_json(request, selection)
         with (output / "supervisor.log").open("a") as log:
             command = [sys.executable, str(output / "runtime" / SUPERVISOR_NAME), "supervise", str(output),
                        "--lock-fd", str(lock.fileno())]

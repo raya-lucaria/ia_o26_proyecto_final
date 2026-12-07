@@ -154,7 +154,7 @@ def copy_atomic(source, destination):
     os.replace(temporary, destination)
 
 
-def archive_milestone(stage, number, step, weights, onnx_model):
+def archive_milestone(stage, number, step, weights, onnx_model, *, base_step=TEACHER_STEP):
     directory = stage / "hitos"
     directory.mkdir(exist_ok=True)
     prefix = f"{number:02d}M-{step}"
@@ -163,7 +163,7 @@ def archive_milestone(stage, number, step, weights, onnx_model):
     copy_atomic(weights, directory / checkpoint_name)
     copy_atomic(onnx_model, directory / onnx_name)
     write_json(directory / f"{number:02d}M.json",
-               dict(objective=number * MILLION, decisions=step, additional=step, base_step=TEACHER_STEP,
+               dict(objective=number * MILLION, decisions=step, additional=step, base_step=base_step,
                     checkpoint=checkpoint_name, onnx=onnx_name))
 
 
@@ -234,11 +234,19 @@ def pause_aware_poll(pause_clock):
 def paired_factory(attempt, env_path, no_graphics, no_graphics_monitor, seed, num_areas,
                    timeout_wait, start_port, env_args, log_folder):
     common = list(env_args or [])
-    if any(flag in common for flag in ("--gf-stage", "--gf-seed", "-logFile", "-logfile")):
+    if any(flag in common for flag in ("--gf-stage", "--gf-seed", "-logFile", "-logfile", "--gf-duel-log")):
         raise ValueError("El trabajador fija el mapa, la semilla de simulación y el log por proceso.")
+    duel = "--gf-duel-reward" in common
+
+    def map_args(worker, map_name):
+        args = [*common, "--gf-stage", map_name, "--gf-seed", str(seed + worker)]
+        if duel:
+            args.extend(("--gf-duel-log", str(attempt / f"duelos-{map_name}.jsonl")))
+        return args
+
     factories = [
         NATIVE_FACTORY(env_path, no_graphics, no_graphics_monitor, seed, num_areas, timeout_wait,
-                       start_port, [*common, "--gf-stage", map_name, "--gf-seed", str(seed + worker)],
+                       start_port, map_args(worker, map_name),
                        str(attempt))
         for worker, map_name in enumerate(MAPS)
     ]
@@ -331,16 +339,18 @@ def diagnostic(stage, attempt, behavior, step, started_at):
                     error=error))
 
 
-def train(stage, attempt, target, cli_args):
+def train(stage, attempt, target, cli_args, *, load_stage=load_config,
+          inspect_checkpoint=read_checkpoint, check_model=check_onnx, base_step=TEACHER_STEP,
+          archive_cutoff=False):
     register_trainer_plugins()
-    behavior, width, settings, _ = load_config(stage)
+    behavior, width, settings, _ = load_stage(stage)
     if not 0 < target < settings.max_steps:
         raise ValueError("El objetivo debe ser positivo y quedar dentro del horizonte PPO.")
     if "--resume" not in cli_args:
         raise ValueError("Se requiere --resume para cargar el checkpoint preparado.")
     folder = stage / "run" / behavior
     checkpoint = folder / "checkpoint.pt"
-    _, start = read_checkpoint(checkpoint, width)
+    _, start = inspect_checkpoint(checkpoint, width)
     if start > target + 16384:
         raise ValueError(f"El checkpoint {start} supera el objetivo declarado {target}.")
     pending = [number for number in range(1, target // MILLION + 1)
@@ -353,7 +363,7 @@ def train(stage, attempt, target, cli_args):
     def progress(step):
         write_json(attempt / "progreso.json",
                    dict(initial_attempt=start, decisions=step, additional=step, target=target,
-                        base_step=TEACHER_STEP, attempt_seconds=time.monotonic() - started_at, pid=os.getpid()))
+                        base_step=base_step, attempt_seconds=time.monotonic() - started_at, pid=os.getpid()))
 
     def advance(controller, env_manager):
         nonlocal reason, last_report
@@ -373,7 +383,9 @@ def train(stage, attempt, target, cli_args):
         while pending and step >= pending[0] * MILLION:
             number = pending.pop(0)
             saved = trainer._checkpoint()
-            archive_milestone(stage, number, step, Path(saved.auxillary_file_paths[0]), Path(saved.file_path))
+            model = Path(saved.file_path)
+            check_model(model, width)
+            archive_milestone(stage, number, step, Path(saved.auxillary_file_paths[0]), model, base_step=base_step)
             if number == 2:
                 diagnostic(stage, attempt, behavior, step, started_at)
             print(f"Hito {number}M: {step:,} decisiones nuevas.", flush=True)
@@ -392,11 +404,18 @@ def train(stage, attempt, target, cli_args):
     TorchModelSaver.save_checkpoint = atomic_checkpoint
     sys.argv = [sys.argv[0], *cli_args]
     learn.main()
-    _, durable = read_checkpoint(checkpoint, width)
+    _, durable = inspect_checkpoint(checkpoint, width)
     if reason == "target":
         if durable < target or pending:
             raise RuntimeError("La etapa terminó sin completar el presupuesto o guardar todos los hitos.")
-        check_onnx(folder.parent / f"{behavior}.onnx", width)
+        model = folder.parent / f"{behavior}.onnx"
+        check_model(model, width)
+        if archive_cutoff and target % MILLION != 0:
+            cuts = stage / "cortes"
+            cuts.mkdir(exist_ok=True)
+            copy_atomic(checkpoint, cuts / f"{target}.pt")
+            copy_atomic(model, cuts / f"{target}.onnx")
+            write_json(cuts / f"{target}.json", {"objective": target, "decisions": durable})
     progress(durable)
     write_json(attempt / "salida.json", dict(reason=reason, checkpoint_decisions=durable))
     if reason not in ("target", "stopped"):
