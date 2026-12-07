@@ -157,6 +157,25 @@ namespace GangFight
                 StageReadyAt = Time.realtimeSinceStartup;
                 return;
             }
+            if (Surfaces.Deferred)
+            {
+                // Some of its textures may still be baking on a worker (the title's tour): reflect the place once they are
+                // in, unless the stage was put away before that.
+                float built = Time.realtimeSinceStartup;
+                Surfaces.WhenReady(Surfaces.Needs(false), () =>
+                {
+                    if (parent && parent.gameObject.activeInHierarchy)
+                        Reflect(stage, look, parent, built);
+                });
+                return;
+            }
+            Reflect(stage, look, parent, -1);
+        }
+
+        // `built`: when a stage whose textures bake in the background was done, so the log can tell the time it held the
+        // game from the time it waited for them; -1 for a stage built the usual way.
+        private static void Reflect(Stage stage, Ambience look, Transform parent, float built)
+        {
             var host = new GameObject("Reflejos");
             host.transform.SetParent(parent, false);
             host.transform.localPosition = look.ProbeOffset;
@@ -222,7 +241,8 @@ namespace GangFight
             StageReadyAt = Time.realtimeSinceStartup;
             Debug.Log($"GANGFIGHT_STAGE stage={stage.Id} build={(Time.realtimeSinceStartup - stage.AttachedAt) * 1000:F0}ms " +
                 $"textures={Surfaces.BakeSeconds * 1000:F0}ms " +
-                $"probe={captured} t={Time.realtimeSinceStartup:F2}s");
+                $"probe={captured} t={Time.realtimeSinceStartup:F2}s" +
+                (built > 0 ? $" blocked={(built - stage.AttachedAt) * 1000:F0}ms" : ""));
         }
 
         // Ambient light as spherical harmonics: sky from above, ground from below, the horizon in between

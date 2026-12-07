@@ -38,6 +38,8 @@ namespace GangFight
         public Vector3? ShotPosition { get; set; }
         public Vector3 ShotTarget { get; set; }
         public float ShotFov { get; set; }
+        // How far back from the shot's target, as a share of the shot's own distance (1 is the shot as framed).
+        public float ShotDolly { get; set; } = 1;
 
         public void Connect(Camera camera, Arena target)
         {
@@ -70,7 +72,8 @@ namespace GangFight
             {
                 // A slow handheld drift keeps the still shot alive.
                 float time = Time.unscaledTime;
-                Vector3 goal = arena.Center + shot + new Vector3(Mathf.Sin(time * .21f), Mathf.Sin(time * .17f + 1) * .5f, 0) * .3f;
+                Vector3 goal = arena.Center + ShotTarget + (shot - ShotTarget) * ShotDolly +
+                    new Vector3(Mathf.Sin(time * .21f), Mathf.Sin(time * .17f + 1) * .5f, 0) * .3f;
                 Vector3 look = arena.Center + ShotTarget;
                 if (!snapped)
                 {
