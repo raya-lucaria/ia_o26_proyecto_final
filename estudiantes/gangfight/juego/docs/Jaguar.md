@@ -264,7 +264,7 @@ Es la regla del [curso](https://rayalucaria.org/ia_o26/aprendizaje-maquina/separ
 
 En total ganó 97.5 % de las 12,600 rondas. Por ronda conectó 1.06 golpes voladores y 0.57 malabares, con cadenas de 9.4 golpes, y 97 % de sus victorias fueron limpias. Contra estos 14 rivales queda igual que la fase 7, que ganó 97.4 %. Lo que cambió se ve frente a frente, donde le gana 62.7 % a la fase 7, y contra los cazadores (sección 10). Las validaciones de las fases 7 a 11 están en [validacion-masa.txt](../training/dojo/resultados/validacion-masa.txt) y [validacion-pro.txt](../training/dojo/resultados/validacion-pro.txt).
 
-Dentro del juego, con el ONNX que se juega, ganó **89 de 90** rondas a la CPU difícil y 30 de 36 peleando sola contra tres CPU difíciles a la vez. La fase 7 había ganado 89 y 32; con 36 rondas esa diferencia es ruido.
+Dentro del juego, con el ONNX que se juega, ganó **89 de 90** rondas a la CPU difícil y 30 de 36 peleando sola contra tres CPU difíciles a la vez. La fase 7 había ganado 89 y 32; con 36 rondas esa diferencia es ruido. Contra **Recompensa completa**, la red V6 que entró después en #22, ganó 99 de 100 duelos con las reglas de su piloto: Brawl de 45 s en Plataforma y Cenote, desde los dos lados.
 
 ## 10. Límites
 
