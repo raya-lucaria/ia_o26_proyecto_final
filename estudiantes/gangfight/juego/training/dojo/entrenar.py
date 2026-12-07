@@ -36,6 +36,7 @@ class Liga:
         self.carpeta = carpeta
         self.carpeta.mkdir(exist_ok=True)
         self.fijos, self.pasadas, self.gana = [], [], {}
+        self.enfasis = set(args.enfasis)
         for rol in () if args.sin_fijos else BOTS:
             self.fijos.append(dict(id=rol, tipo="bot", archivo=rol))
         for nombre in () if args.sin_fijos else VIEJAS:
@@ -53,8 +54,8 @@ class Liga:
             self.pasadas.append(dict(id=nombre, tipo="red", archivo=str(ruta)))
 
     def peso(self, rival):
-        # Un rival al que ya se le gana siempre enseña poco, pero nunca desaparece.
-        return (1 - self.gana.get(rival["id"], .5)) ** 2 + .03
+        # Un rival al que ya se le gana siempre enseña poco, pero nunca desaparece. Los de --enfasis salen 4 veces más.
+        return ((1 - self.gana.get(rival["id"], .5)) ** 2 + .03) * (4 if rival["id"] in self.enfasis else 1)
 
     def elegir(self, pasadas, fijos):
         elegidos = []
@@ -151,6 +152,8 @@ def main():
     cli.add_argument("--freno", type=float, default=.03, help="KL máxima por tanda antes de dejar de repasar los datos")
     cli.add_argument("--espejo", type=float, default=.6)
     cli.add_argument("--ventaja", type=float, default=.1)
+    cli.add_argument("--reflejos", type=int, default=0,
+                     help="decisiones que tardan en cumplirse sus órdenes: 6 son 240 ms, el tiempo de reacción de una persona")
     cli.add_argument("--premios", default="{}", help="JSON con golpe, ko, remate, combo, tablas")
     cli.add_argument("--premios-final", default="{}", help="JSON; los premios se acercan a estos valores durante la corrida")
     cli.add_argument("--desde", type=Path, help="punto de control del que se parte (fine-tuning)")
@@ -158,6 +161,7 @@ def main():
     cli.add_argument("--lora", type=int, default=0, help="rango: congela la red de --desde y entrena solo un adaptador LoRA")
     cli.add_argument("--sin-fijos", action="store_true", help="la liga son solo las redes de --liga (para buscar sus puntos débiles)")
     cli.add_argument("--liga", nargs="*", default=[], help="redes .bin de corridas anteriores")
+    cli.add_argument("--enfasis", nargs="*", default=[], help="rivales que salen 4 veces más, por su nombre: NN_V4_10M NN_V5_10M")
     cli.add_argument("--dispositivo", default="mps")
     args = cli.parse_args()
     args.salida = args.salida.resolve()     # Unity arranca en otra carpeta
@@ -173,7 +177,8 @@ def main():
     sims = [Simulador(servidor, i, args, args.salida) for i in range(args.procesos)]
     liga = Liga(args.salida / "liga", args)
     punto = torch.load(args.desde, map_location="cpu") if args.desde else None
-    premios = dict(peligro=.5, golpe=0., ko=0., remate=.1, combo=.25, variedad=0., cadena=0., lejos=0., iniciativa=0., caida=0., sucia=0., tablas=-.5)
+    premios = dict(peligro=.5, golpe=0., ko=0., remate=.1, combo=.25, variedad=0., cadena=0., lejos=0., iniciativa=0., caida=0., sucia=0., tablas=-.5,
+                   vuelo=0., malabar=0.)
     premios.update(json.loads(args.premios))
     finales = dict(premios, **json.loads(args.premios_final))
 
@@ -209,7 +214,8 @@ def main():
 
     def planear(avance):
         mezcla = {k: premios[k] + (finales[k] - premios[k]) * avance for k in premios}
-        return dict(pasos=args.pasos, espejo=args.espejo, ventaja=args.ventaja, premios=dict(mezcla, gamma=args.gamma))
+        return dict(pasos=args.pasos, espejo=args.espejo, ventaja=args.ventaja, reflejos=args.reflejos,
+                    premios=dict(mezcla, gamma=args.gamma))
 
     plan = planear(0)
     for sim, grupo in zip(sims, rivales):
@@ -322,6 +328,8 @@ def main():
                     combos3=round(por("combos3") / asientos, 3), mejor_combo=round(por("mejor_combo") / asientos, 2),
                     alzadas=round(por("alzadas") / asientos, 3), lanzamientos=round(por("lanzamientos") / asientos, 3),
                     remates=round(por("remates") / asientos, 3), variados=round(por("variados") / asientos, 3),
+                    vuelos=round(por("vuelos") / asientos, 3), malabares=round(por("malabares") / asientos, 3),
+                    solas=round(por("solas") / asientos, 3),
                     liga={k: round(x, 2) for k, x in sorted(liga.gana.items())},
                     escenarios={k.split("/")[1]: round(tramo.get(k[:-6] + "gana", 0) / x, 2)
                                 for k, x in tramo.items() if k.startswith("escenario/") and k.endswith("/rondas") and x})
@@ -330,7 +338,7 @@ def main():
                 fijos = [liga.gana[r["id"]] for r in liga.fijos if r["id"] in liga.gana]
                 print(f"{fila['minutos']:6.1f} min  {decisiones / 1e6:7.2f} M  {fila['por_segundo']:6d}/s  H={fila['entropia']:.2f} "
                       f"kl={fila['kl']:.3f} V={fila['explicado']:.2f} ronda={fila['segundos']:.1f}s dist={fila['distancia']:.1f} quieto={fila['quieto']:.2f} limpias={fila['limpias']:.2f} golpes={fila['golpes']:.1f} ko={fila['ko']:.2f} "
-                      f"combos={fila['combos3']:.2f} cadena={fila['mejor_combo']:.1f} var={fila['variados']:.2f} lanza={fila['lanzamientos']:.2f} remata={fila['remates']:.2f} "
+                      f"combos={fila['combos3']:.2f} cadena={fila['mejor_combo']:.1f} var={fila['variados']:.2f} vuelos={fila['vuelos']:.2f} malab={fila['malabares']:.2f} lanza={fila['lanzamientos']:.2f} remata={fila['remates']:.2f} "
                       f"fijos={np.mean(fijos) if fijos else 0:.2f} difícil={liga.gana.get('brawler:3', 0):.2f}", flush=True)
                 ultimo, tramo = ahora, {}
             if ahora >= siguiente_foto or fin:

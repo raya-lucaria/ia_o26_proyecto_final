@@ -92,6 +92,7 @@ def main():
     cli.add_argument("--rondas", type=int, default=100, help="por cruce")
     cli.add_argument("--escenarios", default="plataforma")
     cli.add_argument("--calor", type=float, default=1)
+    cli.add_argument("--retraso-a", type=int, default=0, help="decisiones que tardan en cumplirse las órdenes de A (6 = 240 ms)")
     cli.add_argument("--procesos", type=int, default=4)
     cli.add_argument("--arenas", type=int, default=36)
     cli.add_argument("--semilla", type=int, default=9001)
@@ -107,18 +108,19 @@ def main():
         cruces = [(a, b) for a in primeros for b in (competidor(t, args.salida) for t in args.b)]
     else:
         cruces = [(a, b) for i, a in enumerate(primeros) for b in primeros[i + 1:]]
-    duelos = [dict(a=a, b=b, rondas=args.rondas, calor=args.calor) for a, b in cruces]
+    duelos = [dict(a=a, b=b, rondas=args.rondas, calor=args.calor, retraso=args.retraso_a) for a, b in cruces]
     total = jugar(args, duelos, args.salida)
     filas = resumir(total)
-    print(f"{'primero':>16} {'segundo':>18} {'gana':>6} {'95 %':>13} {'pierde':>6} {'seg':>5} {'golpes':>6} {'ko':>5} {'combos':>6} {'lanza':>5} {'remata':>6} {'dist':>5} {'quieto':>6} {'limpias':>7}")
+    print(f"{'primero':>16} {'segundo':>18} {'gana':>6} {'95 %':>13} {'pierde':>6} {'seg':>5} {'golpes':>6} {'ko':>5} {'combos':>6} {'vuelos':>6} {'malab':>5} {'lanza':>5} {'remata':>6} {'dist':>5} {'quieto':>6} {'limpias':>7} {'solas':>6}")
     for (a, b, _), f in filas.items():
         n = f["rondas"]
         bajo, alto = f["intervalo"]
         print(f"{a:>16} {b:>18} {f['tasa']:6.1%} {bajo:6.1%}–{alto:5.1%} {f.get('pierde', 0) / n:6.1%} {f['segundos'] / n:5.1f} "
               f"{f.get('golpes', 0) / n:6.1f} {f.get('ko', 0) / n:5.2f} {f.get('combos3', 0) / n:6.2f} "
+              f"{f.get('vuelos', 0) / n:6.2f} {f.get('malabares', 0) / n:5.2f} "
               f"{f.get('lanzamientos', 0) / n:5.2f} {f.get('remates', 0) / n:6.2f} "
               f"{f.get('distancia', 0) / max(1, f.get('decisiones', 0)):5.1f} {f.get('quieto', 0) / max(1, f.get('decisiones', 0)):6.0%} "
-              f"{f.get('limpias', 0) / max(1, f.get('gana', 0)):7.0%}")
+              f"{f.get('limpias', 0) / max(1, f.get('gana', 0)):7.0%} {f.get('solas', 0) / n:6.1%}")
     if "," in args.escenarios:
         print("\nPor escenario (victorias del primero):")
         for (a, b, escenario), f in sorted(resumir(total, True).items()):

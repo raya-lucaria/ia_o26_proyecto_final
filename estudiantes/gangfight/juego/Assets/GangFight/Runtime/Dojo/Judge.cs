@@ -22,6 +22,10 @@ namespace GangFight.Dojo
         public float caida;
         // Lo que pierde una victoria cuando quien gana también va cayendo: tirarse con el rival no es ganar.
         public float sucia;
+        // Premio por cada patada o cabezazo que conecta después de saltar: patadas voladoras y cabezazos en el aire.
+        public float vuelo;
+        // Premio por cada golpe a un rival que va por el aire con los pies a medio metro o más del suelo: malabares.
+        public float malabar;
     }
 
     // Mira la pelea de una arena, reparte la recompensa de cada decisión y cuenta los combos.
@@ -32,14 +36,21 @@ namespace GangFight.Dojo
     internal sealed class Judge
     {
         private const int ChainTicks = 75, ThrowTicks = 100, KnockoutTicks = 200;
+        // Solo los primeros golpes voladores y malabares de cada ronda cobran premio: así no conviene alargar la pelea
+        // pateando a un rival noqueado en lugar de terminarla.
+        private const int StyleCap = 6;
 
         internal struct Tally
         {
             public int Hits, Knockouts, Throws, Lifts, Finishers, BestCombo, Combos, Mixed;
+            // Golpes voladores (patada o cabezazo que empezó en el aire) y golpes a un rival en el aire.
+            public int Flying, Juggles;
             // Decisiones vividas, distancia sumada al rival más cercano y cuántas pasó casi quieto.
             public int Decisions, Still;
             // Victorias, y cuántas terminaron con piso bajo los pies.
             public int Wins, Clean;
+            // Caídas sin ayuda: nadie la lanzó en los últimos 2 s, ni la noqueó en los últimos 4 s, ni le pegó en 1.5 s.
+            public int Alone;
             public float Distance;
         }
 
@@ -112,6 +123,16 @@ namespace GangFight.Dojo
                 }
                 ref Tally tally = ref Tallies[e.Slot];
                 tally.Hits++;
+                if (e.Airborne && (kind is 4 or 8) && ++tally.Flying <= StyleCap)
+                {
+                    Reward[e.Slot] += Prizes.vuelo;
+                    Reward[e.Other] -= Prizes.vuelo;
+                }
+                if (Aloft(arena.Get(e.Other)) && ++tally.Juggles <= StyleCap)
+                {
+                    Reward[e.Slot] += Prizes.malabar;
+                    Reward[e.Other] -= Prizes.malabar;
+                }
                 tally.BestCombo = Math.Max(tally.BestCombo, combo);
                 if (combo == 3)
                     tally.Combos++;
@@ -139,6 +160,16 @@ namespace GangFight.Dojo
                 Tallies[e.Slot].Lifts++;
         }
 
+        // Va por el aire de verdad: no pisa, no se agarra de nada y tiene los pies a medio metro o más del piso que hay
+        // debajo. El centro del cuerpo queda a 0.75 m de los pies.
+        private bool Aloft(Fighter fighter)
+        {
+            if (fighter.Grounded || fighter.Hanging || fighter.Eliminated)
+                return false;
+            return arena.Root.scene.GetPhysicsScene().Raycast(fighter.Position + Vector3.up * .3f, Vector3.down, out RaycastHit hit, 4.3f,
+                1 << Arena.FloorLayer, QueryTriggerInteraction.Ignore) && fighter.Position.y - hit.point.y > 1.25f;
+        }
+
         // Tiene piso debajo o está colgado de algo: va a seguir en el escenario cuando celebre.
         private bool Standing(Fighter fighter) => fighter.Hanging ||
             arena.Root.scene.GetPhysicsScene().Raycast(fighter.Position + Vector3.up * .3f, Vector3.down, out RaycastHit hit, 3.5f,
@@ -160,6 +191,12 @@ namespace GangFight.Dojo
                         continue;
                     Done[i] = true;
                     Reward[i] -= Prizes.caida;
+                    bool pushed = false;
+                    for (int j = 0; j < count; j++)
+                        pushed |= j != i && (tick - lastThrow[j, i] <= ThrowTicks || tick - lastKo[j, i] <= KnockoutTicks ||
+                            tick - lastHit[j, i] <= ChainTicks);
+                    if (!pushed)
+                        Tallies[i].Alone++;
                     for (int j = 0; j < count; j++)
                     {
                         if ((now & (1 << j)) == 0)

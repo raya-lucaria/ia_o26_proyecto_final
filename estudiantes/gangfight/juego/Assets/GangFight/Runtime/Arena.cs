@@ -12,9 +12,12 @@ namespace GangFight
         public readonly int Slot, Other;
         public readonly float Impulse;
         public readonly bool Knockout;
+        // A hit whose strike started in the air: a flying kick, a jumping headbutt or a jumping punch.
+        public readonly bool Airborne;
         public readonly Vector3 Position;
 
-        public ArenaEvent(string type, int slot, int other, Vector3 position, float impulse = 0, bool knockout = false)
+        public ArenaEvent(string type, int slot, int other, Vector3 position, float impulse = 0, bool knockout = false,
+            bool airborne = false)
         {
             Type = type;
             Slot = slot;
@@ -22,6 +25,7 @@ namespace GangFight
             Position = position;
             Impulse = impulse;
             Knockout = knockout;
+            Airborne = airborne;
         }
     }
 
@@ -943,7 +947,7 @@ namespace GangFight
             output?.Invoke(FormattableString.Invariant(
                 $"{{\"type\":\"{type}\",\"arena\":{Root.GetInstanceID()},\"round\":{round},\"tick\":{Tick},\"elapsed_ticks\":{Tick - roundStart},\"slot\":{slot},\"other\":{other},\"airborne\":{(airborne ? "true" : "false")},\"impulse\":{impulse:R},\"stagger_before\":{before:R},\"stagger_after\":{after:R},\"ko\":{(knockout ? "true" : "false")}{propDetails}}}"));
             if (Happened != null)
-                Happened(new ArenaEvent(type, slot, other, PositionOf(other >= 0 ? other : slot), impulse, knockout));
+                Happened(new ArenaEvent(type, slot, other, PositionOf(other >= 0 ? other : slot), impulse, knockout, airborne));
         }
 
         internal void RecordPropGrab(Rigidbody body, int slot, int hand, bool alreadyHeld)

@@ -11,7 +11,7 @@ Un torneo de todos contra todos en los nueve escenarios, con la física real de 
 
 | Red | Archivo | Entrenó | Entradas y parámetros | Victorias | ¿En el menú? |
 | --- | --- | --- | --- | ---: | :---: |
-| **Jaguar** | `Jaguar/Jaguar.onnx` | Esta entrega | 343 · 709,648 | **97.4 %** en su propia prueba | Sí |
+| **Jaguar** | `Jaguar/Jaguar.onnx` | Esta entrega | 343 · 709,648 | **97.5 %** en su propia prueba | Sí |
 | **NN V5 +10 M** | `V5/NN_V5_10M.onnx` | Ozy | 565 · 824,348 | 69.2 % | Sí |
 | **NN V4 +10 M** | `V4/NN_V4_10M.onnx` | Ozy | 526 · 804,380 | 65.7 % | Sí |
 | MiniZero v3 | `MiniZero/V3Selected.txt` | Paris | 24 · 689 | 47.0 % | Sí |

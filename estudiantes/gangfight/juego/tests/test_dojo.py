@@ -81,6 +81,37 @@ class LoRA(unittest.TestCase):
         np.testing.assert_allclose(exportar.calcular(self.red.matrices(), self.x.numpy()), self.red(self.x).detach().numpy(), atol=1e-4)
 
 
+    def test_fundir_mete_el_adaptador_en_los_pesos(self):
+        import tempfile
+        with torch.no_grad():
+            for b in self.red.B:
+                b.normal_(0, .1)
+        with tempfile.TemporaryDirectory() as carpeta:
+            origen, salida = Path(carpeta) / "lora.pt", Path(carpeta) / "base.pt"
+            torch.save(dict(actor=self.red.state_dict(), critico={}, optim={}), origen)
+            exportar.fundir(origen, salida, .5)
+            punto = torch.load(salida)
+            self.assertNotIn("A.0", punto["actor"])
+            self.assertNotIn("optim", punto)
+            sin = red.Red(12, red.SALIDAS, 24)
+            sin.load_state_dict(punto["actor"])
+            np.testing.assert_allclose(sin(self.x).detach().numpy(),
+                                       exportar.calcular(self.red.matrices(.5), self.x.numpy()), atol=1e-4)
+
+
+class Liga(unittest.TestCase):
+    def test_el_enfasis_hace_que_un_rival_salga_cuatro_veces_mas(self):
+        import tempfile
+        import types
+        with tempfile.TemporaryDirectory() as carpeta:
+            liga = entrenar.Liga(Path(carpeta), types.SimpleNamespace(sin_fijos=True, liga=[], enfasis=["NN_V5_10M"]))
+            liga.gana = {"NN_V5_10M": .9, "NN_V4_10M": .9}
+            self.assertAlmostEqual(liga.peso({"id": "NN_V5_10M"}), 4 * liga.peso({"id": "NN_V4_10M"}))
+            # A quien más le gana, menos sale; pero nunca desaparece.
+            liga.gana["NN_V4_10M"] = 1
+            self.assertGreater(liga.peso({"id": "NN_V4_10M"}), 0)
+
+
 class Exportar(unittest.TestCase):
     def test_el_onnx_da_los_mismos_numeros(self):
         from onnx.reference import ReferenceEvaluator
