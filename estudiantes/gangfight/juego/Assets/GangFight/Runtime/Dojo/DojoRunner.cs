@@ -23,6 +23,7 @@ namespace GangFight.Dojo
         public Sparring a, b;
         public int rondas;                  // cuántas faltan por empezar en este proceso
         public float calor = 1;             // 1 sortea con las probabilidades de la red; cerca de 0 elige siempre la mejor
+        public int retraso;                 // decisiones que tardan en cumplirse las órdenes de A: 6 son 240 ms, como una persona
     }
 
     // Lo que el entrenador manda al empezar cada tanda.
@@ -33,6 +34,7 @@ namespace GangFight.Dojo
         public float espejo = .6f;          // rondas contra la versión más reciente de sí misma
         public float ventaja = .1f;         // rondas que empiezan con alguien noqueado, para practicar el remate
         public float muerte = 30;           // segundos antes de la muerte súbita
+        public int reflejos;                // decisiones que tardan en cumplirse las órdenes de quien aprende (6 = 240 ms)
         public Prizes premios = new();
         public List<Sparring> liga = new();
         public bool parar;
@@ -54,6 +56,8 @@ namespace GangFight.Dojo
             public float Heat = 1;
             public float Potential;         // ventaja con la que llegó a la decisión anterior
             public bool Playing;
+            public int Delay;               // reflejos de persona: decisiones entre decidir y que el luchador lo haga
+            public readonly Queue<FighterCommand> Pending = new();
         }
 
         private sealed class Ring
@@ -292,6 +296,8 @@ namespace GangFight.Dojo
                 seat.Network = who.Network;
                 seat.Legacy = who.tipo == "vieja";
                 seat.Heat = who.tipo == "red" ? duel.calor : 1;
+                seat.Delay = slot == ring.First ? duel.retraso : 0;
+                seat.Pending.Clear();
                 ring.Arena.Recast(slot, who.tipo == "bot" ? who.archivo : "dojo");
             }
             ring.Arena.Reset();
@@ -317,6 +323,9 @@ namespace GangFight.Dojo
             Count($"{key}|lanzamientos", tally.Throws);
             Count($"{key}|remates", tally.Finishers);
             Count($"{key}|variados", tally.Mixed);
+            Count($"{key}|vuelos", tally.Flying);
+            Count($"{key}|malabares", tally.Juggles);
+            Count($"{key}|solas", tally.Alone);
             Count($"{key}|limpias", tally.Clean);
             Count($"{key}|decisiones", tally.Decisions);
             Count($"{key}|distancia", tally.Distance);
@@ -340,6 +349,8 @@ namespace GangFight.Dojo
                 Seat seat = ring.Seats[slot];
                 // En peleas de 3 y 4, la mitad de los asientos restantes también aprende.
                 seat.Learns = mirror || slot == learner || count > 2 && random.Next(2) == 0;
+                seat.Delay = seat.Learns ? plan.reflejos : 0;
+                seat.Pending.Clear();
                 seat.Legacy = false;
                 seat.Network = current;
                 string role = "dojo";
@@ -410,6 +421,9 @@ namespace GangFight.Dojo
                 Count($"{prefix}/mejor_combo", tally.BestCombo);
                 Count($"{prefix}/remates", tally.Finishers);
                 Count($"{prefix}/variados", tally.Mixed);
+                Count($"{prefix}/vuelos", tally.Flying);
+                Count($"{prefix}/malabares", tally.Juggles);
+                Count($"{prefix}/solas", tally.Alone);
                 Count($"{prefix}/victorias", tally.Wins);
                 Count($"{prefix}/limpias", tally.Clean);
                 Count($"{prefix}/decisiones", tally.Decisions);
@@ -492,7 +506,7 @@ namespace GangFight.Dojo
                     Seat seat = ring.Seats[slot];
                     if (seat.Legacy)
                     {
-                        ring.Arena.Command(slot, LegacyCommand(logits, i * 18));
+                        ring.Arena.Command(slot, Delayed(seat, LegacyCommand(logits, i * 18)));
                         continue;
                     }
                     Senses.AddInertia(batch.Input, i * Senses.Count, logits, i * Senses.Outputs);
@@ -501,13 +515,23 @@ namespace GangFight.Dojo
                             logits[k] /= seat.Heat;
                     int direction = Pick(logits, i * Senses.Outputs, Senses.Directions, out float log);
                     int pressed = Press(logits, i * Senses.Outputs + Senses.Directions, ref log);
-                    ring.Arena.Command(slot, Senses.Decode(direction, pressed, view));
+                    ring.Arena.Command(slot, Delayed(seat, Senses.Decode(direction, pressed, view)));
                     if (seat.Learns)
                         Remember(batch, i, direction, pressed, log);
                 }
             }
             if (retired != null)
                 batches.Remove(retired);
+        }
+
+        // La orden de ahora se cumple seat.Delay decisiones después; mientras tanto se cumple la de antes. Al empezar la
+        // ronda el luchador espera quieto ese rato.
+        private static FighterCommand Delayed(Seat seat, FighterCommand command)
+        {
+            if (seat.Delay <= 0)
+                return command;
+            seat.Pending.Enqueue(command);
+            return seat.Pending.Count > seat.Delay ? seat.Pending.Dequeue() : default;
         }
 
         // Recompensa por diferencia de potencial: r += peso · (γ Φ(s') − Φ(s)), con Φ = peligro del rival − mi peligro.

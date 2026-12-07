@@ -1,5 +1,5 @@
 archivo,familia,en_el_juego,bytes,copia_exacta_de,sha256
-Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx,Jaguar,sí,2839108,,c71952a53f754c66452a6e978a31e06916b389deeaaf8b156aa321e06aa6e91a
+Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx,Jaguar,sí,2839108,,c90c4e493bfca28ee42f31b089e6388ff61c329e83b4fa1a371a8862496c2913
 Assets/GangFight/Resources/Policies/MiniZero/Seed41.txt,MiniZero,sí,8319,,6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759
 Assets/GangFight/Resources/Policies/MiniZero/V2Seed42.txt,MiniZero,sí,8361,,bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a
 Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,MiniZero,sí,8308,,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975

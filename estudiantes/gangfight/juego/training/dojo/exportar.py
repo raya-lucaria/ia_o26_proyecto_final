@@ -2,8 +2,10 @@
 
   python exportar.py results/.../punto.pt                      -> Resources/Policies/Jaguar/Jaguar.onnx
   python exportar.py results/.../liga/00123.4M.bin --salida otra.onnx
+  python exportar.py results/.../lora/punto.pt --perilla 0.75 --salida results/.../base/punto.pt
 
-Comprueba que el ONNX dé los mismos números que la red original antes de aceptarlo.
+Comprueba que el ONNX dé los mismos números que la red original antes de aceptarlo. Con una salida .pt mete el
+adaptador LoRA en los pesos, W = W0 + λ·B·A, para seguir entrenando la red completa desde ahí.
 """
 
 import argparse
@@ -42,6 +44,27 @@ def leer(ruta, perilla=1.0):
     return capas
 
 
+def fundir(origen, salida, perilla):
+    """Un punto de control sin LoRA: el adaptador queda dentro de los pesos con la perilla λ. El crítico y la
+    estandarización se conservan; el estado de Adam no, porque era de las matrices A y B."""
+    import torch
+    from red import SALIDAS, Red
+    punto = torch.load(origen, map_location="cpu")
+    estado = punto["actor"]
+    if "A.0" not in estado:
+        raise SystemExit(f"{origen} no tiene adaptador LoRA.")
+    red = Red(estado["capas.0.weight"].shape[1], SALIDAS, estado["capas.0.weight"].shape[0])
+    red.agregar_lora(estado["A.0"].shape[0])
+    red.load_state_dict(estado)
+    junto = {k: v.clone() for k, v in estado.items() if not k.startswith(("A.", "B."))}
+    for i in range(len(red.capas)):
+        junto[f"capas.{i}.weight"] += perilla * red.escala * (estado[f"B.{i}"] @ estado[f"A.{i}"])
+    punto["actor"] = junto
+    punto.pop("optim", None)
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(punto, salida)
+
+
 def calcular(capas, x):
     """El pase hacia adelante, capa por capa."""
     for i, (pesos, sesgos) in enumerate(capas):
@@ -73,10 +96,17 @@ def construir(capas):
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("origen", type=Path)
-    cli.add_argument("--salida", type=Path, default=DESTINO, help=".onnx para el juego o .bin para el simulador")
+    cli.add_argument("--salida", type=Path, default=DESTINO,
+                     help=".onnx para el juego, .bin para el simulador o .pt para seguir entrenando con el LoRA ya metido")
     cli.add_argument("--perilla", type=float, default=1, help="cuánto del adaptador LoRA se mezcla: 0 la red base, 1 completo")
     args = cli.parse_args()
     capas = leer(args.origen, args.perilla)
+    if args.salida.suffix == ".pt":
+        fundir(args.origen, args.salida, args.perilla)
+        x = np.random.default_rng(0).normal(size=(64, capas[0][0].shape[1])).astype(np.float32)
+        diferencia = np.abs(calcular(leer(args.salida), x) - calcular(capas, x)).max()
+        print(f"{args.salida}\nperilla {args.perilla}, diferencia máxima con la red adaptada {diferencia:.1e}")
+        return
     if args.salida.suffix == ".bin":
         from red import empacar
         args.salida.write_bytes(empacar(capas))

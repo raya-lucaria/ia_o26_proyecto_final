@@ -6,12 +6,14 @@ Esta página sirve para explicarla de principio a fin. Cada idea dice en qué pa
 
 | Resultado final | |
 | --- | --- |
-| Rondas ganadas, 12,600 rondas nuevas contra 14 rivales | **97.4 %** |
-| Contra la CPU difícil | **97.7 %** |
-| Contra las mejores redes que ya había | 94 % |
-| Cadena de golpes más larga, en promedio por ronda | 9.6 golpes |
+| Rondas ganadas, 12,600 rondas nuevas contra 14 rivales | **97.5 %** |
+| Contra la CPU difícil | **97.4 %** |
+| Contra las mejores redes que ya había | 94–96 % |
+| Contra la versión anterior, frente a frente | **62.7 %** |
+| Golpes voladores y malabares, en promedio por ronda | 1.1 y 0.6 |
+| Cadena de golpes más larga, en promedio por ronda | 9.4 golpes |
 | Parámetros | 709,648 |
-| Entrenamiento | 303 millones de decisiones, 5 h 9 min en una MacBook Air M4 |
+| Entrenamiento | 444 millones de decisiones, 7 h 24 min en una MacBook Air M4 |
 | Física | La de los luchadores de masa (`main` en `affddde`) |
 
 ## 1. El problema, con las palabras del curso
@@ -118,13 +120,28 @@ $$r = \text{peso}\cdot\big(\gamma\,\Phi(s') - \Phi(s)\big),\qquad \Phi = \text{p
 
 **El adelanto se devuelve** si el rival se escapa, así que no hay nada que cosechar.
 
-Dos veces la red encontró un truco que cumplía la recompensa pero no lo que yo quería. Es la *recompensa rota* que advierte el [curso 5.10](https://rayalucaria.org/ia_o26/agentes-ambientes/de-consecuencias-a-refuerzo/index.html). Cada vez se corrigió la señal, no la red:
+Varias veces la red encontró un truco que cumplía la recompensa pero no lo que yo quería. Es la *recompensa rota* que advierte el [curso 5.10](https://rayalucaria.org/ia_o26/agentes-ambientes/de-consecuencias-a-refuerzo/index.html). Cada vez se corrigió la señal, no la red:
 
 | Truco que encontró | Cómo se notó | Qué cambié |
 | --- | --- | --- |
 | Pegar sin terminar la pelea | 30 golpes por ronda y rondas de 30 s | El adelanto que se devuelve, en lugar de premiar cada golpe |
 | Esperar quieta a que el otro ataque | 64 % del tiempo quieta ante un rival inmóvil | +0.06 por metro que avanza hacia el rival y un costo por estar lejos |
 | Tirarse del escenario abrazada al rival | Solo 10 % de sus victorias eran limpias | Ganar cayendo vale 0.1 en lugar de 1, y caerse cuesta 0.1 extra |
+| Saltar a patear sin fijarse en la orilla | Con el premio a los golpes voladores se caía sola en 4.4 % de las rondas contra un muñeco inmóvil | Caerse cuesta 0.3 en lugar de 0.15, y el premio al golpe volador baja de 0.2 a 0.06 durante la fase 10 |
+
+### Premios de estilo
+
+Para que pelee con estilo hay premios chicos que se suman a la victoria. Lo que gana uno se le quita al rival, así que en el autojuego se compensan. Los cuenta el juez del simulador ([Judge.cs](../Assets/GangFight/Runtime/Dojo/Judge.cs)):
+
+| Premio | Cuánto | Cuándo |
+| --- | ---: | --- |
+| Cadena | 0.08 | Cada golpe que alarga la cadena, del tercero al duodécimo |
+| Variedad | 0.05 | Cada tipo de golpe nuevo dentro de la misma cadena: puños, cabezazo, patada |
+| Remate | 0.15 | Sacar del escenario a alguien que ella lanzó o noqueó poco antes |
+| Golpe volador | 0.2 | Cada patada o cabezazo que conecta después de saltar. En el juego, la patada en el aire se echa para atrás como patada voladora y pega 1.4 veces más fuerte |
+| Malabar | 0.1 | Cada golpe a un rival que va por el aire, sin agarrarse de nada y con los pies a medio metro o más del suelo |
+
+Los golpes voladores y los malabares solo cobran las primeras 6 veces de cada ronda. Si no, le convendría patear a un rival noqueado en lugar de terminar la pelea.
 
 ## 6. Contra quién entrena
 
@@ -133,6 +150,7 @@ Un rival fijo enseña a ganarle a ese rival y nada más. Jugar contra alguien qu
 - **Autojuego.** Cerca de la mitad de las rondas son contra la versión más reciente de sí misma. Cuando ella mejora, su rival también.
 - **Liga.** El resto son versiones anteriores, los bots del juego, los genéticos y las redes que ya tenía el equipo. Los que más le ganan aparecen más seguido.
 - **Cazadores.** Son redes que solo entrenan para ganarle a una versión congelada. Encuentran sus puntos débiles y después entran a la liga. *DLB 7.13, entrenamiento adversario: aprender de los casos que te hacen fallar.*
+- **Énfasis.** Desde la fase 8 algunos rivales salen 4 veces más (`--enfasis`): las redes V4 y V5, y en la fase 10 también la CPU difícil, la versión publicada antes y el muñeco inmóvil.
 
 ## 7. El estilo, con LoRA
 
@@ -156,9 +174,35 @@ La regla fue tomar el estilo más alto que no perdiera más de 2 puntos: **λ = 
 
 En la fase 6 ese estilo se fundió en los pesos y la red siguió entrenando completa, todavía con premio a las cadenas. Por eso la versión final encadena todavía más golpes que la de λ = 0.75.
 
+### Segunda vez: golpes voladores
+
+En la fase 8 se repitió la receta con otro adaptador de rango 32, ahora con premio a los golpes voladores y a los malabares (sección 5). Validación con la semilla 6503, contra V4, V5, la CPU difícil, Genético grupo y los cazadores E y F:
+
+| Perilla λ | Golpes voladores por ronda | Golpes por ronda | Cadena más larga | Gana en validación |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 (la fase 7) | 0.73 | 10.1 | 8.5 | 78.6 % |
+| 0.5 | 0.95 | 11.3 | 9.3 | 81.4 % |
+| **1** | **1.08** | **12.1** | **9.8** | **79.5 %** |
+| 1.5 | 1.68 | 16.2 | 12.1 | 72.0 % |
+
+Con la misma regla se eligió **λ = 1**. La perilla también puede pasar de 1: con 1.5 las peleas son espectaculares, con 21 golpes por ronda y cadenas de 16.7 contra la CPU difícil, pero pierde 6.6 puntos. El adaptador se metió en los pesos con `exportar.py --perilla 1 --salida punto.pt`.
+
+### Tercera vez: ya no pasó la regla
+
+La fase 11 puso otra capa sobre la fase 10, con más premio al estilo. Validación con la semilla 6510, ahora también contra el cazador G y el muñeco inmóvil:
+
+| Perilla λ | Golpes voladores | Golpes | Cadena | Gana en validación | Contra el cazador E |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| **0 (la fase 10)** | **0.90** | **10.0** | **8.5** | **82.0 %** | **67.6 %** |
+| 0.25 | 0.96 | 10.3 | 8.9 | 81.4 % | 56.7 % |
+| 0.5 | 1.08 | 10.7 | 9.1 | 79.2 % | 57.8 % |
+| 0.75 | 1.27 | 12.0 | 10.1 | 78.8 % | 51.8 % |
+
+Contra V4, V5 y la CPU difícil todas quedan parejas, entre 93 % y 99 %. Pero con cualquier perilla le gana unos 10 puntos menos al cazador E: entre más acrobacias hace, más fácil es encontrarle la falla. Por eso se publicó la fase 10 sin esta capa.
+
 ## 8. Bitácora: qué hice, qué pasó y qué cambié
 
-Las fases 1 a 6 se entrenaron el 4 de diciembre de 2026 en una MacBook Air M4 de 16 GB, con la física de `main` en `5018c07`. La fase 7 se entrenó el 5 de diciembre con la de `affddde`, que trajo los luchadores de masa. Los datos crudos están en `results/jaguar-2026-12-03/`, que se queda en esta computadora.
+Las fases 1 a 6 se entrenaron el 4 de diciembre de 2026 en una MacBook Air M4 de 16 GB, con la física de `main` en `5018c07`. Las fases 7 a 11 y los cazadores F, G y H se entrenaron el 5 de diciembre con la de `affddde`, que trajo los luchadores de masa. Los datos crudos están en `results/jaguar-2026-12-03/`, que se queda en esta computadora.
 
 | Paso | Qué hice | Qué pasó | Qué decidí |
 | --- | --- | --- | --- |
@@ -179,14 +223,23 @@ Las fases 1 a 6 se entrenaron el 4 de diciembre de 2026 en una MacBook Air M4 de
 | 15 | **Cazador E** contra la fase 6. 9.2 M, 12 min | Le ganó 72 % en 900 rondas, casi lo mismo que el D a la versión anterior | Parar aquí: cada cazador nuevo encuentra algo, y la prueba que falta es contra personas |
 | 16 | Juntar `main` con los luchadores de masa (#18) y medir otra vez la fase 6 | Ahora los brazos y la cabeza cuelgan sueltos. En validación bajó de 80.4 % a 78.7 %. A la CPU difícil le sigue ganando 97.6 %, pero al cazador D solo 51 %, antes 61 % | Entrenarla con la física nueva |
 | 17 | **Fase 7.** *Fine-tuning* de la fase 6 con los luchadores de masa, con la misma receta y la misma liga. 44.7 M, 40 min | En validación gana 79.5 %, contra 78.7 % de la fase 6, y entre ellas empatan: 49.7 % en 900 rondas. Encadena más golpes, 8.6 contra 8.1. Al cazador E, que estaba en su liga, le gana 68 %; la fase 6 le gana 40 % | Es la que se publica. La mejora es pequeña, pero aprendió con la física que se juega |
+| 18 | **Contar los movimientos pro.** El juez del simulador cuenta golpes voladores, malabares y, después, caídas solas | La fase 7 conectaba 0.73 golpes voladores y 0.37 malabares por ronda | Premiarlos con LoRA, como las cadenas |
+| 19 | **Cazador F** contra la fase 7. 12.1 M, 12 min | Le ganó 78 % en 900 rondas casi sin pegar: se queda lejos, la agarra y la lanza fuera. Con calor 1 en los dos lados, 74 % | Meterlo en la liga. Jugar más al azar no la protege |
+| 20 | **Fase 8.** LoRA de rango 32 sobre la fase 7, con premio a golpes voladores y malabares, y V4 y V5 4 veces más seguido. 27 M, 25 min | Con λ = 1, 48 % más golpes voladores y casi el mismo nivel: 79.5 % contra 78.6 %. Al cazador F le gana 48 %, antes 21 % | Meter el adaptador en los pesos con λ = 1 |
+| 21 | **Fase 9.** *Fine-tuning* completo contra los cazadores A a F, con los premios de estilo. 54.4 M, 50 min | Más estilo: 1.16 golpes voladores y cadenas de 9.8. Al cazador F le gana 50 %. Pero a la CPU difícil le gana 95.6 %, antes 98.4 %, y pierde 47 a 53 contra la fase 7 | Buscarle el hueco nuevo |
+| 22 | **Cazador G** contra la fase 9. 11 M, 12 min. Contar las caídas solas | Le ganó 83 % con la misma idea que el F, pero a la fase 7 solo 50 %. La fase 9 se caía sola en 4.4 % de las rondas contra el muñeco inmóvil; la fase 7, en 0.9 % | Castigar más las caídas y bajar poco a poco el premio a los golpes voladores |
+| 23 | **Fase 10.** *Fine-tuning* desde la fase 9. Caer cuesta 0.3, el premio al golpe volador baja de 0.2 a 0.06, y V4, V5, la CPU difícil, la fase 7 y el muñeco salen 4 veces más. 60.5 M, 60 min | Le gana 62.7 % a la fase 7, y en validación 83.3 % contra 80.3 %. A los cazadores F y G les gana 55 % y 56 %, y se cae sola en 0.9 % de las rondas. Pero el estilo casi regresó al de la fase 7: 0.87 golpes voladores | Ponerle otra capa de estilo |
+| 24 | **Fase 11.** Otra capa LoRA de rango 32 sobre la fase 10, con premio al golpe volador de 0.3 y al malabar de 0.15. 25.4 M, 25 min | Con λ = 0.75, 41 % más golpes voladores y cadenas de 10.1, pero al cazador E le gana 52 % en lugar de 68 %. Ninguna perilla pasó la regla (sección 7) | Publicar la fase 10 sin esta capa |
+| 25 | **Cazadores H y «persona»** contra la fase 10. Las órdenes del segundo tardan 240 ms en cumplirse (`--reflejos 6`), como las de una persona | El H le ganó 72 %, menos que el F (78 %) y el G (83 %) a sus versiones. El de reflejos de persona solo llegó a 2.8 M de decisiones porque la Mac estaba ocupada, y le ganó 8 %. Con 2 M de estudio, los de reflejos de máquina ya ganaban más de la mitad | Publicar la fase 10 |
+| 26 | **Prueba final** de la fase 10, semilla 9601 | 97.5 % en 12,600 rondas, igual que la fase 7 contra esos 14 rivales. En el juego, 89 de 90 contra la CPU difícil | — |
 
 ## 9. Cómo se eligió y cómo se midió
 
 Es la regla del [curso](https://rayalucaria.org/ia_o26/aprendizaje-maquina/separar-los-datos/entrenamiento-y-prueba/index.html): las decisiones se toman con validación y la prueba se mira una sola vez.
 
 - **Entrenamiento.** Las peleas con las que aprendió.
-- **Validación.** Semillas 5001 a 6403. Con ellas elegí la fase, la perilla y el calor, que es qué tanto sortea entre sus opciones.
-- **Prueba.** Semilla 9501, que nadie había usado. Se corrió una vez, con la red ya elegida. Las versiones anteriores se probaron aparte, con la física de antes: la primera ganó 97.2 % con la semilla 9001 y la fase 6 ganó 97.6 % con la 9301.
+- **Validación.** Semillas 5001 a 6512. Con ellas elegí la fase, la perilla y el calor, que es qué tanto sortea entre sus opciones.
+- **Prueba.** Semilla 9601, que nadie había usado. Se corrió una vez, con la red ya elegida. Las versiones anteriores se probaron aparte: con la física de antes la primera ganó 97.2 % (semilla 9001) y la fase 6, 97.6 % (9301); con los luchadores de masa, la fase 7 ganó 97.4 % (9501).
 
 ### Resultado de la prueba
 
@@ -194,30 +247,32 @@ Es la regla del [curso](https://rayalucaria.org/ia_o26/aprendizaje-maquina/separ
 
 | Rival | Jaguar gana | Intervalo |
 | --- | ---: | ---: |
-| `chase` | 99.1 % | 98.3–99.5 |
-| CPU fácil | 99.0 % | 98.1–99.5 |
-| MiniZero v3 | 98.9 % | 98.0–99.4 |
-| `edge` | 98.8 % | 97.8–99.3 |
-| Controles al azar | 98.4 % | 97.4–99.1 |
-| Muñeco inmóvil | 98.3 % | 97.3–99.0 |
+| MiniZero v3 | 99.7 % | 99.0–99.9 |
+| `chase` | 98.9 % | 98.0–99.4 |
+| CPU fácil | 98.6 % | 97.5–99.2 |
+| `edge` | 98.6 % | 97.5–99.2 |
+| Controles al azar | 98.1 % | 97.0–98.8 |
+| Muñeco inmóvil | 98.0 % | 96.9–98.7 |
+| CPU normal | 97.9 % | 96.7–98.6 |
 | OZY_NN 5 M | 97.7 % | 96.5–98.5 |
-| CPU normal | 97.7 % | 96.5–98.5 |
-| CPU difícil | **97.7 %** | 96.5–98.5 |
-| Genético grupo | 97.2 % | 95.9–98.1 |
-| Genético duelo | 96.7 % | 95.3–97.7 |
-| NN 18.86 M | 95.9 % | 94.4–97.0 |
-| NN V4 +10 M | **94.3 %** | 92.6–95.7 |
-| NN V5 +10 M | **93.9 %** | 92.1–95.3 |
+| Genético grupo | 97.6 % | 96.3–98.4 |
+| CPU difícil | **97.4 %** | 96.2–98.3 |
+| Genético duelo | 97.2 % | 95.9–98.1 |
+| NN 18.86 M | 96.0 % | 94.5–97.1 |
+| NN V4 +10 M | **95.6 %** | 94.0–96.7 |
+| NN V5 +10 M | **93.7 %** | 91.9–95.1 |
 
-En total ganó 97.4 % de las 12,600 rondas, con cadenas de 9.6 golpes en promedio, y 96 % de sus victorias fueron limpias. Con la física de antes, la fase 6 había ganado 97.6 % con cadenas de 8.8. La validación de la fase 7 está en [validacion-masa.txt](../training/dojo/resultados/validacion-masa.txt).
+En total ganó 97.5 % de las 12,600 rondas. Por ronda conectó 1.06 golpes voladores y 0.57 malabares, con cadenas de 9.4 golpes, y 97 % de sus victorias fueron limpias. Contra estos 14 rivales queda igual que la fase 7, que ganó 97.4 %. Lo que cambió se ve frente a frente, donde le gana 62.7 % a la fase 7, y contra los cazadores (sección 10). Las validaciones de las fases 7 a 11 están en [validacion-masa.txt](../training/dojo/resultados/validacion-masa.txt) y [validacion-pro.txt](../training/dojo/resultados/validacion-pro.txt).
 
-Dentro del juego, con el ONNX que se juega y los luchadores de masa, ganó **89 de 90** rondas a la CPU difícil y 32 de 36 peleando sola contra tres CPU difíciles a la vez.
+Dentro del juego, con el ONNX que se juega, ganó **89 de 90** rondas a la CPU difícil y 30 de 36 peleando sola contra tres CPU difíciles a la vez. La fase 7 había ganado 89 y 32; con 36 rondas esa diferencia es ruido. Contra **Recompensa completa**, la red V6 que entró después en #22, ganó 99 de 100 duelos con las reglas de su piloto: Brawl de 45 s en Plataforma y Cenote, desde los dos lados.
 
 ## 10. Límites
 
-- **No se ha probado con personas.** Todos los números son contra redes y bots. Reacciona en 40 milésimas de segundo y una persona tarda unas 250, así que lo normal es que gane casi siempre. Falta comprobarlo jugando.
-- **Siempre se le puede estudiar.** Un cazador nuevo, entrenado 12 minutos solo para ganarle a la fase 6, le ganó 72 de cada 100 rondas. Cerrar el hueco de un cazador no cierra los del siguiente: la versión publicada ya le gana 68 % a ese cazador y entre 55 % y 74 % a los anteriores, pero a ella todavía no se le ha entrenado un cazador propio. Es propio de los juegos donde los dos mueven a la vez, como piedra, papel o tijera: a un jugador que no cambia se le puede encontrar una respuesta. Esos cazadores juegan millones de decisiones contra ella con reflejos de máquina, algo que una persona no puede hacer.
-- **Se cae sola de vez en cuando**, cerca de 2.5 % de las rondas. Su escenario más débil sigue siendo Trajineras, con 94.7 % de victorias.
+- **No se ha probado con personas.** Todos los números son contra redes y bots. Reacciona en 40 milésimas de segundo y una persona tarda unas 250. Para acercarse a eso se entrenó un cazador cuyas órdenes tardan 240 ms en cumplirse: con 2.8 millones de decisiones de estudio solo le gana 8 de cada 100 rondas. La misma red de partida, con reflejos de máquina, le gana la mitad. Ese cazador estudió menos que los otros porque la Mac estaba ocupada, así que el número favorece a Jaguar. Falta comprobarlo jugando.
+- **Siempre se le puede estudiar.** Un cazador nuevo, con reflejos de máquina y entrenado 12 minutos solo para ganarle a la versión publicada, le gana 72 de cada 100 rondas. A las versiones anteriores sus cazadores les ganaron 78 % y 83 %. Cerrar el hueco de un cazador no cierra los del siguiente, aunque la publicada ya les gana entre 55 % y 60 % a los cazadores E, F y G. Es propio de los juegos donde los dos mueven a la vez, como piedra, papel o tijera: a un jugador que no cambia se le puede encontrar una respuesta.
+- **Contra V4 y V5 se quedó en 94–96 %.** Ni sacarlas 4 veces más seguido en las fases 9 y 10 lo movió.
+- **Las acrobacias tienen precio.** Cada vez que hace más golpes voladores, los cazadores le ganan más (sección 7). La versión publicada hace 13 % más golpes voladores y 24 % más malabares que la fase 7, no más.
+- **Se cae sola en 1.2 % de las rondas.** Su escenario más débil sigue siendo Trajineras, con 94.6 % de victorias.
 - **Aprendió la física de los luchadores de masa** (`main` en `affddde`). Si vuelven a cambiar los golpes, los agarres o los brazos, conviene repetir la fase 7 con la física nueva (sección 11).
 - **Es una sola corrida**, con una semilla de entrenamiento.
 
@@ -226,23 +281,43 @@ Dentro del juego, con el ONNX que se juega y los luchadores de masa, ganó **89 
 Compila el simulador con **GangFight → Compilar → macOS para entrenamiento** y usa el Python del proyecto:
 
 ```sh
-# Seguir entrenando la red publicada 40 minutos después de un cambio de física, como en la fase 7
+J=results/jaguar-2026-12-03
+E=plataforma,coliseo,azotea,trajineras,templo,cenote,volcan,barranca,itam
+
+# Seguir entrenando la red publicada, por ejemplo 40 minutos después de un cambio de física, como en la fase 7
 .venv/bin/python training/dojo/entrenar.py results/jaguar-nueva \
-  --desde results/jaguar-2026-12-03/fase7-masa/punto.pt --reiniciar --minutos 40 \
-  --escenarios plataforma,coliseo,azotea,trajineras,templo,cenote,volcan,barranca,itam \
-  --liga results/jaguar-2026-12-03/cazador-*/cazador*.bin results/jaguar-2026-12-03/jaguar*.bin \
+  --desde $J/fase10-final/punto.pt --reiniciar --minutos 40 \
+  --escenarios $E --liga $J/cazador-*/cazador*.bin $J/jaguar*.bin --enfasis NN_V4_10M NN_V5_10M brawler:3 \
   --luchadores 2,2,2,2,3,4 --lote 8192 --epocas 3 --espejo 0.35 --ventaja 0.08 \
   --lr 3e-4 --lr-final 1e-4 --entropia 0.006 --entropia-final 0.002 \
-  --premios '{"iniciativa":0.06,"lejos":0.05,"variedad":0.05,"cadena":0.08,"remate":0.15,"caida":0.15,"sucia":0.9}'
+  --premios '{"iniciativa":0.06,"lejos":0.05,"variedad":0.05,"cadena":0.08,"remate":0.15,"caida":0.3,"sucia":0.9,"vuelo":0.2,"malabar":0.1}' \
+  --premios-final '{"iniciativa":0.03,"lejos":0.02,"cadena":0.05,"vuelo":0.06,"malabar":0.03}'
+
+# Una capa de estilo con LoRA, como la fase 8: solo aprenden A y B
+.venv/bin/python training/dojo/entrenar.py results/jaguar-estilo --desde $J/fase10-final/punto.pt --lora 32 --minutos 25 \
+  --escenarios $E --liga $J/cazador-*/cazador*.bin $J/jaguar*.bin --enfasis NN_V4_10M NN_V5_10M \
+  --luchadores 2,2,2,2,3 --lote 8192 --epocas 4 --freno 0.02 --espejo 0.25 --ventaja 0.15 --lr 1.2e-3 --lr-final 4e-4 \
+  --premios '{"iniciativa":0.06,"lejos":0.05,"variedad":0.05,"cadena":0.08,"remate":0.15,"caida":0.3,"sucia":0.9,"vuelo":0.2,"malabar":0.1}'
+# Probar perillas en validación y meter la elegida en los pesos
+.venv/bin/python training/dojo/exportar.py results/jaguar-estilo/punto.pt --perilla 0.5 --salida results/jaguar-estilo/perilla0.5.bin
+.venv/bin/python training/dojo/exportar.py results/jaguar-estilo/punto.pt --perilla 0.5 --salida results/jaguar-base/punto.pt
+
+# Un cazador: 12 minutos solo contra la red congelada. Con --reflejos 6 sus órdenes tardan 240 ms, como las de una persona,
+# y en el torneo hay que darle el mismo retraso con --retraso-a 6
+.venv/bin/python training/dojo/entrenar.py results/cazador-nuevo --desde $J/fase4/punto.pt --reiniciar --sin-fijos \
+  --liga RED.bin --minutos 12 --escenarios $E --luchadores 2 --lote 8192 --epocas 3 --espejo 0 \
+  --lr 5e-4 --lr-final 2e-4 --entropia 0.008 --entropia-final 0.002
+.venv/bin/python training/dojo/torneo.py results/torneo-cazador --a red:results/cazador-nuevo/liga/ULTIMA.bin --b red:RED.bin \
+  --escenarios todos --rondas 900 --calor 0.4 --semilla 6600
 
 # Ponerla en el juego (después hay que compilar)
 .venv/bin/python training/dojo/exportar.py results/jaguar-nueva/punto.pt
 
-# Medirla una sola vez, con el calor del juego y una semilla nueva (ya se usaron 9001, 9101, 9301, 9401 y 9501)
-SEMILLA=9601 CALOR=0.4 sh training/dojo/prueba_final.sh results/jaguar-nueva/liga/ULTIMA.bin results/prueba-nueva
+# Medirla una sola vez, con el calor del juego y una semilla nueva (ya se usaron 9001, 9101, 9301, 9401, 9501 y 9601)
+SEMILLA=9701 CALOR=0.4 sh training/dojo/prueba_final.sh results/jaguar-nueva/liga/ULTIMA.bin results/prueba-nueva
 ```
 
-Los argumentos exactos de cada fase están en `results/jaguar-2026-12-03/*/argumentos.json`. Las pruebas del código son `tests/test_dojo.py`.
+Los argumentos exactos de cada fase están en `results/jaguar-2026-12-03/*/argumentos.json`. Las semillas de validación ya usadas van de 5001 a 6512. Las pruebas del código son `tests/test_dojo.py`.
 
 ## 12. Preguntas que te pueden hacer
 
@@ -251,6 +326,12 @@ Los argumentos exactos de cada fase están en `results/jaguar-2026-12-03/*/argum
 **¿Por qué no minimax o MCTS, si es un juego?** Porque los dos mueven al mismo tiempo, 25 veces por segundo, y en cada turno hay 1,152 acciones posibles (9 rumbos × 2⁷ botones). Ese árbol no cabe. El crítico hace el papel de la [función de evaluación](https://rayalucaria.org/ia_o26/juegos/cuando-no-cabe/cortar-y-evaluar/index.html): estima qué tan buena es una posición sin jugarla hasta el final.
 
 **¿Hace trampa?** No lee tus botones. Su ventaja es que reacciona en 40 milésimas de segundo y nunca se distrae.
+
+**¿Le puede ganar una persona?** Puede pasar, sobre todo si encuentra la jugada de los cazadores: quedarse lejos, esperar a que llegue, agarrarla y lanzarla. Pero esos cazadores tienen reflejos de máquina. Uno con el retraso de una persona, 240 ms, le ganó 8 de cada 100 rondas, aunque estudió menos que los otros. La prueba que falta es jugar.
+
+**¿Cómo sabe qué es una patada voladora?** El juego ya la distingue: una patada que empieza en el aire se echa para atrás y pega 1.4 veces más fuerte. El juez del simulador cuenta cada patada o cabezazo que empezó en el aire y conectó, y le da un premio chico.
+
+**¿Por qué no hace más patadas voladoras?** Porque saltar la expone: en el aire no se puede defender y cerca de la orilla se cae. Con la perilla de estilo en 1.5 hacía más del doble de golpes voladores, pero perdía fuerza y los cazadores le ganaban más. Se publicó la versión que gana más, que hace algunos más que antes.
 
 **¿Cómo sabes que no memorizó las peleas?** Porque la prueba final usó semillas que no vio al entrenar ni al elegir la red.
 
