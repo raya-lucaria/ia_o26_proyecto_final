@@ -2,7 +2,7 @@
 
 El repositorio tenía **248 archivos de redes** y solo **145 son distintos**. Los otros 103 son copias exactas. Ninguna red se editó, movió ni borró al hacer esta lista.
 
-- La lista completa, archivo por archivo, está en [Redes.csv](Redes.csv). Ya incluye a Jaguar, así que son 249. La columna `copia_exacta_de` dice cuáles sobran.
+- La lista completa, archivo por archivo, está en [Redes.csv](Redes.csv). Incluye a Jaguar y a Recompensa completa, así que son 250. La columna `copia_exacta_de` dice cuáles sobran.
 - Se vuelve a generar con `python3 training/inventario_redes.py`.
 
 ## Las que se pueden jugar, de más fuerte a más débil
@@ -21,6 +21,8 @@ Un torneo de todos contra todos en los nueve escenarios, con la física real de 
 | MiniZero v1 | `MiniZero/Seed41.txt` | Paris | 24 · 689 | 32.6 % | No |
 | LSTM 10 M | `V4/LSTM10000050.onnx` | Ozy | 526 · 863,516 | 15 de 72 | Sí |
 | LSTM piloto | `V4/Lstm128.onnx` | Ozy | 526 · 863,516 | 3 de 72 | No |
+
+**Recompensa completa** también está en el selector. Usa la LSTM V6 de 566 entradas y la semilla 41. En su prueba reservada de 800 duelos ganó 260 rondas. Se evaluó en un protocolo de duelos diferente del torneo de esta tabla. [Registro del piloto](../entrenamientos.md#ppo--recompensas-en-duelos-brawl--5-y-6-de-diciembre-de-2026)
 
 Para comparar, en el mismo torneo la CPU del juego ganó entre 68 % y 69 %, Genético grupo 64.1 %, `chase` 46.3 %, `edge` 46.5 % y los controles al azar 12.6 %.
 

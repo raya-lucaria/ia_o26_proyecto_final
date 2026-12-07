@@ -42,6 +42,8 @@ def familia(nombre):
         return "V3 (86 entradas, interfaz retirada)"
     if "lstm" in nombre.lower():
         return "LSTM"
+    if "Policies/V6/" in nombre:
+        return "LSTM V6 (566 entradas)"
     if "V5" in nombre or "nn-v5" in nombre:
         return "NN V5 (565 entradas)"
     return "NN V4 (526 entradas)"

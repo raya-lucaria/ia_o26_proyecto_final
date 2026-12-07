@@ -4,6 +4,8 @@ using System.Linq;
 
 namespace GangFight
 {
+    internal enum DuelRewardProfile { Control, Tiempo, Lanzamiento, Completa }
+
     public sealed class RunOptions
     {
         internal static readonly float DefaultHalfSize = 5f * MathF.Sqrt(1.5f);
@@ -19,6 +21,10 @@ namespace GangFight
         internal bool ImmediateGripCleanup;
         public int Fighters = 2, Arenas = 1, Seed = 41;
         internal int ObservationVersion = 4;
+        internal DuelRewardProfile? DuelProfile;
+        internal float DuelGamma = .995f, DuelTimeoutPenalty = -.75f;
+        internal float ActivePotential = .02f, KoPotential = .06f, ActiveConversion = .04f, KoConversion = .08f;
+        internal string DuelLog;
         internal int? PlacementSeed;
         internal int PerturbedProp = -1;
         internal bool TrackProps;
@@ -62,7 +68,24 @@ namespace GangFight
             options.RecordCommands = Array.IndexOf(args, "--gf-record-commands") >= 0;
             options.Shaping = Array.IndexOf(args, "--gf-shaping") >= 0;
             options.Seed = Integer(args, "--gf-seed", 41, int.MinValue, int.MaxValue);
-            options.ObservationVersion = Integer(args, "--gf-observations", 4, 4, 5);
+            options.ObservationVersion = Integer(args, "--gf-observations", 4, 4, 6);
+            string profile = Read(args, "--gf-duel-reward");
+            options.DuelProfile = profile switch
+            {
+                null => null,
+                "control" => DuelRewardProfile.Control,
+                "tiempo" => DuelRewardProfile.Tiempo,
+                "lanzamiento" => DuelRewardProfile.Lanzamiento,
+                "completa" => DuelRewardProfile.Completa,
+                _ => throw new ArgumentException($"Perfil de recompensa desconocido: {profile}.")
+            };
+            options.DuelGamma = Number(args, "--gf-duel-gamma", options.DuelGamma, .001f, 1);
+            options.DuelTimeoutPenalty = Number(args, "--gf-duel-timeout-penalty", options.DuelTimeoutPenalty, -1, 0);
+            options.ActivePotential = Number(args, "--gf-duel-active-potential", options.ActivePotential, 0, 1);
+            options.KoPotential = Number(args, "--gf-duel-ko-potential", options.KoPotential, 0, 1);
+            options.ActiveConversion = Number(args, "--gf-duel-active-conversion", options.ActiveConversion, 0, 1);
+            options.KoConversion = Number(args, "--gf-duel-ko-conversion", options.KoConversion, 0, 1);
+            options.DuelLog = Read(args, "--gf-duel-log");
             if (Array.IndexOf(args, "--gf-placement-seed") >= 0)
                 options.PlacementSeed = Integer(args, "--gf-placement-seed", 0, int.MinValue, int.MaxValue);
             options.PerturbedProp = Integer(args, "--gf-perturb-prop-id", -1, 0, 2);
@@ -148,6 +171,13 @@ namespace GangFight
                 throw new ArgumentException("--gf-frame-dir requiere --gf-mode evaluate.");
             if (options.ReplayFile != null && !options.Evaluate)
                 throw new ArgumentException("--gf-replay requiere --gf-mode evaluate.");
+            if (options.DuelProfile.HasValue && (!options.Brawl || options.Fighters != 2 || options.Shaping ||
+                options.Timeout != 45 || options.Stage is not ("plataforma" or "cenote") ||
+                mode is not ("evaluate" or "ffa") || mode == "ffa" && options.ObservationVersion != 6))
+                throw new ArgumentException("El piloto de recompensas requiere duelo Brawl con reloj de 45 s.");
+            bool requestsClockPolicy = options.Roles.Concat(options.OpponentPool).Any(ModelRoles.IsClockModel);
+            if ((options.ObservationVersion == 6 || (!options.Session && requestsClockPolicy)) && !options.DuelProfile.HasValue)
+                throw new ArgumentException("Las observaciones V6 requieren un perfil de recompensas.");
             return options;
         }
 
