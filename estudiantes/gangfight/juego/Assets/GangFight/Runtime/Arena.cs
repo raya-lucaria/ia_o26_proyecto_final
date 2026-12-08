@@ -81,6 +81,8 @@ namespace GangFight
         private readonly Genetic.GeneticController[] controllers;
         // Contadores de la ronda por asiento, para el fitness del genético (--gf-mode evolve).
         private readonly Genetic.RoundResult[] stats;
+        // Lanzamientos, noqueos y combos de noqueo con eliminación de cada asiento (bonos del fitness).
+        private readonly Genetic.CombatTracker[] combat;
         // Azar del bot random: en evolve sale de la semilla de la ronda, igual en todas las arenas.
         private System.Random botRandom;
         private readonly string[] roles;
@@ -180,6 +182,7 @@ namespace GangFight
             brains = new BrawlerBot[fighters.Length];
             controllers = new Genetic.GeneticController[fighters.Length];
             stats = new Genetic.RoundResult[fighters.Length];
+            combat = new Genetic.CombatTracker[fighters.Length];
             botRandom = random;
             roles = (string[])options.Roles.Clone();
             spawnOrder = new int[fighters.Length];
@@ -559,7 +562,10 @@ namespace GangFight
             thrownProps.Clear();
             heldProps.Clear();
             for (int i = 0; i < stats.Length; i++)
+            {
                 stats[i] = new Genetic.RoundResult();
+                combat[i] = new Genetic.CombatTracker(i, stats[i]);
+            }
             // En evolve, la colocación sale de la semilla de la ronda y no del azar acumulado de la arena.
             System.Random layout = setup.HasValue ? new System.Random(setup.Value.Seed) : random;
 
@@ -756,6 +762,10 @@ namespace GangFight
                             fallStats.RivalsStanding++;
                 }
                 int credited = fighter.EjectionCredit(Tick);
+                // Si lo tocaron varios, el bono va al último que lo tocó; el registro conserva el -2 de ambiguo.
+                int bonusCredit = credited == -2 ? fighter.LastToucher(Tick) : credited;
+                foreach (Genetic.CombatTracker tracker in combat)
+                    tracker?.Eliminated(fighter.Slot, bonusCredit, Tick);
                 foreach (Fighter survivor in fighters)
                     survivor.ReleaseFrom(fighter);
                 Vector3 where = fighter.Position;
@@ -1027,6 +1037,13 @@ namespace GangFight
 
         public void Record(string type, int slot, int other = -1)
         {
+            // "ko" llega con la víctima en slot y el atacante en other; "throw" con el lanzador y el lanzado.
+            if (type == "ko" || type == "throw")
+                foreach (Genetic.CombatTracker tracker in combat)
+                    if (type == "ko")
+                        tracker?.Ko(slot, other, Tick);
+                    else
+                        tracker?.Throw(slot, other, Tick);
             if (slot >= 0 && slot < stats.Length && stats[slot] != null)
             {
                 Genetic.RoundResult s = stats[slot];

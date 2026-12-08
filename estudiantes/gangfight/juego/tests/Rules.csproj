@@ -16,6 +16,7 @@
     <Compile Include="../Assets/GangFight/Runtime/Genetic/GeneticController.cs" />
     <Compile Include="../Assets/GangFight/Runtime/Genetic/GeneticOperators.cs" />
     <Compile Include="../Assets/GangFight/Runtime/Genetic/Fitness.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/CombatTracker.cs" />
     <Compile Include="../Assets/GangFight/Runtime/Genetic/Schedule.cs" />
     <Compile Include="../Assets/GangFight/Runtime/Genetic/EvolutionCore.cs" />
     <Compile Include="../Assets/GangFight/Runtime/Genetic/RunFiles.cs" />

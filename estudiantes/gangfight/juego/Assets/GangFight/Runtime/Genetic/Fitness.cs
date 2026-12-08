@@ -16,6 +16,8 @@ namespace GangFight.Genetic
         public bool Fell;
         public int RivalsStanding;
         public int Hits, AirHits, Grabs, Punches, Kicks, Headbutts, Throws, Jumps;
+        /// <summary>Lanzamientos de rivales (no objetos), noqueos, eliminaciones acreditadas y combos (ver CombatTracker).</summary>
+        public int RivalThrows, Knockouts, Ejections, KoEjections, KoThrowEjections;
         public int[] ManeuverStarts;
     }
 
@@ -26,6 +28,13 @@ namespace GangFight.Genetic
         public const double PerHit = .02, MaxHitBonus = .2;
         /// <summary>Caer siempre cuesta; caer mientras algún rival sigue arriba cuesta además mucho más (una sola vez).</summary>
         public const double Fall = -.25, FallWithRivalsUp = -.75;
+        /// <summary>
+        /// Agarrar y lanzar: bono chico por lanzar a un rival, algo mayor por noquear, y grande por los combos.
+        /// Noquear y sacar al rival en 4 s da KoEjection; noquearlo, lanzarlo en 3 s y que ese lanzamiento lo saque da
+        /// KoThrowEjection en su lugar. Todos los bonos juntos, golpes incluidos, suman menos que ganar.
+        /// </summary>
+        public const double PerRivalThrow = .03, MaxRivalThrowBonus = .09, PerKnockout = .06, MaxKnockoutBonus = .18;
+        public const double KoEjection = .25, KoThrowEjection = .5, MaxComboBonus = .5;
         public const int DescriptorLength = 8 + Genome.ManeuverSlots;
 
         public static double Round(RoundResult r, string opponent, float timeLimit)
@@ -43,7 +52,10 @@ namespace GangFight.Genetic
                 return r.Outcome == Outcome.Win ? score : Math.Min(score, 0);
             if (r.SelfEjection)
                 score += SelfEjection;
-            return score + Math.Min(MaxHitBonus, PerHit * r.Hits);
+            return score + Math.Min(MaxHitBonus, PerHit * r.Hits)
+                + Math.Min(MaxRivalThrowBonus, PerRivalThrow * r.RivalThrows)
+                + Math.Min(MaxKnockoutBonus, PerKnockout * r.Knockouts)
+                + Math.Min(MaxComboBonus, KoEjection * r.KoEjections + KoThrowEjection * r.KoThrowEjections);
         }
 
         /// <summary>Tasas por ronda de 8 conductas, cada una como t/(1+t), más el uso relativo de cada maniobra.</summary>
