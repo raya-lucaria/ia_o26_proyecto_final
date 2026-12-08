@@ -12,7 +12,8 @@ namespace GangFight
     {
         public const int Port = 47777;
         // Raise it whenever a message layout changes: older builds then refuse to connect instead of misreading.
-        public const byte Version = 1;
+        // 2: seats carry their costume (color and dough tone).
+        public const byte Version = 2;
         public const byte Discover = 1, Offer = 2, Hello = 3, Welcome = 4, Input = 5, Lobby = 6, Snapshot = 7, Bye = 8;
         // Physics steps per second on the host.
         public const float TickRate = 50;

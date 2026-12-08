@@ -15,7 +15,7 @@ namespace GangFight
         private MatchDirector director;
         private Genetic.EvolutionDriver evolution;
         private Academy academy;
-        private StreamWriter events;
+        private StreamWriter events, duelEvents;
         private EvaluationFrames frames;
         private int smokeStep;
         private Vector3 smokeOrigin;
@@ -43,11 +43,20 @@ namespace GangFight
             {
                 string[] args = Environment.GetCommandLineArgs();
                 options = RunOptions.Parse(args, playable);
+                if (options.Dojo)
+                {
+                    gameObject.AddComponent<Dojo.DojoRunner>().Begin(options, args);
+                    return false;
+                }
                 previousSimulation = Physics.simulationMode;
                 Physics.simulationMode = SimulationMode.Script;
                 configured = true;
                 Time.fixedDeltaTime = StepSeconds;
                 Application.runInBackground = !options.Session;
+                // The player remembers the quality level of its last run, and headless runs leave the lowest one behind: blurry
+                // textures, no reflections and one bone per vertex.
+                if (Visuals.Enabled)
+                    QualitySettings.SetQualityLevel(QualitySettings.names.Length - 1, true);
                 if (!options.Session)
                 {
                     QualitySettings.vSyncCount = 0;
@@ -59,6 +68,16 @@ namespace GangFight
                     string path = Path.GetFullPath(options.EventFile);
                     Directory.CreateDirectory(Path.GetDirectoryName(path));
                     events = new StreamWriter(new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read))
+                    {
+                        AutoFlush = true
+                    };
+                }
+
+                if (options.DuelLog != null)
+                {
+                    string path = Path.GetFullPath(options.DuelLog);
+                    Directory.CreateDirectory(Path.GetDirectoryName(path));
+                    duelEvents = new StreamWriter(new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read))
                     {
                         AutoFlush = true
                     };
@@ -91,12 +110,18 @@ namespace GangFight
                     {
                         RunOptions arenaOptions = layouts == null ? options
                             : options.WithRoles(new[] { "genetic" }.Concat(Genetic.Schedule.RivalsOf(layouts[i])).ToArray());
-                        arenas[i] = new Arena(transform, new Vector3(i * 42, 0, 0), arenaOptions, i, Sink(), null, replay);
+                        arenas[i] = new Arena(transform, new Vector3(i * 42, 0, 0), arenaOptions, i, Sink(), null, replay,
+                            duelOutput: duelEvents == null ? null : duelEvents.WriteLine);
                     }
-                bool v5 = options.Learning && options.ObservationVersion == 5;
-                Debug.Log(v5
-                    ? $"GANGFIGHT_INTERFACE {FighterAgent.ObjectBehavior} observations={FighterAgent.ObjectObservationCount}"
-                    : $"GANGFIGHT_INTERFACE {FighterAgent.Behavior} observations={FighterAgent.ObservationCount}");
+                int observationVersion = options.Learning ? options.ObservationVersion :
+                    options.Roles.Any(ModelRoles.IsClockModel) ? 6 : options.Roles.Any(ModelRoles.IsObjectModel) ? 5 : 4;
+                (string behavior, int width) = observationVersion switch
+                {
+                    6 => (FighterAgent.ClockBehavior, FighterAgent.ClockObservationCount),
+                    5 => (FighterAgent.ObjectBehavior, FighterAgent.ObjectObservationCount),
+                    _ => (FighterAgent.Behavior, FighterAgent.ObservationCount)
+                };
+                Debug.Log($"GANGFIGHT_INTERFACE {behavior} observations={width}");
                 if (options.Session)
                 {
                     // The play session builds its own arenas for menus, stages and matches.
@@ -151,7 +176,10 @@ namespace GangFight
         private void ResetArenas()
         {
             foreach (Arena arena in arenas)
+            {
+                arena.RecordDuelProgress();
                 arena.Reset();
+            }
         }
 
         private void LateUpdate()
@@ -183,7 +211,7 @@ namespace GangFight
                 director?.AfterPhysicsStep();
                 frames?.Capture(arenas[0]);
 
-                if (options.Evaluate && arenas[0].Finished)
+                if (options.Evaluate && (arenas[0].Finished || arenas[0].Recovery?.Finished == true))
                 {
                     events?.Flush();
                     frames?.Report(arenas[0].ElapsedTicks);
@@ -199,7 +227,10 @@ namespace GangFight
                     TestSimulation();
                 else if (options.BrawlSmoke)
                 {
-                    new BrawlSmoke(transform).Run();
+                    if (Environment.GetCommandLineArgs().Contains("--gf-duel-smoke"))
+                        DuelRewardSmoke.Run(transform);
+                    else
+                        new BrawlSmoke(transform).Run();
                     enabled = false;
                     Application.Quit();
                 }
@@ -331,6 +362,10 @@ namespace GangFight
                 Physics.simulationMode = previousSimulation;
                 Time.timeScale = 1;
             }
+            if (duelEvents != null && arenas != null)
+                foreach (Arena arena in arenas)
+                    arena?.RecordDuelProgress();
+            duelEvents?.Dispose();
             events?.Dispose();
             frames?.Dispose();
         }

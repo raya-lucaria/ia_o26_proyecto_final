@@ -1,13 +1,17 @@
 # Registro de entrenamiento de GangFight
 
-Actualizado el 1 de diciembre de 2026.
+Actualizado el 7 de diciembre de 2026.
 
 | Línea | Base acordada | Última versión disponible | Presupuesto medido |
 | --- | --- | --- | --- |
 | **NN · PPO, 3×512 Swish** | Checkpoint denso de **8.860.119 decisiones** derivado de OZY_NN de 5 M | **NN 18,86 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4/checkpoint.pt) | **10.000.147 decisiones nuevas** en **2 h 53 min 52 s** de proceso durante la corrida nocturna |
 | **NN + LSTM · PPO, 2×512 Swish + LSTM de 128** | Transferencia de las dos primeras capas de **OZY_NN de 5 M** al actor y al crítico recurrentes | **NN + LSTM 10 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4/checkpoint.pt) | **10.000.050 decisiones nuevas** en **2 h 58 min 35 s** de proceso durante la corrida nocturna |
+| **LSTM · PPO de recompensas para duelos** | LSTM V5 de +30 M con una entrada adicional de reloj | **Recompensa completa**, semilla 41 · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) | **25.001.387 decisiones nuevas** entre 12 ramas, **11 h 35 min** de proceso |
+| **LSTM V6 · continuación con cargo por caída** | Recompensa completa, semilla 41, paso **2.083.386** | **Recompensa completa +30 M**, paso **32.083.461** · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) | **30.000.075 decisiones nuevas**, **12 h 56 min** de proceso |
 | **MiniZero · familia AlphaZero adaptada** | Genealogía propia. La v3 continúa los pesos de MiniZero v2 | **MiniZero v3** en Unity, [V3Selected.txt](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt). El [piloto de planificación](training/minizero/planning-cooperative-evaluated/RESULTADOS.md) es la iteración experimental posterior de esta rama | **4 min 13 s** de trabajo medido para v3, incluido entrenamiento, validación y prueba. Se entrenaron **3 × 768 episodios** y se publicó el checkpoint de 512 episodios de la semilla 43 |
 | **Algoritmo genético · reglas con genes y maniobras** | Semillas de `chase` y `edge`, más maniobras al azar. La próxima corrida parte de **Genético duelo** y **Genético grupo** | [Duelo.json](Assets/GangFight/Resources/Genomes/Duelo.json) y [Grupo.json](Assets/GangFight/Resources/Genomes/Grupo.json) en Unity. Cada genoma es el estado completo: no hay checkpoint aparte | **4 h 51 min** de evolución en dos corridas, **588.800 rondas** simuladas |
+
+| **Jaguar · PPO con autojuego y LoRA, 3×512 Swish** | Pesos aleatorios, con entradas nuevas (343). Las redes anteriores entrenaron como rivales | **Jaguar** en Unity, [Jaguar.onnx](Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx). Explicación y bitácora en [docs/Jaguar.md](docs/Jaguar.md) | **444.448.239 decisiones** en **7 h 24 min**, semilla 41 |
 
 En PPO contamos **decisiones del entrenador**, una observación y una acción por muestra. Los tiempos de la corrida nocturna suman los procesos de entrenamiento, incluidos arranque, pausas y exportación. El trabajo de la noche sumó **5 h 52 min 27 s** para **20.000.197 decisiones nuevas**. Ambas corridas usaron el mismo jugador V4 del 25 de noviembre en un Mac ARM64 de 32 GB, semilla 41, dos simuladores con cuatro arenas cada uno y un hilo de PyTorch. Las configuraciones están guardadas con los modelos. [NN](results/overnight-2026-11-30-10m-10m/nn/config.yaml) · [NN + LSTM](results/overnight-2026-11-30-10m-10m/nn-lstm/config.yaml)
 
@@ -246,16 +250,124 @@ Los hitos de esta familia se registran por episodio o actualización del optimiz
 | **Generación 400 de s41** | Embestida aprendida: avanzar mientras patea, da un cabezazo, alza los brazos y agarra, todo en una decisión, a 1,4–1,9 m del rival | `Duelo.json` | `genetico_s41_g400_embestida.mp4` · pendiente |
 | **Generación 750 de s44** | Margen al borde de 0,92 m (1,91 m cuando carga a alguien) y suelta los agarres tras 8 decisiones. Gana 43 % en peleas de 4 | `Grupo.json` | `genetico_s44_g750_grupo.mp4` · pendiente |
 
+## Jaguar
+
+Red densa de 709.648 parámetros entrenada del 4 al 5 de diciembre de 2026 en una MacBook Air M4 de 16 GB, con la física completa de pelea: las fases 1 a 6 sobre el juego del commit `5018c07` y de la 7 en adelante sobre `affddde`, que trajo los luchadores de masa. Usa un simulador propio, `--gf-mode dojo`, que llega a unas 37.000 decisiones por segundo. La explicación, la bitácora con lo que salió mal y los límites están en [docs/Jaguar.md](docs/Jaguar.md).
+
+| Fase | Punto de partida | Decisiones nuevas | Total | Tiempo | Qué buscaba |
+| --- | --- | ---: | ---: | ---: | --- |
+| 1 · Duelos | Pesos aleatorios | 26.277.581 | 26.277.581 | 27 min | Pelear en los nueve escenarios |
+| 2 · Iniciativa y grupos | Fase 1, en 24,1 M | 62.235.242 | 86.348.225 | 60 min | Dejar de esperar quieta |
+| 3 · Victorias limpias | Fase 2 | 70.747.395 | 157.095.620 | 70 min | No tirarse con el rival |
+| 4 · Defensa | Fase 3 | 47.786.442 | 204.882.062 | 45 min | Cerrar los huecos que encontraron dos redes cazadoras |
+| 5 · Estilo con LoRA | Fase 4 congelada, rango 32 | 20.173.279 | 225.055.341 | 22 min | Cadenas de golpes más largas |
+| 6 · Defensa con estilo | Fase 5 fundida en los pesos, λ = 0,75 | 32.804.263 | 257.859.604 | 45 min | Cerrar el hueco que encontró el cuarto cazador |
+| 7 · Luchadores de masa | Fase 6 | 44.672.338 | 302.531.942 | 40 min | Aprender la física nueva: brazos y cabeza sueltos |
+| 8 · Golpes voladores con LoRA | Fase 7 congelada, rango 32 | 27.024.861 | 329.556.803 | 25 min | Patadas voladoras y malabares |
+| 9 · Defensa con acrobacias | Fase 8 fundida en los pesos, λ = 1 | 54.401.223 | 383.958.026 | 50 min | Cerrar el hueco del cazador F |
+| 10 · Fuerza y cuidado | Fase 9 | 60.490.213 | 444.448.239 | 60 min | Cerrar el hueco del cazador G y dejar de caerse sola |
+
+**Prueba final.** 12.600 rondas con la semilla nueva 9601 contra 14 rivales en los nueve escenarios: **97,5 %** de victorias, 97,4 % contra la CPU difícil, 95,6 % contra NN V4 +10 M y 93,7 % contra NN V5 +10 M. Frente a frente le gana 62,7 % a la fase 7, que se publicó antes. Una capa de estilo más, la fase 11 (25.437.716 decisiones, 25 min), no se publicó porque la hacía más fácil de explotar. [Resultados](training/dojo/resultados/prueba-final.txt)
+
+Los puntos de control quedan en esta computadora, en `results/jaguar-2026-12-03/fase10-final/punto.pt` (la publicada), `fase7-masa/punto.pt` (la anterior), `fase8-acrobacias/punto.pt` y `fase11-estilo/punto.pt` (adaptadores LoRA aparte) y `fase4/punto.pt` (sin estilo). El ONNX publicado tiene SHA-256 `c90c4e493bfca28ee42f31b089e6388ff61c329e83b4fa1a371a8862496c2913`.
+
+## PPO · Recompensas en duelos Brawl · 5 y 6 de diciembre de 2026
+
+Los cuatro perfiles parten de `30M-30000134.pt`, la LSTM V5 de objetos (`30.000.134` decisiones de esa continuación, tras su base recurrente de `10.000.050`). Se transfirieron actor y crítico a V6, con la misma red de dos capas de 512, LSTM de 128 y ocho ramas de acción. La única entrada nueva fue el reloj de 45 s. Su columna empezó en cero y reprodujo los logits, el valor y la memoria antes de entrenar. La V5 ya veía si el rival estaba en KO. La recompensa captura ese estado en el instante del lanzamiento. Todas las ramas empezaron con Adam nuevo. [Protocolo](docs/propuesta_entrenamiento_ppo.md#perfiles-orden-de-prueba-y-criterios-de-entrega)
+
+La corrida usó la revisión `affddde` más los cambios del piloto, macOS ARM64, dos arenas por mapa y un hilo de PyTorch. Plataforma usó las semillas 41, 51 y 61. Cenote usó 42, 52 y 62. Los rivales de entrenamiento congelados fueron NN V4 +10 M y NN 16,86 M. Se alternaron ambos lados y rivales. El número de rondas quedó casi 50/50 por rival, mientras que el reparto de decisiones fue 57/43 por la distinta duración de las rondas. Los mapas quedaron aproximadamente 50/50 en decisiones.
+
+| Perfil | Tiempo agotado | Potencial por lanzar | Bono por expulsión | Decisiones nuevas, s41 + s51 + s61 |
+| --- | ---: | :---: | :---: | ---: |
+| Control | 0 | — | — | 6.250.369 |
+| Penalización por tiempo | −0,75 | — | — | 6.250.342 |
+| Lanzamiento | −0,75 | Sí | — | 6.250.388 |
+| Recompensa completa | −0,75 | Sí | Sí | 6.250.288 |
+
+Los 25 M son el presupuesto total de doce ramas. Cada perfil reúne tres políticas independientes, entrenada cada una con unos 2,083 M. Primero se compararon Control y Penalización a 2 M por semilla. Después de la validación se ejecutaron las variantes con lanzamiento y se repartió el millón adicional entre las doce ramas. Se registraron **25.001.387 decisiones nuevas** al cerrar los cortes, **11 h 35 min** de proceso de entrenamiento y **16 h 43 min** hasta terminar la prueba.
+
+### Validación y elección de checkpoints
+
+En la validación inicial de 2.800 rondas, Penalización frente a Control dio **+1,08 pp** de victorias (IC 95 % de −2,33 a +4,50). En las 10.000 rondas de validación final, en el corte ampliado Lanzamiento frente a Penalización dio **+4,58 pp** (de +0,33 a +8,83) y Completa frente a Lanzamiento dio **−4,58 pp** (de −8,17 a −0,92). La selección fijó el mismo corte para los cuatro perfiles de cada semilla, con aproximadamente 2,083 M para 41 y 61, y 2 M para 51. La base congelada ganó **151/400 (37,75 %)** en validación. Lanzamiento igualó ese promedio con los cortes elegidos (**453/1.200**). La prueba reservada comparó las doce políticas entrenadas.
+
+### Prueba reservada · datos para la presentación
+
+Se jugaron 9.600 rondas en Plataforma y Cenote contra CPU difícil y Genético duelo, con las semillas de evaluación 326001–326100 y ambos lados. Cada celda por semilla tiene 800 rondas, 200 por cruce. Los totales cuentan como victorias únicamente los triunfos reglamentarios.
+
+| Perfil | Semilla 41 | Semilla 51 | Semilla 61 | Total | Por tiempo | Caídas propias | Caídas propias sin crédito al rival | Expulsiones por lanzamiento |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Control | 259/800 | 275/800 | 281/800 | 815/2.400 (34,0 %) | 103 | 1.482 | 105 | 2/567 (0,35 %) |
+| Penalización por tiempo | 277/800 | 281/800 | 256/800 | 814/2.400 (33,9 %) | 86 | 1.500 | 116 | 8/594 (1,35 %) |
+| Lanzamiento | 279/800 | 269/800 | 261/800 | 809/2.400 (33,7 %) | 99 | 1.492 | 123 | 8/573 (1,40 %) |
+| Recompensa completa | 260/800 | 274/800 | 280/800 | 814/2.400 (33,9 %) | 80 | 1.506 | 135 | 10/661 (1,51 %) |
+
+| Cruce (600 rondas por perfil) | Control | Penalización | Lanzamiento | Completa |
+| --- | ---: | ---: | ---: | ---: |
+| Plataforma · CPU difícil | 95 | 104 | 99 | 112 |
+| Plataforma · Genético duelo | 170 | 148 | 160 | 146 |
+| Cenote · CPU difícil | 234 | 225 | 219 | 212 |
+| Cenote · Genético duelo | 316 | 337 | 331 | 344 |
+
+| Cambio entre perfiles | Diferencia de victorias | IC del 95 % |
+| --- | ---: | ---: |
+| Penalización frente a Control | −0,04 pp | −2,46 a +2,46 pp |
+| Lanzamiento frente a Penalización | −0,21 pp | −2,79 a +2,25 pp |
+| Completa frente a Lanzamiento | +0,21 pp | −2,29 a +2,79 pp |
+
+**Conclusión.** Las diferencias de victoria en la prueba quedaron por debajo del margen de +5 pp. Completa lanzó más, agotó menos rondas y convirtió 10 lanzamientos en expulsiones frente a 2 de Control y 8 de Lanzamiento. Cuatro de sus conversiones fueron contra alguien en KO. Las conversiones fueron escasas. Completa registró 1.506 caídas propias frente a 1.482 de Control y 135 frente a 105 sin crédito al rival. En el recálculo exploratorio emparejado, esa última diferencia fue de +1,25 pp (IC del 95 % de +0,04 a +2,50). La categoría aplica la ventana de contacto del marcador. La causa física de cada caída requeriría revisar el estado, las acciones y los contactos previos. Plataforma contra CPU difícil fue el cruce más débil para los cuatro perfiles.
+
+**Pesos iniciales, PPO y GAE.** El arranque común permitió medir recompensas sobre una política que ya sabía pelear y nos dio un control emparejado. El piloto deja abierta la comparación con V6 de pesos aleatorios a igual presupuesto. Todas las ramas usaron PPO y GAE con `γ = 0,995` y `λ = 0,95`. TensorBoard confirma actualizaciones del actor y el crítico. El efecto de actualizar pesos se puede medir con la base congelada y una continuación ante las mismas semillas reservadas. Para medir GAE, variar solo `λ` con PPO fijo y comparar ventajas, victorias y recuperación de borde. Para estudiar el recorte de PPO, mantener GAE fijo y variar el recorte en otro experimento. [PPO](https://arxiv.org/abs/1707.06347) · [GAE](https://arxiv.org/abs/1506.02438)
+
+**Siguiente entrenamiento recomendado.** Priorizar recuperación de borde y regreso a suelo firme en Plataforma contra CPU difícil. Empezar con duelos emparejados que incluyan caídas bajo presión y caídas sin crédito. Comparar la base congelada y un piloto de recuperación con control a igual presupuesto, conservando victorias como criterio principal. Para decidir origen de pesos, hacer una prueba separada V6 desde +30 M frente a V6 aleatoria con la misma recompensa, semillas y presupuesto.
+
+**Publicación jugable.** `model6:RecompensaCompleta` usa la semilla 41, elegida dentro de Completa por el mayor resultado de validación (145/400). El corte nominal es 2.083.334, con 2.083.386 decisiones guardadas. El reloj de la red llega a cero a los 45 s durante el juego interactivo, que conserva su reglamento normal. El ONNX tiene SHA-256 `4a989d612b774455372a5e412de95c3f27881a6c42f0cb2cdb74579608640e02`. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx)
+
+Los pesos PyTorch, los 12 ONNX seleccionados, el CSV por ronda, la selección sellada y los resultados por cruce se guardaron localmente en `results/recompensas-duelo/20261205-ppo-25m/`. [Lanzador](training/benchmarks/duel_rewards_run.py) · [Evaluador](training/evaluation/duel_rewards.py)
+
+## PPO · Continuación de Recompensa completa con cargo por caída · 6 y 7 de diciembre de 2026
+
+Corrida continua de una rama, semilla 41, sobre el juego `9264f5f` con los cambios de este experimento. Se reanudaron actor, crítico, Adam y contador del paso **2.083.386**. La meta absoluta fue **32.083.386**, con horizonte PPO de **32.099.770**. Cerró en **32.083.461**, con **30.000.075 decisiones nuevas** y **12 h 56 min** de proceso en macOS ARM64. Los hitos de +2 M y +5 M se guardaron sin detener la corrida. [Protocolo](docs/prompt_entrenamiento_completa_caidas.md) · [Lanzador](training/benchmarks/continue_falls_run.py)
+
+Se mantuvieron la LSTM V6 de 566 entradas, PPO con GAE (`γ = 0,995`, `λ = 0,95`), y el reloj de 45 s. Plataforma usó la semilla 41 y Cenote la 42, con dos arenas por mapa y la semilla 62041 para colocación. Los rivales congelados fueron NN V4 +10 M y NN 16,86 M. El cargo de **−0,25** se aplicó a **2.411 de 51.869 rondas** de entrenamiento. Solo lo recibió el aprendiz consciente al perder por una caída individual sin crédito al rival, agarre activo ni presión detectada en los últimos 200 ticks. Un impacto fuerte de un objeto libre sin dueño atribuible se registró como presión ambigua. La evaluación registró el cargo hipotético con el cobro desactivado.
+
+### Validación de los hitos
+
+Las 2.400 rondas de validación usaron las semillas 335001–335050, ambos lados y 100 rondas por cruce y modelo. Se eligió **+2 M** por tener más victorias en validación. El modelo que se añade al juego en esta entrega es el guardado al cierre de **+30 M**, para comparación desde el selector.
+
+| Hito | Victorias / 400 | Caídas propias | Caídas elegibles | Derrotas en ≤10 s | Tiempo agotado | Expulsiones por lanzamiento |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 135 | 246 | 10 | 143 | 19 | 4/96 |
+| +2 M | 145 | 240 | 6 | 134 | 15 | 2/118 |
+| +5 M | 141 | 242 | 12 | 133 | 17 | 1/73 |
+| +10 M | 141 | 242 | 11 | 141 | 17 | 1/127 |
+| +20 M | 141 | 227 | 5 | 119 | 32 | 0/116 |
+| +30 M | 133 | 231 | 7 | 109 | 36 | 1/206 |
+
+El hito de **+30 M** obtuvo **−0,50 pp de victorias** frente al original (IC pareado del 95 % de **−6,75 a +5,75 pp**). En Plataforma contra CPU difícil ambos ganaron **17/100**. El hito de cierre cayó menos y agotó más rondas. Los lanzamientos más frecuentes coincidieron con menos expulsiones confirmadas.
+
+### Prueba reservada y confirmación de +2 M
+
+Con las semillas 337001–337100, +2 M ganó **278/800** frente a **263/800** del original (+1,88 pp). La confirmación con las semillas 336001–336100 dio **265/800** frente a **286/800** (−2,63 pp). El consolidado dio **543/1.600 frente a 549/1.600**, una diferencia de **−0,38 pp** (IC del 95 % de −3,56 a +2,56). Las caídas propias pasaron de **1.017 a 990**. Las elegibles pasaron de **64 a 51**, una reducción puntual del **20,3 %** frente al objetivo del 25 %. Su diferencia absoluta fue de **−0,81 pp** (IC del 95 % de −2,06 a +0,44). En Plataforma contra CPU difícil, el cruce prioritario, el candidato ganó **74/400** frente a **84/400** del original.
+
+### Recuperación de borde y publicación
+
+En el banco reservado de Plataforma se usaron las semillas 338001–338025, ambos lados y dos condiciones. Los tres checkpoints completaron **0 recuperaciones de 100** dentro de cinco segundos. Las caídas fueron **9** en el original, **2** a +2 M y **11** a +30 M. El controlador de referencia había recuperado los 20 casos de desarrollo de cada condición.
+
+La evaluación favorece conservar **Recompensa completa** como referencia. El selector también ofrece **Recompensa completa +30 M** con el rol `model6:RecompensaCompleta30M`. Este ONNX corresponde al checkpoint `30M-32083461.pt` y su SHA-256 es `b6e243a9203af030b18b3717fa4992f2e16d9e7ab715d429f959a0e490dd2d61`. El juego interactivo conserva su reglamento habitual. El cargo por caída se activa explícitamente en entrenamiento. El manifiesto, los pesos PyTorch, los ONNX de los hitos y las rondas se guardaron localmente en `results/recompensas-duelo/completa-caidas-30m-20261206/`. [ONNX de +30 M](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) · [Evaluador](training/evaluation/continue_falls.py)
+
 ## Rivales del selector de CPU
 
-El selector de partidas ofrece **10 opciones**. A los tres niveles de CPU se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
+El selector de partidas ofrece **13 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, las dos versiones de Recompensa completa y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
 
 | Rival | Modelo incluido en la compilación |
 | --- | --- |
+| Jaguar | Red de 444 millones de decisiones con combos y golpes voladores, entrenada con los luchadores de masa. [ONNX jugable](Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx) |
 | NN 18,86 M | Política densa de **18.860.266 decisiones**. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN18860266.onnx) |
 | LSTM 10 M | Política recurrente de **10.000.050 decisiones** tras la transferencia de pesos. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx) |
 | NN V4 +10 M | Control de **10.000.153 decisiones nuevas** con 526 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx) |
 | NN V5 +10 M | Candidata de **10.000.242 decisiones nuevas** con 565 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx) |
+| Recompensa completa | Política V6 del piloto, semilla 41. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) |
+| Recompensa completa +30 M | Continuación V6 de la semilla 41 con **30.000.075 decisiones nuevas**. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) |
 | MiniZero v3 | Política seleccionada de la familia MiniZero. [Pesos jugables](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt) |
 
 ## Cómo registrar el siguiente hito

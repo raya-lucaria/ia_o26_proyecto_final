@@ -749,6 +749,21 @@ namespace GangFight
             new(0, 60), new(5, 52), new(12, 41), new(20, 28), new(28, 17), new(33.6f, 11.5f), new(35.3f, 10.2f), new(34.6f, 8.6f), new(31.5f, 6)
         };
 
+        internal static readonly Vector3 ConeFoot = new(-75, Lava - 3, 250);
+        internal const float ConeScale = 2.1f;
+
+        // Where a point of the plan, relative to the arena center, falls on Paricutín's flank: radians around the cone (0 faces
+        // the arena, positive to the right as seen from there), height (0 at the foot, 33 at the rim) and radius, the last
+        // two in the cone's own units.
+        internal static Vector3 OnFlank(float x, float z)
+        {
+            float dx = (x - ConeFoot.x) / ConeScale, dz = (ConeFoot.z - z) / ConeScale, radius = Mathf.Sqrt(dx * dx + dz * dz), height = 0;
+            for (int k = 0; k < 6; k++)
+                if (radius <= ConeProfile[k].y && radius >= ConeProfile[k + 1].y)
+                    height = Mathf.Lerp(ConeProfile[k].x, ConeProfile[k + 1].x, Mathf.InverseLerp(ConeProfile[k].y, ConeProfile[k + 1].y, radius));
+            return new Vector3(Mathf.Atan2(dx, dz), height, radius);
+        }
+
         // The cone of Paricutín on the horizon and a boca at its foot feeding the river that reaches the church.
         private void BuildVolcano(Transform t)
         {

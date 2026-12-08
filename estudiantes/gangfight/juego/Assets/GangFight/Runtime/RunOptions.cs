@@ -4,6 +4,8 @@ using System.Linq;
 
 namespace GangFight
 {
+    internal enum DuelRewardProfile { Control, Tiempo, Lanzamiento, Completa }
+
     public sealed class RunOptions
     {
         internal static readonly float DefaultHalfSize = 5f * MathF.Sqrt(1.5f);
@@ -19,6 +21,14 @@ namespace GangFight
         internal bool ImmediateGripCleanup;
         public int Fighters = 2, Arenas = 1, Seed = 41;
         internal int ObservationVersion = 4;
+        internal DuelRewardProfile? DuelProfile;
+        internal float DuelGamma = .995f, DuelTimeoutPenalty = -.75f;
+        internal float ActivePotential = .02f, KoPotential = .06f, ActiveConversion = .04f, KoConversion = .08f;
+        internal string DuelLog;
+        internal bool TrackDuelFalls, ChargeDuelFalls, EdgeScript;
+        internal string EdgeRecovery;
+        internal float EdgeInset, EdgeSpeed, EdgeImpulse;
+        internal int EdgeImpulseTick;
         internal int? PlacementSeed;
         internal int PerturbedProp = -1;
         internal bool TrackProps;
@@ -46,7 +56,9 @@ namespace GangFight
         public string[] SeedGenomes = Array.Empty<string>();
         // Cuatro roles rivales para el calendario del genético; vacío usa chase, edge, random y passive.
         public string[] Rivals = Array.Empty<string>();
-        public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke && !Evolve;
+        // Gimnasio de entrenamiento propio (Runtime/Dojo): simula sin ML-Agents y con la física completa de pelea.
+        public bool Dojo;
+        public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke && !Evolve && !Dojo;
 
         /// <summary>Copia con otros roles: en evolve cada arena tiene fijos sus rivales.</summary>
         internal RunOptions WithRoles(string[] roles)
@@ -65,6 +77,7 @@ namespace GangFight
             options.Evaluate = mode == "evaluate";
             options.Smoke = mode == "smoke";
             options.BrawlSmoke = mode == "brawlsmoke";
+            options.Dojo = mode == "dojo";
             options.SelfPlay = mode == "selfplay";
             options.Evolve = mode == "evolve";
             options.EventFile = Read(args, "--gf-events");
@@ -76,7 +89,32 @@ namespace GangFight
             options.RecordCommands = Array.IndexOf(args, "--gf-record-commands") >= 0;
             options.Shaping = Array.IndexOf(args, "--gf-shaping") >= 0;
             options.Seed = Integer(args, "--gf-seed", 41, int.MinValue, int.MaxValue);
-            options.ObservationVersion = Integer(args, "--gf-observations", 4, 4, 5);
+            options.ObservationVersion = Integer(args, "--gf-observations", 4, 4, 6);
+            string profile = Read(args, "--gf-duel-reward");
+            options.DuelProfile = profile switch
+            {
+                null => null,
+                "control" => DuelRewardProfile.Control,
+                "tiempo" => DuelRewardProfile.Tiempo,
+                "lanzamiento" => DuelRewardProfile.Lanzamiento,
+                "completa" => DuelRewardProfile.Completa,
+                _ => throw new ArgumentException($"Perfil de recompensa desconocido: {profile}.")
+            };
+            options.DuelGamma = Number(args, "--gf-duel-gamma", options.DuelGamma, .001f, 1);
+            options.DuelTimeoutPenalty = Number(args, "--gf-duel-timeout-penalty", options.DuelTimeoutPenalty, -1, 0);
+            options.ActivePotential = Number(args, "--gf-duel-active-potential", options.ActivePotential, 0, 1);
+            options.KoPotential = Number(args, "--gf-duel-ko-potential", options.KoPotential, 0, 1);
+            options.ActiveConversion = Number(args, "--gf-duel-active-conversion", options.ActiveConversion, 0, 1);
+            options.KoConversion = Number(args, "--gf-duel-ko-conversion", options.KoConversion, 0, 1);
+            options.DuelLog = Read(args, "--gf-duel-log");
+            options.ChargeDuelFalls = Array.IndexOf(args, "--gf-charge-duel-falls") >= 0;
+            options.TrackDuelFalls = options.ChargeDuelFalls || Array.IndexOf(args, "--gf-track-duel-falls") >= 0;
+            options.EdgeRecovery = Read(args, "--gf-edge-recovery");
+            options.EdgeScript = Array.IndexOf(args, "--gf-edge-script") >= 0;
+            options.EdgeInset = Number(args, "--gf-edge-inset", .1f, -.5f, 1.5f);
+            options.EdgeSpeed = Number(args, "--gf-edge-speed", 1.6f, 0, 6);
+            options.EdgeImpulse = Number(args, "--gf-edge-impulse", 1.2f, 0, 6);
+            options.EdgeImpulseTick = Integer(args, "--gf-edge-impulse-tick", 0, 0, 20);
             if (Array.IndexOf(args, "--gf-placement-seed") >= 0)
                 options.PlacementSeed = Integer(args, "--gf-placement-seed", 0, int.MinValue, int.MaxValue);
             options.PerturbedProp = Integer(args, "--gf-perturb-prop-id", -1, 0, 2);
@@ -84,7 +122,7 @@ namespace GangFight
             options.FrameDirectory = Read(args, "--gf-frame-dir");
             options.FrameWidth = Integer(args, "--gf-frame-width", options.FrameWidth, 320, 1920);
             options.FrameHeight = Integer(args, "--gf-frame-height", options.FrameHeight, 180, 1080);
-            options.Arenas = Integer(args, "--gf-arenas", options.Evolve ? 8 : 1, 1, 8);
+            options.Arenas = Integer(args, "--gf-arenas", options.Evolve ? 8 : 1, 1, options.Dojo ? 64 : 8);
             options.Timeout = Number(args, "--gf-timeout", options.Evolve ? 30 : 60, 1, 600);
             options.HalfSize = Number(args, "--gf-half-size", DefaultHalfSize, 2.7f, 8);
             options.SpawnRadius = Number(args, "--gf-spawn-radius", options.SpawnRadius, .5f, 3.84f);
@@ -94,7 +132,7 @@ namespace GangFight
                 throw new ArgumentException($"Escenario desconocido: {options.Stage}. Usa {string.Join(", ", StageIds)}.");
             if (options.PerturbedProp >= 0 && (options.Stage != "cenote" || !options.PlacementSeed.HasValue))
                 throw new ArgumentException("--gf-perturb-prop-id requiere Cenote y --gf-placement-seed.");
-            options.Brawl = options.Session || options.BrawlSmoke || Array.IndexOf(args, "--gf-brawl") >= 0;
+            options.Brawl = options.Session || options.BrawlSmoke || options.Dojo || Array.IndexOf(args, "--gf-brawl") >= 0;
             options.ThrowMultiplier = Number(args, "--gf-throw-multiplier", options.ThrowMultiplier, 1, 3);
             if (options.Shaping && mode != "passive")
                 throw new ArgumentException("--gf-shaping requiere --gf-mode passive.");
@@ -111,6 +149,9 @@ namespace GangFight
                     break;
                 case "brawlsmoke":
                     options.Roles = new[] { "passive", "passive" };
+                    break;
+                case "dojo":
+                    options.Roles = new[] { "dojo", "dojo" };
                     break;
                 case "selfplay":
                     options.Roles = new[] { "learn", "learn" };
@@ -183,6 +224,21 @@ namespace GangFight
                 throw new ArgumentException("--gf-frame-dir requiere --gf-mode evaluate.");
             if (options.ReplayFile != null && !options.Evaluate)
                 throw new ArgumentException("--gf-replay requiere --gf-mode evaluate.");
+            if (options.DuelProfile.HasValue && (!options.Brawl || options.Fighters != 2 || options.Shaping ||
+                options.Timeout != 45 || options.Stage is not ("plataforma" or "cenote") ||
+                mode is not ("evaluate" or "ffa") || mode == "ffa" && options.ObservationVersion != 6))
+                throw new ArgumentException("El piloto de recompensas requiere duelo Brawl con reloj de 45 s.");
+            if (options.TrackDuelFalls && (options.DuelProfile != DuelRewardProfile.Completa ||
+                options.ChargeDuelFalls && mode != "ffa"))
+                throw new ArgumentException("El cargo de caídas requiere entrenar con Recompensa completa.");
+            if (options.EdgeRecovery != null && (!options.Evaluate || options.Stage != "plataforma" ||
+                options.DuelProfile != DuelRewardProfile.Completa || options.EdgeRecovery is not ("free" or "impulse") ||
+                options.SeatOffset > 1 || options.Roles[1] != "passive" ||
+                (options.EdgeScript && options.Roles[0] != "passive")))
+                throw new ArgumentException("El banco requiere una evaluación de duelo en Plataforma con rival pasivo.");
+            bool requestsClockPolicy = options.Roles.Concat(options.OpponentPool).Any(ModelRoles.IsClockModel);
+            if ((options.ObservationVersion == 6 || (!options.Session && requestsClockPolicy)) && !options.DuelProfile.HasValue)
+                throw new ArgumentException("Las observaciones V6 requieren un perfil de recompensas.");
             return options;
         }
 
@@ -190,9 +246,9 @@ namespace GangFight
             role is "minizero" or "minizero-policy" or "minizero-random" or "minizero-v2-policy" or "minizero-v3-policy";
 
         private static bool ValidRole(string role) => role is
-            "keyboard" or "learn" or "passive" or "random" or "chase" or "edge" or "brawler" or "genetic" or
+            "keyboard" or "learn" or "dojo" or "passive" or "random" or "chase" or "edge" or "brawler" or "genetic" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
-            "minizero-v2-policy" or "minizero-v3-policy" ||
+            "minizero-v2-policy" or "minizero-v3-policy" or "jaguar" ||
             ModelRoles.IsModelRole(role) ||
             // Bot de reglas con genes evolucionados: carga Resources/Genomes/<Nombre>.json.
             role.StartsWith("genetic:", StringComparison.Ordinal) && role.Length > 8;

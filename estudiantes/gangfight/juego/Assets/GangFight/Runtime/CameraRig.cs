@@ -9,7 +9,7 @@ namespace GangFight
         private Camera view;
         private Arena arena;
         private Vector3 focus, focusVelocity, position, positionVelocity;
-        private float distance, distanceVelocity, shake, orbit;
+        private float distance, distanceVelocity, shake, orbit, baseFov;
         private bool snapped;
 
         // --gf-camera x,y,z,tx,ty,tz[,fov] pins the camera at a point looking at a target, both relative to the arena center,
@@ -33,12 +33,19 @@ namespace GangFight
         public float Intro { get; set; }
         public float Zoom { get; set; } = 1;
         public Camera View => view;
+        // A fixed shot that drifts a little, relative to the arena center (the title's); null hands the camera back to
+        // the fight or the orbit.
+        public Vector3? ShotPosition { get; set; }
+        public Vector3 ShotTarget { get; set; }
+        public float ShotFov { get; set; }
 
         public void Connect(Camera camera, Arena target)
         {
             view = camera;
             arena = target;
             snapped = false;
+            if (baseFov <= 0)
+                baseFov = camera.fieldOfView;
         }
 
         public void Shake(float amount) => shake = Mathf.Min(1.2f, shake + amount);
@@ -53,6 +60,29 @@ namespace GangFight
                 view.transform.LookAt(arena.Center + new Vector3(pinned[3], pinned[4], pinned[5]));
                 if (pinned.Length > 6)
                     view.fieldOfView = pinned[6];
+                return;
+            }
+            float step = Mathf.Max(.0001f, Time.unscaledDeltaTime);
+            float fov = ShotPosition != null && ShotFov > 0 ? ShotFov : baseFov;
+            if (Mathf.Abs(view.fieldOfView - fov) > .01f)
+                view.fieldOfView = snapped ? Mathf.Lerp(view.fieldOfView, fov, 1 - Mathf.Exp(-step * 3)) : fov;
+            if (ShotPosition is Vector3 shot)
+            {
+                // A slow handheld drift keeps the still shot alive.
+                float time = Time.unscaledTime;
+                Vector3 goal = arena.Center + shot + new Vector3(Mathf.Sin(time * .21f), Mathf.Sin(time * .17f + 1) * .5f, 0) * .3f;
+                Vector3 look = arena.Center + ShotTarget;
+                if (!snapped)
+                {
+                    focus = look;
+                    position = goal;
+                    snapped = true;
+                }
+                focus = Vector3.SmoothDamp(focus, look, ref focusVelocity, .5f, 40, step);
+                position = Vector3.SmoothDamp(position, goal, ref positionVelocity, .5f, 80, step);
+                distance = (position - focus).magnitude;
+                view.transform.position = position;
+                view.transform.rotation = Quaternion.LookRotation(focus - position, Vector3.up);
                 return;
             }
             Vector3 min = Vector3.positiveInfinity, max = Vector3.negativeInfinity;

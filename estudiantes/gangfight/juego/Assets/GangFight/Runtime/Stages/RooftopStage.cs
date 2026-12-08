@@ -506,7 +506,6 @@ namespace GangFight
                 Vector3 b = i < 3 ? new Vector3(6.3f, .6f + i * .1f, -4.9f + i * .2f) : new Vector3(14.7f, -.7f, -2.6f + i * .3f);
                 Decor.Cable(batch, wire, $"cable{i}", a, b, .6f + i * .15f, .01f);
             }
-            Decor.Cable(batch, wire, "cable-lejos", pole + Vector3.up * 8.8f, new Vector3(-30, 6, -40), 3, .012f);
             Decor.Cable(batch, wire, "cable-calle", pole + Vector3.up * 8.7f, new Vector3(9, -6, 30), 2.5f, .012f);
             // Both street cables run down the alley, 1.5 m clear of our roof and about 2 m over the head of anyone on the
             // plank, never across the roof where people fight.
@@ -615,7 +614,7 @@ namespace GangFight
         // Pigeons over the roof, a lavender smog haze over the city and an airliner on its approach.
         private void BuildAir(Transform t)
         {
-            StageEffects.Flock(t, new Vector3(6, 4, 14), 16, 3, 9, Visuals.Hex("5A5560"), 4, .45f);
+            StageEffects.Flock(t, new Vector3(6, 7, 44), 20, 3, 9, Visuals.Hex("5A5560"), 4, .45f);
             var random = new System.Random(21);
             var haze = new List<Vector4>();
             for (int i = 0; i < 46; i++)

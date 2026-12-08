@@ -394,6 +394,9 @@ namespace GangFight
         private static bool usingPad, decided;
         private static Gamepad lastPad;
 
+        // The frame the menu last moved, for its sound.
+        internal static int MovedAt { get; private set; } = -1;
+
         // The pad that was used last, or the first one connected.
         internal static Gamepad LastPad => lastPad != null && lastPad.added ? lastPad : Gamepad.all.Count > 0 ? Gamepad.all[0] : null;
 
@@ -461,12 +464,14 @@ namespace GangFight
             {
                 held = raw;
                 repeat = .38f;
+                MovedAt = Time.frameCount;
                 return raw;
             }
             repeat -= Time.unscaledDeltaTime;
             if (repeat > 0)
                 return Vector2Int.zero;
             repeat = .12f;
+            MovedAt = Time.frameCount;
             return raw;
         }
 

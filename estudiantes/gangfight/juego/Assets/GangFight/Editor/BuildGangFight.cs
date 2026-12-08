@@ -24,7 +24,9 @@ namespace GangFight.Editor
         [MenuItem("GangFight/Compilar/macOS")]
         public static void Mac() => Build(BuildTarget.StandaloneOSX, "builds/macOS/GangFight.app", false);
         [MenuItem("GangFight/Compilar/macOS para entrenamiento")]
-        public static void MacTraining() => Build(BuildTarget.StandaloneOSX, "builds/macOS-training/GangFight.app", true);
+        public static void MacTraining() => Build(BuildTarget.StandaloneOSX,
+            // GF_BUILD permite compilar en otra carpeta mientras una corrida usa la de siempre.
+            Environment.GetEnvironmentVariable("GF_BUILD") ?? "builds/macOS-training/GangFight.app", true);
         [MenuItem("GangFight/Compilar/Windows")]
         public static void Windows() => Build(BuildTarget.StandaloneWindows64, "builds/Windows/GangFight.exe", false);
         [MenuItem("GangFight/Compilar/Windows para entrenamiento")]

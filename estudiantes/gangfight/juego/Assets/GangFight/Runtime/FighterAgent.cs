@@ -11,6 +11,8 @@ namespace GangFight
     {
         public const string Behavior = "GangFightFighterV4";
         public const string ObjectBehavior = "GangFightFighterV5";
+        public const string ClockBehavior = "GangFightFighterV6";
+        public const int ClockObservationCount = ObjectObservationCount + 1;
         internal const int OverviewObservationCount = 86;
         internal const int BodyObservationCount = 15;
         internal const int AttackObservationCount = 5;
@@ -22,6 +24,7 @@ namespace GangFight
         public const int ObjectObservationCount = ObservationCount + ObservedObjectCount * ObjectFeatures;
         internal const string ModelFolder = "Policies/V4";
         internal const string ObjectModelFolder = "Policies/V5";
+        internal const string ClockModelFolder = "Policies/V6";
         internal const string OzyRole = "model:OZY_NN";
         private const string LegacyOzyRole = "model:Champion";
         internal const string LstmRole = "model:Lstm128";
@@ -29,13 +32,17 @@ namespace GangFight
         internal const string RecurrentRole = "model:LSTM10000050";
         internal const string ExperimentV4Role = "model:NN_V4_10M";
         internal const string ExperimentV5Role = "model5:NN_V5_10M";
-        internal static readonly string[] SessionModelRoles = { DenseRole, RecurrentRole, ExperimentV4Role, ExperimentV5Role };
+        internal const string CompleteRewardRole = "model6:RecompensaCompleta";
+        internal const string CompleteReward30MRole = "model6:RecompensaCompleta30M";
+        internal static readonly string[] SessionModelRoles =
+            { DenseRole, RecurrentRole, ExperimentV4Role, ExperimentV5Role, CompleteRewardRole, CompleteReward30MRole };
         private Arena arena;
         private Fighter fighter;
         private ModelAsset activeModel;
         private float[] observations;
         private string behavior;
-        internal bool ObservesObjects => behavior == ObjectBehavior;
+        internal bool ObservesObjects => behavior == ObjectBehavior || ObservesClock;
+        internal bool ObservesClock => behavior == ClockBehavior;
 
         internal static bool IsModelRole(string role) => ModelRoles.IsModelRole(role);
 
@@ -43,21 +50,24 @@ namespace GangFight
 
         internal static ModelAsset LoadModel(string role)
         {
+            if (ModelRoles.IsClockModel(role))
+                return Resources.Load<ModelAsset>($"{ClockModelFolder}/{role.Substring(7)}");
             if (IsObjectModel(role))
                 return Resources.Load<ModelAsset>($"{ObjectModelFolder}/{role.Substring(7)}");
             return Resources.Load<ModelAsset>($"{ModelFolder}/{(role == LegacyOzyRole ? OzyRole : role).Substring(6)}");
         }
 
         public static FighterAgent Create(Arena arena, Fighter fighter, int team, ModelAsset model = null,
-            bool observesObjects = false)
+            bool observesObjects = false, bool observesClock = false)
         {
             var host = new GameObject($"Política {fighter.Slot + 1}");
             host.SetActive(false);
             host.transform.SetParent(arena.Root.transform, false);
             var settings = host.AddComponent<BehaviorParameters>();
-            settings.BehaviorName = observesObjects ? ObjectBehavior : Behavior;
+            settings.BehaviorName = observesClock ? ClockBehavior : observesObjects ? ObjectBehavior : Behavior;
             settings.TeamId = team;
-            settings.BrainParameters.VectorObservationSize = observesObjects ? ObjectObservationCount : ObservationCount;
+            settings.BrainParameters.VectorObservationSize = observesClock ? ClockObservationCount
+                : observesObjects ? ObjectObservationCount : ObservationCount;
             settings.BrainParameters.ActionSpec = ActionSpec.MakeDiscrete(FighterCommand.Branches);
             if (model)
             {
@@ -168,8 +178,10 @@ namespace GangFight
                 Fighter rival = arena.ObservationOpponent(fighter.Slot, i);
                 WriteDetails(ref sensor, rival != null && !rival.Eliminated ? rival : null, worldToView);
             }
-            if (values.Length == ObjectObservationCount)
+            if (values.Length >= ObjectObservationCount)
                 WriteObjects(ref sensor, arena, fighter, worldToView);
+            if (values.Length == ClockObservationCount)
+                sensor.AddObservation(arena.RoundFractionRemaining);
             return sensor.Count;
         }
 
