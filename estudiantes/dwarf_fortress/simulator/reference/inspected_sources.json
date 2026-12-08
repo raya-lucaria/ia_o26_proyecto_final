@@ -1,0 +1,30 @@
+{
+  "archive": "user supplied hack.zip",
+  "version_documented": "DFHack 53.17-r1",
+  "runtime_version_live_verified": false,
+  "exe_metadata": {
+    "format": "PE",
+    "arch": "x86-64",
+    "executed": false
+  },
+  "available_dfhack_components": [
+    "hack/dfhack-run.exe",
+    "hack/scripts/workorder.lua",
+    "hack/docs/docs/dev/Lua API.txt"
+  ],
+  "verified_docs": {
+    "pause": "dfhack.world.ReadPauseState/SetPauseState",
+    "time": "dfhack.world.ReadCurrentTick is year-relative; use year and year_tick for game time",
+    "citizens": "dfhack.units.getCitizens",
+    "workorder": "workorder <jobtype> [<amount>] OR workorder <json>",
+    "timeout": "dfhack.timeout in ticks exists; execution timing not measured"
+  },
+  "sha256_selected_sources": {
+    "hack/docs/docs/changelogs/news.txt": "e704fc2b130eef50ca003d082acf577f73177d6f74015bebc736fd1ef128503a",
+    "hack/docs/docs/tools/workorder.txt": "878cb6ba7bbf2a92a2476e875715daede69774570d87e7e65c24cc3e7f7c538b",
+    "hack/docs/docs/dev/Lua API.txt": "5007e770e535829533edfef276b8c496ea257171e42abc771938e0519f867cad",
+    "hack/scripts/workorder.lua": "899068e0a8abc4541053b8f4a2f6d1504eb8f0c40858b8531173db2a50c8c92c"
+  },
+  "game_data_raws_in_hack_zip": false,
+  "limitation": "No full Dwarf Fortress data/raw directory, running game or empirical work time and dwarf needs measurements. Approximate model must be calibrated."
+}

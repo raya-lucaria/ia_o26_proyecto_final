@@ -1,0 +1,225 @@
+{
+  "schema": "real_game_trial_v1",
+  "captured_at": "2026-12-07T19:27:30.978931+00:00",
+  "source": "real_dwarf_fortress_dfhack",
+  "experimental": true,
+  "verified_real_survival": false,
+  "policy": "heuristic",
+  "execute": false,
+  "save": "region3",
+  "world_folder": "region3",
+  "embark_selection": "manual_before_fortress_mode",
+  "results": [
+    {
+      "step": 0,
+      "save": "region3",
+      "time": [
+        5,
+        16801
+      ],
+      "world_folder": "region3",
+      "observation": {
+        "schema_version": 1,
+        "source": "real_dfhack_read_only",
+        "time": {
+          "year": 5,
+          "year_tick": 16801,
+          "absolute_ticks": null
+        },
+        "population": {
+          "current_citizen_ids": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "original_ids": null,
+          "original_alive": null
+        },
+        "inventory": {
+          "by_type": {
+            "ROCK": {
+              "total_units": 2,
+              "unflagged_units": 2
+            },
+            "SLAB": {
+              "total_units": 1,
+              "unflagged_units": 1
+            },
+            "PANTS": {
+              "total_units": 7,
+              "unflagged_units": 7
+            },
+            "ARMOR": {
+              "total_units": 7,
+              "unflagged_units": 7
+            },
+            "GLOVES": {
+              "total_units": 14,
+              "unflagged_units": 14
+            },
+            "SHOES": {
+              "total_units": 28,
+              "unflagged_units": 28
+            },
+            "WEAPON": {
+              "total_units": 14,
+              "unflagged_units": 12
+            },
+            "ANVIL": {
+              "total_units": 1,
+              "unflagged_units": 1
+            },
+            "DRINK": {
+              "total_units": 60,
+              "unflagged_units": 60
+            },
+            "SEEDS": {
+              "total_units": 30,
+              "unflagged_units": 30
+            },
+            "MEAT": {
+              "total_units": 15,
+              "unflagged_units": 15
+            },
+            "FISH": {
+              "total_units": 15,
+              "unflagged_units": 15
+            },
+            "PLANT": {
+              "total_units": 30,
+              "unflagged_units": 30
+            },
+            "THREAD": {
+              "total_units": 315,
+              "unflagged_units": 315
+            },
+            "CLOTH": {
+              "total_units": 5,
+              "unflagged_units": 5
+            },
+            "BAG": {
+              "total_units": 11,
+              "unflagged_units": 11
+            },
+            "CHAIN": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "QUIVER": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "BUCKET": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "SPLINT": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "CRUTCH": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "TOOL": {
+              "total_units": 2,
+              "unflagged_units": 2
+            },
+            "AMMO": {
+              "total_units": 24,
+              "unflagged_units": 24
+            },
+            "BARREL": {
+              "total_units": 15,
+              "unflagged_units": 15
+            },
+            "WOOD": {
+              "total_units": 3,
+              "unflagged_units": 3
+            }
+          },
+          "accessible_units": null
+        },
+        "storage": {
+          "barrels_total": 15,
+          "empty_unflagged_barrels": 0,
+          "drink_units_total": 60,
+          "drink_units_accessible": null
+        },
+        "production": {
+          "queued_orders": [],
+          "ongoing_jobs": null,
+          "completed_jobs": null
+        },
+        "infrastructure": {
+          "workshops": null
+        },
+        "status": {
+          "paused": true
+        },
+        "supported_actions": {
+          "WAIT": true,
+          "BREW": false,
+          "MAKE_BARREL": false
+        },
+        "unavailable": [
+          "absolute_ticks",
+          "accessible_units",
+          "completed_jobs",
+          "drink_units_accessible",
+          "ongoing_jobs",
+          "original_citizens",
+          "real_action_execution",
+          "workshops"
+        ]
+      },
+      "before_facilities": {
+        "carpenter": 0,
+        "farm_tiles": 0,
+        "still": 0
+      },
+      "policy": "heuristic",
+      "model_type": "original_portable",
+      "requested": [
+        {
+          "type": "WAIT",
+          "quantity": 1
+        }
+      ],
+      "unsupported": [],
+      "mode": "preview",
+      "baseline_ids": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "snapshot_deaths": {
+        "confirmed_dead": [],
+        "missing_unverified": []
+      },
+      "before_orders": [],
+      "before_inventory": {
+        "FOOD": 0,
+        "PLANT": 30,
+        "SEEDS": 30,
+        "WOOD": 3,
+        "STONE": 0,
+        "DRINK": 60,
+        "BARREL": 15
+      },
+      "status": "preview_only"
+    }
+  ],
+  "unsafe_abort": false,
+  "status": "finished",
+  "stop_reason": "read_only_preview",
+  "finished_at": "2026-12-07T19:27:32.678602+00:00"
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "status": "partial_development_only",
+  "generated_at_utc": "2026-12-05T18:13:24.733785+00:00",
+  "analysis_script": "strategies/heuristic/analysis/analyze_partial.py",
+  "input_policy": "read_only_copy",
+  "source_files": {
+    "episodes.jsonl": {
+      "bytes": 33281046,
+      "sha256": "6c9227d93e6730ea3f8cd6146529255928c825c162143bf4bf81b9d33fc52c79"
+    },
+    "checkpoint.json": {
+      "bytes": 70312,
+      "sha256": "e8b16207e83064633b1c5f39446edec417a260112f5e3f6be14495df49b230e1"
+    },
+    "manifest.json": {
+      "bytes": 1928,
+      "sha256": "80d676e4f8eac135f9290a08932f7b12310b46334c41fd1e69dc8e2b5f1afe48"
+    },
+    "best_development.json": {
+      "bytes": 3236,
+      "sha256": "b9e73f7077e701da1296acb02aa5da58ab9e8c79d2e3e50a6c93b815c68df88d"
+    }
+  },
+  "temporary_files": [
+    {
+      "name": "best_development.json.tmp",
+      "sha256": "b9e73f7077e701da1296acb02aa5da58ab9e8c79d2e3e50a6c93b815c68df88d",
+      "matches_destination": true
+    }
+  ],
+  "included": {
+    "phase": "development",
+    "configurations": 5221,
+    "episode_rows": 62652
+  },
+  "excluded": {
+    "incomplete_episode_rows": 5,
+    "incomplete_candidates": [
+      {
+        "phase": "development",
+        "candidate_index": 5221,
+        "episode_rows": 5,
+        "missing": [
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1009
+          },
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1013
+          },
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1019
+          },
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1021
+          },
+          {
+            "scenario": "container_shortage",
+            "seed": 1013
+          },
+          {
+            "scenario": "container_shortage",
+            "seed": 1019
+          },
+          {
+            "scenario": "container_shortage",
+            "seed": 1021
+          }
+        ],
+        "unexpected": []
+      }
+    ],
+    "validation_configurations": 0,
+    "final_test": "not_run"
+  },
+  "source_experiment_manifest": {
+    "schema_version": 1,
+    "algorithm": "reproducible_random_search",
+    "simulator_commit": "922cfd51d7f93a4214d5033156637e869ad33306",
+    "strategy_source_sha256": "bfdeda3f48560dc71939113dea0f590dbad340c2c3a44a76de75d2cd5321f9eb",
+    "python_version": "3.12.4",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "search_seed": 20261205,
+    "horizon_days": 168,
+    "development_scenarios": [
+      "scarce_drinks",
+      "container_shortage",
+      "combined_scarcity"
+    ],
+    "development_seeds": [
+      1009,
+      1013,
+      1019,
+      1021
+    ],
+    "validation_scenarios": [
+      "scarce_drinks",
+      "container_shortage",
+      "combined_scarcity"
+    ],
+    "validation_seeds": [
+      2003,
+      2011,
+      2017,
+      2027
+    ],
+    "initial_limits": {
+      "max_configurations": 6500,
+      "max_hours": 5.0,
+      "validation_top_k": 20,
+      "validation_reserve_minutes": 15.0
+    },
+    "final_test_used": false,
+    "search_space": {
+      "urgency_weight": [
+        1.5,
+        7.0
+      ],
+      "future_benefit_weight": [
+        0.5,
+        4.0
+      ],
+      "resource_cost_weight": [
+        0.1,
+        2.0
+      ],
+      "overproduction_weight": [
+        1.0,
+        6.0
+      ],
+      "wait_bias": [
+        0.0,
+        0.5
+      ],
+      "target_reserve_days": [
+        28.0,
+        112.0
+      ],
+      "critical_reserve_days": [
+        5.0,
+        28.0
+      ],
+      "overproduction_factor": [
+        1.05,
+        1.8
+      ],
+      "plant_safety_reserve": [
+        0,
+        3
+      ],
+      "target_empty_barrels": [
+        0,
+        3
+      ],
+      "max_pending_brew": [
+        1,
+        2
+      ],
+      "max_pending_barrel": [
+        1,
+        2
+      ],
+      "order_memory_days": [
+        2,
+        7
+      ]
+    },
+    "ranking_rule": [
+      "maximize mean official survival days",
+      "maximize capped fraction",
+      "minimize hydration deficit",
+      "minimize rejected actions",
+      "minimize unfinished portable orders"
+    ]
+  },
+  "output_files": {
+    "configuration_results.csv": {
+      "bytes": 1482787,
+      "sha256": "f5689fafb62895b399b6b88463893248240343ebbc59c6f0db776fd69fccf701"
+    },
+    "experimental_summary.json": {
+      "bytes": 117459,
+      "sha256": "9ce7dc517471a3cdd15649be9fda0ce5e956730978574f892f7343b3888f17ec"
+    },
+    "best_configuration_provisional.json": {
+      "bytes": 1435,
+      "sha256": "2cb77d47c7998c640fe6f3e51fe227dc820bd7ad2a2958d3fa86d49b4ce37bad"
+    }
+  }
+}

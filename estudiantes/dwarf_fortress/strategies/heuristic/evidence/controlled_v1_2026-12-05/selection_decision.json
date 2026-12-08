@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "v1_recommended_not_committed",
+  "selected_policy_entry_point": "strategies.heuristic.policy:AdaptiveScorePolicy",
+  "selected_parameters_file": "strategies/heuristic/selected_parameters_v1.json",
+  "selected_candidate": "full_reserve_1",
+  "selection_basis": {
+    "development_episodes_per_policy": 12,
+    "validation_episodes_per_policy": 12,
+    "development_seeds": [1009, 1013, 1019, 1021],
+    "validation_seeds": [2003, 2011, 2017, 2027],
+    "scenarios": ["scarce_drinks", "container_shortage", "combined_scarcity"],
+    "horizon_days": 168,
+    "final_test_used": false
+  },
+  "selected_validation_metrics": {
+    "survival_days_mean": 120.25,
+    "censored_count": 8,
+    "episodes": 12,
+    "hydration_unmet_dwarf_days_mean": 8.833333333333334,
+    "actions_rejected_total": 0,
+    "drinks_produced_mean": 75.0,
+    "blocked_orders_end_total": 0,
+    "wall_seconds_total": 1.7932044000008318
+  },
+  "reference_validation_metrics": {
+    "wait": {
+      "survival_days_mean": 37.166666666666664,
+      "censored_count": 0,
+      "hydration_unmet_dwarf_days_mean": 24.916666666666668
+    },
+    "portable_threshold": {
+      "survival_days_mean": 123.0,
+      "censored_count": 8,
+      "hydration_unmet_dwarf_days_mean": 0.0,
+      "blocked_orders_end_total": 4
+    }
+  },
+  "decision": [
+    "retain the production policy unchanged for v1",
+    "retain plant_safety_reserve=1 because reserve=0 gave no benefit and reserve=2 or 3 failed in scarce_drinks development",
+    "retain all score components because single ablations were non-identifiable, not proven unnecessary outside the tested states",
+    "retain bounded order memory because removing it increased production without improving official outcomes and can duplicate unobserved orders",
+    "do not claim superiority to PortableThresholdPolicy"
+  ],
+  "structural_change_not_implemented": {
+    "proposal": "allow deliberate queuing of BREW before five plants are currently visible",
+    "motivation": "the current feasibility gate suppresses every scored action in combined_scarcity while PortableThresholdPolicy can queue early",
+    "risk": "changes policy semantics and depends on safe real-adapter queue behavior",
+    "requires_approval": true
+  }
+}

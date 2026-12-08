@@ -1,0 +1,3 @@
+# Policy–value recovery
+
+The 60-epoch production checkpoint loaded and matched SHA-256 `f5869834839fbf32a3794fa4f2d480b77ad61806391dc927848e7a36452c4fd5`. Training resume reported `already_complete` without repeating epochs. A fresh two-epoch smoke on copied real demonstrations wrote an atomic temporary checkpoint, and exact resume skipped training. The three B unit tests passed. The trainer now refuses nonresume overwrite and checks model feature/action schema. The final comparison uses this frozen network; the network reads only public portable observations. Real DFHack actions remain unimplemented.

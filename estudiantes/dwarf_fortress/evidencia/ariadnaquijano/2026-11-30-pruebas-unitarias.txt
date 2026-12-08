@@ -1,0 +1,66 @@
+﻿Validación del adaptador de DFHack
+
+Fecha: 2026-11-30
+GitHub: ariadnaquijano
+Sistema operativo: Windows
+Python: 3.10.0
+Commit base: ebdd2729e5022c6444b1667ace4895faa68df3e2
+
+Objetivo
+
+Validar el procesamiento de respuestas de DFHack y ampliar las pruebas unitarias del adaptador.
+
+1. Pruebas iniciales
+
+Se ejecutaron las cuatro pruebas unitarias existentes.
+
+Resultado: 4/4 pruebas exitosas.
+
+2. Identificación de un defecto
+
+Se identificó que parse_output() no rechazaba valores negativos en el campo orders.
+
+Se agregó la prueba test_negative_orders para reproducir este comportamiento.
+
+Resultado: 4/5 pruebas exitosas.
+
+Error obtenido:
+AssertionError: ValueError not raised
+
+3. Corrección
+
+Se incorporó la validación de valores negativos en orders dentro de parse_output().
+
+Resultado: 5/5 pruebas exitosas.
+
+4. Pruebas adicionales
+
+Se agregaron pruebas para verificar:
+
+- Ausencia de delimitadores JSON.
+- Tipos de datos incorrectos.
+- Número negativo de ciudadanos.
+
+5. Resultados finales
+
+test_invalid_field_types ... ok
+test_lua_traceback_even_on_zero_exit ... ok
+test_missing_json_markers ... ok
+test_multiline_json_and_noise ... ok
+test_mutation_gate ... ok
+test_negative_citizens ... ok
+test_negative_orders ... ok
+test_schema_and_trailing_data ... ok
+
+Ran 8 tests in 0.003s
+OK
+
+Conclusión
+
+Las ocho pruebas unitarias se ejecutaron correctamente en Python 3.10.0. Se corrigió un defecto de validación y se incorporaron cuatro pruebas adicionales.
+
+Alcance y limitaciones
+
+Las pruebas se realizaron sin instalar Dwarf Fortress. No se verificó la comunicación en vivo con DFHack ni la ejecución de acciones dentro del videojuego.
+
+La revisión del código y el desarrollo de las pruebas se realizaron con apoyo de ChatGPT.

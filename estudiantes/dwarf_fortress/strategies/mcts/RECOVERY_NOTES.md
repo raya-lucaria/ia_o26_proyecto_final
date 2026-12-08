@@ -1,0 +1,3 @@
+# MCTS recovery
+
+The 32 original training episodes and 288 demonstration rows parsed correctly. The resume guard now checks search configuration and episode identity, refuses accidental overwrites, and flushes atomic JSON before replacement. A one-episode temporary generation and exact resume passed; the four A unit tests passed. The previous 32-episode result remains the training dataset. The corrected 3100 final comparison is orchestrated from the C branch; A is evaluated there with 96 simulations per decision. Use `--resume` with the original A generation parameters (`--max-search-sims 24 --depth 12 --years 0.25`) if more A generation is ever justified. This oracle planner is simulator-only.

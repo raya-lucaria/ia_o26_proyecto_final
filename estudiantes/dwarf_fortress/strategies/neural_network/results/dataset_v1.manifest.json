@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "dataset": "datos\\neural_network\\dataset_v1.jsonl.gz",
+  "episodes": 300,
+  "transitions": 22612,
+  "horizon_days": 168,
+  "development_seeds_only": [
+    1009,
+    1013,
+    1019,
+    1021
+  ],
+  "internal_validation_seed": 1021,
+  "split_policy": "disjoint simulator seed groups; never random transitions",
+  "scenario_episode_counts": {
+    "combined_scarcity": 100,
+    "container_shortage": 100,
+    "scarce_drinks": 100
+  },
+  "split_episode_counts": {
+    "internal_validation": 75,
+    "train": 225
+  },
+  "split_transition_counts": {
+    "internal_validation": 5559,
+    "train": 17053
+  },
+  "action_counts": {
+    "WAIT": 4304,
+    "BREW_1": 5251,
+    "BREW_2": 3823,
+    "MAKE_BARREL_1": 5364,
+    "MAKE_BARREL_2": 3870
+  },
+  "label": {
+    "definition": "complete observed future survival days divided by experimental horizon",
+    "minimum": 0.005952380952380952,
+    "mean": 0.30342559365865573,
+    "maximum": 1.0,
+    "censored_interpretation": "observed survival to horizon, not latent time to death",
+    "policy_dependence": "return depends on subsequent exploratory actions; it is not an optimal action value"
+  },
+  "censored_episodes": 41,
+  "exploration_profiles": [
+    "uniform",
+    "prefer_brew",
+    "prefer_barrel",
+    "prefer_wait",
+    "small_orders"
+  ],
+  "random_seed": 20261205,
+  "portable_observations_only": true,
+  "final_test_used": false
+}

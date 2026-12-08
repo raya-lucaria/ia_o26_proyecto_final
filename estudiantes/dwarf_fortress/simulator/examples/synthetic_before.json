@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": "synthetic_fixture",
+  "captured_at": "2026-01-01T00:00:00+00:00",
+  "world": true,
+  "map": true,
+  "fort": true,
+  "paused": true,
+  "df_version": "synthetic",
+  "year": 5,
+  "year_tick": 403100,
+  "global_year_tick": 403100,
+  "citizens": [{"id": 1, "alive": true}],
+  "orders": [],
+  "buildings": [],
+  "items": [
+    {"id": 10, "type": "DRINK", "subtype": -1, "material": "SYNTHETIC:DRINK", "units": 10, "forbidden": false, "in_job": false, "rotten": false, "container_id": 11, "contained_stacks": 0},
+    {"id": 11, "type": "BARREL", "subtype": -1, "material": "SYNTHETIC:WOOD", "units": 1, "forbidden": false, "in_job": false, "rotten": false, "container_id": null, "contained_stacks": 1}
+  ]
+}

@@ -1,0 +1,3267 @@
+{
+  "schema_version": 1,
+  "status": "partial_development_only",
+  "generated_at_utc": "2026-12-05T18:13:24.733785+00:00",
+  "final_test_used": false,
+  "validation_status": "not_started",
+  "source_manifest": {
+    "schema_version": 1,
+    "algorithm": "reproducible_random_search",
+    "simulator_commit": "922cfd51d7f93a4214d5033156637e869ad33306",
+    "strategy_source_sha256": "bfdeda3f48560dc71939113dea0f590dbad340c2c3a44a76de75d2cd5321f9eb",
+    "python_version": "3.12.4",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "search_seed": 20261205,
+    "horizon_days": 168,
+    "development_scenarios": [
+      "scarce_drinks",
+      "container_shortage",
+      "combined_scarcity"
+    ],
+    "development_seeds": [
+      1009,
+      1013,
+      1019,
+      1021
+    ],
+    "validation_scenarios": [
+      "scarce_drinks",
+      "container_shortage",
+      "combined_scarcity"
+    ],
+    "validation_seeds": [
+      2003,
+      2011,
+      2017,
+      2027
+    ],
+    "initial_limits": {
+      "max_configurations": 6500,
+      "max_hours": 5.0,
+      "validation_top_k": 20,
+      "validation_reserve_minutes": 15.0
+    },
+    "final_test_used": false,
+    "search_space": {
+      "urgency_weight": [
+        1.5,
+        7.0
+      ],
+      "future_benefit_weight": [
+        0.5,
+        4.0
+      ],
+      "resource_cost_weight": [
+        0.1,
+        2.0
+      ],
+      "overproduction_weight": [
+        1.0,
+        6.0
+      ],
+      "wait_bias": [
+        0.0,
+        0.5
+      ],
+      "target_reserve_days": [
+        28.0,
+        112.0
+      ],
+      "critical_reserve_days": [
+        5.0,
+        28.0
+      ],
+      "overproduction_factor": [
+        1.05,
+        1.8
+      ],
+      "plant_safety_reserve": [
+        0,
+        3
+      ],
+      "target_empty_barrels": [
+        0,
+        3
+      ],
+      "max_pending_brew": [
+        1,
+        2
+      ],
+      "max_pending_barrel": [
+        1,
+        2
+      ],
+      "order_memory_days": [
+        2,
+        7
+      ]
+    },
+    "ranking_rule": [
+      "maximize mean official survival days",
+      "maximize capped fraction",
+      "minimize hydration deficit",
+      "minimize rejected actions",
+      "minimize unfinished portable orders"
+    ]
+  },
+  "source_checkpoint": {
+    "schema_version": 1,
+    "status": "running",
+    "invocation_elapsed_seconds": 5.125,
+    "episode_rows": 62657,
+    "completed_development_configurations": 5221,
+    "completed_validation_configurations": 0,
+    "requested_max_configurations": 6500,
+    "invocation_max_hours": 5.0,
+    "invocation_validation_reserve_minutes": 15.0,
+    "best_development": {
+      "candidate_index": 0,
+      "parameters": {
+        "urgency_weight": 4.0,
+        "future_benefit_weight": 2.0,
+        "resource_cost_weight": 0.75,
+        "overproduction_weight": 3.0,
+        "wait_bias": 0.05,
+        "target_reserve_days": 56.0,
+        "critical_reserve_days": 14.0,
+        "overproduction_factor": 1.3,
+        "drink_units_per_person_day": 0.08333333333333333,
+        "expected_drinks_per_brew": 25.0,
+        "plants_per_brew": 5,
+        "plant_safety_reserve": 1,
+        "target_empty_barrels": 1,
+        "max_pending_brew": 2,
+        "max_pending_barrel": 2,
+        "order_memory_days": 4
+      },
+      "summary": {
+        "episodes": 12,
+        "survival_days_mean": 120,
+        "survival_days_median": 168.0,
+        "censored_fraction": 0.6666666666666666,
+        "hydration_unmet_mean": 9.25,
+        "actions_rejected_mean": 0,
+        "blocked_orders_end_mean": 0,
+        "drinks_produced_mean": 75,
+        "episode_wall_seconds_mean": 0.15158572496147826,
+        "episode_wall_seconds_total": 1.8190286995377392,
+        "ranking_key": [
+          120,
+          0.6666666666666666,
+          -9.25,
+          0,
+          0
+        ]
+      }
+    },
+    "best_validated": null,
+    "development_top": [
+      {
+        "candidate_index": 0,
+        "parameters": {
+          "urgency_weight": 4.0,
+          "future_benefit_weight": 2.0,
+          "resource_cost_weight": 0.75,
+          "overproduction_weight": 3.0,
+          "wait_bias": 0.05,
+          "target_reserve_days": 56.0,
+          "critical_reserve_days": 14.0,
+          "overproduction_factor": 1.3,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 4
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.15158572496147826,
+          "episode_wall_seconds_total": 1.8190286995377392,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 1,
+        "parameters": {
+          "urgency_weight": 5.19696410331441,
+          "future_benefit_weight": 2.5410543706178323,
+          "resource_cost_weight": 1.3914173004416668,
+          "overproduction_weight": 5.810048064024769,
+          "wait_bias": 0.4831560743826097,
+          "target_reserve_days": 63.181763135648964,
+          "critical_reserve_days": 25.547746749710154,
+          "overproduction_factor": 1.2473845517525763,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.15145841665798798,
+          "episode_wall_seconds_total": 1.8175009998958558,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 2,
+        "parameters": {
+          "urgency_weight": 2.5663652410750455,
+          "future_benefit_weight": 3.161769239976738,
+          "resource_cost_weight": 0.5829161336492923,
+          "overproduction_weight": 2.40192002371092,
+          "wait_bias": 0.43067839159279686,
+          "target_reserve_days": 92.57123355378877,
+          "critical_reserve_days": 15.350241699862192,
+          "overproduction_factor": 1.2121022352690558,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.20251470833318308,
+          "episode_wall_seconds_total": 2.430176499998197,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 4,
+        "parameters": {
+          "urgency_weight": 5.462097188617339,
+          "future_benefit_weight": 3.6417511752527525,
+          "resource_cost_weight": 1.2144069822375627,
+          "overproduction_weight": 4.815323458556218,
+          "wait_bias": 0.434229418140871,
+          "target_reserve_days": 53.59856086308268,
+          "critical_reserve_days": 27.029334767242286,
+          "overproduction_factor": 1.5022201622845763,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.22923959999267632,
+          "episode_wall_seconds_total": 2.750875199912116,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 7,
+        "parameters": {
+          "urgency_weight": 3.6423591830218776,
+          "future_benefit_weight": 3.176853700176859,
+          "resource_cost_weight": 0.9145156693094814,
+          "overproduction_weight": 2.3546855335436616,
+          "wait_bias": 0.4483046102088676,
+          "target_reserve_days": 87.48037968790021,
+          "critical_reserve_days": 25.96808593610012,
+          "overproduction_factor": 1.7177645543650581,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.253793883350833,
+          "episode_wall_seconds_total": 3.045526600209996,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 9,
+        "parameters": {
+          "urgency_weight": 2.9701791787017395,
+          "future_benefit_weight": 3.1382293162026627,
+          "resource_cost_weight": 1.8818840665364527,
+          "overproduction_weight": 4.332367602628855,
+          "wait_bias": 0.49371586912046145,
+          "target_reserve_days": 75.64733476015773,
+          "critical_reserve_days": 8.145351938956196,
+          "overproduction_factor": 1.5067047597296643,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 7
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.1913652499594415,
+          "episode_wall_seconds_total": 2.2963829995132983,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 11,
+        "parameters": {
+          "urgency_weight": 2.2432093360049317,
+          "future_benefit_weight": 2.7430443724860365,
+          "resource_cost_weight": 1.7714911580187733,
+          "overproduction_weight": 2.9472598518627704,
+          "wait_bias": 0.49362191908646663,
+          "target_reserve_days": 71.61203985679134,
+          "critical_reserve_days": 15.254721711883542,
+          "overproduction_factor": 1.5321109078002015,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 6
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 83.33333333333333,
+          "episode_wall_seconds_mean": 0.22422138331846023,
+          "episode_wall_seconds_total": 2.690656599821523,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 12,
+        "parameters": {
+          "urgency_weight": 5.873223793399331,
+          "future_benefit_weight": 1.0211757512174249,
+          "resource_cost_weight": 0.496864479886603,
+          "overproduction_weight": 5.6145812899337315,
+          "wait_bias": 0.44058200585294877,
+          "target_reserve_days": 94.85373492574408,
+          "critical_reserve_days": 14.132298284815352,
+          "overproduction_factor": 1.1265314524677825,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 4
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.2895676666521467,
+          "episode_wall_seconds_total": 3.4748119998257607,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 13,
+        "parameters": {
+          "urgency_weight": 3.647774160739024,
+          "future_benefit_weight": 2.33233221264653,
+          "resource_cost_weight": 1.236925253397215,
+          "overproduction_weight": 5.461002517114548,
+          "wait_bias": 0.467979081877538,
+          "target_reserve_days": 54.01773260920392,
+          "critical_reserve_days": 5.770524889416677,
+          "overproduction_factor": 1.733679141451827,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.25867170000371215,
+          "episode_wall_seconds_total": 3.1040604000445455,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 14,
+        "parameters": {
+          "urgency_weight": 3.0268039094566674,
+          "future_benefit_weight": 2.0001098133424104,
+          "resource_cost_weight": 0.8050567901765638,
+          "overproduction_weight": 3.2795124073370845,
+          "wait_bias": 0.4892291710600207,
+          "target_reserve_days": 82.1439941906591,
+          "critical_reserve_days": 6.329925553502221,
+          "overproduction_factor": 1.6164002531186066,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.21988173331677294,
+          "episode_wall_seconds_total": 2.638580799801275,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 16,
+        "parameters": {
+          "urgency_weight": 5.552411042055081,
+          "future_benefit_weight": 3.957839150192169,
+          "resource_cost_weight": 0.5880745044544913,
+          "overproduction_weight": 3.745204662253427,
+          "wait_bias": 0.3374694366660908,
+          "target_reserve_days": 42.620145966746236,
+          "critical_reserve_days": 18.242570218762097,
+          "overproduction_factor": 1.5950520127559666,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.19745050834414238,
+          "episode_wall_seconds_total": 2.3694061001297086,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 17,
+        "parameters": {
+          "urgency_weight": 4.990288014353146,
+          "future_benefit_weight": 3.4815225335736466,
+          "resource_cost_weight": 1.1223836840649948,
+          "overproduction_weight": 4.239252239749609,
+          "wait_bias": 0.3210669612466059,
+          "target_reserve_days": 31.017751615681455,
+          "critical_reserve_days": 15.047815774344553,
+          "overproduction_factor": 1.1897172592904395,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.2094570250289204,
+          "episode_wall_seconds_total": 2.513484300347045,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 18,
+        "parameters": {
+          "urgency_weight": 2.7644812035115818,
+          "future_benefit_weight": 0.7231411428752168,
+          "resource_cost_weight": 0.35472581506529377,
+          "overproduction_weight": 3.860959789518504,
+          "wait_bias": 0.24520986364608782,
+          "target_reserve_days": 109.73914022585262,
+          "critical_reserve_days": 16.943017437399263,
+          "overproduction_factor": 1.0973124788111532,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.2722977500137252,
+          "episode_wall_seconds_total": 3.2675730001647025,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 19,
+        "parameters": {
+          "urgency_weight": 6.248304894851423,
+          "future_benefit_weight": 1.6462313437936043,
+          "resource_cost_weight": 0.9351563939072838,
+          "overproduction_weight": 1.18771791579278,
+          "wait_bias": 0.04297525507865463,
+          "target_reserve_days": 57.8636823867751,
+          "critical_reserve_days": 23.151169445258933,
+          "overproduction_factor": 1.785304315151025,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 83.33333333333333,
+          "episode_wall_seconds_mean": 0.29152786669631797,
+          "episode_wall_seconds_total": 3.498334400355816,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 20,
+        "parameters": {
+          "urgency_weight": 4.22736602242656,
+          "future_benefit_weight": 1.2032224305107178,
+          "resource_cost_weight": 0.7785188462761018,
+          "overproduction_weight": 2.5524121666350514,
+          "wait_bias": 0.34384081118295845,
+          "target_reserve_days": 108.80076230034582,
+          "critical_reserve_days": 14.145357541182138,
+          "overproduction_factor": 1.4594646076981086,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.24812548332071552,
+          "episode_wall_seconds_total": 2.9775057998485863,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 22,
+        "parameters": {
+          "urgency_weight": 6.366817836191235,
+          "future_benefit_weight": 0.5092498876607852,
+          "resource_cost_weight": 1.9488835213568232,
+          "overproduction_weight": 1.4108715522087998,
+          "wait_bias": 0.0761991663656646,
+          "target_reserve_days": 81.96847731530804,
+          "critical_reserve_days": 9.097625542200618,
+          "overproduction_factor": 1.1324677290990817,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 6
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.21543484999953458,
+          "episode_wall_seconds_total": 2.585218199994415,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 23,
+        "parameters": {
+          "urgency_weight": 3.0558405217320077,
+          "future_benefit_weight": 1.2871666846372332,
+          "resource_cost_weight": 0.19619906566633175,
+          "overproduction_weight": 4.580965044889792,
+          "wait_bias": 0.23492029788205654,
+          "target_reserve_days": 99.02596416091203,
+          "critical_reserve_days": 26.82688136225198,
+          "overproduction_factor": 1.210342892870115,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.24808488338021562,
+          "episode_wall_seconds_total": 2.9770186005625874,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 24,
+        "parameters": {
+          "urgency_weight": 5.317783932033789,
+          "future_benefit_weight": 1.4613704845616329,
+          "resource_cost_weight": 0.20306530530853387,
+          "overproduction_weight": 2.8802158056688474,
+          "wait_bias": 0.4147685345304706,
+          "target_reserve_days": 89.26723025923118,
+          "critical_reserve_days": 9.502478305340496,
+          "overproduction_factor": 1.3395350974836626,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.22710786666721106,
+          "episode_wall_seconds_total": 2.7252944000065327,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 30,
+        "parameters": {
+          "urgency_weight": 5.51346268555977,
+          "future_benefit_weight": 2.604501919310022,
+          "resource_cost_weight": 1.4288404008259323,
+          "overproduction_weight": 2.23133813397613,
+          "wait_bias": 0.08698654098872471,
+          "target_reserve_days": 67.33102059050307,
+          "critical_reserve_days": 11.208668828323027,
+          "overproduction_factor": 1.262219654373028,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 83.33333333333333,
+          "episode_wall_seconds_mean": 0.20370040832009786,
+          "episode_wall_seconds_total": 2.4444048998411745,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 33,
+        "parameters": {
+          "urgency_weight": 6.3148937778938325,
+          "future_benefit_weight": 1.8552609706727954,
+          "resource_cost_weight": 0.8943933965073211,
+          "overproduction_weight": 4.939133979786506,
+          "wait_bias": 0.4218936552859106,
+          "target_reserve_days": 105.14105740402242,
+          "critical_reserve_days": 15.363115958294298,
+          "overproduction_factor": 1.6437215642310459,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 7
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.1796701083270212,
+          "episode_wall_seconds_total": 2.1560412999242544,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 35,
+        "parameters": {
+          "urgency_weight": 5.649709381388434,
+          "future_benefit_weight": 1.99319501365954,
+          "resource_cost_weight": 0.14496052638409204,
+          "overproduction_weight": 2.963381804989189,
+          "wait_bias": 0.48852485484027225,
+          "target_reserve_days": 47.63050968716737,
+          "critical_reserve_days": 18.079316053683996,
+          "overproduction_factor": 1.5875820621461116,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.1966441916495872,
+          "episode_wall_seconds_total": 2.3597302997950464,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 37,
+        "parameters": {
+          "urgency_weight": 4.03272325797258,
+          "future_benefit_weight": 3.325897013935323,
+          "resource_cost_weight": 1.2240092035818977,
+          "overproduction_weight": 1.7486909076541282,
+          "wait_bias": 0.26299646878565286,
+          "target_reserve_days": 78.71812724859238,
+          "critical_reserve_days": 20.653427379606903,
+          "overproduction_factor": 1.7316413942114433,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.22067488330261162,
+          "episode_wall_seconds_total": 2.6480985996313393,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 38,
+        "parameters": {
+          "urgency_weight": 2.8132055968246217,
+          "future_benefit_weight": 1.30270845633789,
+          "resource_cost_weight": 0.7472876117144045,
+          "overproduction_weight": 3.016049212840212,
+          "wait_bias": 0.21212517823274973,
+          "target_reserve_days": 75.35279379778098,
+          "critical_reserve_days": 25.588797293535468,
+          "overproduction_factor": 1.0609376093767822,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.189430666641177,
+          "episode_wall_seconds_total": 2.273167999694124,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 39,
+        "parameters": {
+          "urgency_weight": 3.034360555501289,
+          "future_benefit_weight": 3.252215501862116,
+          "resource_cost_weight": 1.5166888079915384,
+          "overproduction_weight": 3.7832264984968313,
+          "wait_bias": 0.3244289159843252,
+          "target_reserve_days": 41.872310881094414,
+          "critical_reserve_days": 22.912586127556814,
+          "overproduction_factor": 1.650373888948998,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.25259210836763185,
+          "episode_wall_seconds_total": 3.031105300411582,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 40,
+        "parameters": {
+          "urgency_weight": 5.2742062023440415,
+          "future_benefit_weight": 0.7464703286218869,
+          "resource_cost_weight": 0.7917878778064362,
+          "overproduction_weight": 4.857046409523038,
+          "wait_bias": 0.08090525561084083,
+          "target_reserve_days": 63.813363249237874,
+          "critical_reserve_days": 5.334429235391761,
+          "overproduction_factor": 1.2000485036033481,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.23144308334061256,
+          "episode_wall_seconds_total": 2.7773170000873506,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 42,
+        "parameters": {
+          "urgency_weight": 3.5473895825441746,
+          "future_benefit_weight": 3.710964911780455,
+          "resource_cost_weight": 0.5707859529111078,
+          "overproduction_weight": 1.6141242733686187,
+          "wait_bias": 0.46954795215377354,
+          "target_reserve_days": 91.10662454933842,
+          "critical_reserve_days": 24.461952511132154,
+          "overproduction_factor": 1.6175256081910874,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.20054133331480747,
+          "episode_wall_seconds_total": 2.4064959997776896,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 45,
+        "parameters": {
+          "urgency_weight": 6.699589756598563,
+          "future_benefit_weight": 2.7080042934415727,
+          "resource_cost_weight": 0.2594438947307115,
+          "overproduction_weight": 3.6664969036166664,
+          "wait_bias": 0.1840319808890457,
+          "target_reserve_days": 76.09344338616931,
+          "critical_reserve_days": 10.265235936720753,
+          "overproduction_factor": 1.4748663840006242,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 4
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.2320783250615932,
+          "episode_wall_seconds_total": 2.7849399007391185,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 48,
+        "parameters": {
+          "urgency_weight": 3.704637500433192,
+          "future_benefit_weight": 3.376288755474059,
+          "resource_cost_weight": 0.5774532848199817,
+          "overproduction_weight": 1.2829434547564236,
+          "wait_bias": 0.23943076987384865,
+          "target_reserve_days": 69.79347561374985,
+          "critical_reserve_days": 22.350816298704824,
+          "overproduction_factor": 1.6856094313276646,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 4
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.2402765000006184,
+          "episode_wall_seconds_total": 2.883318000007421,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 51,
+        "parameters": {
+          "urgency_weight": 3.563620546220461,
+          "future_benefit_weight": 3.026807073964976,
+          "resource_cost_weight": 1.5695314469739414,
+          "overproduction_weight": 4.145843741340325,
+          "wait_bias": 0.4623797799885946,
+          "target_reserve_days": 63.68160504710258,
+          "critical_reserve_days": 5.162771863792938,
+          "overproduction_factor": 1.2211590670655978,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.28113328331771,
+          "episode_wall_seconds_total": 3.3735993998125196,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 52,
+        "parameters": {
+          "urgency_weight": 6.802579173738517,
+          "future_benefit_weight": 2.398156785390296,
+          "resource_cost_weight": 0.8104424165603277,
+          "overproduction_weight": 1.8963969310887887,
+          "wait_bias": 0.49013690932124754,
+          "target_reserve_days": 54.92545959652837,
+          "critical_reserve_days": 26.800150234618627,
+          "overproduction_factor": 1.3586235738718755,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.1937400166837809,
+          "episode_wall_seconds_total": 2.324880200205371,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 53,
+        "parameters": {
+          "urgency_weight": 2.420984752837075,
+          "future_benefit_weight": 2.2390512492202217,
+          "resource_cost_weight": 0.9515167145759023,
+          "overproduction_weight": 3.582374629623395,
+          "wait_bias": 0.12302864359366422,
+          "target_reserve_days": 41.62070928552182,
+          "critical_reserve_days": 10.89281573604964,
+          "overproduction_factor": 1.1144065254849598,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.20128918330495557,
+          "episode_wall_seconds_total": 2.4154701996594667,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 55,
+        "parameters": {
+          "urgency_weight": 6.35865821116387,
+          "future_benefit_weight": 2.2650655562653883,
+          "resource_cost_weight": 0.22741509382165895,
+          "overproduction_weight": 2.424152702481178,
+          "wait_bias": 0.34413463442120257,
+          "target_reserve_days": 57.946246785051606,
+          "critical_reserve_days": 18.799372072165735,
+          "overproduction_factor": 1.3185498016913852,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.17749006669813147,
+          "episode_wall_seconds_total": 2.1298808003775775,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 56,
+        "parameters": {
+          "urgency_weight": 4.5634006181045805,
+          "future_benefit_weight": 3.5623044030430258,
+          "resource_cost_weight": 0.3807842545961002,
+          "overproduction_weight": 5.05497614477169,
+          "wait_bias": 0.12237208590599019,
+          "target_reserve_days": 73.46010779397065,
+          "critical_reserve_days": 25.111898826364083,
+          "overproduction_factor": 1.6049208543582563,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.18279007498252517,
+          "episode_wall_seconds_total": 2.193480899790302,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 59,
+        "parameters": {
+          "urgency_weight": 4.6236744032153005,
+          "future_benefit_weight": 1.7914262921979298,
+          "resource_cost_weight": 0.9425698314032919,
+          "overproduction_weight": 2.0762187812742163,
+          "wait_bias": 0.17951640574603145,
+          "target_reserve_days": 77.24828568571269,
+          "critical_reserve_days": 15.789353596714319,
+          "overproduction_factor": 1.3999035860360722,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 7
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.17415172503873086,
+          "episode_wall_seconds_total": 2.08982070046477,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 60,
+        "parameters": {
+          "urgency_weight": 2.343758985628208,
+          "future_benefit_weight": 3.7335915806617517,
+          "resource_cost_weight": 0.27757197469779527,
+          "overproduction_weight": 2.3134071326885177,
+          "wait_bias": 0.21818001600920767,
+          "target_reserve_days": 72.0111695275749,
+          "critical_reserve_days": 20.76752722879271,
+          "overproduction_factor": 1.5158192887954427,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.16520820831647143,
+          "episode_wall_seconds_total": 1.9824984997976571,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 61,
+        "parameters": {
+          "urgency_weight": 5.4470937932074595,
+          "future_benefit_weight": 0.9813197375729434,
+          "resource_cost_weight": 1.2795944429991524,
+          "overproduction_weight": 3.2288541021070714,
+          "wait_bias": 0.08418785159380276,
+          "target_reserve_days": 74.16894459007833,
+          "critical_reserve_days": 10.870206419959002,
+          "overproduction_factor": 1.2074457955701596,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 7
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 83.33333333333333,
+          "episode_wall_seconds_mean": 0.1752708749845624,
+          "episode_wall_seconds_total": 2.1032504998147488,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 63,
+        "parameters": {
+          "urgency_weight": 5.907667482845846,
+          "future_benefit_weight": 2.532544441852328,
+          "resource_cost_weight": 0.11319012524763504,
+          "overproduction_weight": 3.475208047334783,
+          "wait_bias": 0.42340285502168723,
+          "target_reserve_days": 72.91068506193133,
+          "critical_reserve_days": 11.339523716275593,
+          "overproduction_factor": 1.270086095209575,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 4
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 83.33333333333333,
+          "episode_wall_seconds_mean": 0.1632319916582977,
+          "episode_wall_seconds_total": 1.9587838998995721,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 64,
+        "parameters": {
+          "urgency_weight": 3.80370968967048,
+          "future_benefit_weight": 2.483600647940002,
+          "resource_cost_weight": 0.8669229481659493,
+          "overproduction_weight": 1.3219699662901454,
+          "wait_bias": 0.23106072623280488,
+          "target_reserve_days": 52.18342666323612,
+          "critical_reserve_days": 21.569815747335504,
+          "overproduction_factor": 1.5504216551926262,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.1667789833348555,
+          "episode_wall_seconds_total": 2.001347800018266,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 65,
+        "parameters": {
+          "urgency_weight": 5.305640174860828,
+          "future_benefit_weight": 1.8654450408494117,
+          "resource_cost_weight": 1.446756412812025,
+          "overproduction_weight": 3.0084334619499296,
+          "wait_bias": 0.32531535460919325,
+          "target_reserve_days": 62.553120568151606,
+          "critical_reserve_days": 25.862980119378317,
+          "overproduction_factor": 1.7452413401881892,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 83.33333333333333,
+          "episode_wall_seconds_mean": 0.16180860833264887,
+          "episode_wall_seconds_total": 1.9417032999917865,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 66,
+        "parameters": {
+          "urgency_weight": 5.822139813811792,
+          "future_benefit_weight": 3.1237382707571184,
+          "resource_cost_weight": 0.1703994000598329,
+          "overproduction_weight": 4.7774802762838675,
+          "wait_bias": 0.18827510523545687,
+          "target_reserve_days": 52.73411831596303,
+          "critical_reserve_days": 24.59925981521588,
+          "overproduction_factor": 1.7874331322952237,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.16831447498407215,
+          "episode_wall_seconds_total": 2.019773699808866,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 72,
+        "parameters": {
+          "urgency_weight": 1.8320769356526894,
+          "future_benefit_weight": 3.5485365158469127,
+          "resource_cost_weight": 0.31832899145307747,
+          "overproduction_weight": 3.7088657891246424,
+          "wait_bias": 0.49830425534748407,
+          "target_reserve_days": 99.85713727123745,
+          "critical_reserve_days": 15.49962832829999,
+          "overproduction_factor": 1.3719933634879564,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 7
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.18267103331163526,
+          "episode_wall_seconds_total": 2.192052399739623,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 75,
+        "parameters": {
+          "urgency_weight": 6.652869766012161,
+          "future_benefit_weight": 2.5632083128748557,
+          "resource_cost_weight": 1.3606046941684038,
+          "overproduction_weight": 3.352236671672431,
+          "wait_bias": 0.34201959512666114,
+          "target_reserve_days": 82.23806663543509,
+          "critical_reserve_days": 26.090941043510302,
+          "overproduction_factor": 1.4704542602671218,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 1,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.2396458416672734,
+          "episode_wall_seconds_total": 2.8757501000072807,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 78,
+        "parameters": {
+          "urgency_weight": 4.255129353291175,
+          "future_benefit_weight": 2.056664619664574,
+          "resource_cost_weight": 1.0875032058263379,
+          "overproduction_weight": 2.25465481997368,
+          "wait_bias": 0.24626558931283804,
+          "target_reserve_days": 61.05610229066793,
+          "critical_reserve_days": 20.228001006076248,
+          "overproduction_factor": 1.2425118135381041,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.2518226666919266,
+          "episode_wall_seconds_total": 3.0218720003031194,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 80,
+        "parameters": {
+          "urgency_weight": 6.0825478844972345,
+          "future_benefit_weight": 2.9410875931049434,
+          "resource_cost_weight": 1.6154299555659655,
+          "overproduction_weight": 5.2740472994387755,
+          "wait_bias": 0.04788768038207042,
+          "target_reserve_days": 71.98412498115076,
+          "critical_reserve_days": 25.55827336198602,
+          "overproduction_factor": 1.6367231634880794,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.24118010831686357,
+          "episode_wall_seconds_total": 2.894161299802363,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 81,
+        "parameters": {
+          "urgency_weight": 2.4713612888078194,
+          "future_benefit_weight": 1.3380717861323566,
+          "resource_cost_weight": 1.4390733374988665,
+          "overproduction_weight": 2.2537155526870225,
+          "wait_bias": 0.25760016217646237,
+          "target_reserve_days": 85.22628009393725,
+          "critical_reserve_days": 20.845820928528894,
+          "overproduction_factor": 1.5645459324645838,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 1,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 2
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.24605896667344496,
+          "episode_wall_seconds_total": 2.9527076000813395,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 82,
+        "parameters": {
+          "urgency_weight": 4.829080090289716,
+          "future_benefit_weight": 2.9705419681302248,
+          "resource_cost_weight": 1.292269472808806,
+          "overproduction_weight": 2.01478863208986,
+          "wait_bias": 0.4549113240934487,
+          "target_reserve_days": 42.004494502511044,
+          "critical_reserve_days": 13.511460283062098,
+          "overproduction_factor": 1.6849048478120172,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.2384768583190938,
+          "episode_wall_seconds_total": 2.8617222998291254,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 83,
+        "parameters": {
+          "urgency_weight": 5.169586857365736,
+          "future_benefit_weight": 0.6727704955735544,
+          "resource_cost_weight": 0.15430991010658973,
+          "overproduction_weight": 2.2836523372864894,
+          "wait_bias": 0.26526941854553066,
+          "target_reserve_days": 95.61528573175525,
+          "critical_reserve_days": 19.544380038044316,
+          "overproduction_factor": 1.1042832008064696,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 91.66666666666667,
+          "episode_wall_seconds_mean": 0.2565025416164038,
+          "episode_wall_seconds_total": 3.0780304993968457,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 84,
+        "parameters": {
+          "urgency_weight": 2.2526272579733613,
+          "future_benefit_weight": 1.922734003828774,
+          "resource_cost_weight": 1.1449360971787703,
+          "overproduction_weight": 1.8905041528882518,
+          "wait_bias": 0.21143599100383803,
+          "target_reserve_days": 58.666060081180554,
+          "critical_reserve_days": 24.54887202225438,
+          "overproduction_factor": 1.2642158765565576,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 3,
+          "max_pending_brew": 2,
+          "max_pending_barrel": 2,
+          "order_memory_days": 7
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.2549239083309658,
+          "episode_wall_seconds_total": 3.0590868999715894,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 85,
+        "parameters": {
+          "urgency_weight": 6.638758257663131,
+          "future_benefit_weight": 0.7830081480283358,
+          "resource_cost_weight": 1.433437252198038,
+          "overproduction_weight": 4.547301959046257,
+          "wait_bias": 0.23257682194011575,
+          "target_reserve_days": 29.9050916139762,
+          "critical_reserve_days": 6.310790992798616,
+          "overproduction_factor": 1.72002954967162,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 1,
+          "target_empty_barrels": 2,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 1,
+          "order_memory_days": 3
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.1880168000352569,
+          "episode_wall_seconds_total": 2.2562016004230827,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "candidate_index": 86,
+        "parameters": {
+          "urgency_weight": 4.783222076901804,
+          "future_benefit_weight": 3.479983429665259,
+          "resource_cost_weight": 1.1460990983717034,
+          "overproduction_weight": 3.167617218910298,
+          "wait_bias": 0.41742070545103965,
+          "target_reserve_days": 41.26935187845981,
+          "critical_reserve_days": 7.611894852147645,
+          "overproduction_factor": 1.3269265936739107,
+          "drink_units_per_person_day": 0.08333333333333333,
+          "expected_drinks_per_brew": 25.0,
+          "plants_per_brew": 5,
+          "plant_safety_reserve": 0,
+          "target_empty_barrels": 0,
+          "max_pending_brew": 1,
+          "max_pending_barrel": 2,
+          "order_memory_days": 5
+        },
+        "summary": {
+          "episodes": 12,
+          "survival_days_mean": 120,
+          "survival_days_median": 168.0,
+          "censored_fraction": 0.6666666666666666,
+          "hydration_unmet_mean": 9.25,
+          "actions_rejected_mean": 0,
+          "blocked_orders_end_mean": 0,
+          "drinks_produced_mean": 75,
+          "episode_wall_seconds_mean": 0.25371062497530755,
+          "episode_wall_seconds_total": 3.0445274997036904,
+          "ranking_key": [
+            120,
+            0.6666666666666666,
+            -9.25,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "validation_top": []
+  },
+  "operator_reported_pre_resume": {
+    "completed_development_configurations": 5221,
+    "episode_rows": 62652,
+    "invocation_elapsed_seconds": 9581.703,
+    "provenance": "operator report before failed resume; elapsed value was overwritten in checkpoint"
+  },
+  "integrity": {
+    "jsonl_valid": true,
+    "jsonl_rows": 62657,
+    "jsonl_blank_lines": 0,
+    "unique_episode_keys": 62657,
+    "complete_development_configurations": 5221,
+    "complete_development_episode_rows": 62652,
+    "episodes_per_complete_configuration": 12,
+    "complete_validation_configurations": 0,
+    "excluded_incomplete_episode_rows": 5,
+    "incomplete_candidates": [
+      {
+        "phase": "development",
+        "candidate_index": 5221,
+        "episode_rows": 5,
+        "missing": [
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1009
+          },
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1013
+          },
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1019
+          },
+          {
+            "scenario": "combined_scarcity",
+            "seed": 1021
+          },
+          {
+            "scenario": "container_shortage",
+            "seed": 1013
+          },
+          {
+            "scenario": "container_shortage",
+            "seed": 1019
+          },
+          {
+            "scenario": "container_shortage",
+            "seed": 1021
+          }
+        ],
+        "unexpected": []
+      }
+    ],
+    "checkpoint_episode_rows_matches": true,
+    "checkpoint_completed_development_matches": true,
+    "checkpoint_completed_validation_matches": true,
+    "best_development_matches_recomputed": true,
+    "temporary_files": [
+      {
+        "name": "best_development.json.tmp",
+        "sha256": "b9e73f7077e701da1296acb02aa5da58ab9e8c79d2e3e50a6c93b815c68df88d",
+        "matches_destination": true
+      }
+    ]
+  },
+  "development": {
+    "distributions": {
+      "survival_days_mean": {
+        "count": 5221,
+        "minimum": 69.16666666666667,
+        "q1": 69.16666666666667,
+        "median": 69.16666666666667,
+        "mean": 94.22795760709954,
+        "q3": 120.0,
+        "maximum": 120.0,
+        "unique_values": 2
+      },
+      "censored_fraction": {
+        "count": 5221,
+        "minimum": 0.3333333333333333,
+        "q1": 0.3333333333333333,
+        "median": 0.3333333333333333,
+        "mean": 0.4976696673689587,
+        "q3": 0.6666666666666666,
+        "maximum": 0.6666666666666666,
+        "unique_values": 2
+      },
+      "hydration_unmet_mean": {
+        "count": 5221,
+        "minimum": 9.25,
+        "q1": 9.25,
+        "median": 15.5,
+        "mean": 12.419028921662516,
+        "q3": 15.5,
+        "maximum": 15.5,
+        "unique_values": 4
+      },
+      "actions_rejected_mean": {
+        "count": 5221,
+        "minimum": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "q3": 0.0,
+        "maximum": 0.0,
+        "unique_values": 1
+      },
+      "blocked_orders_end_mean": {
+        "count": 5221,
+        "minimum": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "q3": 0.0,
+        "maximum": 0.0,
+        "unique_values": 1
+      },
+      "drinks_produced_mean": {
+        "count": 5221,
+        "minimum": 25.0,
+        "q1": 33.333333333333336,
+        "median": 41.666666666666664,
+        "mean": 59.87598161271787,
+        "q3": 83.33333333333333,
+        "maximum": 108.33333333333333,
+        "unique_values": 26
+      }
+    },
+    "ties": {
+      "unique_ranking_keys": 4,
+      "best_key": [
+        120.0,
+        0.6666666666666666,
+        -9.25,
+        0.0,
+        0.0
+      ],
+      "best_key_tie_count": 2569,
+      "best_key_candidate_indices_first_25": [
+        0,
+        1,
+        2,
+        4,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        30,
+        33,
+        35,
+        37,
+        38,
+        39,
+        40
+      ],
+      "worst_key": [
+        69.16666666666667,
+        0.3333333333333333,
+        -15.5,
+        0.0,
+        0.0
+      ],
+      "worst_key_tie_count": 2647,
+      "largest_tie_count": 2647,
+      "ranking_profiles": [
+        {
+          "ranking_key": [
+            120.0,
+            0.6666666666666666,
+            -9.25,
+            0.0,
+            0.0
+          ],
+          "configurations": 2569
+        },
+        {
+          "ranking_key": [
+            120.0,
+            0.6666666666666666,
+            -9.333333333333334,
+            0.0,
+            0.0
+          ],
+          "configurations": 3
+        },
+        {
+          "ranking_key": [
+            120.0,
+            0.6666666666666666,
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "configurations": 2
+        },
+        {
+          "ranking_key": [
+            69.16666666666667,
+            0.3333333333333333,
+            -15.5,
+            0.0,
+            0.0
+          ],
+          "configurations": 2647
+        }
+      ]
+    },
+    "best_provisional": {
+      "candidate_index": 0,
+      "selection_status": "provisional_development_tied_not_validated",
+      "parameters": {
+        "urgency_weight": 4.0,
+        "future_benefit_weight": 2.0,
+        "resource_cost_weight": 0.75,
+        "overproduction_weight": 3.0,
+        "wait_bias": 0.05,
+        "target_reserve_days": 56.0,
+        "critical_reserve_days": 14.0,
+        "overproduction_factor": 1.3,
+        "drink_units_per_person_day": 0.08333333333333333,
+        "expected_drinks_per_brew": 25.0,
+        "plants_per_brew": 5,
+        "plant_safety_reserve": 1,
+        "target_empty_barrels": 1,
+        "max_pending_brew": 2,
+        "max_pending_barrel": 2,
+        "order_memory_days": 4
+      },
+      "summary": {
+        "episodes": 12,
+        "survival_days_mean": 120,
+        "survival_days_median": 168.0,
+        "censored_fraction": 0.6666666666666666,
+        "hydration_unmet_mean": 9.25,
+        "actions_rejected_mean": 0,
+        "blocked_orders_end_mean": 0,
+        "drinks_produced_mean": 75,
+        "episode_wall_seconds_mean": 0.15158572496147826,
+        "episode_wall_seconds_total": 1.8190286995377392,
+        "ranking_key": [
+          120,
+          0.6666666666666666,
+          -9.25,
+          0,
+          0
+        ]
+      }
+    },
+    "worst_observed": {
+      "candidate_index": 3,
+      "parameters": {
+        "urgency_weight": 5.509956108276379,
+        "future_benefit_weight": 2.1397126857838815,
+        "resource_cost_weight": 0.821020925374769,
+        "overproduction_weight": 2.0665582049627726,
+        "wait_bias": 0.1521359821996704,
+        "target_reserve_days": 101.97418668523342,
+        "critical_reserve_days": 16.186188145026406,
+        "overproduction_factor": 1.0959879199349494,
+        "drink_units_per_person_day": 0.08333333333333333,
+        "expected_drinks_per_brew": 25.0,
+        "plants_per_brew": 5,
+        "plant_safety_reserve": 3,
+        "target_empty_barrels": 0,
+        "max_pending_brew": 2,
+        "max_pending_barrel": 1,
+        "order_memory_days": 5
+      },
+      "summary": {
+        "episodes": 12,
+        "survival_days_mean": 69.16666666666667,
+        "survival_days_median": 23.5,
+        "censored_fraction": 0.3333333333333333,
+        "hydration_unmet_mean": 15.5,
+        "actions_rejected_mean": 0,
+        "blocked_orders_end_mean": 0,
+        "drinks_produced_mean": 41.666666666666664,
+        "episode_wall_seconds_mean": 0.1342907500026437,
+        "episode_wall_seconds_total": 1.6114890000317246,
+        "ranking_key": [
+          69.16666666666667,
+          0.3333333333333333,
+          -15.5,
+          0,
+          0
+        ]
+      }
+    },
+    "scenarios": {
+      "scarce_drinks": {
+        "episodes": 20884,
+        "configurations": 5221,
+        "survival_days": {
+          "count": 20884,
+          "minimum": 14.0,
+          "q1": 16.0,
+          "median": 16.0,
+          "mean": 90.6838728212986,
+          "q3": 168.0,
+          "maximum": 168.0,
+          "unique_values": 3
+        },
+        "configuration_survival_days_mean": {
+          "count": 5221,
+          "minimum": 15.5,
+          "q1": 15.5,
+          "median": 15.5,
+          "mean": 90.6838728212986,
+          "q3": 168.0,
+          "maximum": 168.0,
+          "unique_values": 2
+        },
+        "censored_fraction": 0.4930090021068761,
+        "hydration_unmet_mean": 9.50708676498755,
+        "drinks_produced_mean": 68.75359126604098
+      },
+      "container_shortage": {
+        "episodes": 20884,
+        "configurations": 5221,
+        "survival_days": {
+          "count": 20884,
+          "minimum": 168.0,
+          "q1": 168.0,
+          "median": 168.0,
+          "mean": 168.0,
+          "q3": 168.0,
+          "maximum": 168.0,
+          "unique_values": 1
+        },
+        "configuration_survival_days_mean": {
+          "count": 5221,
+          "minimum": 168.0,
+          "q1": 168.0,
+          "median": 168.0,
+          "mean": 168.0,
+          "q3": 168.0,
+          "maximum": 168.0,
+          "unique_values": 1
+        },
+        "censored_fraction": 1,
+        "hydration_unmet_mean": 0,
+        "drinks_produced_mean": 110.87435357211262
+      },
+      "combined_scarcity": {
+        "episodes": 20884,
+        "configurations": 5221,
+        "survival_days": {
+          "count": 20884,
+          "minimum": 23.0,
+          "q1": 23.0,
+          "median": 23.5,
+          "mean": 24.0,
+          "q3": 24.5,
+          "maximum": 26.0,
+          "unique_values": 3
+        },
+        "configuration_survival_days_mean": {
+          "count": 5221,
+          "minimum": 24.0,
+          "q1": 24.0,
+          "median": 24.0,
+          "mean": 24.0,
+          "q3": 24.0,
+          "maximum": 24.0,
+          "unique_values": 1
+        },
+        "censored_fraction": 0,
+        "hydration_unmet_mean": 27.75,
+        "drinks_produced_mean": 0
+      }
+    },
+    "parameter_sensitivity": {
+      "urgency_weight": {
+        "spearman_associations": {
+          "survival_days_mean": 0.008292133381351452,
+          "censored_fraction": 0.008292133381351452,
+          "hydration_unmet_mean": -0.009806140095222281,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.029751238441564704
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 1.5013423796089727,
+            "parameter_max": 2.8929995399759143,
+            "survival_days_mean_mean": 93.20051085568328,
+            "censored_fraction_mean": 0.49093231162196677,
+            "hydration_unmet_mean_mean": 12.546360153256705,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 58.48339719029374
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 2.8934595416908446,
+            "parameter_max": 4.277778251633416,
+            "survival_days_mean_mean": 95.03128991060026,
+            "censored_fraction_mean": 0.5029374201787995,
+            "hydration_unmet_mean_mean": 12.31992337164751,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.333652618135375
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 4.277897167223428,
+            "parameter_max": 5.647827266333499,
+            "survival_days_mean_mean": 94.3301404853129,
+            "censored_fraction_mean": 0.4983397190293742,
+            "hydration_unmet_mean_mean": 12.406130268199234,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.3176883780332
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 5.648786112580583,
+            "parameter_max": 6.999773317062224,
+            "survival_days_mean_mean": 94.34979581419091,
+            "censored_fraction_mean": 0.498468606431853,
+            "hydration_unmet_mean_mean": 12.403713629402757,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.36881061766207
+          }
+        ]
+      },
+      "future_benefit_weight": {
+        "spearman_associations": {
+          "survival_days_mean": 0.011571163502724567,
+          "censored_fraction": 0.011571163502724567,
+          "hydration_unmet_mean": -0.012532309446059691,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.03920735180039838
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 0.5000552439488651,
+            "parameter_max": 1.3779105265657692,
+            "survival_days_mean_mean": 93.20051085568328,
+            "censored_fraction_mean": 0.49093231162196677,
+            "hydration_unmet_mean_mean": 12.54616858237548,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 58.31896551724138
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 1.3788023024032685,
+            "parameter_max": 2.2417347280539737,
+            "survival_days_mean_mean": 94.87547892720306,
+            "censored_fraction_mean": 0.5019157088122606,
+            "hydration_unmet_mean_mean": 12.33927203065134,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.333652618135375
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 2.2420442627586734,
+            "parameter_max": 3.108749932551489,
+            "survival_days_mean_mean": 94.60280970625799,
+            "censored_fraction_mean": 0.5001277139208173,
+            "hydration_unmet_mean_mean": 12.372605363984674,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.528416347381864
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 3.108930010247883,
+            "parameter_max": 3.9992586343138203,
+            "survival_days_mean_mean": 94.23302705461971,
+            "censored_fraction_mean": 0.49770290964777947,
+            "hydration_unmet_mean_mean": 12.418070444104135,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.32254977029096
+          }
+        ]
+      },
+      "resource_cost_weight": {
+        "spearman_associations": {
+          "survival_days_mean": 0.01493661767380829,
+          "censored_fraction": 0.01493661767380829,
+          "hydration_unmet_mean": -0.013721618868444063,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.012898087719302176
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 0.10042480482543917,
+            "parameter_max": 0.5685149827007329,
+            "survival_days_mean_mean": 93.20051085568328,
+            "censored_fraction_mean": 0.49093231162196677,
+            "hydration_unmet_mean_mean": 12.545019157088122,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.12196679438059
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 0.5695515087768891,
+            "parameter_max": 1.0407878677648903,
+            "survival_days_mean_mean": 94.83652618135378,
+            "censored_fraction_mean": 0.5016602809706258,
+            "hydration_unmet_mean_mean": 12.343869731800766,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.357598978288635
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 1.0410803601317644,
+            "parameter_max": 1.524649687235016,
+            "survival_days_mean_mean": 94.01851851851852,
+            "censored_fraction_mean": 0.4962962962962963,
+            "hydration_unmet_mean_mean": 12.445019157088122,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.44763729246488
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 1.5249280115723693,
+            "parameter_max": 1.9991416471201011,
+            "survival_days_mean_mean": 94.85579377233283,
+            "censored_fraction_mean": 0.5017866258295048,
+            "hydration_unmet_mean_mean": 12.342266462480858,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.57618683001532
+          }
+        ]
+      },
+      "overproduction_weight": {
+        "spearman_associations": {
+          "survival_days_mean": -0.010403422078105335,
+          "censored_fraction": -0.010403422078105335,
+          "hydration_unmet_mean": 0.010758203397236625,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": -0.024407908244486663
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 1.002659880005011,
+            "parameter_max": 2.2537155526870225,
+            "survival_days_mean_mean": 94.3690932311622,
+            "censored_fraction_mean": 0.4985951468710089,
+            "hydration_unmet_mean_mean": 12.401915708812261,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.28097062579821
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 2.25465481997368,
+            "parameter_max": 3.464831606511671,
+            "survival_days_mean_mean": 94.75862068965517,
+            "censored_fraction_mean": 0.5011494252873563,
+            "hydration_unmet_mean_mean": 12.353512132822477,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.606641123882504
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 3.4648833587753884,
+            "parameter_max": 4.695945703509304,
+            "survival_days_mean_mean": 93.35632183908046,
+            "censored_fraction_mean": 0.4919540229885057,
+            "hydration_unmet_mean_mean": 12.525862068965518,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 58.91602809706258
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 4.69643393403664,
+            "parameter_max": 5.99973341338308,
+            "survival_days_mean_mean": 94.42764165390506,
+            "censored_fraction_mean": 0.4989790709545686,
+            "hydration_unmet_mean_mean": 12.394844308320572,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.70042113323124
+          }
+        ]
+      },
+      "wait_bias": {
+        "spearman_associations": {
+          "survival_days_mean": -0.005673738863501495,
+          "censored_fraction": -0.005673738863501495,
+          "hydration_unmet_mean": 0.005873317092028191,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": -0.050968692420881624
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 0.00028543365505656615,
+            "parameter_max": 0.12287638545909463,
+            "survival_days_mean_mean": 94.60280970625799,
+            "censored_fraction_mean": 0.5001277139208173,
+            "hydration_unmet_mean_mean": 12.372669220945083,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 61.1749680715198
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 0.12301995741934846,
+            "parameter_max": 0.24406936390646877,
+            "survival_days_mean_mean": 93.59003831417625,
+            "censored_fraction_mean": 0.49348659003831413,
+            "hydration_unmet_mean_mean": 12.497190293742017,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.471583652618136
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 0.2441465653976168,
+            "parameter_max": 0.3692218643225143,
+            "survival_days_mean_mean": 95.03128991060026,
+            "censored_fraction_mean": 0.5029374201787995,
+            "hydration_unmet_mean_mean": 12.320561941251597,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.284163473818644
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 0.3692319235139742,
+            "parameter_max": 0.4999420991338217,
+            "survival_days_mean_mean": 93.68810617662072,
+            "censored_fraction_mean": 0.49412965798876973,
+            "hydration_unmet_mean_mean": 12.485643185298622,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 58.57420877998979
+          }
+        ]
+      },
+      "target_reserve_days": {
+        "spearman_associations": {
+          "survival_days_mean": -0.0047273955191703245,
+          "censored_fraction": -0.0047273955191703245,
+          "hydration_unmet_mean": 0.005623769850499537,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.39589802581290073
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 28.01195277563184,
+            "parameter_max": 48.55871685625408,
+            "survival_days_mean_mean": 94.68071519795657,
+            "censored_fraction_mean": 0.5006385696040868,
+            "hydration_unmet_mean_mean": 12.363026819923371,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 53.912835249042146
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 48.56243051500475,
+            "parameter_max": 69.50654189321591,
+            "survival_days_mean_mean": 94.25223499361431,
+            "censored_fraction_mean": 0.4978288633461047,
+            "hydration_unmet_mean_mean": 12.415708812260537,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 55.00798212005109
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 69.51442074621417,
+            "parameter_max": 90.09474011752359,
+            "survival_days_mean_mean": 94.3301404853129,
+            "censored_fraction_mean": 0.4983397190293742,
+            "hydration_unmet_mean_mean": 12.406768837803321,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 64.05172413793103
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 90.1038266790589,
+            "parameter_max": 111.98976915621387,
+            "survival_days_mean_mean": 93.64918325676366,
+            "censored_fraction_mean": 0.4938744257274119,
+            "hydration_unmet_mean_mean": 12.49055640632976,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 66.52628892291986
+          }
+        ]
+      },
+      "critical_reserve_days": {
+        "spearman_associations": {
+          "survival_days_mean": 0.008677482967708169,
+          "censored_fraction": 0.008677482967708169,
+          "hydration_unmet_mean": -0.00922842858093636,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.003372833286513996
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 5.013288641809643,
+            "parameter_max": 10.921540489522517,
+            "survival_days_mean_mean": 93.62899106002554,
+            "censored_fraction_mean": 0.49374201787994887,
+            "hydration_unmet_mean_mean": 12.493039591315453,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.289591315453386
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 10.931681125668986,
+            "parameter_max": 16.541716388356733,
+            "survival_days_mean_mean": 94.52490421455938,
+            "censored_fraction_mean": 0.49961685823754787,
+            "hydration_unmet_mean_mean": 12.382247765006385,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.23148148148148
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 16.551506674188545,
+            "parameter_max": 22.52361272774866,
+            "survival_days_mean_mean": 93.66794380587484,
+            "censored_fraction_mean": 0.4939974457215836,
+            "hydration_unmet_mean_mean": 12.487547892720306,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.49074074074074
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 22.52939678351658,
+            "parameter_max": 27.997657289763165,
+            "survival_days_mean_mean": 95.08933129147525,
+            "censored_fraction_mean": 0.5033180193976519,
+            "hydration_unmet_mean_mean": 12.313361408882082,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.49164114344053
+          }
+        ]
+      },
+      "overproduction_factor": {
+        "spearman_associations": {
+          "survival_days_mean": -0.009555958014178361,
+          "censored_fraction": -0.009555958014178361,
+          "hydration_unmet_mean": 0.00947058919339958,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.053505684796084925
+        },
+        "groups": [
+          {
+            "quartile": 1,
+            "configurations": 1305,
+            "parameter_min": 1.0500306826412036,
+            "parameter_max": 1.2384806891146667,
+            "survival_days_mean_mean": 94.52490421455938,
+            "censored_fraction_mean": 0.49961685823754787,
+            "hydration_unmet_mean_mean": 12.382311621966794,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 58.70530012771392
+          },
+          {
+            "quartile": 2,
+            "configurations": 1305,
+            "parameter_min": 1.2385480457303581,
+            "parameter_max": 1.426797559282201,
+            "survival_days_mean_mean": 93.78480204342273,
+            "censored_fraction_mean": 0.4947637292464878,
+            "hydration_unmet_mean_mean": 12.47375478927203,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.18742017879949
+          },
+          {
+            "quartile": 3,
+            "configurations": 1305,
+            "parameter_min": 1.4268165605637646,
+            "parameter_max": 1.617016117967619,
+            "survival_days_mean_mean": 94.75862068965517,
+            "censored_fraction_mean": 0.5011494252873563,
+            "hydration_unmet_mean_mean": 12.35344827586207,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 61.05523627075351
+          },
+          {
+            "quartile": 4,
+            "configurations": 1306,
+            "parameter_min": 1.6170811215123142,
+            "parameter_max": 1.7999313926111657,
+            "survival_days_mean_mean": 93.84379785604901,
+            "censored_fraction_mean": 0.4951505870342011,
+            "hydration_unmet_mean_mean": 12.466564573762124,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.55544920877999
+          }
+        ]
+      },
+      "plant_safety_reserve": {
+        "spearman_associations": {
+          "survival_days_mean": -0.892704305613227,
+          "censored_fraction": -0.892704305613227,
+          "hydration_unmet_mean": 0.8921895666544034,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": -0.7949644383466147
+        },
+        "groups": [
+          {
+            "value": 0.0,
+            "configurations": 1238,
+            "survival_days_mean_mean": 119.87681744749597,
+            "censored_fraction_mean": 0.6658589122240172,
+            "hydration_unmet_mean_mean": 9.265885837372105,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 83.52180936995154
+          },
+          {
+            "value": 1.0,
+            "configurations": 1340,
+            "survival_days_mean_mean": 119.96206467661692,
+            "censored_fraction_mean": 0.6664179104477611,
+            "hydration_unmet_mean_mean": 9.255286069651742,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 83.21828358208955
+          },
+          {
+            "value": 2.0,
+            "configurations": 1323,
+            "survival_days_mean_mean": 69.16666666666667,
+            "censored_fraction_mean": 0.3333333333333333,
+            "hydration_unmet_mean_mean": 15.5,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 36.94570420760897
+          },
+          {
+            "value": 3.0,
+            "configurations": 1320,
+            "survival_days_mean_mean": 69.16666666666667,
+            "censored_fraction_mean": 0.3333333333333333,
+            "hydration_unmet_mean_mean": 15.5,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 36.9854797979798
+          }
+        ]
+      },
+      "target_empty_barrels": {
+        "spearman_associations": {
+          "survival_days_mean": 0.002279339873433415,
+          "censored_fraction": 0.002279339873433415,
+          "hydration_unmet_mean": -0.002514031505521987,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.007535859965381645
+        },
+        "groups": [
+          {
+            "value": 0.0,
+            "configurations": 1325,
+            "survival_days_mean_mean": 94.4874213836478,
+            "censored_fraction_mean": 0.4993710691823899,
+            "hydration_unmet_mean_mean": 12.38691823899371,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.825471698113205
+          },
+          {
+            "value": 1.0,
+            "configurations": 1339,
+            "survival_days_mean_mean": 93.88100572566593,
+            "censored_fraction_mean": 0.49539457306447593,
+            "hydration_unmet_mean_mean": 12.461351755041076,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.69006721433906
+          },
+          {
+            "value": 2.0,
+            "configurations": 1284,
+            "survival_days_mean_mean": 93.87071651090343,
+            "censored_fraction_mean": 0.4953271028037383,
+            "hydration_unmet_mean_mean": 12.46384994807892,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.624870197300105
+          },
+          {
+            "value": 3.0,
+            "configurations": 1273,
+            "survival_days_mean_mean": 94.68316313170988,
+            "censored_fraction_mean": 0.5006546216286986,
+            "hydration_unmet_mean_mean": 12.3627258444619,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.37738936894475
+          }
+        ]
+      },
+      "max_pending_brew": {
+        "spearman_associations": {
+          "survival_days_mean": -0.012161656229137268,
+          "censored_fraction": -0.012161656229137268,
+          "hydration_unmet_mean": 0.012337353695721621,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": -0.021897835784166972
+        },
+        "groups": [
+          {
+            "value": 1.0,
+            "configurations": 2556,
+            "survival_days_mean_mean": 94.5435576421492,
+            "censored_fraction_mean": 0.4997391757955138,
+            "hydration_unmet_mean_mean": 12.379955659885237,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.32374804381847
+          },
+          {
+            "value": 2.0,
+            "configurations": 2665,
+            "survival_days_mean_mean": 93.92526579111946,
+            "censored_fraction_mean": 0.4956848030018761,
+            "hydration_unmet_mean_mean": 12.45650406504065,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.446529080675425
+          }
+        ]
+      },
+      "max_pending_barrel": {
+        "spearman_associations": {
+          "survival_days_mean": 0.012544961497367425,
+          "censored_fraction": 0.012544961497367425,
+          "hydration_unmet_mean": -0.012368094035046164,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.01160316573705766
+        },
+        "groups": [
+          {
+            "value": 1.0,
+            "configurations": 2593,
+            "survival_days_mean_mean": 93.90699318678493,
+            "censored_fraction_mean": 0.49556498264558424,
+            "hydration_unmet_mean_mean": 12.458220851009127,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.614024938938165
+          },
+          {
+            "value": 2.0,
+            "configurations": 2628,
+            "survival_days_mean_mean": 94.54464738711314,
+            "censored_fraction_mean": 0.49974632166412986,
+            "hydration_unmet_mean_mean": 12.380358954845256,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.13444951801116
+          }
+        ]
+      },
+      "order_memory_days": {
+        "spearman_associations": {
+          "survival_days_mean": -0.006047360167369629,
+          "censored_fraction": -0.006047360167369629,
+          "hydration_unmet_mean": 0.006558804047816164,
+          "actions_rejected_mean": null,
+          "blocked_orders_end_mean": null,
+          "drinks_produced_mean": 0.0013434069606167393
+        },
+        "groups": [
+          {
+            "value": 2.0,
+            "configurations": 909,
+            "survival_days_mean_mean": 94.44352768610194,
+            "censored_fraction_mean": 0.49908324165749907,
+            "hydration_unmet_mean_mean": 12.392189218921892,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 59.9972497249725
+          },
+          {
+            "value": 3.0,
+            "configurations": 886,
+            "survival_days_mean_mean": 94.69808126410835,
+            "censored_fraction_mean": 0.500752445447705,
+            "hydration_unmet_mean_mean": 12.36089164785553,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.17212189616253
+          },
+          {
+            "value": 4.0,
+            "configurations": 832,
+            "survival_days_mean_mean": 93.30028044871796,
+            "censored_fraction_mean": 0.49158653846153844,
+            "hydration_unmet_mean_mean": 12.532852564102564,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 58.87920673076923
+          },
+          {
+            "value": 5.0,
+            "configurations": 883,
+            "survival_days_mean_mean": 95.47565118912797,
+            "censored_fraction_mean": 0.5058512646281615,
+            "hydration_unmet_mean_mean": 12.26623254058135,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 61.405247263118156
+          },
+          {
+            "value": 6.0,
+            "configurations": 831,
+            "survival_days_mean_mean": 92.83995186522263,
+            "censored_fraction_mean": 0.4885679903730445,
+            "hydration_unmet_mean_mean": 12.590252707581227,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 58.513838748495786
+          },
+          {
+            "value": 7.0,
+            "configurations": 880,
+            "survival_days_mean_mean": 94.46780303030303,
+            "censored_fraction_mean": 0.4992424242424242,
+            "hydration_unmet_mean_mean": 12.389299242424242,
+            "actions_rejected_mean_mean": 0.0,
+            "blocked_orders_end_mean_mean": 0.0,
+            "drinks_produced_mean_mean": 60.146780303030305
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status":"BLOCKED",
+  "measured":{"observation_latency_seconds":null,"ticks_per_real_second":null,"callback_overshoot_ticks":null,"cpu_percent":null,"ram_mb":null},
+  "source":{"tick_counter":"df.global.world.frame_counter is documented as since current year at hack/docs/docs/dev/Lua API.txt:2174-2179; observed disagreement with cur_year_tick requires live validation","relative_timer":"dfhack.timeout(N,'ticks',callback) per same file:3293-3296"},
+  "estimates":{"ticks_per_day":null,"ticks_per_month":null,"ticks_per_season":null,"Lud_throughput":null,"Silvia_throughput":null},
+  "limitation":"No authorized disposable save; no unpause, tick test, speed test, reset or host extrapolation performed."
+}
