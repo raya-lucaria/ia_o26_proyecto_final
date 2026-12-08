@@ -276,3 +276,10 @@ Nayavvv
 Inteligencia Artificial O26
 Instituto Tecnológico Autónomo de México (ITAM)
 2026
+
+## Demo pública
+
+https://courtside-tennis.streamlit.app/
+
+La aplicación también puede ejecutarse localmente
+mediante Docker Compose.

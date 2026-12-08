@@ -1,5 +1,5 @@
-estado = "propuesta"
+estado = "entrega"
 titulo = "COURTSIDE: Tennis Predictive Analytics"
 tema = "Sistema de inteligencia artificial para la predicción probabilística de partidos de tenis ATP y WTA mediante aprendizaje supervisado, regresión logística, gradient boosting, regresión cuantílica y ratings Elo, utilizando datos históricos reales."
 equipo = ["Nayavvv"]
-demo = ""
+demo = "https://courtside-tennis.streamlit.app/"
