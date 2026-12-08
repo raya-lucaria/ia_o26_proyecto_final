@@ -103,7 +103,7 @@ namespace GangFight
                 // En evolve cada arena tiene fija una combinación de rivales del calendario (los modelos de red solo se
                 // cargan al crear la arena); el asiento 0 recibe un genoma distinto en cada ronda.
                 string[] layouts = options.Evolve
-                    ? Genetic.Schedule.ArenaLayouts(options.Arenas, options.Rounds, Genetic.Schedule.Cycle(options.Rivals))
+                    ? Genetic.Schedule.ArenaLayouts(options.Arenas, options.Rounds, Genetic.Schedule.Cycle(options.Rivals, options.SparseLast))
                     : null;
                 if (!options.Session)
                     for (int i = 0; i < arenas.Length; i++)

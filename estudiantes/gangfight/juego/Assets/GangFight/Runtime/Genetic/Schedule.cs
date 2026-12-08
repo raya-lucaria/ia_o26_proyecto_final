@@ -65,14 +65,20 @@ namespace GangFight.Genetic
         /// Con 4 rivales A, B, C y D: cuatro duelos, dos rondas de 3 (A+B y C+D) y dos de 4 (A+B+C y B+C+D).
         /// En la fase 2 llevan ventilador los duelos contra C y D y las dos rondas de 4. Sin rivales, el ciclo original.
         /// </summary>
-        public static string[] Cycle(string[] rivals)
+        /// <summary>
+        /// Ciclo de 8 combinaciones: cada rival en duelo, dos parejas (3 luchadores) y dos tríos (4 luchadores). Con
+        /// <paramref name="sparseLast"/>, el último rival (uno caro, como V5) solo aparece en su duelo y en un trío.
+        /// </summary>
+        public static string[] Cycle(string[] rivals, bool sparseLast = false)
         {
             if (rivals == null || rivals.Length == 0)
                 return Opponents;
             if (rivals.Length != 4 || rivals.Any(r => string.IsNullOrWhiteSpace(r) || r.Contains('+')))
                 throw new ArgumentException("El ciclo con rivales elegidos necesita exactamente 4 roles sin '+'.");
             string a = rivals[0], b = rivals[1], c = rivals[2], d = rivals[3];
-            return new[] { a, b, c, d, $"{a}+{b}", $"{c}+{d}", $"{a}+{b}+{c}", $"{b}+{c}+{d}" };
+            return sparseLast
+                ? new[] { a, b, c, d, $"{a}+{c}", $"{b}+{c}", $"{a}+{b}+{c}", $"{b}+{c}+{d}" }
+                : new[] { a, b, c, d, $"{a}+{b}", $"{c}+{d}", $"{a}+{b}+{c}", $"{b}+{c}+{d}" };
         }
 
         /// <summary>

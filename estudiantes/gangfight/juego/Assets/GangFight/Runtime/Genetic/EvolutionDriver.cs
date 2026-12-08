@@ -12,7 +12,8 @@ namespace GangFight.Genetic
     internal sealed class EvolutionDriver
     {
         private const string ConfigFile = "config.json", CsvFile = "generations.csv", PauseFile = "PAUSE";
-        private const int SnapshotEvery = 100;
+        // Corte del mejor de la generación cada 25: al final se elige al campeón entre ellos con un torneo (antirruido).
+        private const int SnapshotEvery = 25;
         private readonly Arena[] arenas;
         private readonly string[] layouts;
         private readonly RoundPlan?[] playing;
@@ -37,6 +38,7 @@ namespace GangFight.Genetic
                 Seed = options.Seed,
                 TimeLimit = options.Timeout,
                 Rivals = options.Rivals.Length > 0 ? options.Rivals : null,
+                SparseLast = options.SparseLast,
             };
 
             EvolutionState state;
@@ -76,11 +78,17 @@ namespace GangFight.Genetic
                     stage = options.Stage,
                     arena_layouts = layouts,
                     seed_genomes = options.SeedGenomes,
+                    cpu_toss = options.CpuToss,
+                    sparse_last = options.SparseLast,
                     arena_sizes = arenas.Select(a => a.Count).ToArray(),
                     started = DateTime.Now.ToString("s", CultureInfo.InvariantCulture),
                 }, Formatting.Indented));
                 Genome[] seeds = options.SeedGenomes.Select(GenomeLibrary.Load).ToArray();
                 state = EvolutionState.Initial(config, seeds);
+                // La marca viaja en cada genoma (se hereda al cruzar), así que al retomar no hace falta repetirla.
+                if (options.CpuToss)
+                    foreach (Genome genome in state.Population)
+                        genome.CpuToss = true;
                 RunFiles.WriteAtomic(StatePath(state.Generation), state.ToJson());
                 File.WriteAllText(Path.Combine(folder, CsvFile), GenerationSummary.Header(config.Labels) + "\n");
             }
@@ -152,12 +160,12 @@ namespace GangFight.Genetic
                 (Path.Combine(folder, "best_report.txt"), RunReport.BestReport(summary, evaluated[summary.BestIndex])),
             };
             if (core.State.Best != null)
-            {
                 artifacts.Add((Path.Combine(folder, "best.json"), core.State.Best.ToJson()));
-                string snapshot = RunFiles.SnapshotName(core.State.Generation, SnapshotEvery);
-                if (snapshot != null)
-                    artifacts.Add((Path.Combine(folder, snapshot), core.State.Best.ToJson()));
-            }
+            // El corte es el mejor de esta generación (con su fitness de toda la vida), no el mejor histórico: ese
+            // suele ser un afortunado de 16 rondas, como pasó en S46.
+            string snapshot = RunFiles.SnapshotName(core.State.Generation, SnapshotEvery);
+            if (snapshot != null)
+                artifacts.Add((Path.Combine(folder, snapshot), evaluated[summary.BestIndex].ToJson()));
             // La fila y los artefactos van antes que el estado: un corte entre ambos solo repite la generación.
             RunFiles.SaveGeneration(Path.Combine(folder, CsvFile), summary.CsvRow(seconds), artifacts,
                 StatePath(core.State.Generation), core.State.ToJson());

@@ -83,6 +83,8 @@ namespace GangFight
         private readonly BrawlerBot[] brains;
         // Bots genéticos (genetic:Nombre): reglas con genes y maniobras evolucionadas, una por asiento.
         private readonly Genetic.GeneticController[] controllers;
+        // Rutina de cargar y lanzar de la CPU difícil para los genomas fusionados (Genome.CpuToss).
+        private readonly BrawlerBot[] tossers;
         // Contadores de la ronda por asiento, para el fitness del genético (--gf-mode evolve).
         private readonly Genetic.RoundResult[] stats;
         // Lanzamientos, noqueos y combos de noqueo con eliminación de cada asiento (bonos del fitness).
@@ -214,6 +216,7 @@ namespace GangFight
             agents = new FighterAgent[fighters.Length];
             brains = new BrawlerBot[fighters.Length];
             controllers = new Genetic.GeneticController[fighters.Length];
+            tossers = new BrawlerBot[fighters.Length];
             stats = new Genetic.RoundResult[fighters.Length];
             combat = new Genetic.CombatTracker[fighters.Length];
             botRandom = random;
@@ -335,7 +338,18 @@ namespace GangFight
         }
 
         internal FighterCommand ScriptedCommand(int slot) =>
-            controllers[slot] != null ? controllers[slot].Decide(BuildPerception(slot), ElapsedTicks / DecisionPeriod) : Bot(slot);
+            controllers[slot] != null ? GeneticCommand(slot, ElapsedTicks / DecisionPeriod) : Bot(slot);
+
+        // El genoma pelea; si es de los fusionados (Genome.CpuToss) y carga a un rival con las dos manos, la rutina de
+        // cargar y lanzar de la CPU difícil toma el control hasta soltarlo. El genoma decide siempre para no perder su ritmo.
+        private FighterCommand GeneticCommand(int slot, int decision)
+        {
+            FighterCommand command = controllers[slot].Decide(BuildPerception(slot), decision);
+            if (!controllers[slot].CpuToss)
+                return command;
+            tossers[slot] ??= new BrawlerBot(this, fighters[slot], 3, ControllerSeed(slot));
+            return tossers[slot].CarryAndToss() ?? command;
+        }
 
         private void LoadGenome(int slot, string role) =>
             controllers[slot] = role.StartsWith("genetic:", StringComparison.Ordinal)
@@ -722,6 +736,7 @@ namespace GangFight
                 if (setup.HasValue && i == 0)
                     continue;
                 controllers[i]?.Reset(setup.HasValue ? Genetic.Schedule.Hash(setup.Value.Seed, 13, i) : ControllerSeed(i));
+                tossers[i]?.Reset();
             }
             if (jaguar)
                 jaguar.StartRound();
@@ -763,7 +778,7 @@ namespace GangFight
                 else if (roles[i] == JaguarBrain.Role && !IsHuman(i))
                     Command(i, jaguar.Decide(i));
                 else if (controllers[i] != null && !IsHuman(i))
-                    Command(i, controllers[i].Decide(BuildPerception(i), (Tick - roundStart) / DecisionPeriod));
+                    Command(i, GeneticCommand(i, (Tick - roundStart) / DecisionPeriod));
                 else
                     Command(i, IsHuman(i) ? humans[i].Read() : Bot(i));
             }

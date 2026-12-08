@@ -56,6 +56,10 @@ namespace GangFight
         public string[] SeedGenomes = Array.Empty<string>();
         // Cuatro roles rivales para el calendario del genético; vacío usa chase, edge, random y passive.
         public string[] Rivals = Array.Empty<string>();
+        // Fusión con la CPU difícil: los genomas sembrados cargan y lanzan con su rutina (Genome.CpuToss).
+        public bool CpuToss;
+        // El último de los cuatro rivales solo aparece en su duelo y en un trío (Schedule.Cycle).
+        public bool SparseLast;
         // Gimnasio de entrenamiento propio (Runtime/Dojo): simula sin ML-Agents y con la física completa de pelea.
         public bool Dojo;
         public bool Learning => !Session && !Evaluate && !Smoke && !BrawlSmoke && !Evolve && !Dojo;
@@ -178,6 +182,8 @@ namespace GangFight
                     options.Plateau = Integer(args, "--gf-plateau", 25, 1, 100000);
                     options.SeedGenomes = Read(args, "--gf-seed-genomes", "").Split(',', StringSplitOptions.RemoveEmptyEntries);
                     options.Rivals = Read(args, "--gf-rivals", "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+                    options.CpuToss = Array.IndexOf(args, "--gf-cpu-toss") >= 0;
+                    options.SparseLast = Array.IndexOf(args, "--gf-sparse-last") >= 0;
                     if (options.Rivals.Length is not (0 or 4) || options.Rivals.Any(role => !ValidRole(role) || role is "keyboard" or "learn" or "genetic"))
                         throw new ArgumentException("--gf-rivals necesita cuatro roles de bots o modelos.");
                     if (options.Rivals.Any(IsMiniZero))

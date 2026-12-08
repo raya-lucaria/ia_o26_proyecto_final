@@ -10,6 +10,9 @@ internal static partial class GeneticTests
         Check(evolve.Evolve && !evolve.Learning && evolve.Arenas == 8 && evolve.Timeout == 30, "Evolve defaults");
         Check(evolve.Roles.SequenceEqual(new[] { "genetic", "chase" }), "Evolve roles");
         Check(evolve.SeedGenomes.Length == 0, "No seed genomes by default");
+        Check(!evolve.CpuToss, "Evolve does not fuse the CPU toss unless asked");
+        Check(RunOptions.Parse(new[] { "--gf-mode", "evolve", "--gf-run-id", "t", "--gf-cpu-toss" }, false).CpuToss,
+            "--gf-cpu-toss fuses the hard CPU toss into the evolved genomes");
         var seeded = RunOptions.Parse(new[] { "--gf-mode", "evolve", "--gf-run-id", "s", "--gf-seed-genomes", "S41b,S44b" }, false);
         Check(seeded.SeedGenomes.SequenceEqual(new[] { "S41b", "S44b" }), "Seed genomes from the command line");
         Expect<ArgumentException>(() => RunOptions.Parse(

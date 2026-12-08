@@ -18,6 +18,10 @@ param(
     [string[]]$Rivals = @(),
     # Física completa de pelea, la misma que al jugar.
     [switch]$Brawl,
+    # Al cargar a un rival con las dos manos, el genético usa la rutina de cargar y lanzar de la CPU difícil.
+    [switch]$CpuToss,
+    # El último de los cuatro rivales (uno caro, como V5) solo aparece en su duelo y en un trío.
+    [switch]$SparseLast,
     [switch]$Pause
 )
 
@@ -47,6 +51,7 @@ if ($resume) {
     if (-not $PSBoundParameters.ContainsKey('Seed')) { $Seed = $saved.seed }
     if (-not $PSBoundParameters.ContainsKey('Rivals') -and $saved.rivals) { $Rivals = @($saved.rivals) }
     if (-not $PSBoundParameters.ContainsKey('Brawl') -and $saved.brawl) { $Brawl = [switch]$true }
+    if (-not $PSBoundParameters.ContainsKey('SparseLast') -and $saved.sparse_last) { $SparseLast = [switch]$true }
     if ($SeedGenomes.Count -gt 0) { Write-Warning "-SeedGenomes solo aplica al iniciar una corrida; se ignora al retomar." }
     Write-Host "Retomando $RunId (población $Population, rondas $Rounds, $Generations generaciones, semilla $Seed)..."
 } else {
@@ -71,6 +76,8 @@ try {
         elseif ($SeedGenomes.Count -gt 0) { $arguments += @('--gf-seed-genomes', ($SeedGenomes -join ',')) }
         if ($Rivals.Count -gt 0) { $arguments += @('--gf-rivals', "`"$($Rivals -join ',')`"") }
         if ($Brawl) { $arguments += '--gf-brawl' }
+        if ($CpuToss -and -not $resume) { $arguments += '--gf-cpu-toss' }
+        if ($SparseLast) { $arguments += '--gf-sparse-last' }
         $process = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru -NoNewWindow
         $null = $process.Handle  # conserva el handle para leer ExitCode al terminar
         while (-not $process.HasExited) {

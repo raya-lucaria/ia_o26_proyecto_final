@@ -23,6 +23,7 @@ internal static partial class GeneticTests
         RunFilesTests();
         RunReportTests();
         RunCombatBonusTests();
+        RunCpuTossTests();
         BundledGenomesLoad();
         GeneticRoleIsAccepted();
         Console.WriteLine("GANGFIGHT_GENETIC_OK");

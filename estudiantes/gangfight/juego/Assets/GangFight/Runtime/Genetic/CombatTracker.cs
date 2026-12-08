@@ -1,7 +1,8 @@
 namespace GangFight.Genetic
 {
     /// <summary>
-    /// Cuenta, para un luchador, los lanzamientos de rivales, los noqueos y los combos de noqueo con eliminación.
+    /// Cuenta, para un luchador, los lanzamientos de rivales, los noqueos (dados y recibidos) y los combos de noqueo con
+    /// eliminación.
     /// Recibe ticks de física (50 por segundo). Sin Unity.
     /// </summary>
     public sealed class CombatTracker
@@ -27,6 +28,8 @@ namespace GangFight.Genetic
 
         public void Ko(int victim, int attacker, int tick)
         {
+            if (victim == owner)
+                result.KnockedOut++;
             if (attacker != owner || !Rival(victim))
                 return;
             result.Knockouts++;

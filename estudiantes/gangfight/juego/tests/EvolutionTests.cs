@@ -18,6 +18,33 @@ internal static partial class GeneticTests
         ArenaLayoutsFollowSchedule();
         DispatchByLayout();
         SeededStart();
+        EliteFitnessAveragesItsWholeLife();
+    }
+
+    // Antirruido: un élite pasa intacto y su fitness es el promedio de todas las rondas que ha jugado, así que la suerte
+    // de una generación se diluye. Un genoma distinto, aunque sea por un gen, empieza sin historial.
+    private static void EliteFitnessAveragesItsWholeLife()
+    {
+        var config = new EvolutionConfig { Population = 4, Rounds = 8, Seed = 3, Elite = 1 };
+        var core = new EvolutionCore(config, EvolutionState.Initial(config, new[] { Genome.Seed(false) }));
+        string lucky = core.State.Population[0].Fingerprint();
+        while (core.TryNext(out RoundPlan plan))
+            core.Report(plan, new RoundResult { Outcome = plan.Individual == 0 ? Outcome.Win : Outcome.Loss, Seconds = 30 });
+        GenerationSummary first = core.FinishGeneration();
+        Check(Near(first.Fitness[0], 1), "First generation: plain average of its own rounds");
+        Check(core.State.Population[0].Fingerprint() == lucky, "The elite passes unchanged");
+
+        EvolutionState saved = EvolutionState.FromJson(core.State.ToJson());
+        core = new EvolutionCore(config, saved);
+        while (core.TryNext(out RoundPlan plan))
+            core.Report(plan, new RoundResult { Outcome = Outcome.Loss, Seconds = 30 });
+        GenerationSummary second = core.FinishGeneration();
+        Check(Near(second.Fitness[0], 0), "The elite's fitness averages 8 wins and 8 losses, also after resuming");
+        Check(Enumerable.Range(1, 3).All(i => Near(second.Fitness[i], -1)), "Newcomers only count their own rounds");
+
+        Genome tweaked = Genome.Seed(false);
+        tweaked.Base[0] += .01f;
+        Check(tweaked.Fingerprint() != Genome.Seed(false).Fingerprint(), "One different gene is another individual");
     }
 
     // Una corrida puede arrancar desde campeones anteriores: copias exactas más variantes mutadas, ya en fase 2.
@@ -66,6 +93,16 @@ internal static partial class GeneticTests
             "brawler:3+model:OZY_NN+genetic:Duelo", "model:OZY_NN+genetic:Duelo+model5:NN_V5_10M",
         }), "Cycle of four chosen rivals");
         Check(Schedule.Cycle(null) == Schedule.Opponents, "No rivals keeps the original cycle");
+        // El último rival en pocas rondas (V5 es caro): solo en su duelo y en un grupo de 4, 4 de cada 16 rondas.
+        string[] sparse = Schedule.Cycle(new[] { "b1", "b2", "b3", "v5" }, sparseLast: true);
+        Check(sparse.SequenceEqual(new[] { "b1", "b2", "b3", "v5", "b1+b3", "b2+b3", "b1+b2+b3", "b2+b3+v5" }),
+            "Sparse cycle keeps the last rival in two combinations");
+        Check(Schedule.ForGeneration(45, 0, 1, 16, 2, 6, sparse).Select(p => p.Fighters)
+            .SequenceEqual(new[] { 2, 2, 2, 2, 3, 3, 4, 4, 2, 2, 2, 2, 3, 3, 4, 4 }), "Sparse cycle keeps duels, trios and fours");
+        Check(new EvolutionConfig { Rounds = 16, Rivals = new[] { "b1", "b2", "b3", "v5" }, SparseLast = true }.Cycle
+            .SequenceEqual(sparse), "The config uses the sparse cycle");
+        Check(GangFight.RunOptions.Parse(new[] { "--gf-mode", "evolve", "--gf-run-id", "x", "--gf-sparse-last" }, false).SparseLast,
+            "--gf-sparse-last asks for the sparse cycle");
         Expect<ArgumentException>(() => Schedule.Cycle(new[] { "chase", "edge" }), "Exactly four rivals");
         RoundPlan[] plans = Schedule.ForGeneration(45, 0, 1, 16, 2, 6, cycle);
         Check(plans.Select(p => p.Fighters).SequenceEqual(new[] { 2, 2, 2, 2, 3, 3, 4, 4, 2, 2, 2, 2, 3, 3, 4, 4 }), "Fighters per round");

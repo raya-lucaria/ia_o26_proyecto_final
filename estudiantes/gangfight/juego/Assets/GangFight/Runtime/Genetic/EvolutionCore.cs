@@ -17,11 +17,15 @@ namespace GangFight.Genetic
         /// <summary>
         /// Versión de fitness y calendario. 1: s41 y s42. 2: caídas (s43). 3: rondas de 3 y 4 luchadores (s44).
         /// 4: juego con escenarios del equipo, arenas con rivales fijos y rivales elegidos (s45).
+        /// 5: bonos por lanzar, noquear y combos (s46). 6: bonos bajos, castigo por ser noqueado y fitness de toda la
+        /// vida para los élites.
         /// </summary>
-        public const int RulesVersion = 5;
+        public const int RulesVersion = 6;
         /// <summary>Cuatro roles rivales elegidos (Schedule.Cycle); null usa el ciclo original de chase, edge, random y passive.</summary>
         public string[] Rivals;
-        public string[] Cycle => Schedule.Cycle(Rivals);
+        /// <summary>El último rival aparece en pocas rondas (Schedule.Cycle).</summary>
+        public bool SparseLast;
+        public string[] Cycle => Schedule.Cycle(Rivals, SparseLast);
         /// <summary>Combinaciones de rivales del calendario, en orden de aparición: una columna de victorias por cada una.</summary>
         public string[] Labels => Enumerable.Range(0, Rounds).Select(r => Cycle[r % Cycle.Length]).Distinct().ToArray();
     }
@@ -34,6 +38,11 @@ namespace GangFight.Genetic
         public double BestEver = NoBest;
         public Genome Best;
         public Genome[] Population;
+        /// <summary>
+        /// Rondas acumuladas de cada genoma vivo (por su huella): suma de fitness y número de rondas. Un élite pasa intacto
+        /// y su fitness es el promedio de toda su vida, así la suerte de una generación se diluye (reglas v6).
+        /// </summary>
+        public Dictionary<string, double[]> History = new Dictionary<string, double[]>();
 
         public string ToJson() => JsonConvert.SerializeObject(this, Formatting.None, Genome.JsonSettings);
 
@@ -158,12 +167,25 @@ namespace GangFight.Genetic
             int size = config.Population;
             var fitness = new double[size];
             var descriptors = new float[size][];
+            var lives = new Dictionary<string, double[]>();
+            var keys = new string[size];
             for (int i = 0; i < size; i++)
             {
-                fitness[i] = Enumerable.Range(0, config.Rounds)
-                    .Average(r => Fitness.Round(results[i][r], plans[i * config.Rounds + r].Opponent, config.TimeLimit));
+                double sum = Enumerable.Range(0, config.Rounds)
+                    .Sum(r => Fitness.Round(results[i][r], plans[i * config.Rounds + r].Opponent, config.TimeLimit));
+                keys[i] = State.Population[i].Fingerprint();
+                if (!lives.TryGetValue(keys[i], out double[] life))
+                {
+                    life = State.History != null && State.History.TryGetValue(keys[i], out double[] past)
+                        ? (double[])past.Clone() : new double[2];
+                    lives[keys[i]] = life;
+                }
+                life[0] += sum;
+                life[1] += config.Rounds;
                 descriptors[i] = Fitness.Descriptor(results[i]);
             }
+            for (int i = 0; i < size; i++)
+                fitness[i] = lives[keys[i]][0] / lives[keys[i]][1];
             int bestIndex = Array.IndexOf(fitness, fitness.Max());
             GenerationSummary summary = Summarize(fitness, descriptors, bestIndex);
 
@@ -188,6 +210,9 @@ namespace GangFight.Genetic
             else
                 State.Population = Breed(fitness, descriptors, ranking, rng);
 
+            // Solo se recuerda a los que siguen vivos (élites y copias exactas).
+            State.History = State.Population.Select(g => g.Fingerprint()).Distinct()
+                .Where(lives.ContainsKey).ToDictionary(key => key, key => lives[key]);
             State.Generation++;
             Plan();
             return summary;

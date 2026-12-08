@@ -23,7 +23,8 @@ namespace GangFight.Genetic
             text.AppendLine($"Golpes conectados: {hits}, aéreos: {air} ({F(hits == 0 ? 0 : 100.0 * air / hits)} %)");
             text.AppendLine($"Rivales lanzados: {rounds.Sum(r => r.RivalThrows)}, noqueos: {rounds.Sum(r => r.Knockouts)}, " +
                             $"eliminaciones: {rounds.Sum(r => r.Ejections)}, noqueo y fuera: {rounds.Sum(r => r.KoEjections)}, " +
-                            $"noqueo, lanzamiento y fuera: {rounds.Sum(r => r.KoThrowEjections)}");
+                            $"noqueo, lanzamiento y fuera: {rounds.Sum(r => r.KoThrowEjections)}, " +
+                            $"lo noquearon: {rounds.Sum(r => r.KnockedOut)}");
             text.AppendLine();
             text.AppendLine("Genes base:");
             for (int g = 0; g < GeneTable.Base.Length; g++)
@@ -75,6 +76,7 @@ namespace GangFight.Genetic
                     ejections = r.Ejections,
                     ko_ejections = r.KoEjections,
                     ko_throw_ejections = r.KoThrowEjections,
+                    knocked_out = r.KnockedOut,
                     maneuver_starts = r.ManeuverStarts,
                 }),
             }),
