@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "base": [
+    2.3860023,
+    0.914415658,
+    2.891264,
+    2.5,
+    1.34439456,
+    1.33679581,
+    0.657064438,
+    13.0,
+    0.0,
+    1.0,
+    39.0,
+    0.5204261,
+    0.09288617,
+    0.370950758,
+    0.0
+  ],
+  "maneuvers": [
+    {
+      "active": true,
+      "priority": 0.101851426,
+      "dist_min": 1.990733,
+      "dist_max": 3.62208247,
+      "edge_threshold": 0.7370401,
+      "probability": 0.8663507,
+      "airborne": "Yes",
+      "rival_ko": "Yes",
+      "near_edge": "No",
+      "gripping": "Any",
+      "cooldown": 18,
+      "steps": [
+        {
+          "dir": "ForwardLeft",
+          "buttons": 44,
+          "duration": 2
+        },
+        {
+          "dir": "Forward",
+          "buttons": 27,
+          "duration": 2
+        },
+        {
+          "dir": "ForwardRight",
+          "buttons": 18,
+          "duration": 3
+        },
+        {
+          "dir": "ForwardRight",
+          "buttons": 21,
+          "duration": 1
+        },
+        {
+          "dir": "Forward",
+          "buttons": 36,
+          "duration": 2
+        },
+        {
+          "dir": "Right",
+          "buttons": 50,
+          "duration": 3
+        },
+        {
+          "dir": "Left",
+          "buttons": 15,
+          "duration": 4
+        }
+      ]
+    },
+    {
+      "active": true,
+      "priority": 0.647236168,
+      "dist_min": 0.5650329,
+      "dist_max": 1.57464659,
+      "edge_threshold": 1.10465562,
+      "probability": 0.07438283,
+      "airborne": "No",
+      "rival_ko": "Yes",
+      "near_edge": "Yes",
+      "gripping": "Yes",
+      "cooldown": 30,
+      "steps": [
+        {
+          "dir": "ForwardRight",
+          "buttons": 41,
+          "duration": 2
+        },
+        {
+          "dir": "None",
+          "buttons": 23,
+          "duration": 2
+        },
+        {
+          "dir": "Left",
+          "buttons": 21,
+          "duration": 2
+        },
+        {
+          "dir": "ForwardRight",
+          "buttons": 31,
+          "duration": 2
+        },
+        {
+          "dir": "None",
+          "buttons": 22,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "active": false,
+      "priority": 0.875931442,
+      "dist_min": 0.5481446,
+      "dist_max": 3.92939448,
+      "edge_threshold": 1.267961,
+      "probability": 0.346543849,
+      "airborne": "No",
+      "rival_ko": "No",
+      "near_edge": "No",
+      "gripping": "No",
+      "cooldown": 4,
+      "steps": [
+        {
+          "dir": "ForwardLeft",
+          "buttons": 49,
+          "duration": 1
+        },
+        {
+          "dir": "Back",
+          "buttons": 25,
+          "duration": 2
+        },
+        {
+          "dir": "Forward",
+          "buttons": 35,
+          "duration": 1
+        },
+        {
+          "dir": "Left",
+          "buttons": 32,
+          "duration": 2
+        },
+        {
+          "dir": "ForwardLeft",
+          "buttons": 59,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "active": true,
+      "priority": 0.753101051,
+      "dist_min": 3.39840579,
+      "dist_max": 4.0,
+      "edge_threshold": 1.05091083,
+      "probability": 0.2581632,
+      "airborne": "Any",
+      "rival_ko": "Any",
+      "near_edge": "No",
+      "gripping": "Any",
+      "cooldown": 24,
+      "steps": [
+        {
+          "dir": "Right",
+          "buttons": 10,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "active": false,
+      "priority": 0.397517532,
+      "dist_min": 1.468093,
+      "dist_max": 3.93059182,
+      "edge_threshold": 1.23218167,
+      "probability": 0.8396744,
+      "airborne": "Any",
+      "rival_ko": "Any",
+      "near_edge": "Any",
+      "gripping": "Yes",
+      "cooldown": 63,
+      "steps": [
+        {
+          "dir": "Left",
+          "buttons": 0,
+          "duration": 3
+        },
+        {
+          "dir": "Forward",
+          "buttons": 24,
+          "duration": 1
+        },
+        {
+          "dir": "ForwardRight",
+          "buttons": 10,
+          "duration": 3
+        },
+        {
+          "dir": "Back",
+          "buttons": 27,
+          "duration": 1
+        },
+        {
+          "dir": "Right",
+          "buttons": 12,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "active": false,
+      "priority": 0.462281644,
+      "dist_min": 0.39157933,
+      "dist_max": 2.41660523,
+      "edge_threshold": 1.86419642,
+      "probability": 0.0,
+      "airborne": "No",
+      "rival_ko": "Any",
+      "near_edge": "Any",
+      "gripping": "Any",
+      "cooldown": 45,
+      "steps": [
+        {
+          "dir": "ForwardLeft",
+          "buttons": 38,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "active": false,
+      "priority": 0.331486523,
+      "dist_min": 3.56941175,
+      "dist_max": 3.6701355,
+      "edge_threshold": 2.5,
+      "probability": 0.382329047,
+      "airborne": "Yes",
+      "rival_ko": "Yes",
+      "near_edge": "No",
+      "gripping": "Yes",
+      "cooldown": 24,
+      "steps": [
+        {
+          "dir": "Back",
+          "buttons": 39,
+          "duration": 1
+        },
+        {
+          "dir": "Forward",
+          "buttons": 52,
+          "duration": 2
+        },
+        {
+          "dir": "Left",
+          "buttons": 44,
+          "duration": 1
+        },
+        {
+          "dir": "Back",
+          "buttons": 50,
+          "duration": 3
+        },
+        {
+          "dir": "Back",
+          "buttons": 13,
+          "duration": 2
+        },
+        {
+          "dir": "ForwardLeft",
+          "buttons": 41,
+          "duration": 4
+        },
+        {
+          "dir": "ForwardRight",
+          "buttons": 0,
+          "duration": 1
+        },
+        {
+          "dir": "None",
+          "buttons": 55,
+          "duration": 2
+        },
+        {
+          "dir": "None",
+          "buttons": 35,
+          "duration": 1
+        },
+        {
+          "dir": "None",
+          "buttons": 57,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "active": false,
+      "priority": 1.0,
+      "dist_min": 1.6439091,
+      "dist_max": 3.79661083,
+      "edge_threshold": 1.70472944,
+      "probability": 0.124551751,
+      "airborne": "No",
+      "rival_ko": "Any",
+      "near_edge": "Any",
+      "gripping": "Any",
+      "cooldown": 39,
+      "steps": [
+        {
+          "dir": "Right",
+          "buttons": 48,
+          "duration": 2
+        },
+        {
+          "dir": "Right",
+          "buttons": 28,
+          "duration": 2
+        },
+        {
+          "dir": "Left",
+          "buttons": 35,
+          "duration": 2
+        },
+        {
+          "dir": "ForwardLeft",
+          "buttons": 24,
+          "duration": 2
+        },
+        {
+          "dir": "Back",
+          "buttons": 62,
+          "duration": 2
+        },
+        {
+          "dir": "Left",
+          "buttons": 21,
+          "duration": 3
+        }
+      ]
+    }
+  ]
+}
