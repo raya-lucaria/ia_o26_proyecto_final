@@ -1,12 +1,13 @@
 # Registro de entrenamiento de GangFight
 
-Actualizado el 6 de diciembre de 2026.
+Actualizado el 7 de diciembre de 2026.
 
 | Línea | Base acordada | Última versión disponible | Presupuesto medido |
 | --- | --- | --- | --- |
 | **NN · PPO, 3×512 Swish** | Checkpoint denso de **8.860.119 decisiones** derivado de OZY_NN de 5 M | **NN 18,86 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4/checkpoint.pt) | **10.000.147 decisiones nuevas** en **2 h 53 min 52 s** de proceso durante la corrida nocturna |
 | **NN + LSTM · PPO, 2×512 Swish + LSTM de 128** | Transferencia de las dos primeras capas de **OZY_NN de 5 M** al actor y al crítico recurrentes | **NN + LSTM 10 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4/checkpoint.pt) | **10.000.050 decisiones nuevas** en **2 h 58 min 35 s** de proceso durante la corrida nocturna |
 | **LSTM · PPO de recompensas para duelos** | LSTM V5 de +30 M con una entrada adicional de reloj | **Recompensa completa**, semilla 41 · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) | **25.001.387 decisiones nuevas** entre 12 ramas, **11 h 35 min** de proceso |
+| **LSTM V6 · continuación con cargo por caída** | Recompensa completa, semilla 41, paso **2.083.386** | **Recompensa completa +30 M**, paso **32.083.461** · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) | **30.000.075 decisiones nuevas**, **12 h 56 min** de proceso |
 | **MiniZero · familia AlphaZero adaptada** | Genealogía propia. La v3 continúa los pesos de MiniZero v2 | **MiniZero v3** en Unity, [V3Selected.txt](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt). El [piloto de planificación](training/minizero/planning-cooperative-evaluated/RESULTADOS.md) es la iteración experimental posterior de esta rama | **4 min 13 s** de trabajo medido para v3, incluido entrenamiento, validación y prueba. Se entrenaron **3 × 768 episodios** y se publicó el checkpoint de 512 episodios de la semilla 43 |
 | **Algoritmo genético · reglas con genes y maniobras** | Semillas de `chase` y `edge`, más maniobras al azar. La próxima corrida parte de **Genético duelo** y **Genético grupo** | [Duelo.json](Assets/GangFight/Resources/Genomes/Duelo.json) y [Grupo.json](Assets/GangFight/Resources/Genomes/Grupo.json) en Unity. Cada genoma es el estado completo: no hay checkpoint aparte | **4 h 51 min** de evolución en dos corridas, **588.800 rondas** simuladas |
 
@@ -323,9 +324,40 @@ Se jugaron 9.600 rondas en Plataforma y Cenote contra CPU difícil y Genético d
 
 Los pesos PyTorch, los 12 ONNX seleccionados, el CSV por ronda, la selección sellada y los resultados por cruce se guardaron localmente en `results/recompensas-duelo/20261205-ppo-25m/`. [Lanzador](training/benchmarks/duel_rewards_run.py) · [Evaluador](training/evaluation/duel_rewards.py)
 
+## PPO · Continuación de Recompensa completa con cargo por caída · 6 y 7 de diciembre de 2026
+
+Corrida continua de una rama, semilla 41, sobre el juego `9264f5f` con los cambios de este experimento. Se reanudaron actor, crítico, Adam y contador del paso **2.083.386**. La meta absoluta fue **32.083.386**, con horizonte PPO de **32.099.770**. Cerró en **32.083.461**, con **30.000.075 decisiones nuevas** y **12 h 56 min** de proceso en macOS ARM64. Los hitos de +2 M y +5 M se guardaron sin detener la corrida. [Protocolo](docs/prompt_entrenamiento_completa_caidas.md) · [Lanzador](training/benchmarks/continue_falls_run.py)
+
+Se mantuvieron la LSTM V6 de 566 entradas, PPO con GAE (`γ = 0,995`, `λ = 0,95`), y el reloj de 45 s. Plataforma usó la semilla 41 y Cenote la 42, con dos arenas por mapa y la semilla 62041 para colocación. Los rivales congelados fueron NN V4 +10 M y NN 16,86 M. El cargo de **−0,25** se aplicó a **2.411 de 51.869 rondas** de entrenamiento. Solo lo recibió el aprendiz consciente al perder por una caída individual sin crédito al rival, agarre activo ni presión detectada en los últimos 200 ticks. Un impacto fuerte de un objeto libre sin dueño atribuible se registró como presión ambigua. La evaluación registró el cargo hipotético con el cobro desactivado.
+
+### Validación de los hitos
+
+Las 2.400 rondas de validación usaron las semillas 335001–335050, ambos lados y 100 rondas por cruce y modelo. Se eligió **+2 M** por tener más victorias en validación. El modelo que se añade al juego en esta entrega es el guardado al cierre de **+30 M**, para comparación desde el selector.
+
+| Hito | Victorias / 400 | Caídas propias | Caídas elegibles | Derrotas en ≤10 s | Tiempo agotado | Expulsiones por lanzamiento |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 135 | 246 | 10 | 143 | 19 | 4/96 |
+| +2 M | 145 | 240 | 6 | 134 | 15 | 2/118 |
+| +5 M | 141 | 242 | 12 | 133 | 17 | 1/73 |
+| +10 M | 141 | 242 | 11 | 141 | 17 | 1/127 |
+| +20 M | 141 | 227 | 5 | 119 | 32 | 0/116 |
+| +30 M | 133 | 231 | 7 | 109 | 36 | 1/206 |
+
+El hito de **+30 M** obtuvo **−0,50 pp de victorias** frente al original (IC pareado del 95 % de **−6,75 a +5,75 pp**). En Plataforma contra CPU difícil ambos ganaron **17/100**. El hito de cierre cayó menos y agotó más rondas. Los lanzamientos más frecuentes coincidieron con menos expulsiones confirmadas.
+
+### Prueba reservada y confirmación de +2 M
+
+Con las semillas 337001–337100, +2 M ganó **278/800** frente a **263/800** del original (+1,88 pp). La confirmación con las semillas 336001–336100 dio **265/800** frente a **286/800** (−2,63 pp). El consolidado dio **543/1.600 frente a 549/1.600**, una diferencia de **−0,38 pp** (IC del 95 % de −3,56 a +2,56). Las caídas propias pasaron de **1.017 a 990**. Las elegibles pasaron de **64 a 51**, una reducción puntual del **20,3 %** frente al objetivo del 25 %. Su diferencia absoluta fue de **−0,81 pp** (IC del 95 % de −2,06 a +0,44). En Plataforma contra CPU difícil, el cruce prioritario, el candidato ganó **74/400** frente a **84/400** del original.
+
+### Recuperación de borde y publicación
+
+En el banco reservado de Plataforma se usaron las semillas 338001–338025, ambos lados y dos condiciones. Los tres checkpoints completaron **0 recuperaciones de 100** dentro de cinco segundos. Las caídas fueron **9** en el original, **2** a +2 M y **11** a +30 M. El controlador de referencia había recuperado los 20 casos de desarrollo de cada condición.
+
+La evaluación favorece conservar **Recompensa completa** como referencia. El selector también ofrece **Recompensa completa +30 M** con el rol `model6:RecompensaCompleta30M`. Este ONNX corresponde al checkpoint `30M-32083461.pt` y su SHA-256 es `b6e243a9203af030b18b3717fa4992f2e16d9e7ab715d429f959a0e490dd2d61`. El juego interactivo conserva su reglamento habitual. El cargo por caída se activa explícitamente en entrenamiento. El manifiesto, los pesos PyTorch, los ONNX de los hitos y las rondas se guardaron localmente en `results/recompensas-duelo/completa-caidas-30m-20261206/`. [ONNX de +30 M](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) · [Evaluador](training/evaluation/continue_falls.py)
+
 ## Rivales del selector de CPU
 
-El selector de partidas ofrece **12 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, Recompensa completa y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
+El selector de partidas ofrece **13 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, las dos versiones de Recompensa completa y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
 
 | Rival | Modelo incluido en la compilación |
 | --- | --- |
@@ -335,6 +367,7 @@ El selector de partidas ofrece **12 opciones**. Primero, después de los tres ni
 | NN V4 +10 M | Control de **10.000.153 decisiones nuevas** con 526 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx) |
 | NN V5 +10 M | Candidata de **10.000.242 decisiones nuevas** con 565 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx) |
 | Recompensa completa | Política V6 del piloto, semilla 41. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) |
+| Recompensa completa +30 M | Continuación V6 de la semilla 41 con **30.000.075 decisiones nuevas**. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) |
 | MiniZero v3 | Política seleccionada de la familia MiniZero. [Pesos jugables](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt) |
 
 ## Cómo registrar el siguiente hito

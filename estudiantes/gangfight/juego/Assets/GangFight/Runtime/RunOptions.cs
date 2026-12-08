@@ -25,6 +25,10 @@ namespace GangFight
         internal float DuelGamma = .995f, DuelTimeoutPenalty = -.75f;
         internal float ActivePotential = .02f, KoPotential = .06f, ActiveConversion = .04f, KoConversion = .08f;
         internal string DuelLog;
+        internal bool TrackDuelFalls, ChargeDuelFalls, EdgeScript;
+        internal string EdgeRecovery;
+        internal float EdgeInset, EdgeSpeed, EdgeImpulse;
+        internal int EdgeImpulseTick;
         internal int? PlacementSeed;
         internal int PerturbedProp = -1;
         internal bool TrackProps;
@@ -86,6 +90,14 @@ namespace GangFight
             options.ActiveConversion = Number(args, "--gf-duel-active-conversion", options.ActiveConversion, 0, 1);
             options.KoConversion = Number(args, "--gf-duel-ko-conversion", options.KoConversion, 0, 1);
             options.DuelLog = Read(args, "--gf-duel-log");
+            options.ChargeDuelFalls = Array.IndexOf(args, "--gf-charge-duel-falls") >= 0;
+            options.TrackDuelFalls = options.ChargeDuelFalls || Array.IndexOf(args, "--gf-track-duel-falls") >= 0;
+            options.EdgeRecovery = Read(args, "--gf-edge-recovery");
+            options.EdgeScript = Array.IndexOf(args, "--gf-edge-script") >= 0;
+            options.EdgeInset = Number(args, "--gf-edge-inset", .1f, -.5f, 1.5f);
+            options.EdgeSpeed = Number(args, "--gf-edge-speed", 1.6f, 0, 6);
+            options.EdgeImpulse = Number(args, "--gf-edge-impulse", 1.2f, 0, 6);
+            options.EdgeImpulseTick = Integer(args, "--gf-edge-impulse-tick", 0, 0, 20);
             if (Array.IndexOf(args, "--gf-placement-seed") >= 0)
                 options.PlacementSeed = Integer(args, "--gf-placement-seed", 0, int.MinValue, int.MaxValue);
             options.PerturbedProp = Integer(args, "--gf-perturb-prop-id", -1, 0, 2);
@@ -175,6 +187,14 @@ namespace GangFight
                 options.Timeout != 45 || options.Stage is not ("plataforma" or "cenote") ||
                 mode is not ("evaluate" or "ffa") || mode == "ffa" && options.ObservationVersion != 6))
                 throw new ArgumentException("El piloto de recompensas requiere duelo Brawl con reloj de 45 s.");
+            if (options.TrackDuelFalls && (options.DuelProfile != DuelRewardProfile.Completa ||
+                options.ChargeDuelFalls && mode != "ffa"))
+                throw new ArgumentException("El cargo de caídas requiere entrenar con Recompensa completa.");
+            if (options.EdgeRecovery != null && (!options.Evaluate || options.Stage != "plataforma" ||
+                options.DuelProfile != DuelRewardProfile.Completa || options.EdgeRecovery is not ("free" or "impulse") ||
+                options.SeatOffset > 1 || options.Roles[1] != "passive" ||
+                (options.EdgeScript && options.Roles[0] != "passive")))
+                throw new ArgumentException("El banco requiere una evaluación de duelo en Plataforma con rival pasivo.");
             bool requestsClockPolicy = options.Roles.Concat(options.OpponentPool).Any(ModelRoles.IsClockModel);
             if ((options.ObservationVersion == 6 || (!options.Session && requestsClockPolicy)) && !options.DuelProfile.HasValue)
                 throw new ArgumentException("Las observaciones V6 requieren un perfil de recompensas.");

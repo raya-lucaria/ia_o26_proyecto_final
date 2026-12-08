@@ -107,6 +107,8 @@ namespace GangFight
         internal float TimeoutSeconds => options.Timeout;
         internal float RoundFractionRemaining => Mathf.Clamp01(1f - ElapsedTicks / (float)DuelRewards.RoundTicks);
         internal DuelRewards Duel { get; }
+        internal EdgeRecoveryTrial Recovery { get; }
+        private readonly DuelFallPenalty fallPenalty;
         public bool HasMiniZero => fighters.Length == 2 && MiniZero.MiniZeroBot.Available;
 
         public GameObject Root { get; }
@@ -180,6 +182,10 @@ namespace GangFight
             ArenaIndex = arenaIndex;
             if (options.DuelProfile.HasValue)
                 Duel = new DuelRewards(this, options, duelOutput ?? output);
+            if (options.TrackDuelFalls)
+                fallPenalty = new DuelFallPenalty();
+            if (options.EdgeRecovery != null)
+                Recovery = new EdgeRecoveryTrial(this, options, output);
             random = new System.Random(unchecked(options.Seed + arenaIndex * 1087));
             Root = new GameObject($"Arena {arenaIndex + 1}");
             Root.transform.SetParent(parent, false);
@@ -473,6 +479,19 @@ namespace GangFight
             heldProps.Remove(body);
         }
 
+        internal void RecordFallPressure(int victim, int source, string kind) =>
+            fallPenalty?.Record(victim, source, Tick + 1, kind);
+
+        private static bool ExceedsPropThreshold(Collision collision, float speed, float impulse)
+        {
+            if (collision.impulse.magnitude <= impulse || collision.relativeVelocity.sqrMagnitude < speed * speed)
+                return false;
+            for (int i = 0; i < collision.contactCount; i++)
+                if (Mathf.Abs(Vector3.Dot(collision.relativeVelocity, collision.GetContact(i).normal)) >= speed)
+                    return true;
+            return false;
+        }
+
         internal void CheckPropImpact(Fighter rival, Collision collision)
         {
             Rigidbody body = collision.rigidbody;
@@ -481,21 +500,23 @@ namespace GangFight
 
             thrownProps.TryGetValue(body, out PropFlight flight);
             heldProps.TryGetValue(body, out HeldProp held);
-            if (Duel?.IsPending(rival.Slot) == true && IsProp(body) && !body.isKinematic)
+            bool observePressure = fallPenalty != null && rival.Slot == 0;
+            if ((Duel?.IsPending(rival.Slot) == true || observePressure) && IsProp(body) && !body.isKinematic)
             {
                 bool heldOnly = flight == null && held != null;
                 float thresholdSpeed = heldOnly ? MinHeldPropSpeed : MinPropImpactSpeed;
                 float thresholdImpulse = heldOnly ? MinHeldPropImpulse : MinPropImpulse;
-                if (collision.impulse.magnitude > thresholdImpulse &&
-                    collision.relativeVelocity.sqrMagnitude >= thresholdSpeed * thresholdSpeed)
-                    for (int i = 0; i < collision.contactCount; i++)
-                        if (Mathf.Abs(Vector3.Dot(collision.relativeVelocity, collision.GetContact(i).normal)) >= thresholdSpeed)
-                        {
-                            Duel.Invalidate(rival.Slot, "prop_impact");
-                            break;
-                        }
+                if (ExceedsPropThreshold(collision, thresholdSpeed, thresholdImpulse))
+                {
+                    Duel?.Invalidate(rival.Slot, "prop_impact");
+                    if (observePressure && held == null && flight == null)
+                    {
+                        RecordFallPressure(rival.Slot, -1, "ambiguous_prop");
+                        Duel.RecordAmbiguousImpact(rival.Slot, collision);
+                    }
+                }
             }
-            if (rival.KoTime > 0)
+            if (rival.KoTime > 0 && !observePressure)
                 return;
 
             Fighter attacker = flight?.Thrower ?? held?.Holder;
@@ -518,6 +539,12 @@ namespace GangFight
                     Mathf.Abs(Vector3.Dot(collision.relativeVelocity, contact.normal)) < minSpeed)
                     continue;
 
+                if (rival.KoTime > 0)
+                {
+                    if (observePressure)
+                        RecordFallPressure(rival.Slot, attacker.Slot, "prop_impact");
+                    break;
+                }
                 float weight = 1 + Mathf.Clamp((body.mass - 3) * .18f, 0, .8f);
                 float damage = Mathf.Min(Fighter.KnockoutThreshold,
                     (impulse - minImpulse) * PropImpactScale * weight * PropDamageMultiplier);
@@ -577,6 +604,7 @@ namespace GangFight
         {
             Duel?.CloseRound("reset");
             Duel?.Reset();
+            fallPenalty?.Reset();
             roundDecisions = 0;
             round++;
             roundStart = Tick;
@@ -625,6 +653,7 @@ namespace GangFight
                 prop.body.angularVelocity = Vector3.zero;
             }
             stage.ResetProps();
+            Recovery?.Reset(spawnOrder[0]);
             Physics.SyncTransforms();
             if (humans != null)
                 foreach (ICommandSource source in humans)
@@ -661,7 +690,9 @@ namespace GangFight
                 if (fighters[i].Eliminated || i == manualSlot)
                     continue;
 
-                if (replay != null)
+                if (i == 0 && Recovery != null && options.EdgeScript)
+                    Command(i, Recovery.Reference());
+                else if (replay != null)
                     Command(i, replay.Read(Tick - roundStart, i, options.ReplayAgent));
                 else if (UsesAgent(i))
                 {
@@ -689,6 +720,7 @@ namespace GangFight
                 stage.FollowHost(stage.Clock + dt, dt);
             if (Finished && !options.Session)
                 return;
+            Recovery?.ApplyImpulse();
             foreach (Fighter fighter in fighters)
             {
                 fighter.Step(dt);
@@ -766,6 +798,14 @@ namespace GangFight
             int timeoutTicks = Duel != null ? DuelRewards.RoundTicks : Mathf.CeilToInt(options.Timeout / dt);
             bool limit = !options.Session && ElapsedTicks >= timeoutTicks;
             rules.Resolve(fallen, limit);
+            DuelFallPenalty.Verdict? verdict = null;
+            if (Finished && fallPenalty != null)
+            {
+                Fighter learner = fighters[0], rival = fighters[1];
+                int? credit = (fallen & 1) != 0 ? learner.EjectionCredit(Tick) : null;
+                verdict = fallPenalty.Classify(Tick, fallen, Winner, rules.Interrupted, credit, learner.KoTime > 0,
+                    rival.Holds(learner, 0) || rival.Holds(learner, 1), options.ChargeDuelFalls && roles[0] == "learn");
+            }
             Duel?.Expire();
             float bonus = Duel != null && Winner >= 0 ? Duel.Convert(Winner, fighters[1 - Winner]) : 0;
             bool learnerEnded = rules.Finished || (rules.LastEliminated & 1) != 0;
@@ -779,6 +819,8 @@ namespace GangFight
                     continue;
                 ApplyDuelPotential(i, true);
                 agents[i].AddReward(rules.Interrupted && Duel != null ? Duel.TimeoutReward : rules.Reward(i));
+                if (i == 0 && verdict.HasValue && verdict.Value.Applied != 0)
+                    agents[i].AddReward(verdict.Value.Applied);
                 if (bonus != 0 && Winner == i)
                     agents[i].AddReward(bonus);
                 if (rules.Interrupted && !fell && Duel == null)
@@ -805,7 +847,7 @@ namespace GangFight
                 wonPreviousRound = true;
                 string outcome = rules.Interrupted ? "timeout" : Winner < 0 ? "draw" : "winner";
                 Record(outcome, Winner);
-                Duel?.RoundFinished(Winner, rules.Interrupted, fallen, spawnOrder[0], roles[1], roundDecisions);
+                Duel?.RoundFinished(Winner, rules.Interrupted, fallen, spawnOrder[0], roles[1], roundDecisions, verdict);
                 if (Academy.IsInitialized && Academy.Instance.IsCommunicatorOn)
                 {
                     var metrics = Academy.Instance.StatsRecorder;
@@ -815,6 +857,7 @@ namespace GangFight
                         metrics.Add("GangFight/LearnerWin", Winner == 0 ? 1 : 0);
                 }
             }
+            Recovery?.Resolve();
         }
 
         internal void UpdateVisuals(float dt)

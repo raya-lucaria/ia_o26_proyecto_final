@@ -174,7 +174,9 @@ El selector de CPU incluye **Recompensa completa**, la política recurrente V6 d
 builds/macOS/GangFight.app/Contents/MacOS/GangFight --gf-opponents model6:RecompensaCompleta --gf-stage plataforma
 ```
 
-Los pesos de la semilla 41 se eligieron dentro de este perfil por validación. El registro incluye los cuatro perfiles y las semillas 41, 51 y 61. [Resultados del piloto](entrenamientos.md#ppo--recompensas-en-duelos-brawl--5-y-6-de-diciembre-de-2026)
+Los pesos de la semilla 41 se eligieron dentro de este perfil por validación. El selector también incluye **Recompensa completa +30 M** con el rol `model6:RecompensaCompleta30M`. El registro incluye los cuatro perfiles y las semillas 41, 51 y 61. [Resultados del piloto](entrenamientos.md#ppo--recompensas-en-duelos-brawl--5-y-6-de-diciembre-de-2026)
+
+[Resultados de la continuación de +30 M](entrenamientos.md#ppo--continuación-de-recompensa-completa-con-cargo-por-caída--6-y-7-de-diciembre-de-2026)
 
 ## Bot genético: reglas con genes evolucionados
 

@@ -127,15 +127,20 @@ namespace GangFight
             return bonus;
         }
 
+        internal void RecordAmbiguousImpact(int victim, Collision collision) =>
+            Emit("ambiguous_fall_pressure", victim, -1, FormattableString.Invariant(
+                $"\"impulse\":{collision.impulse.magnitude:R},\"relative_speed\":{collision.relativeVelocity.magnitude:R}"));
+
         internal void RoundProgress(int side, string rival, int decisions) =>
             Emit("duel_partial", -1, -1,
                 $"\"map\":\"{options.Stage}\",\"rival\":\"{rival}\",\"side\":{side},\"decisions\":{decisions}");
 
-        internal void RoundFinished(int winner, bool timeout, int fallen, int side, string rival, int decisions)
+        internal void RoundFinished(int winner, bool timeout, int fallen, int side, string rival, int decisions, DuelFallPenalty.Verdict? verdict = null)
         {
             float terminal = timeout ? TimeoutReward : winner == 0 ? 1 : winner == 1 ? -1 : 0;
+            string fall = verdict.HasValue ? "," + verdict.Value.Fields : "";
             Emit("duel_round", winner, -1, FormattableString.Invariant(
-                $"\"map\":\"{options.Stage}\",\"rival\":\"{rival}\",\"side\":{side},\"decisions\":{decisions},\"fallen\":{fallen},\"timeout\":{(timeout ? "true" : "false")},\"terminal_reward\":{terminal:R}"));
+                $"\"map\":\"{options.Stage}\",\"rival\":\"{rival}\",\"side\":{side},\"decisions\":{decisions},\"fallen\":{fallen},\"timeout\":{(timeout ? "true" : "false")},\"terminal_reward\":{terminal:R}{fall}"));
             CloseRound("round_end");
         }
 
