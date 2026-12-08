@@ -61,10 +61,62 @@ namespace GangFight
                 arena.Root.SetActive(false);
                 UnityEngine.Object.Destroy(arena.Root);
             }
+            CheckFallPenalty(parent);
             new BrawlSmoke(parent).CheckDuelRelease();
             CheckStableSupport(parent, "plataforma");
             CheckStableSupport(parent, "cenote");
             Debug.Log("GANGFIGHT_DUEL_REWARD_OK");
+        }
+
+        private static void CheckFallPenalty(Transform parent)
+        {
+            var penalty = new DuelFallPenalty();
+            Require(penalty.Classify(201, 1, 1, false, -1, false, false, true).Applied == -.25f,
+                "charge a sole fall without contact");
+            foreach (string kind in new[] { "hit", "throw", "prop_impact", "grip", "ambiguous_prop" })
+            {
+                penalty.Reset();
+                penalty.Record(0, kind == "ambiguous_prop" ? -1 : 1, 0, kind);
+                Require(penalty.Classify(200, 1, 1, false, -1, false, false, true).Applied == 0,
+                    $"pressure inclusive at 200 ticks ({kind})");
+                Require(penalty.Classify(201, 1, 1, false, -1, false, false, true).Applied == -.25f,
+                    $"pressure expired at 201 ticks ({kind})");
+            }
+            penalty.Reset();
+            penalty.Record(0, 1, 970, "throw");
+            Require(penalty.Classify(1078, 1, 1, false, -1, false, false, true).Applied == 0,
+                "the archived rival throw outlives scoreboard credit");
+            var observation = penalty.Classify(1171, 1, 1, false, -1, false, false, false);
+            Require(observation.Hypothetical == -.25f && observation.Applied == 0, "record-only evaluation");
+            Require(penalty.Classify(1171, 1, 1, false, -2, false, false, true).Applied == 0, "ambiguous credit");
+            Require(penalty.Classify(1171, 1, 1, false, -1, true, false, true).Applied == 0, "KO");
+            Require(penalty.Classify(1171, 1, 1, false, -1, false, true, true).Applied == 0, "held");
+            Require(penalty.Classify(1171, 3, -1, false, -1, false, false, true).Applied == 0, "double fall");
+            Require(penalty.Classify(1171, 0, -1, true, null, false, false, true).Applied == 0, "timeout");
+
+            var events = new List<string>();
+            var options = new RunOptions
+            {
+                Smoke = true, Brawl = true, Timeout = 45, DuelProfile = DuelRewardProfile.Completa,
+                TrackDuelFalls = true, Roles = new[] { "passive", "passive" }
+            };
+            var arena = new Arena(parent, new Vector3(0, 0, -84), options, 0, events.Add);
+            arena.Get(0).SetTestPosition(arena.Center + Vector3.down * 10);
+            arena.QueueImpact(arena.Get(1), arena.Get(0), "test", Vector3.forward, false, 1, 0);
+            arena.Resolve(.02f);
+            Require(events.Any(line => line.Contains("\"last_pressure\":\"hit\"") &&
+                line.Contains("\"pressure_age_ticks\":0") && line.Contains("\"fall_eligible\":false")),
+                "same-step impact is recorded before the fall");
+            arena.Reset();
+            events.Clear();
+            for (int i = 0; i < 2249; i++)
+                arena.Resolve(.02f);
+            arena.Get(0).SetTestPosition(arena.Center + Vector3.down * 10);
+            arena.Resolve(.02f);
+            Require(events.Count(line => line.Contains("\"fall_eligible\":true") &&
+                line.Contains("\"fall_charge_hypothetical\":-0.25")) == 1, "fall on final tick wins over timeout");
+            arena.Root.SetActive(false);
+            UnityEngine.Object.Destroy(arena.Root);
         }
 
         private static void CheckStableSupport(Transform parent, string stage)

@@ -194,7 +194,7 @@ namespace GangFight
                 director?.AfterPhysicsStep();
                 frames?.Capture(arenas[0]);
 
-                if (options.Evaluate && arenas[0].Finished)
+                if (options.Evaluate && (arenas[0].Finished || arenas[0].Recovery?.Finished == true))
                 {
                     events?.Flush();
                     frames?.Report(arenas[0].ElapsedTicks);

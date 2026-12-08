@@ -880,7 +880,7 @@ namespace GangFight
             return direction;
         }
 
-        private void ChangeVelocity(Vector3 delta)
+        internal void ChangeVelocity(Vector3 delta)
         {
             foreach (Limb limb in limbs)
                 limb.Body.AddForce(delta, ForceMode.VelocityChange);
@@ -1316,7 +1316,11 @@ namespace GangFight
             {
                 if (grip.SettleUntil >= 0 && (!arena.Brawl || !Lifting || !ArmsRaised || grip.Rival == null))
                     Settle(grip, arms[side]);
-                grip.Rival?.Touch(this);
+                if (grip.Rival != null)
+                {
+                    grip.Rival.Touch(this);
+                    arena.RecordFallPressure(grip.Rival.Slot, Slot, "grip");
+                }
                 return;
             }
 
@@ -1415,6 +1419,7 @@ namespace GangFight
             if (rival != null)
             {
                 rival.Touch(this);
+                arena.RecordFallPressure(rival.Slot, Slot, "grip");
                 arena.Duel?.Invalidate(rival.Slot, "regrab");
             }
             arena.Record(side == 0 ? "grab_left" : "grab_right", Slot, rival?.Slot ?? -1);
@@ -1573,6 +1578,7 @@ namespace GangFight
             {
                 if (arena.Brawl)
                     rival.DetachForThrow(this);
+                arena.RecordFallPressure(rival.Slot, Slot, "throw");
                 arena.Duel?.Throw(this, rival, impulse);
                 rival.ChangeVelocity(impulse);
             }
@@ -1614,6 +1620,8 @@ namespace GangFight
             Fighter other = OwnerOf(collision.rigidbody);
             if (other == null)
             {
+                if (Slot == 0)
+                    arena.Recovery?.Contact(collision);
                 arena.Duel?.Support(Slot, collision);
                 arena.CheckPropImpact(this, collision);
                 return;
@@ -1650,6 +1658,7 @@ namespace GangFight
         {
             if (Eliminated)
                 return;
+            arena.RecordFallPressure(Slot, attacker.Slot, prop ? "prop_impact" : "hit");
             arena.Duel?.Invalidate(Slot, prop ? "prop_impact" : "hit");
             float before = Stagger;
             LatestHit = type;
