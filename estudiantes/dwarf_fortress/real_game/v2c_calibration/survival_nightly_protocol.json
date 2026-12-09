@@ -1,0 +1,44 @@
+{
+  "schema": "v2c_hybrid_survival_protocol_v1",
+  "status": "frozen_before_execution",
+  "frozen_date": "2026-12-08",
+  "purpose": "simulator_survival_transfer_stress_not_real_df_evidence",
+  "policies": ["v1_selected_portable", "v2c_final", "v2c_hybrid_protected"],
+  "conditions": [
+    {"id": "reg_scarce_food", "scenario": "scarce_food", "overrides": {}},
+    {"id": "reg_scarce_drinks", "scenario": "scarce_drinks", "overrides": {}},
+    {"id": "reg_container_shortage", "scenario": "container_shortage", "overrides": {}},
+    {"id": "reg_combined_scarcity", "scenario": "combined_scarcity", "overrides": {}},
+    {"id": "no_workshops_no_farm", "scenario": "combined_scarcity", "overrides": {"start_stills": 0, "start_carpenters": 0, "start_farm_tiles": 0}},
+    {"id": "scarce_wood", "scenario": "combined_scarcity", "overrides": {"initial": {"WOOD": 0}}},
+    {"id": "initial_drinks_20", "scenario": "combined_scarcity", "overrides": {"initial": {"drinks": 20}}},
+    {"id": "initial_drinks_40", "scenario": "combined_scarcity", "overrides": {"initial": {"drinks": 40}}},
+    {"id": "initial_drinks_60", "scenario": "combined_scarcity", "overrides": {"initial": {"drinks": 60}}}
+  ],
+  "difficulties": ["normal", "hard", "brutal"],
+  "horizons_days": [168, 336, 1680, 3360],
+  "seeds": [6101, 6102, 6103, 6104, 6105, 6106, 6107, 6108, 6109, 6110],
+  "pilot_seed": 6001,
+  "decision_days": 1,
+  "enemies": "off",
+  "randomized_start": false,
+  "maximum_accumulated_seconds": 14400,
+  "expected_physical_trajectories": 810,
+  "expected_logical_records": 3240,
+  "seed_audit": {
+    "known_executed_ranges": [[0, 899], [1000, 1099], [1200, 1207], [1300, 1307], [2000, 2099], [3000, 3103], [4101, 4410], [4901, 4910]],
+    "known_smoke_seeds": [5501],
+    "repository_exact_search_no_matches_for_6001_or_6101_6110": true
+  },
+  "partial_information_survival": {
+    "status": "omitted_as_methodologically_invalid",
+    "reason": "FinalHeuristicV2C requires the complete simulator observation. Masking fields would change its contract or make unknown values behave as defaults. The completed 169-task offline interface experiment remains the valid information-loss evidence."
+  },
+  "prefix_derivation": "Each deterministic 3360-day physical trajectory supplies exact cumulative snapshots at 168, 336 and 1680 days; terminal death state is shared by later horizons.",
+  "interpretation_warnings": [
+    "V1 uses the smaller portable observation and action spaces.",
+    "The hybrid projection contains exact simulator fields and does not claim equivalence with DFHack observations.",
+    "A transport WAIT advances simulator time after an explicit hybrid abstention and is recorded separately.",
+    "This experiment cannot establish survival in Dwarf Fortress."
+  ]
+}

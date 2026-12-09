@@ -1,0 +1,134 @@
+{
+  "aggregation_rule": "sólo status=complete, schema/manifiesto válidos y parámetros sin cambios",
+  "generated_utc": "2026-12-06T06:30:23.082564+00:00",
+  "groups": {
+    "extended": {
+      "agente_c": {
+        "actions_rejected_total": 0,
+        "all_parameters_unchanged": true,
+        "censored_fraction": 0.3333333333333333,
+        "cpu_seconds_total": 0.96875,
+        "decision_days": [
+          2
+        ],
+        "drinks_produced_mean": 28.75,
+        "episodes": 12,
+        "food_unmet_dwarf_days_mean": 30.416666666666668,
+        "hydration_unmet_dwarf_days_mean": 6.416666666666667,
+        "pending_orders_total": 101,
+        "restricted_survival_mean": 50.166666666666664,
+        "restricted_survival_median": 43.0,
+        "restricted_survival_sample_sd": 29.621347748275102,
+        "search_transitions_total": 0,
+        "wall_seconds_total": 0.9933952999999747
+      }
+    },
+    "oracle": {
+      "pure_mcts": {
+        "actions_rejected_total": 0,
+        "all_parameters_unchanged": true,
+        "censored_fraction": 0.5,
+        "cpu_seconds_total": 19.71875,
+        "decision_days": [
+          7
+        ],
+        "drinks_produced_mean": 24.166666666666668,
+        "episodes": 12,
+        "food_unmet_dwarf_days_mean": 54.916666666666664,
+        "hydration_unmet_dwarf_days_mean": 0,
+        "pending_orders_total": 0,
+        "restricted_survival_mean": 61.0,
+        "restricted_survival_median": 66.5,
+        "restricted_survival_sample_sd": 24.877883569730987,
+        "search_transitions_total": 14010,
+        "wall_seconds_total": 19.73171070000535
+      }
+    },
+    "portable": {
+      "adaptive_score_v1": {
+        "actions_rejected_total": 0,
+        "all_parameters_unchanged": true,
+        "censored_fraction": 0.5,
+        "cpu_seconds_total": 1.453125,
+        "decision_days": [
+          1
+        ],
+        "drinks_produced_mean": 31.25,
+        "episodes": 12,
+        "food_unmet_dwarf_days_mean": 27.166666666666668,
+        "hydration_unmet_dwarf_days_mean": 7.75,
+        "pending_orders_total": 0,
+        "restricted_survival_mean": 56.0,
+        "restricted_survival_median": 57.0,
+        "restricted_survival_sample_sd": 29.27611499312894,
+        "search_transitions_total": 0,
+        "wall_seconds_total": 1.5322376000040094
+      },
+      "neural_v3_controlled": {
+        "actions_rejected_total": 0,
+        "all_parameters_unchanged": true,
+        "censored_fraction": 0.25,
+        "cpu_seconds_total": 1.0625,
+        "decision_days": [
+          1
+        ],
+        "drinks_produced_mean": 37.916666666666664,
+        "episodes": 12,
+        "food_unmet_dwarf_days_mean": 46.666666666666664,
+        "hydration_unmet_dwarf_days_mean": 4.666666666666667,
+        "pending_orders_total": 46,
+        "restricted_survival_mean": 40.5,
+        "restricted_survival_median": 23.0,
+        "restricted_survival_sample_sd": 28.1311861883504,
+        "search_transitions_total": 0,
+        "wall_seconds_total": 1.0785164999979315
+      },
+      "portable_threshold": {
+        "actions_rejected_total": 0,
+        "all_parameters_unchanged": true,
+        "censored_fraction": 0.5,
+        "cpu_seconds_total": 1.640625,
+        "decision_days": [
+          1
+        ],
+        "drinks_produced_mean": 59.583333333333336,
+        "episodes": 12,
+        "food_unmet_dwarf_days_mean": 50.333333333333336,
+        "hydration_unmet_dwarf_days_mean": 0,
+        "pending_orders_total": 9,
+        "restricted_survival_mean": 58.916666666666664,
+        "restricted_survival_median": 65.5,
+        "restricted_survival_sample_sd": 27.090616736270793,
+        "search_transitions_total": 0,
+        "wall_seconds_total": 1.6193268000206444
+      },
+      "wait": {
+        "actions_rejected_total": 0,
+        "all_parameters_unchanged": true,
+        "censored_fraction": 0,
+        "cpu_seconds_total": 1.046875,
+        "decision_days": [
+          1
+        ],
+        "drinks_produced_mean": 0,
+        "episodes": 12,
+        "food_unmet_dwarf_days_mean": 27.166666666666668,
+        "hydration_unmet_dwarf_days_mean": 18.333333333333332,
+        "pending_orders_total": 0,
+        "restricted_survival_mean": 35.833333333333336,
+        "restricted_survival_median": 29.0,
+        "restricted_survival_sample_sd": 21.37472310648229,
+        "search_transitions_total": 0,
+        "wall_seconds_total": 1.1557617000071332
+      }
+    }
+  },
+  "incomplete_pairs": [],
+  "invalid_episode_count": 0,
+  "invalid_episodes": [],
+  "manifest_id": "9d43b1616519b49bef0d7de4f797bd8d576c26ce5a3286fac537e0e9a7e9fae0",
+  "paired_comparison_complete": true,
+  "run_id": "piloto_84_disponibles_v1",
+  "schema_version": 1,
+  "valid_episode_count": 72
+}

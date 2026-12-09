@@ -1,0 +1,4 @@
+tree,original_files,backup_files,missing_count,extra_count,hash_mismatch_count,exact_match,content_match_ignoring_aggregate_timestamp,missing,extra,hash_mismatches,timestamp_only_mismatches,semantic_mismatches
+nocturno_168_disponibles_v1,964,964,0,0,1,False,True,,,aggregate.json,aggregate.json,
+nocturno_168_alondra_v1,324,324,0,0,1,False,True,,,aggregate.json,aggregate.json,
+piloto_84_disponibles_v1,148,148,0,0,0,True,True,,,,,

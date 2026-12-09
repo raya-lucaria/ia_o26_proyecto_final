@@ -1,0 +1,221 @@
+{
+  "mode": "independent_day_zero_decisions_on_recorded_hermy_snapshots",
+  "live_execution": false,
+  "results": [
+    {
+      "provenance": {
+        "file": "simulator\\results\\measurements\\status_20261204T172727401499Z.json",
+        "sha256": "293b79a92b06d596732cc9c5bc1f0c136a86252d6c23a9b24cdb222cc5db5b28",
+        "captured_at": "2026-12-04T17:27:29.118999+00:00",
+        "source": "real_dfhack_read_only"
+      },
+      "trajectory": null,
+      "time": [
+        5,
+        16801
+      ],
+      "policy_day": 0,
+      "selected": [
+        {
+          "type": "GATHER_WOOD",
+          "quantity": 3
+        },
+        {
+          "type": "EXPAND_FARM",
+          "quantity": 8
+        },
+        {
+          "type": "MINE_STONE",
+          "quantity": 1
+        }
+      ],
+      "constraints": [
+        {
+          "accion": "BUILD_CARPENTER",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "BUILD_STILL",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "MAKE_BARREL",
+          "falta": "1 madera disponible"
+        }
+      ],
+      "assumptions": [
+        "accesibilidad de los objetos: sin medir, se usan solo sus banderas",
+        "dificultad 'normal' y terreno 1.0: supuestos",
+        "25 plantas o semillas que no son plump helmet: no se cuentan",
+        "3 maderas y 0 piedras podrian estar en la carreta (no sirven para construir): se cuentan como 0",
+        "sin LUA_EXTRA: no se ven trabajos, obras ni enanos ocupados; se suponen todos libres",
+        "parcelas sembradas: sin medir, se suponen vacias (amplia menos)"
+      ],
+      "submitted": false
+    },
+    {
+      "provenance": {
+        "file": "simulator\\results\\measurements\\status_v2_20261204T173142469782Z.json",
+        "sha256": "fa7f87b4f29005195ada855f02d3274ac1fd11cde755fd1281a779a1d0fc2bac",
+        "captured_at": "2026-12-04T17:31:44.676543+00:00",
+        "source": "real_dfhack_read_only"
+      },
+      "trajectory": null,
+      "time": [
+        5,
+        16801
+      ],
+      "policy_day": 0,
+      "selected": [
+        {
+          "type": "GATHER_WOOD",
+          "quantity": 3
+        },
+        {
+          "type": "EXPAND_FARM",
+          "quantity": 8
+        },
+        {
+          "type": "MINE_STONE",
+          "quantity": 1
+        }
+      ],
+      "constraints": [
+        {
+          "accion": "BUILD_CARPENTER",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "BUILD_STILL",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "MAKE_BARREL",
+          "falta": "1 madera disponible"
+        }
+      ],
+      "assumptions": [
+        "accesibilidad de los objetos: sin medir, se usan solo sus banderas",
+        "dificultad 'normal' y terreno 1.0: supuestos",
+        "25 plantas o semillas que no son plump helmet: no se cuentan",
+        "3 maderas y 0 piedras podrian estar en la carreta (no sirven para construir): se cuentan como 0",
+        "sin LUA_EXTRA: no se ven trabajos, obras ni enanos ocupados; se suponen todos libres",
+        "parcelas sembradas: sin medir, se suponen vacias (amplia menos)"
+      ],
+      "submitted": false
+    },
+    {
+      "provenance": {
+        "file": "simulator\\results\\measurements\\status_v3_20261204T173315487874Z.json",
+        "sha256": "2b2dc3ff36c4e337a780871d028c54fbcce77bbf5a627379023a359499a66baf",
+        "captured_at": "2026-12-04T17:33:17.040368+00:00",
+        "source": "real_dfhack_read_only"
+      },
+      "trajectory": "region2",
+      "time": [
+        5,
+        16801
+      ],
+      "policy_day": 0,
+      "selected": [
+        {
+          "type": "GATHER_WOOD",
+          "quantity": 3
+        },
+        {
+          "type": "EXPAND_FARM",
+          "quantity": 8
+        },
+        {
+          "type": "MINE_STONE",
+          "quantity": 1
+        }
+      ],
+      "constraints": [
+        {
+          "accion": "BUILD_CARPENTER",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "BUILD_STILL",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "MAKE_BARREL",
+          "falta": "1 madera disponible"
+        }
+      ],
+      "assumptions": [
+        "accesibilidad de los objetos: sin medir, se usan solo sus banderas",
+        "dificultad 'normal' y terreno 1.0: supuestos",
+        "25 plantas o semillas que no son plump helmet: no se cuentan",
+        "3 maderas y 0 piedras podrian estar en la carreta (no sirven para construir): se cuentan como 0",
+        "sin LUA_EXTRA: no se ven trabajos, obras ni enanos ocupados; se suponen todos libres",
+        "parcelas sembradas: sin medir, se suponen vacias (amplia menos)"
+      ],
+      "submitted": false
+    }
+  ],
+  "skipped": [
+    {
+      "provenance": {
+        "file": "heuristic_readonly_20261207_final.json",
+        "sha256": "9582a65337b7b0f5884480a1d0ec332ede9ec3f9472aa45853b32e8f1471ba91",
+        "captured_at": "2026-12-07T19:27:30.978931+00:00",
+        "source": "real_dwarf_fortress_dfhack",
+        "policy": "heuristic"
+      },
+      "trajectory": "region3",
+      "time": [
+        5,
+        16801
+      ],
+      "reason": "No raw Fortress Mode observation available"
+    },
+    {
+      "provenance": {
+        "file": "heuristic_test2_day1_20261207.json",
+        "sha256": "86cb7a4ba348ddabd0c314e6c6d1dd138e068aa57a62ea299e08b7b32260202d",
+        "captured_at": "2026-12-07T20:08:28.884718+00:00",
+        "source": "real_dwarf_fortress_dfhack",
+        "policy": "heuristic"
+      },
+      "trajectory": "test2",
+      "time": [
+        5,
+        16807
+      ],
+      "reason": "No raw Fortress Mode observation available"
+    },
+    {
+      "provenance": {
+        "file": "heuristic_test2_day1_verified_20261207.json",
+        "sha256": "3fe27dd5fb5138b0418474b4859e761ebab9f291160ff1e7ddb51818c7fdb2ba",
+        "captured_at": "2026-12-07T20:15:52.127481+00:00",
+        "source": "real_dwarf_fortress_dfhack",
+        "policy": "heuristic"
+      },
+      "trajectory": "test2",
+      "time": [
+        5,
+        17043
+      ],
+      "reason": "No raw Fortress Mode observation available"
+    },
+    {
+      "provenance": {
+        "file": "heuristic_test2_preview_20261207.json",
+        "sha256": "e86ca7a4ad3d2cf12c21227b24abe822501030323273b5617189d443959d7d6a",
+        "captured_at": "2026-12-07T20:08:13.236612+00:00",
+        "source": "real_dwarf_fortress_dfhack",
+        "policy": "heuristic"
+      },
+      "trajectory": "test2",
+      "time": [
+        5,
+        16807
+      ],
+      "reason": "No raw Fortress Mode observation available"
+    }
+  ]
+}

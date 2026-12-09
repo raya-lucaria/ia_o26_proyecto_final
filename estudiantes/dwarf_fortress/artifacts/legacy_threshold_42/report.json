@@ -1,0 +1,711 @@
+{
+  "meta": {
+    "model": "survival_economy_approximation",
+    "version": "0.2.0",
+    "not_dwarf_fortress": "This is not actual Dwarf Fortress or a validated substitute.",
+    "assumptions": {
+      "tick_clock": "documented 1200 ticks/day, 336 days/year",
+      "demand": "approximate 7 food and 7 drink per dwarf per season (84 days)",
+      "brewing": "5 drink units per plant unit; one container per batch",
+      "other": "uncalibrated construction/labor/health/raid/spoilage rules"
+    },
+    "seed": 42,
+    "config": {
+      "scenario": "convenient",
+      "embark": "convenient",
+      "difficulty": "normal",
+      "enemies": "off",
+      "economy": "normal",
+      "water": "auto",
+      "years": 1.0,
+      "population": 7,
+      "seed": 42,
+      "randomized_start": false,
+      "decision_days": 1,
+      "max_actions_per_step": 6,
+      "initial": {},
+      "available_workers": 0,
+      "crop_growth_days": 24,
+      "harvest_yield_min": 1,
+      "harvest_yield_max": 6,
+      "brew_days": 2.0,
+      "barrel_days": 2.0,
+      "build_days": 4.0,
+      "plant_days": 1.0,
+      "harvest_days": 1.0,
+      "barrel_capacity": 30,
+      "still_stone_cost": 1,
+      "carpenter_stone_cost": 1,
+      "farm_stone_cost": 0,
+      "storage_stone_cost": 1,
+      "hunger_death_days": 16,
+      "thirst_death_days": 8,
+      "starting_water_capacity_per_day": 3,
+      "hydration_water_work_penalty": 0.12,
+      "raw_spoilage_probability_per_day": 0.0006,
+      "raids_fatality_base": 0.13,
+      "farm_auto_plant": true,
+      "start_farm_tiles": 6,
+      "start_stills": 1,
+      "start_carpenters": 1,
+      "start_food_storage_capacity": 200,
+      "max_farm_tiles": 120,
+      "max_infrastructure": 20,
+      "max_pending_jobs": 120,
+      "max_order_quantity": 30,
+      "max_days_hard_cap": 3360,
+      "record_events": true,
+      "record_daily": true,
+      "record_transitions": true,
+      "record_actions": true
+    },
+    "policy_name": "threshold",
+    "python_version": "3.13.9",
+    "host_platform": "Windows"
+  },
+  "outcome": {
+    "reason": "horizon",
+    "completed_days": 336,
+    "absolute_ticks": 403200,
+    "first_death_cause": ""
+  },
+  "metrics": {
+    "dwarf_days_alive": 2352,
+    "food_consumed": 196,
+    "drinks_consumed": 196,
+    "water_consumed": 0,
+    "food_need_events": 196,
+    "drink_need_events": 196,
+    "food_unmet_dwarf_days": 0,
+    "hydration_unmet_dwarf_days": 0,
+    "food_produced": 282,
+    "drinks_produced": 200,
+    "plants_harvested": 282,
+    "seeds_recovered": 206,
+    "seeds_planted": 84,
+    "wood_gathered": 0,
+    "stone_mined": 0,
+    "barrels_made": 0,
+    "plants_brewed": 40,
+    "raw_food_spoiled": 10,
+    "material_spent": {
+      "SEEDS": 84,
+      "PLANT": 40
+    },
+    "jobs_completed": {
+      "PLANT": 84,
+      "HARVEST": 78,
+      "BREW": 8
+    },
+    "jobs_started": {
+      "PLANT": 84,
+      "HARVEST": 78,
+      "BREW": 8
+    },
+    "investments_completed": {},
+    "actions_rejected": 0,
+    "actions_accepted": 336,
+    "raids": 0,
+    "hazards": 0,
+    "dead_original": 0,
+    "first_death_day": null,
+    "deaths_by_cause": {},
+    "worker_days": 179,
+    "idle_worker_days": 2173,
+    "empirical_food_per_dwarf_day": 0.08333333333333333,
+    "requested_food_events_per_dwarf_day": 0.08333333333333333,
+    "requested_drink_events_per_dwarf_day": 0.08333333333333333,
+    "empirical_drink_per_dwarf_day": 0.08333333333333333,
+    "empirical_hydration_per_dwarf_day": 0.08333333333333333,
+    "survival_fraction_end": 1.0,
+    "first_death_or_horizon_days": 336,
+    "survival_objective_days": 336,
+    "alive_at_end": 7,
+    "food_unmet_rate": 0.0,
+    "hydration_unmet_rate": 0.0,
+    "all_original_alive_at_horizon": true,
+    "cumulative_training_reward": 336.0,
+    "wall_clock_seconds": 0.412417,
+    "simulated_days_per_real_second": 814.71
+  },
+  "final_state": {
+    "time": {
+      "absolute_ticks": 403200,
+      "day": 336,
+      "year": 2,
+      "year_tick": 0,
+      "day_of_year": 0,
+      "month": 1,
+      "season": 1
+    },
+    "population": {
+      "original_ids": [
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "original_alive": 7,
+      "alive": 7,
+      "all": [
+        {
+          "id": 90,
+          "name": "Dwarf_90",
+          "alive": true,
+          "original": true,
+          "cause_of_death": ""
+        },
+        {
+          "id": 91,
+          "name": "Dwarf_91",
+          "alive": true,
+          "original": true,
+          "cause_of_death": ""
+        },
+        {
+          "id": 92,
+          "name": "Dwarf_92",
+          "alive": true,
+          "original": true,
+          "cause_of_death": ""
+        },
+        {
+          "id": 93,
+          "name": "Dwarf_93",
+          "alive": true,
+          "original": true,
+          "cause_of_death": ""
+        },
+        {
+          "id": 94,
+          "name": "Dwarf_94",
+          "alive": true,
+          "original": true,
+          "cause_of_death": ""
+        },
+        {
+          "id": 95,
+          "name": "Dwarf_95",
+          "alive": true,
+          "original": true,
+          "cause_of_death": ""
+        },
+        {
+          "id": 96,
+          "name": "Dwarf_96",
+          "alive": true,
+          "original": true,
+          "cause_of_death": ""
+        }
+      ]
+    },
+    "needs": {
+      "dwarves": [
+        {
+          "id": 90,
+          "hunger_days": 0,
+          "thirst_days": 0,
+          "hunger_clock": 0.6628,
+          "drink_clock": 0.609,
+          "fatigue": 0.0,
+          "stress": 0,
+          "health": 1.0,
+          "injury_days": 0,
+          "water_only_days": 0
+        },
+        {
+          "id": 91,
+          "hunger_days": 0,
+          "thirst_days": 0,
+          "hunger_clock": 0.2094,
+          "drink_clock": 0.5418,
+          "fatigue": 0.0,
+          "stress": 0,
+          "health": 1.0,
+          "injury_days": 0,
+          "water_only_days": 0
+        },
+        {
+          "id": 92,
+          "hunger_days": 0,
+          "thirst_days": 0,
+          "hunger_clock": 0.4043,
+          "drink_clock": 0.2504,
+          "fatigue": 0.0,
+          "stress": 0,
+          "health": 1.0,
+          "injury_days": 0,
+          "water_only_days": 0
+        },
+        {
+          "id": 93,
+          "hunger_days": 0,
+          "thirst_days": 0,
+          "hunger_clock": 0.8615,
+          "drink_clock": 0.3029,
+          "fatigue": 0.0,
+          "stress": 0,
+          "health": 1.0,
+          "injury_days": 0,
+          "water_only_days": 0
+        },
+        {
+          "id": 94,
+          "hunger_days": 0,
+          "thirst_days": 0,
+          "hunger_clock": 0.6568,
+          "drink_clock": 0.4826,
+          "fatigue": 0.0,
+          "stress": 0,
+          "health": 1.0,
+          "injury_days": 0,
+          "water_only_days": 0
+        },
+        {
+          "id": 95,
+          "hunger_days": 0,
+          "thirst_days": 0,
+          "hunger_clock": 0.1731,
+          "drink_clock": 0.0626,
+          "fatigue": 0.0,
+          "stress": 0,
+          "health": 1.0,
+          "injury_days": 0,
+          "water_only_days": 0
+        },
+        {
+          "id": 96,
+          "hunger_days": 0,
+          "thirst_days": 0,
+          "hunger_clock": 0.4081,
+          "drink_clock": 0.7507,
+          "fatigue": 0.0,
+          "stress": 0,
+          "health": 1.0,
+          "injury_days": 0,
+          "water_only_days": 0
+        }
+      ],
+      "food_unmet_dwarf_days": 0,
+      "hydration_unmet_dwarf_days": 0
+    },
+    "inventory": {
+      "FOOD": {
+        "total": 0,
+        "available": 0,
+        "reserved": 0,
+        "inaccessible": 0,
+        "forbidden": 0,
+        "rotten": 0,
+        "materials": {}
+      },
+      "PLANT": {
+        "total": 84,
+        "available": 84,
+        "reserved": 0,
+        "inaccessible": 0,
+        "forbidden": 0,
+        "rotten": 0,
+        "materials": {
+          "MUSHROOM_HELMET_PLUMP": 84
+        }
+      },
+      "SEEDS": {
+        "total": 136,
+        "available": 136,
+        "reserved": 0,
+        "inaccessible": 0,
+        "forbidden": 0,
+        "rotten": 0,
+        "materials": {
+          "MUSHROOM_HELMET_PLUMP": 136
+        }
+      },
+      "STONE": {
+        "total": 10,
+        "available": 10,
+        "reserved": 0,
+        "inaccessible": 0,
+        "forbidden": 0,
+        "rotten": 0,
+        "materials": {
+          "STONE": 10
+        }
+      },
+      "WOOD": {
+        "total": 8,
+        "available": 8,
+        "reserved": 0,
+        "inaccessible": 0,
+        "forbidden": 0,
+        "rotten": 0,
+        "materials": {
+          "WOOD": 8
+        }
+      }
+    },
+    "storage": {
+      "total": 9,
+      "occupied": 3,
+      "empty_available": 6,
+      "reserved": 0,
+      "inaccessible": 0,
+      "drink_units_total": 64,
+      "drink_units_accessible": 64,
+      "capacity_total": 270,
+      "capacity_occupied": 64,
+      "containers": [
+        {
+          "id": "barrel-000006",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "DRINK",
+          "content_material": "PLUMP_HELMET_WINE",
+          "amount": 9,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000007",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "DRINK",
+          "content_material": "PLUMP_HELMET_WINE",
+          "amount": 30,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000008",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "DRINK",
+          "content_material": "PLUMP_HELMET_WINE",
+          "amount": 25,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000009",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "",
+          "content_material": "",
+          "amount": 0,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000010",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "",
+          "content_material": "",
+          "amount": 0,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000011",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "",
+          "content_material": "",
+          "amount": 0,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000012",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "",
+          "content_material": "",
+          "amount": 0,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000013",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "",
+          "content_material": "",
+          "amount": 0,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        },
+        {
+          "id": "barrel-000014",
+          "kind": "BARREL",
+          "material": "WOOD",
+          "capacity": 30,
+          "content_type": "",
+          "content_material": "",
+          "amount": 0,
+          "accessible": true,
+          "forbidden": false,
+          "reserved_job": ""
+        }
+      ],
+      "food_stockpile_capacity": 200,
+      "food_units_stored": 84
+    },
+    "infrastructure": {
+      "completed": {
+        "STILL": 1,
+        "CARPENTER": 1,
+        "FARM_TILES": 6
+      },
+      "pending": {
+        "STILL": 0,
+        "CARPENTER": 0,
+        "FARM": 0
+      },
+      "food_stockpile_capacity": 200
+    },
+    "labor": {
+      "available_workers": 7,
+      "working": 0,
+      "injured": 0,
+      "workers": [
+        {
+          "id": 90,
+          "job": "",
+          "skills": {
+            "grower": 3,
+            "brewer": 0,
+            "carpenter": 0,
+            "builder": 2,
+            "woodcutter": 1,
+            "miner": 0,
+            "gatherer": 0
+          },
+          "fatigue": 0.0,
+          "injury_days": 0
+        },
+        {
+          "id": 91,
+          "job": "",
+          "skills": {
+            "grower": 2,
+            "brewer": 3,
+            "carpenter": 2,
+            "builder": 1,
+            "woodcutter": 0,
+            "miner": 0,
+            "gatherer": 0
+          },
+          "fatigue": 0.0,
+          "injury_days": 0
+        },
+        {
+          "id": 92,
+          "job": "",
+          "skills": {
+            "grower": 2,
+            "brewer": 0,
+            "carpenter": 3,
+            "builder": 2,
+            "woodcutter": 2,
+            "miner": 2,
+            "gatherer": 1
+          },
+          "fatigue": 0.0,
+          "injury_days": 0
+        },
+        {
+          "id": 93,
+          "job": "",
+          "skills": {
+            "grower": 0,
+            "brewer": 0,
+            "carpenter": 2,
+            "builder": 3,
+            "woodcutter": 1,
+            "miner": 1,
+            "gatherer": 0
+          },
+          "fatigue": 0.0,
+          "injury_days": 0
+        },
+        {
+          "id": 94,
+          "job": "",
+          "skills": {
+            "grower": 0,
+            "brewer": 1,
+            "carpenter": 0,
+            "builder": 1,
+            "woodcutter": 3,
+            "miner": 2,
+            "gatherer": 1
+          },
+          "fatigue": 0.0,
+          "injury_days": 0
+        },
+        {
+          "id": 95,
+          "job": "",
+          "skills": {
+            "grower": 1,
+            "brewer": 0,
+            "carpenter": 2,
+            "builder": 1,
+            "woodcutter": 2,
+            "miner": 5,
+            "gatherer": 1
+          },
+          "fatigue": 0.0,
+          "injury_days": 0
+        },
+        {
+          "id": 96,
+          "job": "",
+          "skills": {
+            "grower": 2,
+            "brewer": 0,
+            "carpenter": 1,
+            "builder": 0,
+            "woodcutter": 0,
+            "miner": 0,
+            "gatherer": 4
+          },
+          "fatigue": 0.0,
+          "injury_days": 0
+        }
+      ]
+    },
+    "production": {
+      "queued": {},
+      "running": {},
+      "completed_cumulative": {
+        "PLANT": 84,
+        "HARVEST": 78,
+        "BREW": 8
+      },
+      "jobs": []
+    },
+    "agriculture": {
+      "tiles_total": 6,
+      "tiles_by_stage": {
+        "empty": 0,
+        "planting": 0,
+        "growing": 6,
+        "ready": 0,
+        "harvesting": 0
+      },
+      "crop": "MUSHROOM_HELMET_PLUMP",
+      "seeds_available": 136,
+      "harvested_cumulative": 282,
+      "tiles": [
+        {
+          "id": "tile-000015",
+          "stage": "growing",
+          "days_to_harvest": 13,
+          "yield_last": 7
+        },
+        {
+          "id": "tile-000016",
+          "stage": "growing",
+          "days_to_harvest": 13,
+          "yield_last": 1
+        },
+        {
+          "id": "tile-000017",
+          "stage": "growing",
+          "days_to_harvest": 13,
+          "yield_last": 4
+        },
+        {
+          "id": "tile-000018",
+          "stage": "growing",
+          "days_to_harvest": 13,
+          "yield_last": 4
+        },
+        {
+          "id": "tile-000019",
+          "stage": "growing",
+          "days_to_harvest": 13,
+          "yield_last": 4
+        },
+        {
+          "id": "tile-000020",
+          "stage": "growing",
+          "days_to_harvest": 14,
+          "yield_last": 7
+        }
+      ]
+    },
+    "environment": {
+      "embark": "convenient",
+      "difficulty": "normal",
+      "economy": "normal",
+      "enemies": "off",
+      "soil_factor": 1.0,
+      "wood_factor": 1.0,
+      "stone_factor": 1.0,
+      "water_mode": "limited",
+      "water_accessible": true,
+      "water_capacity_per_day": 3,
+      "hazards": {
+        "raids_seen": 0,
+        "recent_raid_day": null,
+        "blight_days": 0,
+        "water_outage_days": 0
+      },
+      "natural_reserves": {
+        "trees": 31,
+        "stone": 100,
+        "wild_food": 49
+      }
+    },
+    "status": {
+      "paused": true,
+      "terminated": false,
+      "truncated": true,
+      "first_death_day": null
+    }
+  },
+  "event_counts": {
+    "container_emptied": 7,
+    "crop_ready": 78,
+    "drink_consumed": 196,
+    "food_consumed": 196,
+    "food_spoiled": 9,
+    "job_completed": 170,
+    "job_started": 170,
+    "natural_resources_regenerated": 3
+  },
+  "run_artifacts": {
+    "daily_rows": 337,
+    "event_rows": 829,
+    "tracking_enabled": {
+      "events": true,
+      "daily": true,
+      "transitions": true,
+      "actions": true
+    },
+    "actions": 336,
+    "transitions": 336
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "urgency_weight": 4.0,
+  "future_benefit_weight": 2.0,
+  "resource_cost_weight": 0.75,
+  "overproduction_weight": 3.0,
+  "wait_bias": 0.05,
+  "target_reserve_days": 56.0,
+  "critical_reserve_days": 14.0,
+  "overproduction_factor": 1.3,
+  "drink_units_per_person_day": 0.08333333333333333,
+  "expected_drinks_per_brew": 25.0,
+  "plants_per_brew": 5,
+  "plant_safety_reserve": 1,
+  "target_empty_barrels": 1,
+  "max_pending_brew": 2,
+  "max_pending_barrel": 2,
+  "order_memory_days": 4
+}

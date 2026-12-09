@@ -1,0 +1,8 @@
+phase,logical_records,physical_trajectories
+pilots,84,84
+optimization,3200,3200
+generalization,240,240
+sustainability,360,120
+ablation,200,200
+robustness,240,240
+final,360,360

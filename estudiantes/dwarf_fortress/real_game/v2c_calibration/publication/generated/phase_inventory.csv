@@ -1,0 +1,7 @@
+phase,status,compatibility_tasks,physical_trajectories,experimental_records,source_directory,source_bytes
+initial_compatibility,complete,21,0,21,real_game/results/v2c_calibration_offline,52590
+variants_pilot,pilot_complete,40,0,40,real_game/results/v2c_transfer_nightly_pilot_20261208,157267
+transfer_evaluation,complete,169,0,169,real_game/results/v2c_transfer_nightly,639510
+survival_nightly,complete,0,810,3240,real_game/results/v2c_hybrid_survival_nightly,11176234
+capability_pilot,complete,0,48,48,real_game/results/v2c_capability_pilot_20261208,188413
+capability_confirmation,complete,0,720,1440,real_game/results/v2c_capability_confirmation,4764032

@@ -1,0 +1,8 @@
+{
+  "save": "test2",
+  "next_cursor": {
+    "BUILD_CARPENTER": 1,
+    "BUILD_STILL": 1
+  },
+  "plan_sha256": "7889df6d02e6696f220b4a5dd032ab83ee9c37c357f08052d404d30c47b07e96"
+}

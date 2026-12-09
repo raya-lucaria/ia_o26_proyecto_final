@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "selection_split": "development",
+  "selected_before_validation": true,
+  "final_test_used": false,
+  "development_evidence": "development_results.json",
+  "selection_rule": [
+    "retain the current full policy as the reference candidate",
+    "retain plant_safety_reserve=0 because it was behaviorally identical to 1 on development",
+    "retain one representative single-component ablation because all four were behaviorally identical to full on development",
+    "retain no-order-memory because it matched official development outcomes with simpler state handling"
+  ],
+  "candidates": [
+    {
+      "name": "full_reserve_1",
+      "variant": "standard",
+      "reason": "current production policy and random-search provisional best",
+      "parameters": {
+        "urgency_weight": 4.0,
+        "future_benefit_weight": 2.0,
+        "resource_cost_weight": 0.75,
+        "overproduction_weight": 3.0,
+        "wait_bias": 0.05,
+        "target_reserve_days": 56.0,
+        "critical_reserve_days": 14.0,
+        "overproduction_factor": 1.3,
+        "drink_units_per_person_day": 0.08333333333333333,
+        "expected_drinks_per_brew": 25.0,
+        "plants_per_brew": 5,
+        "plant_safety_reserve": 1,
+        "target_empty_barrels": 1,
+        "max_pending_brew": 2,
+        "max_pending_barrel": 2,
+        "order_memory_days": 4
+      }
+    },
+    {
+      "name": "reserve_0",
+      "variant": "standard",
+      "reason": "controlled reserve level behaviorally identical to full on development",
+      "parameters": {
+        "urgency_weight": 4.0,
+        "future_benefit_weight": 2.0,
+        "resource_cost_weight": 0.75,
+        "overproduction_weight": 3.0,
+        "wait_bias": 0.05,
+        "target_reserve_days": 56.0,
+        "critical_reserve_days": 14.0,
+        "overproduction_factor": 1.3,
+        "drink_units_per_person_day": 0.08333333333333333,
+        "expected_drinks_per_brew": 25.0,
+        "plants_per_brew": 5,
+        "plant_safety_reserve": 0,
+        "target_empty_barrels": 1,
+        "max_pending_brew": 2,
+        "max_pending_barrel": 2,
+        "order_memory_days": 4
+      }
+    },
+    {
+      "name": "ablate_future_benefit",
+      "variant": "ablate_future_benefit",
+      "reason": "representative simpler score; every single-component ablation was behaviorally identical to full on development",
+      "parameters": {
+        "urgency_weight": 4.0,
+        "future_benefit_weight": 2.0,
+        "resource_cost_weight": 0.75,
+        "overproduction_weight": 3.0,
+        "wait_bias": 0.05,
+        "target_reserve_days": 56.0,
+        "critical_reserve_days": 14.0,
+        "overproduction_factor": 1.3,
+        "drink_units_per_person_day": 0.08333333333333333,
+        "expected_drinks_per_brew": 25.0,
+        "plants_per_brew": 5,
+        "plant_safety_reserve": 1,
+        "target_empty_barrels": 1,
+        "max_pending_brew": 2,
+        "max_pending_barrel": 2,
+        "order_memory_days": 4
+      }
+    },
+    {
+      "name": "no_order_memory",
+      "variant": "no_order_memory",
+      "reason": "same official development ranking with simpler state handling; changed production behavior in four episodes",
+      "parameters": {
+        "urgency_weight": 4.0,
+        "future_benefit_weight": 2.0,
+        "resource_cost_weight": 0.75,
+        "overproduction_weight": 3.0,
+        "wait_bias": 0.05,
+        "target_reserve_days": 56.0,
+        "critical_reserve_days": 14.0,
+        "overproduction_factor": 1.3,
+        "drink_units_per_person_day": 0.08333333333333333,
+        "expected_drinks_per_brew": 25.0,
+        "plants_per_brew": 5,
+        "plant_safety_reserve": 1,
+        "target_empty_barrels": 1,
+        "max_pending_brew": 2,
+        "max_pending_barrel": 2,
+        "order_memory_days": 4
+      }
+    }
+  ]
+}

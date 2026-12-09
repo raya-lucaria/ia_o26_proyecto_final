@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "protocol_id": "v2c_definitive_selection_2026-12-07",
+  "status": "frozen_before_execution",
+  "frozen_date": "2026-12-07",
+  "optimization_source": {
+    "relative_path": "strategies/heuristic/results/v2c_optimization_nightly",
+    "expected": {
+      "checkpoint_status": "complete",
+      "episodes": 3200,
+      "configurations": 200,
+      "complete_configurations": 200,
+      "logical_parameter_duplicates": 0,
+      "all_horizon_configurations": 108,
+      "original_rank": 68
+    },
+    "sha256": {
+      "checkpoint.json": "c4f9af547fd19cfe7c9d61ea346a69d853ec3eb934bfb4d6889bff44499b6726",
+      "manifest.json": "58d0bedabb167858cfdd1209697b362ef0e09ee2fe3d36d733bbd0c49834afce",
+      "leaderboard.json": "51be9fcdbb85b7cff77bb1ff0904279a0d9ed17fe875519e9f2d30a1c3c60dd4",
+      "episodes.jsonl": "53c089dd63e5e33538e9a460cc59b7a209ee7bbdba3d895a775cf5dd49dac805",
+      "ranking.csv": "a2b2dcf21f829f3656be212594841811ca0760a1df5d5e5b8a19ad4416c572d3"
+    }
+  },
+  "candidate_parameter_sha256": {
+    "v2c_original": "6d1e55ecbc9a1610c4ef61ff3be9440a227b06c097e852e826451bd24ae384ce",
+    "cfg_3ebbb61fe303": "3ebbb61fe303062e3c01d016e6932dbe84b04571f3134786e0952f26954dc35e",
+    "cfg_9b50db72171a": "9b50db72171a0a5d4cd963ce45c7cbfeba56a9f667c71911159ac4c59100ce1f",
+    "cfg_41046c8b9cc6": "41046c8b9cc6e2fbb1b06e01f5636495918b8e7b09713eb0e5ca960d319857cc",
+    "cfg_c95830649e0e": "c95830649e0edbd0885ca50e2a534dc5a52cd09a0ac82d101d74be0e7fe93fd2",
+    "cfg_9038ea8ed0d9": "9038ea8ed0d96282988f455b7726db9fb38824dc0ff0da66221a45c584d13823"
+  },
+  "historical_seed_audit": {
+    "sources": [
+      "strategies/heuristic/splits.py",
+      "strategies/heuristic/results/v2c_optimization_nightly/manifest.json",
+      "ga/ and rl/ experiment declarations",
+      "strategies/neural_network/ and strategies/neural_mcts/ experiment declarations",
+      "strategies/VERIFY_FINAL_3100.py and related final reports"
+    ],
+    "used_ranges": [
+      [0, 899],
+      [1000, 1031],
+      [1200, 1207],
+      [1300, 1307],
+      [2000, 2095],
+      [3000, 3003],
+      [3100, 3103]
+    ],
+    "used_exact_outside_ranges": [3011, 3019, 3023],
+    "optimizer_development_seeds": [1009, 1013, 1019, 1021]
+  },
+  "common": {
+    "scenarios": [
+      "scarce_food",
+      "scarce_drinks",
+      "container_shortage",
+      "combined_scarcity"
+    ],
+    "decision_days": 1,
+    "enemies": "off",
+    "randomized_start": false,
+    "time_limit_seconds_accumulated": 10800,
+    "phase_priority": ["A", "B", "C", "D"],
+    "ranking": "lexicographic_v2c_v1",
+    "ranking_order": [
+      "survival_days_mean_desc",
+      "horizon_fraction_desc",
+      "hydration_unmet_rate_asc",
+      "food_unmet_rate_asc",
+      "actions_rejected_total_asc",
+      "blocked_orders_end_total_asc",
+      "plants_spent_per_dwarf_day_asc",
+      "wood_spent_per_dwarf_day_asc",
+      "stone_spent_per_dwarf_day_asc",
+      "investments_per_episode_asc",
+      "cpu_seconds_total_asc"
+    ]
+  },
+  "experiments": {
+    "A": {
+      "purpose": "generalization",
+      "candidate_ids": [
+        "v2c_original",
+        "cfg_3ebbb61fe303",
+        "cfg_9b50db72171a",
+        "cfg_41046c8b9cc6",
+        "cfg_c95830649e0e",
+        "cfg_9038ea8ed0d9"
+      ],
+      "seeds": [4101, 4102, 4103, 4104, 4105, 4106, 4107, 4108, 4109, 4110],
+      "difficulty": "normal",
+      "horizons_days": [168],
+      "logical_episodes_max": 240,
+      "selection": "best_three_by_frozen_lexicographic_ranking"
+    },
+    "B": {
+      "purpose": "long_term_sustainability",
+      "candidate_source": "A_top_three",
+      "seeds": [4201, 4202, 4203, 4204, 4205, 4206, 4207, 4208, 4209, 4210],
+      "difficulty": "normal",
+      "horizons_days": [336, 1680, 3360],
+      "logical_episodes": 360,
+      "physical_trajectories": 120,
+      "prefix_derivation": "One deterministic 3360-day trajectory supplies exact milestone snapshots at 336 and 1680 days. If death occurs first, the terminal prefix is identical for every later horizon.",
+      "selection": "best_one_by_frozen_lexicographic_ranking_across_balanced_horizons"
+    },
+    "C": {
+      "purpose": "component_ablation",
+      "candidate_source": "B_best",
+      "variants": [
+        "full",
+        "ablate_urgency",
+        "ablate_future_benefit",
+        "ablate_resource_cost",
+        "ablate_overproduction"
+      ],
+      "seeds": [4301, 4302, 4303, 4304, 4305, 4306, 4307, 4308, 4309, 4310],
+      "difficulty": "normal",
+      "horizons_days": [168],
+      "logical_episodes": 200
+    },
+    "D": {
+      "purpose": "difficulty_robustness",
+      "candidate_source": "B_best",
+      "comparators": ["v2c_original", "v1_selected_portable"],
+      "seeds": [4401, 4402, 4403, 4404, 4405, 4406, 4407, 4408, 4409, 4410],
+      "difficulties": ["hard", "brutal"],
+      "horizons_days": [168],
+      "logical_episodes": 240,
+      "action_space_warning": "V1 uses portable observations and WAIT/BREW/MAKE_BARREL; V2C uses extended simulator observations and adds food/resource/infrastructure actions. Differences are not purely scoring effects."
+    }
+  },
+  "reserved_final_test": {
+    "seeds": [4901, 4902, 4903, 4904, 4905, 4906, 4907, 4908, 4909, 4910],
+    "status": "reserved_not_to_execute_or_use_for_selection"
+  }
+}

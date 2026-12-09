@@ -1,0 +1,40 @@
+{
+ "mundo": "test2",
+ "reloj_inicial": 2032907,
+ "conteos": {
+  "BREW": 46,
+  "MAKE_BARREL": 15,
+  "GATHER_WOOD": 33,
+  "GATHER_FOOD": 0,
+  "MINE_STONE": 0,
+  "BUILD_STILL": 1,
+  "BUILD_CARPENTER": 1,
+  "EXPAND_FARM": 0
+ },
+ "ordenes": [
+  {
+   "tipo": "BUILD_CARPENTER",
+   "cantidad": 1,
+   "falta": 0,
+   "estado": "completada",
+   "dia": 2,
+   "visto": 2
+  },
+  {
+   "tipo": "BUILD_STILL",
+   "cantidad": 1,
+   "falta": 0,
+   "estado": "completada",
+   "dia": 2,
+   "visto": 2
+  },
+  {
+   "tipo": "MAKE_BARREL",
+   "cantidad": 6,
+   "falta": 6,
+   "estado": "designada",
+   "dia": 4,
+   "visto": 50
+  }
+ ]
+}

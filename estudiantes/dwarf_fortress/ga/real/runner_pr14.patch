@@ -1,0 +1,115 @@
+diff --git a/estudiantes/dwarf_fortress/real_game/runner.py b/estudiantes/dwarf_fortress/real_game/runner.py
+index f355456..d619e2b 100644
+--- a/estudiantes/dwarf_fortress/real_game/runner.py
++++ b/estudiantes/dwarf_fortress/real_game/runner.py
+@@ -27,7 +27,7 @@ TICKS_PER_DAY = 1200
+ TICKS_PER_YEAR = 403200
+ # Only these workorders have historical production evidence in the repository.
+ IMPLEMENTED = frozenset(("WAIT", "BREW", "MAKE_BARREL"))
+-POLICY_DAYS = {"heuristic": 1, "policy_value": 7, "mcts": 7, "ga": 1}
++POLICY_DAYS = {"heuristic": 1, "policy_value": 7, "mcts": 7, "ga": 1, "ga_multi": 2}
+ START = "DF_REAL_BEGIN"
+ END = "DF_REAL_END"
+ STATUS_LUA = (
+@@ -123,6 +123,14 @@ class DFHack:
+                            encoding="utf-8", errors="replace", timeout=30)
+         return parse_json(p.stdout, p.stderr, p.returncode)
+ 
++    def ga_extra(self):
++        """Jobs, buildings under construction, idle citizens, wagon materials (read-only)."""
++        from ga.real.agente_ga_real import LUA_EXTRA
++        p = subprocess.run([str(self.exe), "lua", LUA_EXTRA], cwd=self.root,
++                           capture_output=True, text=True, encoding="utf-8",
++                           errors="replace", timeout=30)
++        return parse_json(p.stdout, p.stderr, p.returncode)
++
+     def require_paused_copy(self, expected_save):
+         x = self.status()
+         if x.get("save") != expected_save or x.get("paused") is not True:
+@@ -369,6 +377,10 @@ def run(args):
+         raise ValueError("Multiple steps must preserve the policy native decision cadence")
+     if args.execute and (not args.allow_mutation or not args.authorized_copy or not args.expected_save):
+         raise RuntimeError("Execution requires --allow-mutation --authorized-copy --expected-save")
++    if args.policy == "ga_multi" and not args.allow_approximation:
++        raise RuntimeError("ga_multi requires --allow-approximation: some inputs are assumed")
++    if args.policy == "ga_multi" and args.execute and not getattr(args, "ga_journal", None):
++        raise RuntimeError("Supply --ga-journal so orders and day 0 survive between invocations")
+     if args.execute and args.policy in ("ga", "mcts") and not args.allow_approximation:
+         raise RuntimeError("Refusing to execute an approximate policy without explicit consent")
+     if args.execute and args.advance_ticks > 10000:
+@@ -400,9 +412,20 @@ def run(args):
+     baseline_clock = status["year"] * TICKS_PER_YEAR + status["tick"]
+     original_ids = [u["id"] for u in snapshot["citizens"]]
+     obs = real_supported_actions(from_real_snapshot(snapshot), facilities)
+-    policy, features, model_type = select_policy(
+-        args.policy, obs, snapshot, facilities, baseline_clock,
+-        args.checkpoint, args.mcts_simulations, args.allow_approximation)
++    adapter = None
++    if args.policy == "ga_multi":
++        from ga.real.agente_ga_real import AdaptadorReal, AgenteGAReal
++        adapter = AdaptadorReal(getattr(args, "ga_journal", None), solo_lectura=not args.execute)
++        features = adapter.observar(snapshot, cli.ga_extra())
++        # Only filter by the site plan when executing; previews show every order.
++        can_do = (lambda k, q: k in IMPLEMENTED or
++                  (site_actions is not None and site_actions.supported(k, q)))
++        policy = AgenteGAReal(soporta=can_do if args.execute else None)
++        model_type = "approximate_extended"
++    else:
++        policy, features, model_type = select_policy(
++            args.policy, obs, snapshot, facilities, baseline_clock,
++            args.checkpoint, args.mcts_simulations, args.allow_approximation)
+     if model_type == "original_portable":
+         # Advertise only verified workshop availability. Do not mutate the
+         # canonical read-only portable adapter module.
+@@ -429,7 +452,9 @@ def run(args):
+                 raise RuntimeError("World changed during experiment")
+             facilities = cli.facilities()
+             obs = real_supported_actions(from_real_snapshot(snapshot), facilities)
+-            if args.policy == "ga":
++            if adapter is not None:
++                features = adapter.observar(snapshot, cli.ga_extra())
++            elif args.policy == "ga":
+                 features = extended_observation(snapshot, facilities, baseline_clock)
+             else:
+                 features = obs
+@@ -453,6 +478,8 @@ def run(args):
+                      "before_jobs": cli.jobs(),
+                      "before_inventory": inventory_summary(snapshot),
+                      "status": "pending_submission" if args.execute else "preview_only"}
++            if adapter is not None:
++                entry["blocked"] = policy.bloqueos
+             results.append(entry)
+             _write_trial(path, record)
+             if args.execute:
+@@ -464,6 +491,8 @@ def run(args):
+                 _write_trial(path, record)
+                 entry["submissions"] = cli.submit_batch(requested, args.expected_save,
+                                                          site_actions=site_actions)
++                if adapter is not None:
++                    adapter.registrar(entry["submissions"], features["time"]["day"])
+                 entry["status"] = "submitted_not_verified_completed"
+                 _write_trial(path, record)
+                 if args.advance_ticks:
+@@ -493,8 +522,12 @@ def run(args):
+                 _write_trial(path, record)
+                 if args.advance_ticks and entry["advanced_ticks"] != args.advance_ticks:
+                     raise RuntimeError("Game clock did not advance exactly requested ticks")
+-                next_features = (extended_observation(after, cli.facilities(), baseline_clock)
+-                                 if args.policy == "ga" else next_portable)
++                if adapter is not None:
++                    next_features = adapter.observar(after, cli.ga_extra())
++                    entry["ga_orders"] = adapter.d["ordenes"]
++                else:
++                    next_features = (extended_observation(after, cli.facilities(), baseline_clock)
++                                     if args.policy == "ga" else next_portable)
+                 callback = getattr(policy, "observe_transition", None)
+                 if callable(callback):
+                     callback(features, requested if len(requested) > 1 else requested[0],
+@@ -536,6 +569,7 @@ def main(argv=None):
+     ap.add_argument("--checkpoint", help="Optional policy_value checkpoint")
+     ap.add_argument("--site-plan", help="Operator-approved site action plan JSON (GA)")
+     ap.add_argument("--site-ledger", help="Durable cursor ledger, new file after each save reset")
++    ap.add_argument("--ga-journal", help="Order journal for ga_multi; new file after each save reset")
+     ap.add_argument("--steps", type=int, default=1)
+     ap.add_argument("--advance-ticks", type=int, default=0)
+     ap.add_argument("--wall-timeout", type=int, default=60)

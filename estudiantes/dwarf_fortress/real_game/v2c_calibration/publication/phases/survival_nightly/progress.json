@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "completed_physical_trajectories": 810,
+  "expected_physical_trajectories": 810,
+  "completed_logical_records": 3240,
+  "expected_logical_records": 3240,
+  "elapsed_wall_seconds": 1634.8018129000047,
+  "checkpoint_is_authoritative": true,
+  "updated_at": "2026-12-08T07:04:34.313785+00:00"
+}

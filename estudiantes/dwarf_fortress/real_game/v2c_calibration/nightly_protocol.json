@@ -1,0 +1,46 @@
+{
+  "schema": "v2c_real_transfer_nightly_protocol_v1",
+  "frozen_on": "2026-12-07",
+  "purpose": "offline interface compatibility and decision robustness; not real survival",
+  "policies": [
+    "v1_portable",
+    "v2c_strict",
+    "v2c_partial",
+    "v2c_hybrid",
+    "v2c_hybrid_protected"
+  ],
+  "candidate_policies": [
+    "v2c_partial",
+    "v2c_hybrid",
+    "v2c_hybrid_protected"
+  ],
+  "reference_policies": ["v1_portable", "v2c_strict"],
+  "splits": ["development", "validation", "reserved"],
+  "maximum_accumulated_seconds": 14400,
+  "final_simulator_seeds_excluded": [4901, 4902, 4903, 4904, 4905, 4906, 4907, 4908, 4909, 4910],
+  "simulator_seeds_used": [],
+  "selection": {
+    "safety_gates": [
+      "all decisions deterministic",
+      "zero executable actions known to be infeasible or not admitted",
+      "zero redundant BREW or MAKE_BARREL when the corresponding order is observed pending",
+      "zero action emitted for contradictory observations",
+      "zero silent substitutions"
+    ],
+    "lexicographic_order": [
+      "unjustified_inactivity",
+      "missed_critical_responses",
+      "missed_external_interventions",
+      "incompatible_proposals",
+      "negative_correct_deliberate_waits",
+      "negative_safe_critical_responses",
+      "fallback_decisions"
+    ],
+    "minimum_improvement": "at least two strict-reference error counts improve and no safety gate degrades",
+    "none_allowed": true,
+    "validation_rule": "selected candidate must pass every safety gate on validation; otherwise select none",
+    "reserved_rule": "evaluate only after validation and never use reserved results to change the policy"
+  },
+  "synthetic_sequence_semantics": "ordered independent observations for consistency/order-control checks; not claimed DF transitions",
+  "survival_evidence": false
+}

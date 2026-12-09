@@ -1,0 +1,16 @@
+{
+  "pid": 25156,
+  "status": "complete",
+  "finished_at": "2026-12-08T07:04:35.414349+00:00",
+  "command": [
+    "C:\\Users\\Ariadna Quijano\\ProyectosIA\\ia_o26_proyecto_final\\estudiantes\\dwarf_fortress\\real_game\\v2c_calibration\\survival_nightly.py",
+    "--max-seconds",
+    "14400",
+    "--output",
+    "real_game/results/v2c_hybrid_survival_nightly"
+  ],
+  "resume": false,
+  "pilot": false,
+  "stdout_log": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\ia_o26_proyecto_final\\estudiantes\\dwarf_fortress\\real_game\\results\\v2c_hybrid_survival_nightly\\stdout.log",
+  "stderr_log": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\ia_o26_proyecto_final\\estudiantes\\dwarf_fortress\\real_game\\results\\v2c_hybrid_survival_nightly\\stderr.log"
+}

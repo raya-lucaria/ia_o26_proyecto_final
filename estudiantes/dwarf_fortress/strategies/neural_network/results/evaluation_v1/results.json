@@ -1,0 +1,1774 @@
+{
+  "schema_version": 1,
+  "portable_observations_only": true,
+  "specs": [
+    {
+      "scenario": "scarce_drinks",
+      "horizon_days": 168,
+      "seeds": [
+        2003,
+        2011,
+        2017,
+        2027
+      ],
+      "decision_days": 1,
+      "randomized_start": false
+    },
+    {
+      "scenario": "container_shortage",
+      "horizon_days": 168,
+      "seeds": [
+        2003,
+        2011,
+        2017,
+        2027
+      ],
+      "decision_days": 1,
+      "randomized_start": false
+    },
+    {
+      "scenario": "combined_scarcity",
+      "horizon_days": 168,
+      "seeds": [
+        2003,
+        2011,
+        2017,
+        2027
+      ],
+      "decision_days": 1,
+      "randomized_start": false
+    }
+  ],
+  "episodes": [
+    {
+      "policy": "wait",
+      "scenario": "scarce_drinks",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 19,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 23,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 19
+      },
+      "actions_accepted": 19,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 19,
+      "wall_seconds": 0.014803500000198255
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "scarce_drinks",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 155,
+      "jobs_completed": {
+        "BREW": 7,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 7,
+        "WAIT": 161
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.12368249999963155
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "scarce_drinks",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 5,
+        "WAIT": 163
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.14421289999881992
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "scarce_drinks",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 19,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 23,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 19
+      },
+      "actions_accepted": 19,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 19,
+      "wall_seconds": 0.028943299999809824
+    },
+    {
+      "policy": "wait",
+      "scenario": "scarce_drinks",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 15,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 15,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 15
+      },
+      "actions_accepted": 15,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 15,
+      "wall_seconds": 0.014156799999909708
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "scarce_drinks",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 155,
+      "jobs_completed": {
+        "BREW": 7,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 7,
+        "WAIT": 161
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.1542226000001392
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "scarce_drinks",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 5,
+        "WAIT": 163
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.17474270000093384
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "scarce_drinks",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 15,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 15,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 15
+      },
+      "actions_accepted": 15,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 15,
+      "wall_seconds": 0.0140304999986256
+    },
+    {
+      "policy": "wait",
+      "scenario": "scarce_drinks",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 18,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 24,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 18
+      },
+      "actions_accepted": 18,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 18,
+      "wall_seconds": 0.013437300000077812
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "scarce_drinks",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 175,
+      "jobs_completed": {
+        "BREW": 8,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 8,
+        "WAIT": 160
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.12833429999955115
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "scarce_drinks",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 5,
+        "WAIT": 163
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.2109762000000046
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "scarce_drinks",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 18,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 24,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 18
+      },
+      "actions_accepted": 18,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 18,
+      "wall_seconds": 0.017067699998733588
+    },
+    {
+      "policy": "wait",
+      "scenario": "scarce_drinks",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 16,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 20,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 16
+      },
+      "actions_accepted": 16,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 16,
+      "wall_seconds": 0.011449999999967986
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "scarce_drinks",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 185,
+      "jobs_completed": {
+        "BREW": 9,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 9,
+        "WAIT": 159
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.12434299999949872
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "scarce_drinks",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 5,
+        "WAIT": 163
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.18847790000108944
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "scarce_drinks",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 16,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 20,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 16
+      },
+      "actions_accepted": 16,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 16,
+      "wall_seconds": 0.015016100000138977
+    },
+    {
+      "policy": "wait",
+      "scenario": "container_shortage",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 72,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 30,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 72
+      },
+      "actions_accepted": 72,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 72,
+      "wall_seconds": 0.04921169999943231
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "container_shortage",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 6,
+        "WAIT": 162
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 1,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.11830840000038734
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "container_shortage",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 100,
+      "jobs_completed": {
+        "BREW": 4,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 4,
+        "WAIT": 164
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.17361969999910798
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "container_shortage",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 72,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 30,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 72
+      },
+      "actions_accepted": 72,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 72,
+      "wall_seconds": 0.06515899999976682
+    },
+    {
+      "policy": "wait",
+      "scenario": "container_shortage",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 69,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 32,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 69
+      },
+      "actions_accepted": 69,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 69,
+      "wall_seconds": 0.0470616999991762
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "container_shortage",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 6,
+        "WAIT": 162
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 1,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.11702220000006491
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "container_shortage",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 100,
+      "jobs_completed": {
+        "BREW": 4,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 4,
+        "WAIT": 164
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.11965050000071642
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "container_shortage",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 69,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 32,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 69
+      },
+      "actions_accepted": 69,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 69,
+      "wall_seconds": 0.06246139999893785
+    },
+    {
+      "policy": "wait",
+      "scenario": "container_shortage",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 69,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 18,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 69
+      },
+      "actions_accepted": 69,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 69,
+      "wall_seconds": 0.04664119999870309
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "container_shortage",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 5,
+        "WAIT": 163
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.11903829999937443
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "container_shortage",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 100,
+      "jobs_completed": {
+        "BREW": 4,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 4,
+        "WAIT": 164
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.11957230000007257
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "container_shortage",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 69,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 18,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 69
+      },
+      "actions_accepted": 69,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 69,
+      "wall_seconds": 0.06196770000133256
+    },
+    {
+      "policy": "wait",
+      "scenario": "container_shortage",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 69,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 31,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 69
+      },
+      "actions_accepted": 69,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 69,
+      "wall_seconds": 0.047604599998521735
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "container_shortage",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 125,
+      "jobs_completed": {
+        "BREW": 5,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 6,
+        "WAIT": 162
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 1,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.1180475999990449
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "container_shortage",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 168,
+      "censored": true,
+      "outcome": "horizon",
+      "first_death_cause": "",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 100,
+      "jobs_completed": {
+        "BREW": 4,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 4,
+        "WAIT": 164
+      },
+      "actions_accepted": 168,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 168,
+      "wall_seconds": 0.1197745000008581
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "container_shortage",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 69,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 31,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 69
+      },
+      "actions_accepted": 69,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 69,
+      "wall_seconds": 0.06716880000021774
+    },
+    {
+      "policy": "wait",
+      "scenario": "combined_scarcity",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 26,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 24,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 26
+      },
+      "actions_accepted": 26,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 26,
+      "wall_seconds": 0.01728949999960605
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "combined_scarcity",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 23,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "starvation",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 20,
+      "jobs_completed": {
+        "BREW": 1,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 1,
+        "WAIT": 22
+      },
+      "actions_accepted": 23,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 23,
+      "wall_seconds": 0.014881000000968925
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "combined_scarcity",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 26,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 24,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 26
+      },
+      "actions_accepted": 26,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 26,
+      "wall_seconds": 0.01796730000023672
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "combined_scarcity",
+      "seed": 2003,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 26,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 24,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 26
+      },
+      "actions_accepted": 26,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 26,
+      "wall_seconds": 0.02290510000057111
+    },
+    {
+      "policy": "wait",
+      "scenario": "combined_scarcity",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 23,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 25,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 23
+      },
+      "actions_accepted": 23,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 23,
+      "wall_seconds": 0.015280699999493663
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "combined_scarcity",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 44,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "starvation",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 30,
+      "jobs_completed": {
+        "BREW": 2,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 3,
+        "WAIT": 41
+      },
+      "actions_accepted": 44,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 1,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 44,
+      "wall_seconds": 0.030479999999442953
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "combined_scarcity",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 23,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 25,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 23
+      },
+      "actions_accepted": 23,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 23,
+      "wall_seconds": 0.015962899999067304
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "combined_scarcity",
+      "seed": 2011,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 23,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 25,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 23
+      },
+      "actions_accepted": 23,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 23,
+      "wall_seconds": 0.020347300000139512
+    },
+    {
+      "policy": "wait",
+      "scenario": "combined_scarcity",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 27,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 32,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 27
+      },
+      "actions_accepted": 27,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 27,
+      "wall_seconds": 0.0181365000007645
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "combined_scarcity",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 22,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "starvation",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 20,
+      "jobs_completed": {
+        "BREW": 1,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 1,
+        "WAIT": 21
+      },
+      "actions_accepted": 22,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 22,
+      "wall_seconds": 0.01435480000145617
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "combined_scarcity",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 27,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 32,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 27
+      },
+      "actions_accepted": 27,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 27,
+      "wall_seconds": 0.018699700000070152
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "combined_scarcity",
+      "seed": 2017,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 27,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 32,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 27
+      },
+      "actions_accepted": 27,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 27,
+      "wall_seconds": 0.023990200001207995
+    },
+    {
+      "policy": "wait",
+      "scenario": "combined_scarcity",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 23,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 25,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 23
+      },
+      "actions_accepted": 23,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 23,
+      "wall_seconds": 0.015285199999198085
+    },
+    {
+      "policy": "portable_threshold",
+      "scenario": "combined_scarcity",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 43,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "starvation",
+      "hydration_unmet_dwarf_days": 0,
+      "drinks_produced": 20,
+      "jobs_completed": {
+        "BREW": 1,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "BREW": 1,
+        "WAIT": 42
+      },
+      "actions_accepted": 43,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 43,
+      "wall_seconds": 0.028408699999999953
+    },
+    {
+      "policy": "heuristic_v1",
+      "scenario": "combined_scarcity",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 23,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 25,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 23
+      },
+      "actions_accepted": 23,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 23,
+      "wall_seconds": 0.015789400000358
+    },
+    {
+      "policy": "neural_mlp",
+      "scenario": "combined_scarcity",
+      "seed": 2027,
+      "horizon_days": 168,
+      "decision_days": 1,
+      "survival_days": 23,
+      "censored": false,
+      "outcome": "first_death",
+      "first_death_cause": "dehydration",
+      "hydration_unmet_dwarf_days": 25,
+      "drinks_produced": 0,
+      "jobs_completed": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "actions_submitted": {
+        "WAIT": 23
+      },
+      "actions_accepted": 23,
+      "actions_rejected": 0,
+      "blocked_or_running_orders_end": {
+        "BREW": 0,
+        "MAKE_BARREL": 0
+      },
+      "decisions": 23,
+      "wall_seconds": 0.020305699999880744
+    }
+  ],
+  "summary": {
+    "heuristic_v1": {
+      "episodes": 12,
+      "survival_days_mean": 120.25,
+      "survival_days_median": 168.0,
+      "censored_count": 8,
+      "censored_fraction": 0.6666666666666666,
+      "hydration_unmet_mean": 8.833333333333334,
+      "drinks_produced_mean": 75,
+      "brew_jobs_completed_mean": 3,
+      "barrel_jobs_completed_mean": 0,
+      "actions_rejected_total": 0,
+      "blocked_orders_end_total": 0,
+      "wall_seconds_total": 1.319446000001335,
+      "wall_seconds_per_episode_mean": 0.10995383333344459
+    },
+    "neural_mlp": {
+      "episodes": 12,
+      "survival_days_mean": 37.166666666666664,
+      "survival_days_median": 24.5,
+      "censored_count": 0,
+      "censored_fraction": 0,
+      "hydration_unmet_mean": 24.916666666666668,
+      "drinks_produced_mean": 0,
+      "brew_jobs_completed_mean": 0,
+      "barrel_jobs_completed_mean": 0,
+      "actions_rejected_total": 0,
+      "blocked_orders_end_total": 0,
+      "wall_seconds_total": 0.4193627999993623,
+      "wall_seconds_per_episode_mean": 0.03494689999994686
+    },
+    "portable_threshold": {
+      "episodes": 12,
+      "survival_days_mean": 123,
+      "survival_days_median": 168.0,
+      "censored_count": 8,
+      "censored_fraction": 0.6666666666666666,
+      "hydration_unmet_mean": 0,
+      "drinks_produced_mean": 105,
+      "brew_jobs_completed_mean": 4.666666666666667,
+      "barrel_jobs_completed_mean": 0,
+      "actions_rejected_total": 0,
+      "blocked_orders_end_total": 4,
+      "wall_seconds_total": 1.0911233999995602,
+      "wall_seconds_per_episode_mean": 0.09092694999996336
+    },
+    "wait": {
+      "episodes": 12,
+      "survival_days_mean": 37.166666666666664,
+      "survival_days_median": 24.5,
+      "censored_count": 0,
+      "censored_fraction": 0,
+      "hydration_unmet_mean": 24.916666666666668,
+      "drinks_produced_mean": 0,
+      "brew_jobs_completed_mean": 0,
+      "barrel_jobs_completed_mean": 0,
+      "actions_rejected_total": 0,
+      "blocked_orders_end_total": 0,
+      "wall_seconds_total": 0.3103586999950494,
+      "wall_seconds_per_episode_mean": 0.025863224999587448
+    }
+  },
+  "suite_wall_seconds": 3.251733700000841,
+  "split": "official_validation",
+  "validation_seeds": [
+    2003,
+    2011,
+    2017,
+    2027
+  ],
+  "final_test_used": false,
+  "model": "modelos\\neural_network\\mlp_v1.pt",
+  "normalization": "modelos\\neural_network\\normalization_v1.json",
+  "comparisons": {
+    "wait": {
+      "control": "wait",
+      "treatment": "neural_mlp",
+      "pairs": [
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2003,
+          "control_days": 26,
+          "treatment_days": 26,
+          "difference_days": 0
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2011,
+          "control_days": 23,
+          "treatment_days": 23,
+          "difference_days": 0
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2017,
+          "control_days": 27,
+          "treatment_days": 27,
+          "difference_days": 0
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2027,
+          "control_days": 23,
+          "treatment_days": 23,
+          "difference_days": 0
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2003,
+          "control_days": 72,
+          "treatment_days": 72,
+          "difference_days": 0
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2011,
+          "control_days": 69,
+          "treatment_days": 69,
+          "difference_days": 0
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2017,
+          "control_days": 69,
+          "treatment_days": 69,
+          "difference_days": 0
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2027,
+          "control_days": 69,
+          "treatment_days": 69,
+          "difference_days": 0
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2003,
+          "control_days": 19,
+          "treatment_days": 19,
+          "difference_days": 0
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2011,
+          "control_days": 15,
+          "treatment_days": 15,
+          "difference_days": 0
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2017,
+          "control_days": 18,
+          "treatment_days": 18,
+          "difference_days": 0
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2027,
+          "control_days": 16,
+          "treatment_days": 16,
+          "difference_days": 0
+        }
+      ],
+      "paired_count": 12,
+      "improved_pairs": 0,
+      "worse_pairs": 0,
+      "tied_pairs": 12,
+      "median_difference_days": 0.0,
+      "mean_difference_days": 0,
+      "descriptive_exact_sign_p": 1.0
+    },
+    "portable_threshold": {
+      "control": "portable_threshold",
+      "treatment": "neural_mlp",
+      "pairs": [
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2003,
+          "control_days": 23,
+          "treatment_days": 26,
+          "difference_days": 3
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2011,
+          "control_days": 44,
+          "treatment_days": 23,
+          "difference_days": -21
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2017,
+          "control_days": 22,
+          "treatment_days": 27,
+          "difference_days": 5
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2027,
+          "control_days": 43,
+          "treatment_days": 23,
+          "difference_days": -20
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2003,
+          "control_days": 168,
+          "treatment_days": 72,
+          "difference_days": -96
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2011,
+          "control_days": 168,
+          "treatment_days": 69,
+          "difference_days": -99
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2017,
+          "control_days": 168,
+          "treatment_days": 69,
+          "difference_days": -99
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2027,
+          "control_days": 168,
+          "treatment_days": 69,
+          "difference_days": -99
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2003,
+          "control_days": 168,
+          "treatment_days": 19,
+          "difference_days": -149
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2011,
+          "control_days": 168,
+          "treatment_days": 15,
+          "difference_days": -153
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2017,
+          "control_days": 168,
+          "treatment_days": 18,
+          "difference_days": -150
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2027,
+          "control_days": 168,
+          "treatment_days": 16,
+          "difference_days": -152
+        }
+      ],
+      "paired_count": 12,
+      "improved_pairs": 2,
+      "worse_pairs": 10,
+      "tied_pairs": 0,
+      "median_difference_days": -99.0,
+      "mean_difference_days": -85.83333333333333,
+      "descriptive_exact_sign_p": 0.03857421875
+    },
+    "heuristic_v1": {
+      "control": "heuristic_v1",
+      "treatment": "neural_mlp",
+      "pairs": [
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2003,
+          "control_days": 26,
+          "treatment_days": 26,
+          "difference_days": 0
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2011,
+          "control_days": 23,
+          "treatment_days": 23,
+          "difference_days": 0
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2017,
+          "control_days": 27,
+          "treatment_days": 27,
+          "difference_days": 0
+        },
+        {
+          "scenario": "combined_scarcity",
+          "seed": 2027,
+          "control_days": 23,
+          "treatment_days": 23,
+          "difference_days": 0
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2003,
+          "control_days": 168,
+          "treatment_days": 72,
+          "difference_days": -96
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2011,
+          "control_days": 168,
+          "treatment_days": 69,
+          "difference_days": -99
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2017,
+          "control_days": 168,
+          "treatment_days": 69,
+          "difference_days": -99
+        },
+        {
+          "scenario": "container_shortage",
+          "seed": 2027,
+          "control_days": 168,
+          "treatment_days": 69,
+          "difference_days": -99
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2003,
+          "control_days": 168,
+          "treatment_days": 19,
+          "difference_days": -149
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2011,
+          "control_days": 168,
+          "treatment_days": 15,
+          "difference_days": -153
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2017,
+          "control_days": 168,
+          "treatment_days": 18,
+          "difference_days": -150
+        },
+        {
+          "scenario": "scarce_drinks",
+          "seed": 2027,
+          "control_days": 168,
+          "treatment_days": 16,
+          "difference_days": -152
+        }
+      ],
+      "paired_count": 12,
+      "improved_pairs": 0,
+      "worse_pairs": 8,
+      "tied_pairs": 4,
+      "median_difference_days": -99.0,
+      "mean_difference_days": -83.08333333333333,
+      "descriptive_exact_sign_p": 0.0078125
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "device": "cpu",
+  "architecture": {
+    "input_dim": 17,
+    "hidden_layers": [
+      64,
+      32
+    ],
+    "activation": "ReLU",
+    "output_dim": 5
+  },
+  "objective": "MSE on the output for the observed action only",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 128,
+  "maximum_epochs": 50,
+  "patience": 8,
+  "epochs_completed": 27,
+  "best_epoch": 19,
+  "best_validation_mse": 0.023400612026694266,
+  "random_seed": 20261205,
+  "dataset_sha256": "a67c29a14b1037e202a55fb604a5f9eb5178340f7161204d9a270186d583e9e5",
+  "model": "modelos\\neural_network\\mlp_v1.pt",
+  "model_sha256": "3f91bbf8cce95dea5925aeda354aafef8d0095108e39f9c36a5e11e2b6362584",
+  "normalization": "modelos\\neural_network\\normalization_v1.json",
+  "normalization_sha256": "12dec6e3bfff053429ebd5c004bd6b58f0d0e003fa5d6a42f21190e5968f8467",
+  "splits": {
+    "train": {
+      "transitions": 17053,
+      "episodes": 225,
+      "simulator_seeds": [
+        1009,
+        1013,
+        1019
+      ],
+      "action_counts": {
+        "BREW_1": 3941,
+        "BREW_2": 2873,
+        "MAKE_BARREL_1": 4013,
+        "MAKE_BARREL_2": 2932,
+        "WAIT": 3294
+      },
+      "scenario_counts": {
+        "combined_scarcity": 2135,
+        "container_shortage": 8944,
+        "scarce_drinks": 5974
+      },
+      "label_minimum": 0.005952380952380952,
+      "label_mean": 0.3116394126993435,
+      "label_maximum": 1.0,
+      "censored_transitions": 5544
+    },
+    "internal_validation": {
+      "transitions": 5559,
+      "episodes": 75,
+      "simulator_seeds": [
+        1021
+      ],
+      "action_counts": {
+        "BREW_1": 1310,
+        "BREW_2": 950,
+        "MAKE_BARREL_1": 1351,
+        "MAKE_BARREL_2": 938,
+        "WAIT": 1010
+      },
+      "scenario_counts": {
+        "combined_scarcity": 1067,
+        "container_shortage": 2650,
+        "scarce_drinks": 1842
+      },
+      "label_minimum": 0.005952380952380952,
+      "label_mean": 0.27822856971534793,
+      "label_maximum": 1.0,
+      "censored_transitions": 1344
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "training_mse": 0.051890915619293626,
+      "validation_mse": 0.026761594059404484,
+      "best": true
+    },
+    {
+      "epoch": 2,
+      "training_mse": 0.02629088069290047,
+      "validation_mse": 0.026095290106901658,
+      "best": true
+    },
+    {
+      "epoch": 3,
+      "training_mse": 0.02544569750242986,
+      "validation_mse": 0.0255939680700986,
+      "best": true
+    },
+    {
+      "epoch": 4,
+      "training_mse": 0.02519440642649625,
+      "validation_mse": 0.026261295066125467,
+      "best": false
+    },
+    {
+      "epoch": 5,
+      "training_mse": 0.025024014515121235,
+      "validation_mse": 0.02516011644223811,
+      "best": true
+    },
+    {
+      "epoch": 6,
+      "training_mse": 0.02486491633246758,
+      "validation_mse": 0.026288186122059694,
+      "best": false
+    },
+    {
+      "epoch": 7,
+      "training_mse": 0.02481486801249638,
+      "validation_mse": 0.025551779106203053,
+      "best": false
+    },
+    {
+      "epoch": 8,
+      "training_mse": 0.024592988421974563,
+      "validation_mse": 0.02688466069271966,
+      "best": false
+    },
+    {
+      "epoch": 9,
+      "training_mse": 0.024619241340937504,
+      "validation_mse": 0.024454023549643152,
+      "best": true
+    },
+    {
+      "epoch": 10,
+      "training_mse": 0.024373125193159664,
+      "validation_mse": 0.024585730900991667,
+      "best": false
+    },
+    {
+      "epoch": 11,
+      "training_mse": 0.02435062832954286,
+      "validation_mse": 0.02550389361739518,
+      "best": false
+    },
+    {
+      "epoch": 12,
+      "training_mse": 0.02434920598408459,
+      "validation_mse": 0.024040910305616496,
+      "best": true
+    },
+    {
+      "epoch": 13,
+      "training_mse": 0.02425930382452203,
+      "validation_mse": 0.02454683390338953,
+      "best": false
+    },
+    {
+      "epoch": 14,
+      "training_mse": 0.024108464258858892,
+      "validation_mse": 0.024144740761489744,
+      "best": false
+    },
+    {
+      "epoch": 15,
+      "training_mse": 0.024075609748763736,
+      "validation_mse": 0.025021280943918495,
+      "best": false
+    },
+    {
+      "epoch": 16,
+      "training_mse": 0.02411903487581235,
+      "validation_mse": 0.024936121997020885,
+      "best": false
+    },
+    {
+      "epoch": 17,
+      "training_mse": 0.02402410588733424,
+      "validation_mse": 0.02394869714760243,
+      "best": true
+    },
+    {
+      "epoch": 18,
+      "training_mse": 0.023818927790231457,
+      "validation_mse": 0.024683197128785334,
+      "best": false
+    },
+    {
+      "epoch": 19,
+      "training_mse": 0.0237857392275684,
+      "validation_mse": 0.023400612026694266,
+      "best": true
+    },
+    {
+      "epoch": 20,
+      "training_mse": 0.023773380087776276,
+      "validation_mse": 0.0245639563985953,
+      "best": false
+    },
+    {
+      "epoch": 21,
+      "training_mse": 0.023659759382043656,
+      "validation_mse": 0.024500344157182746,
+      "best": false
+    },
+    {
+      "epoch": 22,
+      "training_mse": 0.023740071275656555,
+      "validation_mse": 0.024112803033544853,
+      "best": false
+    },
+    {
+      "epoch": 23,
+      "training_mse": 0.023704408162097557,
+      "validation_mse": 0.024147476981182733,
+      "best": false
+    },
+    {
+      "epoch": 24,
+      "training_mse": 0.023589997990061787,
+      "validation_mse": 0.023900909249639474,
+      "best": false
+    },
+    {
+      "epoch": 25,
+      "training_mse": 0.023519896106590332,
+      "validation_mse": 0.02361458697997772,
+      "best": false
+    },
+    {
+      "epoch": 26,
+      "training_mse": 0.023568086832279418,
+      "validation_mse": 0.023916357354684677,
+      "best": false
+    },
+    {
+      "epoch": 27,
+      "training_mse": 0.023365626418117114,
+      "validation_mse": 0.02457321246301534,
+      "best": false
+    }
+  ],
+  "final_test_used": false
+}

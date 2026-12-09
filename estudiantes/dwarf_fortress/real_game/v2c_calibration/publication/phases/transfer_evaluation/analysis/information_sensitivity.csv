@@ -1,0 +1,16 @@
+observation_class,policy,tasks,decisions_available,guidance_available,infeasible_emissions
+complete,v1_portable,25,25,25,0
+complete,v2c_strict,25,25,25,2
+complete,v2c_partial,21,6,6,0
+complete,v2c_hybrid,21,21,21,2
+complete,v2c_hybrid_protected,25,13,25,0
+incomplete,v1_portable,9,9,9,0
+incomplete,v2c_strict,9,0,0,0
+incomplete,v2c_partial,6,0,0,0
+incomplete,v2c_hybrid,6,6,6,0
+incomplete,v2c_hybrid_protected,9,3,5,0
+contradictory,v1_portable,3,3,3,0
+contradictory,v2c_strict,3,2,2,0
+contradictory,v2c_partial,2,0,2,0
+contradictory,v2c_hybrid,2,0,2,0
+contradictory,v2c_hybrid_protected,3,0,3,0

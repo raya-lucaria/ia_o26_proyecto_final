@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "phase": "validation",
+  "generated_at_utc": "2026-12-05T19:49:14.068867+00:00",
+  "git_commit": "72b044d541294d14f4a0f11a978c4c792ac5e221",
+  "policy_sha256": "97b7b41828687e8016e042c806f322f53c3f270fd1388f33fdcc2ea1ab6e52f7",
+  "parameters_file": "strategies\\heuristic\\initial_parameters.json",
+  "parameters_sha256": "64c678c2c829f999173eb704b393eaf57b05d13c81d10eb60ae74cc5e75598d1",
+  "candidate_file": "strategies\\heuristic\\evidence\\controlled_v1_2026-12-05\\validation_candidates.json",
+  "candidate_sha256": "0149a9ab9c4395c7d6f80fcd698128f2b783a58e8c8eb3b3ccb01be6ec585c58",
+  "scenarios": [
+    "scarce_drinks",
+    "container_shortage",
+    "combined_scarcity"
+  ],
+  "seeds": [
+    2003,
+    2011,
+    2017,
+    2027
+  ],
+  "horizon_days": 168,
+  "episode_count": 72,
+  "policies": [
+    "wait",
+    "portable_threshold",
+    "full_reserve_1",
+    "reserve_0",
+    "ablate_future_benefit",
+    "no_order_memory"
+  ],
+  "final_test_used": false,
+  "outputs": {
+    "validation_results.json": {
+      "bytes": 83506,
+      "sha256": "a541eddc0eb9971319a9ec34afa82fb75601f2a5a43a05956c18ab0c9a1e7702"
+    },
+    "validation_episodes.csv": {
+      "bytes": 6741,
+      "sha256": "ac95e39cc95e11254fe0fd528826033b6aeb5fa093d742543dbd646fa5c964ae"
+    },
+    "validation_aggregates.csv": {
+      "bytes": 2980,
+      "sha256": "d0efe0299e2e693aac10c6fc68f7f7222ec9893dc484af479062ef8bdda09a4a"
+    }
+  }
+}

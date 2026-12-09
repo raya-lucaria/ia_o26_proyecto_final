@@ -1,0 +1,32 @@
+{
+  "schema": "v2c_real_calibration_analysis_v1",
+  "checkpoint_status": "complete",
+  "smoke": false,
+  "tasks": 21,
+  "real_recorded_tasks": 3,
+  "synthetic_control_tasks": 18,
+  "policy_summary": {
+    "v1_portable": {
+      "tasks": 7,
+      "available": 7,
+      "consistent": 7,
+      "real_recorded_tasks": 1,
+      "actions_not_admitted": 0
+    },
+    "v2c_adapted": {
+      "tasks": 7,
+      "available": 6,
+      "consistent": 7,
+      "real_recorded_tasks": 1,
+      "actions_not_admitted": 1
+    },
+    "v2c_direct": {
+      "tasks": 7,
+      "available": 6,
+      "consistent": 7,
+      "real_recorded_tasks": 1,
+      "actions_not_admitted": 1
+    }
+  },
+  "survival_evidence": false
+}

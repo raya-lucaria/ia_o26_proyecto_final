@@ -1,0 +1,242 @@
+{
+  "baseline_evidence": "silvia_test2_live_smoke.json",
+  "save": "test2",
+  "source": "real_dwarf_fortress_dfhack",
+  "paused_after_cycle": true,
+  "observed_inventory_delta": {
+    "WOOD": 20
+  },
+  "cycle": {
+    "time": [
+      5,
+      16907
+    ],
+    "after_time": [
+      5,
+      19307
+    ],
+    "advanced_ticks": 2400,
+    "requested": [
+      {
+        "type": "WAIT",
+        "quantity": 1
+      }
+    ],
+    "submissions": [
+      {
+        "requested": {
+          "type": "WAIT",
+          "quantity": 1
+        },
+        "accepted": true,
+        "submitted": false,
+        "reason": "WAIT"
+      }
+    ],
+    "before_inventory": {
+      "FOOD": 0,
+      "PLANT": 30,
+      "SEEDS": 30,
+      "WOOD": 3,
+      "STONE": 0,
+      "DRINK": 60,
+      "BARREL": 15
+    },
+    "after_inventory": {
+      "FOOD": 0,
+      "PLANT": 30,
+      "SEEDS": 30,
+      "WOOD": 23,
+      "STONE": 0,
+      "DRINK": 60,
+      "BARREL": 15
+    },
+    "before_ga_details": {
+      "adultos": 7,
+      "edificios": [
+        {
+          "casillas": 9,
+          "etapa": 3,
+          "etapa_max": 3,
+          "id": 0,
+          "tipo": "Wagon"
+        }
+      ],
+      "en_carreta": [
+        632,
+        633,
+        634
+      ],
+      "libres": 7,
+      "trabajos": [
+        {
+          "id": 2,
+          "pos": [
+            14,
+            11,
+            162
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "FellTree"
+        },
+        {
+          "id": 3,
+          "pos": [
+            6,
+            103,
+            161
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "FellTree"
+        },
+        {
+          "id": 4,
+          "pos": [
+            45,
+            120,
+            161
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "FellTree"
+        }
+      ],
+      "trabajos_truncados": false
+    },
+    "after_ga_details": {
+      "adultos": 7,
+      "edificios": [
+        {
+          "casillas": 9,
+          "etapa": 3,
+          "etapa_max": 3,
+          "id": 0,
+          "tipo": "Wagon"
+        }
+      ],
+      "en_carreta": [
+        632,
+        633,
+        634
+      ],
+      "libres": 6,
+      "trabajos": [
+        {
+          "id": 2,
+          "pos": [
+            14,
+            11,
+            162
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "FellTree",
+          "trabajador": 82
+        }
+      ],
+      "trabajos_truncados": false
+    },
+    "after_deaths": {
+      "confirmed_dead": [],
+      "missing_unverified": []
+    },
+    "after_facilities": {
+      "carpenter": 0,
+      "farm_tiles": 0,
+      "still": 0
+    },
+    "advance": "{\n    \"requested\":  1200,\n    \"advanced\":  1200,\n    \"before\":  {\n                   \"focus\":  \"dwarfmode/Default\",\n                   \"fort\":  true,\n                   \"frame\":  100,\n                   \"map\":  true,\n                   \"paused\":  true,\n                   \"save\":  \"test2\",\n                   \"tick\":  16907,\n                   \"world\":  true,\n                   \"year\":  5\n               },\n    \"after\":  {\n                  \"focus\":  \"dwarfmode/Default\",\n                  \"fort\":  true,\n                  \"frame\":  1300,\n                  \"map\":  true,\n                  \"paused\":  true,\n                  \"save\":  \"test2\",\n                  \"tick\":  18107,\n                  \"world\":  true,\n                  \"year\":  5\n              }\n}\n{\n    \"requested\":  1200,\n    \"advanced\":  1200,\n    \"before\":  {\n                   \"focus\":  \"dwarfmode/Default\",\n                   \"fort\":  true,\n                   \"frame\":  1300,\n                   \"map\":  true,\n                   \"paused\":  true,\n                   \"save\":  \"test2\",\n                   \"tick\":  18107,\n                   \"world\":  true,\n                   \"year\":  5\n               },\n    \"after\":  {\n                  \"focus\":  \"dwarfmode/Default\",\n                  \"fort\":  true,\n                  \"frame\":  2500,\n                  \"map\":  true,\n                  \"paused\":  true,\n                  \"save\":  \"test2\",\n                  \"tick\":  19307,\n                  \"world\":  true,\n                  \"year\":  5\n              }\n}"
+  },
+  "live_midcycle_sample": {
+    "captured_at": "2026-12-09T01:57:59.139363+00:00",
+    "status": {
+      "citizens": 7,
+      "fort": true,
+      "map": true,
+      "paused": false,
+      "save": "test2",
+      "tick": 18177,
+      "world": true,
+      "year": 5
+    },
+    "jobs": [
+      {
+        "id": 2,
+        "pos": [
+          14,
+          11,
+          162
+        ],
+        "reaccion": "",
+        "suspendido": false,
+        "tipo": "FellTree"
+      },
+      {
+        "id": 3,
+        "pos": [
+          6,
+          103,
+          161
+        ],
+        "reaccion": "",
+        "suspendido": false,
+        "tipo": "FellTree"
+      },
+      {
+        "id": 4,
+        "pos": [
+          45,
+          120,
+          161
+        ],
+        "reaccion": "",
+        "suspendido": false,
+        "tipo": "FellTree",
+        "trabajador": 82
+      }
+    ],
+    "inventory": {
+      "FOOD": 0,
+      "PLANT": 30,
+      "SEEDS": 30,
+      "WOOD": 3,
+      "STONE": 0,
+      "DRINK": 60,
+      "BARREL": 15
+    }
+  },
+  "larger_trial_site_plan": {
+    "expected_save": "test2",
+    "actions": {
+      "GATHER_WOOD": {
+        "designate": "trees"
+      },
+      "BUILD_CARPENTER": {
+        "blueprint": "silvia_test2_carpenter.csv",
+        "positions": [
+          [
+            82,
+            97,
+            161
+          ]
+        ]
+      },
+      "BUILD_STILL": {
+        "blueprint": "silvia_test2_still.csv",
+        "positions": [
+          [
+            99,
+            98,
+            161
+          ]
+        ]
+      }
+    }
+  },
+  "quickfort_dry_run": {
+    "BUILD_CARPENTER": 1,
+    "BUILD_STILL": 1
+  }
+}

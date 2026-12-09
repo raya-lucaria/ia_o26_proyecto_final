@@ -1,0 +1,123 @@
+{
+  "created_utc": "2026-12-06T19:24:32.525467+00:00",
+  "evaluator_source_sha256": "3979a9a2dd24bdd7320f04205bb8743e50e7232c862c90a8a0547dc51919b434",
+  "experiment": {
+    "artifact_root": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion_modelos",
+    "comparison_mode": "frozen-systems",
+    "decision_days_override": null,
+    "difficulty": "normal",
+    "enemies": "off",
+    "environment_seeds": [
+      42,
+      211,
+      223,
+      227,
+      229,
+      233,
+      239,
+      241,
+      251,
+      257,
+      263,
+      269,
+      271,
+      277,
+      281,
+      283,
+      293,
+      307,
+      311,
+      313
+    ],
+    "horizon_days": 168,
+    "new_final_seed_set_selected": false,
+    "policy_seeds": [
+      0
+    ],
+    "randomized_start": false,
+    "reserved_final_seeds_used": false,
+    "scenarios": [
+      "scarce_food",
+      "scarce_drinks",
+      "container_shortage",
+      "combined_scarcity"
+    ],
+    "search_depth": 12,
+    "search_simulations": 96,
+    "strategies": [
+      "agente_ga"
+    ]
+  },
+  "groups": {
+    "extended": [
+      "agente_ga"
+    ],
+    "oracle": [],
+    "portable": []
+  },
+  "host": {
+    "executable": "C:\\ProgramData\\anaconda3.1\\python.exe",
+    "logical_cpus": 8,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "psutil": "5.9.0",
+    "python": "3.12.4"
+  },
+  "manifest_id": "7916a429051f876c2a931d48fb0b000f6da7be2f8548d6aefbdd73647d03f048",
+  "notes": [
+    "Comparación de sistemas congelados salvo que comparison_mode indique lo contrario.",
+    "Las políticas oráculo clonan el estado interno del simulador.",
+    "No se seleccionaron semillas para un nuevo benchmark final."
+  ],
+  "repository": {
+    "branch": "ariadna/evaluacion-comparativa",
+    "head": "376b73952cde106bbdcec2a67a6e764daedec704",
+    "root": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion",
+    "working_tree_clean": false,
+    "working_tree_status": [
+      "M estudiantes/dwarf_fortress/evaluacion_comparativa/README.md",
+      " M estudiantes/dwarf_fortress/evaluacion_comparativa/consolidate_results.py",
+      " M estudiantes/dwarf_fortress/evaluacion_comparativa/registry.py",
+      " M estudiantes/dwarf_fortress/evaluacion_comparativa/runner.py",
+      " M estudiantes/dwarf_fortress/evaluacion_comparativa/tests/test_consolidation.py",
+      " M estudiantes/dwarf_fortress/evaluacion_comparativa/tests/test_evaluator.py",
+      "?? estudiantes/dwarf_fortress/evaluacion_comparativa/GA_INTEGRATION.md",
+      "?? estudiantes/dwarf_fortress/ga/"
+    ]
+  },
+  "run_id": "exploratorio_168_ga_v1",
+  "schema_version": 1,
+  "simulator": {
+    "mechanics_commit": "d0894fcf415e8f6d37a0ede0edf63e8afe88b64c",
+    "portable_interface_commit": "a4aa7f5e821ea51bb59ce3757c8fa5faac2bef0a"
+  },
+  "strategy_preflight": {
+    "agente_ga": {
+      "action_contract": "WAIT o ráfaga de hasta 6 entre BREW, MAKE_BARREL, GATHER_FOOD, EXPAND_FARM, BUILD_STILL, MINE_STONE, GATHER_WOOD, BUILD_CARPENTER y BUILD_STORAGE",
+      "artifacts": [],
+      "blockers": [],
+      "dependencies": [],
+      "group": "extended",
+      "implementation": "ga.agente_ga:AgenteGA",
+      "import_error": null,
+      "name": "agente_ga",
+      "native_decision_days": 1,
+      "observation_contract": "observación completa: tiempo, población, inventario, almacenamiento, infraestructura, producción y entorno",
+      "oracle": false,
+      "original_conditions": "Genoma congelado evolucionado en combined_scarcity/hard, 3360 días, enemigos desactivados; semillas de entrenamiento 0-899.",
+      "runnable": true,
+      "source_commit": "39322ceef9bc108a66dd5417ef47a1b78a831298",
+      "source_ref": "origin/main",
+      "sources": [
+        {
+          "actual_git_blob": "30e02cb4d31322bd25895833c676954d57c80a59",
+          "error": null,
+          "expected_git_blob": "30e02cb4d31322bd25895833c676954d57c80a59",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/ga/agente_ga.py",
+          "source_commit": "39322ceef9bc108a66dd5417ef47a1b78a831298"
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

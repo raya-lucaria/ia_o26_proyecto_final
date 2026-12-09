@@ -1,0 +1,24 @@
+{
+  "status": "fixed_for_initial_24_episode_v2c_development_pilot",
+  "not_a_final_selection": true,
+  "base_v1_parameters_file": "selected_parameters_v1.json",
+  "v2b_extended_parameters_file": "v2_pilot_parameters.json",
+  "hydration_parameters": {
+    "drinks_per_plant": 5.0,
+    "max_plants_per_brew": 5,
+    "max_pending_brew": 1,
+    "food_safety_reserve_days": 14.0,
+    "prequeue_max_resource_wait_days": 4.0,
+    "urgency_shortage_share": 0.55,
+    "urgency_critical_share": 0.45
+  },
+  "mechanic_basis": {
+    "partial_brew": "engine._start_job consumes min(5, available plants, barrel capacity / 5)",
+    "yield": "engine._finish_job produces 5 units per input plant",
+    "prequeue": "engine.apply_action creates BREW jobs before start prerequisites are available"
+  },
+  "compatibility": {
+    "simulator_full_observation": true,
+    "dfhack_confirmed": false
+  }
+}

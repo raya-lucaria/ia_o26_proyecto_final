@@ -1,0 +1,23 @@
+section,field,equivalent,run_1,run_2
+experiment,comparison_mode,True,"""frozen-systems""","""frozen-systems"""
+experiment,decision_days_override,True,null,null
+experiment,difficulty,True,"""normal""","""normal"""
+experiment,enemies,True,"""off""","""off"""
+experiment,environment_seeds,True,"[42,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311,313]","[42,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311,313]"
+experiment,horizon_days,True,168,168
+experiment,new_final_seed_set_selected,True,false,false
+experiment,policy_seeds,True,[0],[0]
+experiment,randomized_start,True,false,false
+experiment,reserved_final_seeds_used,True,false,false
+experiment,scenarios,True,"[""scarce_food"",""scarce_drinks"",""container_shortage"",""combined_scarcity""]","[""scarce_food"",""scarce_drinks"",""container_shortage"",""combined_scarcity""]"
+experiment,search_depth,True,12,12
+experiment,search_simulations,True,96,96
+runtime,schema_version,True,1,1
+runtime,evaluator_source_sha256,True,"""7e2ef8dc434f3f56b70977b6bccba304942698b5975fc1a27d81f85f6a5c9245""","""7e2ef8dc434f3f56b70977b6bccba304942698b5975fc1a27d81f85f6a5c9245"""
+runtime,simulator,True,"{""mechanics_commit"":""d0894fcf415e8f6d37a0ede0edf63e8afe88b64c"",""portable_interface_commit"":""a4aa7f5e821ea51bb59ce3757c8fa5faac2bef0a""}","{""mechanics_commit"":""d0894fcf415e8f6d37a0ede0edf63e8afe88b64c"",""portable_interface_commit"":""a4aa7f5e821ea51bb59ce3757c8fa5faac2bef0a""}"
+runtime,repository.branch,True,"""ariadna/evaluacion-comparativa""","""ariadna/evaluacion-comparativa"""
+runtime,repository.head,True,"""c9cc0098ff5ddefca23d5cf025d1f90db0fa98a3""","""c9cc0098ff5ddefca23d5cf025d1f90db0fa98a3"""
+runtime,host.python,True,"""3.12.4""","""3.12.4"""
+runtime,host.platform,True,"""Windows-10-10.0.19045-SP0""","""Windows-10-10.0.19045-SP0"""
+runtime,host.psutil,True,"""5.9.0""","""5.9.0"""
+runtime,artifact_root,True,"""C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion_modelos""","""C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion_modelos"""

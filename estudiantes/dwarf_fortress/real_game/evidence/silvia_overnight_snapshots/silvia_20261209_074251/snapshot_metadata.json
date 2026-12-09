@@ -1,0 +1,367 @@
+{
+  "snapshot_timestamp_local": "2026-12-09T07:42:51.581804-06:00",
+  "source_branch": "codex/silvia-real-genetic",
+  "implementation_commit": "1a4a8381623aa7c46f464e3ee4415cc8302d7bd6",
+  "source_directory": "estudiantes/dwarf_fortress/real_game/results/",
+  "files": [
+    {
+      "name": "silvia_test2_overnight.json",
+      "bytes": 600783,
+      "sha256": "99546d70b7f783f7dc79aba6722c392c590891b22b1fb3bcc716c37c64f2468e",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_multi_ga_journal.json",
+      "bytes": 650,
+      "sha256": "bac25bb753ca161fd44e83a791f8ec15b9c06e1a1ab14f1ed5f204c7da02a579",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_multi_ledger.json",
+      "bytes": 186,
+      "sha256": "b3e11bb04eabc4ce18175dc45e7e330aabc7026a78375dc33f20dfe96b138cb6",
+      "valid_json": true,
+      "attempts": 1
+    }
+  ],
+  "missing_files": [],
+  "latest_recorded_game_time": {
+    "step": 39,
+    "year": 5,
+    "tick": 117707,
+    "status": "advancing_unconfirmed"
+  },
+  "decision_entries": {
+    "total": 40,
+    "completed_count": 39,
+    "in_progress_count": 1,
+    "completed": [
+      {
+        "step": 0,
+        "time": [
+          5,
+          24107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 1,
+        "time": [
+          5,
+          26507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 2,
+        "time": [
+          5,
+          28907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 3,
+        "time": [
+          5,
+          31307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 4,
+        "time": [
+          5,
+          33707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 5,
+        "time": [
+          5,
+          36107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 6,
+        "time": [
+          5,
+          38507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 7,
+        "time": [
+          5,
+          40907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 8,
+        "time": [
+          5,
+          43307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 9,
+        "time": [
+          5,
+          45707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 10,
+        "time": [
+          5,
+          48107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 11,
+        "time": [
+          5,
+          50507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 12,
+        "time": [
+          5,
+          52907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 13,
+        "time": [
+          5,
+          55307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 14,
+        "time": [
+          5,
+          57707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 15,
+        "time": [
+          5,
+          60107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 16,
+        "time": [
+          5,
+          62507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 17,
+        "time": [
+          5,
+          64907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 18,
+        "time": [
+          5,
+          67307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 19,
+        "time": [
+          5,
+          69707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 20,
+        "time": [
+          5,
+          72107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 21,
+        "time": [
+          5,
+          74507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 22,
+        "time": [
+          5,
+          76907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 23,
+        "time": [
+          5,
+          79307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 24,
+        "time": [
+          5,
+          81707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 25,
+        "time": [
+          5,
+          84107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 26,
+        "time": [
+          5,
+          86507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 27,
+        "time": [
+          5,
+          88907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 28,
+        "time": [
+          5,
+          91307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 29,
+        "time": [
+          5,
+          93707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 30,
+        "time": [
+          5,
+          96107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 31,
+        "time": [
+          5,
+          98507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 32,
+        "time": [
+          5,
+          100907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 33,
+        "time": [
+          5,
+          103307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 34,
+        "time": [
+          5,
+          105707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 35,
+        "time": [
+          5,
+          108107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 36,
+        "time": [
+          5,
+          110507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 37,
+        "time": [
+          5,
+          112907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 38,
+        "time": [
+          5,
+          115307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      }
+    ],
+    "in_progress": [
+      {
+        "step": 39,
+        "time": [
+          5,
+          117707
+        ],
+        "status": "advancing_unconfirmed"
+      }
+    ]
+  },
+  "experiment_status": "in_progress",
+  "note": "Copied evidence only. Source files were not modified. In-progress decision state is preserved exactly as recorded."
+}

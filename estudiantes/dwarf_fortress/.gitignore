@@ -1,0 +1,16 @@
+# Lo pesado se queda en tu computadora. El README dice cómo conseguirlo.
+datos/
+modelos/
+
+# Secretos: nunca se suben. Sube un .env.example sin valores.
+.env
+.env.*
+!.env.example
+
+# Agrega aquí lo tuyo (resultados, cachés, etc.)
+
+# Alondra model checkpoints are distributed through the alondra-models-v1 Release.
+/artifacts/policy_value/model.pt
+/artifacts/policy_value/smoke.pt
+/artifacts/neural_mcts/improved.pt
+/artifacts/neural_mcts/improved_v2.pt

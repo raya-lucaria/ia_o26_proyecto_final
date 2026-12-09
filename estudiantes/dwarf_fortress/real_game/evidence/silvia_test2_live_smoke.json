@@ -1,0 +1,256 @@
+{
+  "baseline": {
+    "source_commit": "9b98b30",
+    "source_path": "estudiantes/dwarf_fortress/real_game/test_worlds/test2",
+    "trial_save": "test2",
+    "files_sha256": {
+      "art_image-0.dat": "c56db8e11f3b388ee90deeff079a9590d206d5e97e0489d2554daf78e27ebeb6",
+      "dfhack-entity-23.dat": "ec7420280fa8eb5ca6548e7369bf6f6e07493ee85dd36404b72ff28d536cd717",
+      "dfhack-perf-counters.dat": "cae78d18e1b88ad77ff114a8a671ebd3b44de8f8ab60b03f61411ed433245eba",
+      "dfhack-status.dat": "0adbef3308f33eba0ec679f8c52c030447378d12f28eb48b1d48fb057ba8f0f8",
+      "feature-1-2.dat": "e5d205f7b4b853937dc75383aa05408e23c426ce2b8326f7e85e84ce29e6b95e",
+      "feature-2-1.dat": "e921813bb27852106977bed781e4fbcf760d88d60975bcee43c1a27534cff170",
+      "region_snapshot-1.dat": "a8ae8d996b2b4d0095d16a04e937c8d3b7ad915ded9e56436e18908730219ce7",
+      "unit-0.dat": "6dccc743cfbe70b82b2f3856e4632927db1616f37d93b15379987a36fdfe4f88",
+      "unit-1.dat": "d5e9bfad4ef56b3fdf84d5c6989e1b03af3d598b44e0e6eb070d4b89cbf6c9d0",
+      "unit-15.dat": "72e9118494bbdb5fd11f82bf1f9d91bdab0b21281ec0999a96d9a84540af391c",
+      "unit-16.dat": "f216753840f0a7a992f8af7dede1fec2d223bec0eb0d4476f1b6142a5b2b66b1",
+      "unit-17.dat": "d77e0f7db190d14e67352512907ca9d0d1bc414ed100f81f586a0302d698d4e5",
+      "unit-18.dat": "ecfd290c09ec1670c05a180c166c21dcceaf8804ac880530d1e6c82a62a26146",
+      "unit-19.dat": "2f53e6f92f01aa1885e5c3e284987b3f03db6d0eda5514afa1befd03a324cf54",
+      "unit-2.dat": "6707dadf9b60385c9d0e633200a1d5c1454aba4ad8e9d7b6101690f59e496e86",
+      "unit-20.dat": "66981c41d49cb5380dee3ff7bb0bdf1dc7be7ce96d49cd50418a3f0c9fae983d",
+      "world.sav": "14d27827a2b1399dc7798b6e1b214e897d111ceaa1bc7958098bf9938f38990a"
+    }
+  },
+  "environment": {
+    "df_version": "v0.53.17 win64 ITCH",
+    "dfhack_version": "53.17-r1",
+    "source": "real_dwarf_fortress_dfhack",
+    "world_folder": "test2"
+  },
+  "preview": {
+    "time": [
+      5,
+      16807
+    ],
+    "baseline_ids": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "requested": [
+      {
+        "type": "GATHER_WOOD",
+        "quantity": 3
+      },
+      {
+        "type": "EXPAND_FARM",
+        "quantity": 8
+      },
+      {
+        "type": "MINE_STONE",
+        "quantity": 1
+      }
+    ],
+    "unsupported": [
+      "EXPAND_FARM",
+      "GATHER_WOOD",
+      "MINE_STONE"
+    ],
+    "before_inventory": {
+      "FOOD": 0,
+      "PLANT": 30,
+      "SEEDS": 30,
+      "WOOD": 3,
+      "STONE": 0,
+      "DRINK": 60,
+      "BARREL": 15
+    },
+    "before_facilities": {
+      "carpenter": 0,
+      "farm_tiles": 0,
+      "still": 0
+    },
+    "before_ga_details": {
+      "adultos": 7,
+      "edificios": [
+        {
+          "casillas": 9,
+          "etapa": 3,
+          "etapa_max": 3,
+          "id": 0,
+          "tipo": "Wagon"
+        }
+      ],
+      "en_carreta": [
+        632,
+        633,
+        634
+      ],
+      "libres": 5,
+      "trabajos": [
+        {
+          "id": 0,
+          "pos": [
+            95,
+            96,
+            161
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "PickupEquipment",
+          "trabajador": 80
+        },
+        {
+          "id": 1,
+          "pos": [
+            95,
+            96,
+            161
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "PickupEquipment",
+          "trabajador": 82
+        }
+      ],
+      "trabajos_truncados": false
+    }
+  },
+  "live_smoke": {
+    "time": [
+      5,
+      16807
+    ],
+    "requested": [
+      {
+        "type": "GATHER_WOOD",
+        "quantity": 3
+      }
+    ],
+    "policy_constraints": [
+      {
+        "accion": "BUILD_CARPENTER",
+        "falta": "1 de material de construccion disponible"
+      },
+      {
+        "accion": "BUILD_STILL",
+        "falta": "1 de material de construccion disponible"
+      },
+      {
+        "accion": "MAKE_BARREL",
+        "falta": "1 madera disponible"
+      },
+      {
+        "accion": "EXPAND_FARM",
+        "falta": "plan de sitio: pide 8 y solo permite 0"
+      },
+      {
+        "accion": "MINE_STONE",
+        "falta": "plan de sitio: pide 1 y solo permite 0"
+      }
+    ],
+    "submissions": [
+      {
+        "requested": {
+          "type": "GATHER_WOOD",
+          "quantity": 3
+        },
+        "accepted": true,
+        "submitted": true,
+        "completed": false,
+        "execution": "getplants_designation",
+        "semantics": "per_species_limit_not_job_count",
+        "preview": "Would update 3 plant designations.\n",
+        "command_output": "Updated 3 plant designations.\n"
+      }
+    ],
+    "advanced_ticks": 100,
+    "after_time": [
+      5,
+      16907
+    ],
+    "before_inventory": {
+      "FOOD": 0,
+      "PLANT": 30,
+      "SEEDS": 30,
+      "WOOD": 3,
+      "STONE": 0,
+      "DRINK": 60,
+      "BARREL": 15
+    },
+    "after_inventory": {
+      "FOOD": 0,
+      "PLANT": 30,
+      "SEEDS": 30,
+      "WOOD": 3,
+      "STONE": 0,
+      "DRINK": 60,
+      "BARREL": 15
+    },
+    "after_ga_details": {
+      "adultos": 7,
+      "edificios": [
+        {
+          "casillas": 9,
+          "etapa": 3,
+          "etapa_max": 3,
+          "id": 0,
+          "tipo": "Wagon"
+        }
+      ],
+      "en_carreta": [
+        632,
+        633,
+        634
+      ],
+      "libres": 7,
+      "trabajos": [
+        {
+          "id": 2,
+          "pos": [
+            14,
+            11,
+            162
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "FellTree"
+        },
+        {
+          "id": 3,
+          "pos": [
+            6,
+            103,
+            161
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "FellTree"
+        },
+        {
+          "id": 4,
+          "pos": [
+            45,
+            120,
+            161
+          ],
+          "reaccion": "",
+          "suspendido": false,
+          "tipo": "FellTree"
+        }
+      ],
+      "trabajos_truncados": false
+    },
+    "after_deaths": {
+      "confirmed_dead": [],
+      "missing_unverified": []
+    }
+  },
+  "paused_after_smoke": true
+}

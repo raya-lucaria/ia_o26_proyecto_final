@@ -1,0 +1,336 @@
+{
+  "created_utc": "2026-12-06T06:31:44.649929+00:00",
+  "evaluator_source_sha256": "7e2ef8dc434f3f56b70977b6bccba304942698b5975fc1a27d81f85f6a5c9245",
+  "experiment": {
+    "artifact_root": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion_modelos",
+    "comparison_mode": "frozen-systems",
+    "decision_days_override": null,
+    "difficulty": "normal",
+    "enemies": "off",
+    "environment_seeds": [
+      42,
+      211,
+      223,
+      227,
+      229,
+      233,
+      239,
+      241,
+      251,
+      257,
+      263,
+      269,
+      271,
+      277,
+      281,
+      283,
+      293,
+      307,
+      311,
+      313
+    ],
+    "horizon_days": 168,
+    "new_final_seed_set_selected": false,
+    "policy_seeds": [
+      0
+    ],
+    "randomized_start": false,
+    "reserved_final_seeds_used": false,
+    "scenarios": [
+      "scarce_food",
+      "scarce_drinks",
+      "container_shortage",
+      "combined_scarcity"
+    ],
+    "search_depth": 12,
+    "search_simulations": 96,
+    "strategies": [
+      "wait",
+      "portable_threshold",
+      "adaptive_score_v1",
+      "neural_v3_controlled",
+      "agente_c",
+      "pure_mcts"
+    ]
+  },
+  "groups": {
+    "extended": [
+      "agente_c"
+    ],
+    "oracle": [
+      "pure_mcts"
+    ],
+    "portable": [
+      "wait",
+      "portable_threshold",
+      "adaptive_score_v1",
+      "neural_v3_controlled"
+    ]
+  },
+  "host": {
+    "executable": "C:\\ProgramData\\anaconda3.1\\python.exe",
+    "logical_cpus": 8,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "psutil": "5.9.0",
+    "python": "3.12.4"
+  },
+  "manifest_id": "02e6171002f62bd29806a8efb7f7180a847bf01977f13dc9371ed8340a40d55a",
+  "notes": [
+    "Comparación de sistemas congelados salvo que comparison_mode indique lo contrario.",
+    "Las políticas oráculo clonan el estado interno del simulador.",
+    "No se seleccionaron semillas para un nuevo benchmark final."
+  ],
+  "repository": {
+    "branch": "ariadna/evaluacion-comparativa",
+    "head": "c9cc0098ff5ddefca23d5cf025d1f90db0fa98a3",
+    "root": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion",
+    "working_tree_clean": false,
+    "working_tree_status": [
+      "?? estudiantes/dwarf_fortress/evaluacion_comparativa/",
+      "?? estudiantes/dwarf_fortress/simulator/dwarf_sim/portable.py",
+      "?? estudiantes/dwarf_fortress/simulator/examples/recorded_real_excerpt.json",
+      "?? estudiantes/dwarf_fortress/simulator/tests/test_portable.py",
+      "?? estudiantes/dwarf_fortress/strategies/"
+    ]
+  },
+  "run_id": "nocturno_168_disponibles_v1",
+  "schema_version": 1,
+  "simulator": {
+    "mechanics_commit": "d0894fcf415e8f6d37a0ede0edf63e8afe88b64c",
+    "portable_interface_commit": "a4aa7f5e821ea51bb59ce3757c8fa5faac2bef0a"
+  },
+  "strategy_preflight": {
+    "adaptive_score_v1": {
+      "action_contract": "WAIT, BREW(1/2), MAKE_BARREL(1/2)",
+      "artifacts": [],
+      "blockers": [],
+      "dependencies": [],
+      "group": "portable",
+      "implementation": "strategies.heuristic.policy:AdaptiveScorePolicy",
+      "import_error": null,
+      "name": "adaptive_score_v1",
+      "native_decision_days": 1,
+      "observation_contract": "portable-v1: población, bebidas, plantas/madera, barriles y capacidades",
+      "oracle": false,
+      "original_conditions": "Tres escenarios, 168 días, inicios fijos; parámetros v1 congelados.",
+      "runnable": true,
+      "source_commit": "ae235379f39138b18daec125176b26974f6e3e14",
+      "source_ref": "origin/ariadna/heuristica",
+      "sources": [
+        {
+          "actual_git_blob": "507411f01d0a5c59276652fb3afe982da6924f8c",
+          "error": null,
+          "expected_git_blob": "507411f01d0a5c59276652fb3afe982da6924f8c",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/strategies/heuristic/policy.py",
+          "source_commit": "922cfd51d7f93a4214d5033156637e869ad33306"
+        },
+        {
+          "actual_git_blob": "f6b1c0aef029dc4c186ee1a893babcad62f03ebf",
+          "error": null,
+          "expected_git_blob": "f6b1c0aef029dc4c186ee1a893babcad62f03ebf",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/strategies/heuristic/selected_parameters_v1.json",
+          "source_commit": "ae235379f39138b18daec125176b26974f6e3e14"
+        }
+      ],
+      "warnings": []
+    },
+    "agente_c": {
+      "action_contract": "13 macroacciones; una acción por decisión",
+      "artifacts": [],
+      "blockers": [],
+      "dependencies": [],
+      "group": "extended",
+      "implementation": "rl.agente_c:AgenteC",
+      "import_error": null,
+      "name": "agente_c",
+      "native_decision_days": 2,
+      "observation_contract": "observación completa del simulador: stocks accesibles, parcelas, semillas y dificultad",
+      "oracle": false,
+      "original_conditions": "Q-learning en combined_scarcity/hard, 3360 días, enemigos desactivados.",
+      "runnable": true,
+      "source_commit": "4f3a7e6caaf040ea50a18f45a99f80c8868dce29",
+      "source_ref": "origin/main",
+      "sources": [
+        {
+          "actual_git_blob": "d1bc36e07a6baae640dae57c9da358fdf73f582b",
+          "error": null,
+          "expected_git_blob": "d1bc36e07a6baae640dae57c9da358fdf73f582b",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/rl/agente_c.py",
+          "source_commit": "4f3a7e6caaf040ea50a18f45a99f80c8868dce29"
+        }
+      ],
+      "warnings": []
+    },
+    "neural_v3_controlled": {
+      "action_contract": "WAIT, BREW(1/2), MAKE_BARREL(1/2)",
+      "artifacts": [
+        {
+          "actual_sha256": "548709f188c95c75208cb754f14f8c1cdef88a3c3772fb8636b92a182593dc08",
+          "exists": true,
+          "key": "nn_v3_model",
+          "matches": true,
+          "path": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion_modelos\\modelos\\neural_network\\mlp_v3_relative.pt",
+          "required_sha256": "548709f188c95c75208cb754f14f8c1cdef88a3c3772fb8636b92a182593dc08"
+        },
+        {
+          "actual_sha256": "3a362941f4317788f3cabd2bd0837082729a3be2b246dfa3963741a056e42cec",
+          "exists": true,
+          "key": "nn_v3_normalization",
+          "matches": true,
+          "path": "C:\\Users\\Ariadna Quijano\\ProyectosIA\\dwarf_fortress_evaluacion_modelos\\modelos\\neural_network\\normalization_v3_relative.json",
+          "required_sha256": "3a362941f4317788f3cabd2bd0837082729a3be2b246dfa3963741a056e42cec"
+        }
+      ],
+      "blockers": [],
+      "dependencies": [
+        {
+          "actual_version": "1.26.4",
+          "error": null,
+          "expected_version_prefix": "1.26.4",
+          "matches": true,
+          "module": "numpy"
+        },
+        {
+          "actual_version": "2.15.0+cpu",
+          "error": null,
+          "expected_version_prefix": "2.15.0",
+          "matches": true,
+          "module": "torch"
+        }
+      ],
+      "group": "portable",
+      "implementation": "strategies.neural_network.policy:OrderControlledNeuralNetworkPolicy",
+      "import_error": null,
+      "name": "neural_v3_controlled",
+      "native_decision_days": 1,
+      "observation_contract": "portable-v1, 17 rasgos con indicadores de faltantes",
+      "oracle": false,
+      "original_conditions": "Entrenamiento supervisado contrafactual, 168 días, inicios fijos.",
+      "runnable": true,
+      "source_commit": "82ad66dea7da1375ea5efb98cb23f3ff24bd7a31",
+      "source_ref": "origin/ariadna/red-neuronal",
+      "sources": [
+        {
+          "actual_git_blob": "64a3094bc344275194c1eb008e3beac1c0ea2c12",
+          "error": null,
+          "expected_git_blob": "64a3094bc344275194c1eb008e3beac1c0ea2c12",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/strategies/neural_network/config.py",
+          "source_commit": "a6683cf16d456a8d0e75591c9f7e30ed3e1b05d8"
+        },
+        {
+          "actual_git_blob": "e9be99eba047e4b84a5ec651bc466e4feb888016",
+          "error": null,
+          "expected_git_blob": "e9be99eba047e4b84a5ec651bc466e4feb888016",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/strategies/neural_network/features.py",
+          "source_commit": "a6683cf16d456a8d0e75591c9f7e30ed3e1b05d8"
+        },
+        {
+          "actual_git_blob": "936a9fe2df698a16a595a57c4f9c1bd7fa0b081b",
+          "error": null,
+          "expected_git_blob": "936a9fe2df698a16a595a57c4f9c1bd7fa0b081b",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/strategies/neural_network/model.py",
+          "source_commit": "a6683cf16d456a8d0e75591c9f7e30ed3e1b05d8"
+        },
+        {
+          "actual_git_blob": "79e1f8fabe5a401202657c27b7ff077b58a5fac1",
+          "error": null,
+          "expected_git_blob": "79e1f8fabe5a401202657c27b7ff077b58a5fac1",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/strategies/neural_network/policy.py",
+          "source_commit": "a8dcee81c39dfecef4e1a294ffd4b0ebdf6118a6"
+        }
+      ],
+      "warnings": []
+    },
+    "portable_threshold": {
+      "action_contract": "WAIT, BREW(1), MAKE_BARREL(1)",
+      "artifacts": [],
+      "blockers": [],
+      "dependencies": [],
+      "group": "portable",
+      "implementation": "dwarf_sim.portable:PortableThresholdPolicy",
+      "import_error": null,
+      "name": "portable_threshold",
+      "native_decision_days": 1,
+      "observation_contract": "portable-v1",
+      "oracle": false,
+      "original_conditions": "Baseline sin entrenamiento; umbral sobre inventario portable.",
+      "runnable": true,
+      "source_commit": "a4aa7f5e821ea51bb59ce3757c8fa5faac2bef0a",
+      "source_ref": "origin/research/alphazero-foundation",
+      "sources": [
+        {
+          "actual_git_blob": "fa8284d9b02e13f6e52947f2ac864dc2f68f2178",
+          "error": null,
+          "expected_git_blob": "fa8284d9b02e13f6e52947f2ac864dc2f68f2178",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/simulator/dwarf_sim/portable.py",
+          "source_commit": "a4aa7f5e821ea51bb59ce3757c8fa5faac2bef0a"
+        }
+      ],
+      "warnings": []
+    },
+    "pure_mcts": {
+      "action_contract": "WAIT, BREW(1/2), MAKE_BARREL(1/2)",
+      "artifacts": [],
+      "blockers": [],
+      "dependencies": [],
+      "group": "oracle",
+      "implementation": "strategies.mcts.policy:PureMCTSPolicy",
+      "import_error": null,
+      "name": "pure_mcts",
+      "native_decision_days": 7,
+      "observation_contract": "portable-v1 para la raíz; clon exacto del estado y RNG durante búsqueda",
+      "oracle": true,
+      "original_conditions": "UCT oráculo, 84 días, inicios aleatorios; no portable al juego real.",
+      "runnable": true,
+      "source_commit": "c9435230e868b2aced012edc3af7b518266c7a52",
+      "source_ref": "origin/research/mcts-pure",
+      "sources": [
+        {
+          "actual_git_blob": "50e36645cb862b1486589d6584d0502e05225958",
+          "error": null,
+          "expected_git_blob": "50e36645cb862b1486589d6584d0502e05225958",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/strategies/mcts/policy.py",
+          "source_commit": "c9435230e868b2aced012edc3af7b518266c7a52"
+        }
+      ],
+      "warnings": []
+    },
+    "wait": {
+      "action_contract": "WAIT",
+      "artifacts": [],
+      "blockers": [],
+      "dependencies": [],
+      "group": "portable",
+      "implementation": "dwarf_sim.policies:WaitPolicy",
+      "import_error": null,
+      "name": "wait",
+      "native_decision_days": 1,
+      "observation_contract": "portable-v1 (la política no lee campos)",
+      "oracle": false,
+      "original_conditions": "Baseline sin entrenamiento; intervalo por defecto del contrato.",
+      "runnable": true,
+      "source_commit": "d0894fcf415e8f6d37a0ede0edf63e8afe88b64c",
+      "source_ref": "origin/main",
+      "sources": [
+        {
+          "actual_git_blob": "073118dde316748824828c3cea62cc2a557ecc87",
+          "error": null,
+          "expected_git_blob": "073118dde316748824828c3cea62cc2a557ecc87",
+          "matches": true,
+          "path": "estudiantes/dwarf_fortress/simulator/dwarf_sim/policies.py",
+          "source_commit": "d0894fcf415e8f6d37a0ede0edf63e8afe88b64c"
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

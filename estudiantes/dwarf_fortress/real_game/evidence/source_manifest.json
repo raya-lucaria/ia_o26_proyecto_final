@@ -1,0 +1,30 @@
+[
+  {
+    "file": "simulator\\results\\measurements\\status_20261204T172727401499Z.json",
+    "sha256": "293b79a92b06d596732cc9c5bc1f0c136a86252d6c23a9b24cdb222cc5db5b28"
+  },
+  {
+    "file": "simulator\\results\\measurements\\status_v2_20261204T173142469782Z.json",
+    "sha256": "fa7f87b4f29005195ada855f02d3274ac1fd11cde755fd1281a779a1d0fc2bac"
+  },
+  {
+    "file": "simulator\\results\\measurements\\status_v3_20261204T173315487874Z.json",
+    "sha256": "2b2dc3ff36c4e337a780871d028c54fbcce77bbf5a627379023a359499a66baf"
+  },
+  {
+    "file": "heuristic_readonly_20261207_final.json",
+    "sha256": "9582a65337b7b0f5884480a1d0ec332ede9ec3f9472aa45853b32e8f1471ba91"
+  },
+  {
+    "file": "heuristic_test2_day1_20261207.json",
+    "sha256": "86cb7a4ba348ddabd0c314e6c6d1dd138e068aa57a62ea299e08b7b32260202d"
+  },
+  {
+    "file": "heuristic_test2_day1_verified_20261207.json",
+    "sha256": "3fe27dd5fb5138b0418474b4859e761ebab9f291160ff1e7ddb51818c7fdb2ba"
+  },
+  {
+    "file": "heuristic_test2_preview_20261207.json",
+    "sha256": "e86ca7a4ad3d2cf12c21227b24abe822501030323273b5617189d443959d7d6a"
+  }
+]

@@ -1,0 +1,11 @@
+# `docker compose up --build` corre los seis agentes finales en el simulador.
+# Otros modos: `docker compose run --rm app python main.py --help`.
+services:
+  app:
+    build: .
+    volumes:
+      # El repositorio completo, de solo lectura: el evaluador comparativo usa
+      # git para verificar que cada agente sea el mismo que se comparó.
+      - ../..:/repo:ro
+      # Resultados fuera del repositorio; datos/ ya está en .gitignore.
+      - ./datos/docker:/resultados

@@ -1,0 +1,567 @@
+{
+  "schema": "real_game_trial_v1",
+  "captured_at": "2026-12-09T01:49:33.307238+00:00",
+  "source": "real_dwarf_fortress_dfhack",
+  "experimental": true,
+  "verified_real_survival": false,
+  "policy": "ga_multi",
+  "execute": true,
+  "save": "test2",
+  "world_folder": "test2",
+  "df_version": "v0.53.17 win64 ITCH",
+  "dfhack_version": "53.17-r1",
+  "requested_steps": 1,
+  "ticks_per_decision": 2400,
+  "embark_selection": "manual_before_fortress_mode",
+  "results": [
+    {
+      "step": 0,
+      "save": "test2",
+      "time": [
+        5,
+        16907
+      ],
+      "world_folder": "test2",
+      "observation": {
+        "time": {
+          "day": 0
+        },
+        "population": {
+          "alive": 7
+        },
+        "inventory": {
+          "FOOD": {
+            "available": 30
+          },
+          "PLANT": {
+            "available": 30
+          },
+          "SEEDS": {
+            "available": 5
+          },
+          "WOOD": {
+            "available": 0
+          },
+          "STONE": {
+            "available": 0
+          }
+        },
+        "storage": {
+          "drink_units_accessible": 60,
+          "empty_available": 0,
+          "food_stockpile_capacity": 0,
+          "food_units_stored": 60
+        },
+        "infrastructure": {
+          "completed": {
+            "STILL": 0,
+            "CARPENTER": 0,
+            "FARM_TILES": 0
+          },
+          "pending": {
+            "STILL": 0,
+            "CARPENTER": 0,
+            "FARM": 0
+          }
+        },
+        "production": {
+          "queued": {
+            "GATHER_WOOD": 3,
+            "BREW": 0,
+            "MAKE_BARREL": 0,
+            "GATHER_FOOD": 0,
+            "MINE_STONE": 0
+          },
+          "running": {}
+        },
+        "labor": {
+          "available_workers": 7,
+          "adults": 7
+        },
+        "agriculture": {
+          "tiles_by_stage": {
+            "empty": 0
+          }
+        },
+        "environment": {
+          "difficulty": "normal",
+          "soil_factor": 1.0,
+          "wood_factor": 1.0,
+          "stone_factor": 1.0
+        },
+        "real": {
+          "material_obra": 0,
+          "obras_suspendidas": [],
+          "avisos": [
+            "accesibilidad de los objetos: sin medir, se usan solo sus banderas",
+            "dificultad 'normal' y terreno 1.0: supuestos",
+            "25 plantas o semillas que no son plump helmet: no se cuentan",
+            "3 materiales siguen en la carreta: no se cuentan",
+            "parcelas sembradas: sin medir, se suponen vacias (amplia menos)"
+          ],
+          "completo": true
+        }
+      },
+      "before_facilities": {
+        "carpenter": 0,
+        "farm_tiles": 0,
+        "still": 0
+      },
+      "policy": "ga_multi",
+      "model_type": "multiscenario_evolved_genome_real_adapter",
+      "requested": [
+        {
+          "type": "WAIT",
+          "quantity": 1
+        }
+      ],
+      "unsupported": [],
+      "mode": "execute",
+      "baseline_ids": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "snapshot_deaths": {
+        "confirmed_dead": [],
+        "missing_unverified": []
+      },
+      "before_orders": [],
+      "before_jobs": {
+        "jobs": [
+          {
+            "id": 2,
+            "job": "FellTree"
+          },
+          {
+            "id": 3,
+            "job": "FellTree"
+          },
+          {
+            "id": 4,
+            "job": "FellTree"
+          }
+        ],
+        "truncated": false
+      },
+      "before_inventory": {
+        "FOOD": 0,
+        "PLANT": 30,
+        "SEEDS": 30,
+        "WOOD": 3,
+        "STONE": 0,
+        "DRINK": 60,
+        "BARREL": 15
+      },
+      "status": "observed_after_submission_not_verified_completed",
+      "policy_constraints": [
+        {
+          "accion": "BUILD_CARPENTER",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "BUILD_STILL",
+          "falta": "1 de material de construccion disponible"
+        },
+        {
+          "accion": "MAKE_BARREL",
+          "falta": "1 madera disponible"
+        },
+        {
+          "accion": "EXPAND_FARM",
+          "falta": "plan de sitio: pide 8 y solo permite 0"
+        },
+        {
+          "accion": "MINE_STONE",
+          "falta": "plan de sitio: pide 1 y solo permite 0"
+        }
+      ],
+      "before_ga_details": {
+        "adultos": 7,
+        "edificios": [
+          {
+            "casillas": 9,
+            "etapa": 3,
+            "etapa_max": 3,
+            "id": 0,
+            "tipo": "Wagon"
+          }
+        ],
+        "en_carreta": [
+          632,
+          633,
+          634
+        ],
+        "libres": 7,
+        "trabajos": [
+          {
+            "id": 2,
+            "pos": [
+              14,
+              11,
+              162
+            ],
+            "reaccion": "",
+            "suspendido": false,
+            "tipo": "FellTree"
+          },
+          {
+            "id": 3,
+            "pos": [
+              6,
+              103,
+              161
+            ],
+            "reaccion": "",
+            "suspendido": false,
+            "tipo": "FellTree"
+          },
+          {
+            "id": 4,
+            "pos": [
+              45,
+              120,
+              161
+            ],
+            "reaccion": "",
+            "suspendido": false,
+            "tipo": "FellTree"
+          }
+        ],
+        "trabajos_truncados": false
+      },
+      "submissions": [
+        {
+          "requested": {
+            "type": "WAIT",
+            "quantity": 1
+          },
+          "accepted": true,
+          "submitted": false,
+          "reason": "WAIT"
+        }
+      ],
+      "advance": "{\n    \"requested\":  1200,\n    \"advanced\":  1200,\n    \"before\":  {\n                   \"focus\":  \"dwarfmode/Default\",\n                   \"fort\":  true,\n                   \"frame\":  100,\n                   \"map\":  true,\n                   \"paused\":  true,\n                   \"save\":  \"test2\",\n                   \"tick\":  16907,\n                   \"world\":  true,\n                   \"year\":  5\n               },\n    \"after\":  {\n                  \"focus\":  \"dwarfmode/Default\",\n                  \"fort\":  true,\n                  \"frame\":  1300,\n                  \"map\":  true,\n                  \"paused\":  true,\n                  \"save\":  \"test2\",\n                  \"tick\":  18107,\n                  \"world\":  true,\n                  \"year\":  5\n              }\n}\n{\n    \"requested\":  1200,\n    \"advanced\":  1200,\n    \"before\":  {\n                   \"focus\":  \"dwarfmode/Default\",\n                   \"fort\":  true,\n                   \"frame\":  1300,\n                   \"map\":  true,\n                   \"paused\":  true,\n                   \"save\":  \"test2\",\n                   \"tick\":  18107,\n                   \"world\":  true,\n                   \"year\":  5\n               },\n    \"after\":  {\n                  \"focus\":  \"dwarfmode/Default\",\n                  \"fort\":  true,\n                  \"frame\":  2500,\n                  \"map\":  true,\n                  \"paused\":  true,\n                  \"save\":  \"test2\",\n                  \"tick\":  19307,\n                  \"world\":  true,\n                  \"year\":  5\n              }\n}",
+      "after_time": [
+        5,
+        19307
+      ],
+      "advanced_ticks": 2400,
+      "after_deaths": {
+        "confirmed_dead": [],
+        "missing_unverified": []
+      },
+      "after_orders": [],
+      "after_jobs": {
+        "jobs": [
+          {
+            "id": 2,
+            "job": "FellTree"
+          }
+        ],
+        "truncated": false
+      },
+      "after_inventory": {
+        "FOOD": 0,
+        "PLANT": 30,
+        "SEEDS": 30,
+        "WOOD": 23,
+        "STONE": 0,
+        "DRINK": 60,
+        "BARREL": 15
+      },
+      "verification_note": "Paused and observed after bounded real-game advancement; workorder submission does not prove job completion",
+      "after_facilities": {
+        "carpenter": 0,
+        "farm_tiles": 0,
+        "still": 0
+      },
+      "next_observation": {
+        "schema_version": 1,
+        "source": "real_dfhack_read_only",
+        "time": {
+          "year": 5,
+          "year_tick": 19307,
+          "absolute_ticks": null
+        },
+        "population": {
+          "current_citizen_ids": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "original_ids": null,
+          "original_alive": null
+        },
+        "inventory": {
+          "by_type": {
+            "ROCK": {
+              "total_units": 2,
+              "unflagged_units": 2
+            },
+            "SLAB": {
+              "total_units": 1,
+              "unflagged_units": 1
+            },
+            "PANTS": {
+              "total_units": 7,
+              "unflagged_units": 7
+            },
+            "ARMOR": {
+              "total_units": 7,
+              "unflagged_units": 7
+            },
+            "GLOVES": {
+              "total_units": 14,
+              "unflagged_units": 14
+            },
+            "SHOES": {
+              "total_units": 28,
+              "unflagged_units": 28
+            },
+            "WEAPON": {
+              "total_units": 13,
+              "unflagged_units": 13
+            },
+            "ANVIL": {
+              "total_units": 1,
+              "unflagged_units": 1
+            },
+            "DRINK": {
+              "total_units": 60,
+              "unflagged_units": 60
+            },
+            "SEEDS": {
+              "total_units": 30,
+              "unflagged_units": 30
+            },
+            "MEAT": {
+              "total_units": 15,
+              "unflagged_units": 15
+            },
+            "FISH": {
+              "total_units": 15,
+              "unflagged_units": 15
+            },
+            "PLANT": {
+              "total_units": 30,
+              "unflagged_units": 30
+            },
+            "THREAD": {
+              "total_units": 456,
+              "unflagged_units": 456
+            },
+            "CLOTH": {
+              "total_units": 5,
+              "unflagged_units": 5
+            },
+            "BAG": {
+              "total_units": 11,
+              "unflagged_units": 11
+            },
+            "CHAIN": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "QUIVER": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "BUCKET": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "SPLINT": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "CRUTCH": {
+              "total_units": 3,
+              "unflagged_units": 3
+            },
+            "TOOL": {
+              "total_units": 2,
+              "unflagged_units": 2
+            },
+            "AMMO": {
+              "total_units": 16,
+              "unflagged_units": 16
+            },
+            "BARREL": {
+              "total_units": 15,
+              "unflagged_units": 15
+            },
+            "WOOD": {
+              "total_units": 23,
+              "unflagged_units": 23
+            },
+            "REMAINS": {
+              "total_units": 5,
+              "unflagged_units": 1
+            }
+          },
+          "accessible_units": null
+        },
+        "storage": {
+          "barrels_total": 15,
+          "empty_unflagged_barrels": 0,
+          "drink_units_total": 60,
+          "drink_units_accessible": null
+        },
+        "production": {
+          "queued_orders": [],
+          "ongoing_jobs": null,
+          "completed_jobs": null
+        },
+        "infrastructure": {
+          "workshops": null
+        },
+        "status": {
+          "paused": true
+        },
+        "supported_actions": {
+          "WAIT": true,
+          "BREW": false,
+          "MAKE_BARREL": false
+        },
+        "unavailable": [
+          "absolute_ticks",
+          "accessible_units",
+          "completed_jobs",
+          "drink_units_accessible",
+          "ongoing_jobs",
+          "original_citizens",
+          "real_action_execution",
+          "workshops"
+        ]
+      },
+      "after_ga_details": {
+        "adultos": 7,
+        "edificios": [
+          {
+            "casillas": 9,
+            "etapa": 3,
+            "etapa_max": 3,
+            "id": 0,
+            "tipo": "Wagon"
+          }
+        ],
+        "en_carreta": [
+          632,
+          633,
+          634
+        ],
+        "libres": 6,
+        "trabajos": [
+          {
+            "id": 2,
+            "pos": [
+              14,
+              11,
+              162
+            ],
+            "reaccion": "",
+            "suspendido": false,
+            "tipo": "FellTree",
+            "trabajador": 82
+          }
+        ],
+        "trabajos_truncados": false
+      },
+      "next_ga_observation": {
+        "time": {
+          "day": 2
+        },
+        "population": {
+          "alive": 7
+        },
+        "inventory": {
+          "FOOD": {
+            "available": 30
+          },
+          "PLANT": {
+            "available": 30
+          },
+          "SEEDS": {
+            "available": 5
+          },
+          "WOOD": {
+            "available": 20
+          },
+          "STONE": {
+            "available": 0
+          }
+        },
+        "storage": {
+          "drink_units_accessible": 60,
+          "empty_available": 0,
+          "food_stockpile_capacity": 0,
+          "food_units_stored": 60
+        },
+        "infrastructure": {
+          "completed": {
+            "STILL": 0,
+            "CARPENTER": 0,
+            "FARM_TILES": 0
+          },
+          "pending": {
+            "STILL": 0,
+            "CARPENTER": 0,
+            "FARM": 0
+          }
+        },
+        "production": {
+          "queued": {
+            "BREW": 0,
+            "MAKE_BARREL": 0,
+            "GATHER_WOOD": 0,
+            "GATHER_FOOD": 0,
+            "MINE_STONE": 0
+          },
+          "running": {
+            "GATHER_WOOD": 1
+          }
+        },
+        "labor": {
+          "available_workers": 6,
+          "adults": 7
+        },
+        "agriculture": {
+          "tiles_by_stage": {
+            "empty": 0
+          }
+        },
+        "environment": {
+          "difficulty": "normal",
+          "soil_factor": 1.0,
+          "wood_factor": 1.0,
+          "stone_factor": 1.0
+        },
+        "real": {
+          "material_obra": 20,
+          "obras_suspendidas": [],
+          "avisos": [
+            "accesibilidad de los objetos: sin medir, se usan solo sus banderas",
+            "dificultad 'normal' y terreno 1.0: supuestos",
+            "25 plantas o semillas que no son plump helmet: no se cuentan",
+            "3 materiales siguen en la carreta: no se cuentan",
+            "parcelas sembradas: sin medir, se suponen vacias (amplia menos)"
+          ],
+          "completo": true
+        }
+      }
+    }
+  ],
+  "unsafe_abort": false,
+  "status": "finished",
+  "stop_reason": "completed_requested_decisions",
+  "finished_at": "2026-12-09T02:05:17.787420+00:00"
+}

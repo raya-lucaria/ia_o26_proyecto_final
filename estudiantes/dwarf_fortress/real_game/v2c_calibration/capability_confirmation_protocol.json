@@ -1,0 +1,27 @@
+{
+  "schema": "v2c_capability_confirmation_v1",
+  "status": "frozen_before_execution",
+  "purpose": "confirm_targeted_capability_fix_without_parameter_optimization",
+  "policies": ["v1_selected_portable", "v2c_final", "v2c_hybrid_protected", "v2c_capability_aware"],
+  "conditions": [
+    {"id": "no_workshops_no_farm", "scenario": "combined_scarcity", "overrides": {"start_stills": 0, "start_carpenters": 0, "start_farm_tiles": 0}},
+    {"id": "reg_combined_scarcity", "scenario": "combined_scarcity", "overrides": {}},
+    {"id": "reg_scarce_food", "scenario": "scarce_food", "overrides": {}},
+    {"id": "initial_drinks_20", "scenario": "combined_scarcity", "overrides": {"initial": {"drinks": 20}}},
+    {"id": "reg_scarce_drinks", "scenario": "scarce_drinks", "overrides": {}},
+    {"id": "reg_container_shortage", "scenario": "container_shortage", "overrides": {}}
+  ],
+  "difficulties": ["normal", "hard", "brutal"],
+  "horizons_days": [168, 336],
+  "seeds": [6201, 6202, 6203, 6204, 6205, 6206, 6207, 6208, 6209, 6210],
+  "pilot_seed": 6002,
+  "maximum_accumulated_seconds": 2700,
+  "expected_physical_trajectories": 720,
+  "expected_logical_records": 1440,
+  "selection_rule": "No parameter selection. Confirm bootstrap gain in no_workshops_no_farm, zero rejected actions, and exact non-bootstrap parity with FinalHeuristicV2C on complete standard observations.",
+  "seed_audit": {
+    "excluded_ranges": [[0, 899], [1000, 1099], [1200, 1207], [1300, 1307], [2000, 2099], [3000, 3103], [4101, 4410], [4901, 4910], [6001, 6002], [6101, 6110]],
+    "repository_exact_search_no_matches_for_6201_6210": true
+  },
+  "interpretation_warning": "Simulator capabilities and DFHack capabilities remain separate. Results are simulator-only and do not authorize simulator-only actions in DFHack."
+}

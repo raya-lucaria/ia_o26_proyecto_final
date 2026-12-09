@@ -1,0 +1,12 @@
+{
+  "source_journal": "real_game/results/heuristic_autosave2_smoke_20261208.json",
+  "status": "aborted_reconciled",
+  "save": "autosave 2",
+  "action": {"type": "WAIT", "quantity": 1, "submitted": false},
+  "before_clock": [5, 22759],
+  "observed_after_clock": [5, 22759],
+  "advanced_ticks": 0,
+  "paused_verified": true,
+  "repeated_action": false,
+  "reason": "Advancement entered advancing_unconfirmed; the native dwarfmode/Options screen blocked simulation. The disposable game was later stopped after a separate load freeze."
+}

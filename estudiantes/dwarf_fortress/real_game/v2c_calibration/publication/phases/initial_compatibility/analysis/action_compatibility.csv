@@ -1,0 +1,7 @@
+action,status,real_semantics,completion_observable,requires
+WAIT,admitted,no order or designation,True,
+BREW,admitted_submission_only,manager work-order submission; completion not implied,,completed Still and observed production inputs
+MAKE_BARREL,admitted_submission_only,manager work-order submission; completion not implied,,completed Carpenter workshop and observed production inputs
+GATHER_FOOD,approximate_only,"getplants designation with per-species limit, not completed gathering",,operator-approved site action configuration
+GATHER_WOOD,approximate_only,"tree designation, not felled or hauled wood",,operator-approved site action configuration
+EXPAND_FARM,approximate_only,"Quickfort blueprint designation, not completed farm capacity",,save-bound operator-approved blueprint and cursor

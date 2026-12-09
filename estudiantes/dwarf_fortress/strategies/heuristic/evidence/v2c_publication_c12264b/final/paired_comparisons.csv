@@ -1,0 +1,4 @@
+phase,left,right,pairs,right_survival_wins,survival_ties,right_survival_losses,mean_delta_survival_days,mean_delta_hydration_unmet_rate,mean_delta_food_unmet_rate,mean_delta_actions_rejected,mean_delta_blocked_orders_end_total,mean_delta_wall_seconds,mean_delta_cpu_seconds
+FINAL,v2c_original,v2c_optimized_final,120,14,92,14,2.95,-5.8072009291521487e-05,-0.011983365583401158,0,-0.016666666666666666,-0.01598296250003841,-0.012630208333333334
+FINAL,v1_selected_portable,v2c_optimized_final,120,63,57,0,53.24166666666667,-0.03873392601961386,-0.11053262764796672,0,0.09166666666666666,0.02434289416668586,0.020833333333333332
+FINAL,v1_selected_portable,v2c_original,120,63,57,0,50.291666666666664,-0.03867585401032234,-0.09854926206456555,0,0.10833333333333334,0.04032585666672427,0.033463541666666666

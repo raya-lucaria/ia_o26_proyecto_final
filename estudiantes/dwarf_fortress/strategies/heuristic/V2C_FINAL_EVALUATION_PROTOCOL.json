@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "protocol_id": "v2c_final_independent_evaluation_2026-12-07",
+  "status": "frozen_before_execution",
+  "purpose": "independent_final_evaluation_not_for_parameter_selection",
+  "selected_candidate_id": "cfg_9038ea8ed0d9",
+  "selected_parameter_sha256": "9038ea8ed0d96282988f455b7726db9fb38824dc0ff0da66221a45c584d13823",
+  "parameter_artifacts": {
+    "v2c_final_parameters.json": "9c1d7444f13dd05118a98cdb56d0a4ec3e02e837cd655bf7846f98d3eb17d77a",
+    "selected_parameters_v1.json": "b28b458b41a117e2f34d9701234ddeb06b52f58e1fd1a1d2424c9c06e1ca7d17",
+    "v2_pilot_parameters.json": "3ea9185ffa1c2e547c4043b9dd75bc83629e8949bd2b8ef476ade6fc0c2537e5",
+    "v2c_pilot_parameters.json": "fb38bfbdfaa850c6add1c043a1c90080ebe3b26f35cf2e9b7790c85da1067fc7"
+  },
+  "seed_audit": {
+    "reserved_final_seeds": [4901, 4902, 4903, 4904, 4905, 4906, 4907, 4908, 4909, 4910],
+    "known_executed_ranges": [
+      [0, 899],
+      [1000, 1099],
+      [1200, 1207],
+      [1300, 1307],
+      [2000, 2099],
+      [3000, 3103],
+      [4101, 4410]
+    ],
+    "optimizer_executed_seeds": [1009, 1013, 1019, 1021],
+    "v2c_research_executed_seeds": [
+      4101, 4102, 4103, 4104, 4105, 4106, 4107, 4108, 4109, 4110,
+      4201, 4202, 4203, 4204, 4205, 4206, 4207, 4208, 4209, 4210,
+      4301, 4302, 4303, 4304, 4305, 4306, 4307, 4308, 4309, 4310,
+      4401, 4402, 4403, 4404, 4405, 4406, 4407, 4408, 4409, 4410
+    ],
+    "verified_no_overlap": true,
+    "smoke_seed": 5501
+  },
+  "experiment": {
+    "policies": ["v2c_optimized_final", "v2c_original", "v1_selected_portable"],
+    "scenarios": ["scarce_food", "scarce_drinks", "container_shortage", "combined_scarcity"],
+    "seeds": [4901, 4902, 4903, 4904, 4905, 4906, 4907, 4908, 4909, 4910],
+    "difficulties": ["normal", "hard", "brutal"],
+    "horizon_days": 168,
+    "decision_days": 1,
+    "enemies": "off",
+    "randomized_start": false,
+    "expected_episodes": 360
+  },
+  "policy_interfaces": {
+    "v2c_optimized_final": {
+      "observation_mode": "simulator_full_v0.2",
+      "actions": ["WAIT", "BREW", "MAKE_BARREL", "GATHER_FOOD", "EXPAND_FARM", "GATHER_WOOD"]
+    },
+    "v2c_original": {
+      "observation_mode": "simulator_full_v0.2",
+      "actions": ["WAIT", "BREW", "MAKE_BARREL", "GATHER_FOOD", "EXPAND_FARM", "GATHER_WOOD"]
+    },
+    "v1_selected_portable": {
+      "observation_mode": "portable_v1",
+      "actions": ["WAIT", "BREW", "MAKE_BARREL"]
+    }
+  },
+  "interpretation_warning": "V1 has a smaller portable observation/action interface than both V2C policies; differences against V1 are not attributable exclusively to parameter scoring.",
+  "post_evaluation_rule": "Final results must not be used to tune parameters, select another configuration, or rerun optimization."
+}

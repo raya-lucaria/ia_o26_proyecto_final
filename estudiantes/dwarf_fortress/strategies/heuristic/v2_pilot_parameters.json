@@ -1,0 +1,25 @@
+{
+  "status": "fixed_for_initial_60_episode_development_pilot",
+  "not_a_final_selection": true,
+  "base_v1_parameters_file": "selected_parameters_v1.json",
+  "extended_parameters": {
+    "food_units_per_person_day": 0.08333333333333333,
+    "food_target_reserve_days": 42.0,
+    "food_critical_reserve_days": 14.0,
+    "food_overproduction_factor": 1.3,
+    "max_pending_gather_food": 2,
+    "max_pending_expand_farm": 2,
+    "max_pending_gather_wood": 1,
+    "farm_capacity_margin": 1.15,
+    "wood_safety_stock": 1,
+    "queue_pressure_scale": 2.0
+  },
+  "variant_action_spaces": {
+    "v2a": ["WAIT", "BREW", "MAKE_BARREL", "GATHER_FOOD"],
+    "v2b": ["WAIT", "BREW", "MAKE_BARREL", "GATHER_FOOD", "EXPAND_FARM", "GATHER_WOOD"]
+  },
+  "compatibility": {
+    "simulator_full_observation": true,
+    "dfhack_confirmed": false
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "snapshot_timestamp_local": "2026-12-09T03:15:42.044217-06:00",
+  "source_branch": "codex/silvia-real-genetic",
+  "implementation_commit": "4ca89856d313c186d2e0626c61d16b08d594995b",
+  "source_directory": "estudiantes/dwarf_fortress/real_game/results/",
+  "files": [
+    {
+      "name": "silvia_test2_overnight.json",
+      "bytes": 341306,
+      "sha256": "3ffe3680dc804704c1d6ab9e52e72fe7000d4c633d8ccfa673ef5f22beccfb43",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_multi_ga_journal.json",
+      "bytes": 650,
+      "sha256": "7fe9874709b96c1ce58725b60fb822dc9c2831ff5d5c865589f0a86f69ace19e",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_multi_ledger.json",
+      "bytes": 186,
+      "sha256": "b3e11bb04eabc4ce18175dc45e7e330aabc7026a78375dc33f20dfe96b138cb6",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_two_decisions.json",
+      "bytes": 30443,
+      "sha256": "dfedbd156bb0ac37eccf5803824aeb9d6f912a641cb042f29e31c1f26215b0c6",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_cycle.json",
+      "bytes": 15821,
+      "sha256": "22d1547f95fc70fe37335bfd4af5e9953e2e7f613c4e2cc94aa04a1e34de72d5",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_smoke.json",
+      "bytes": 15446,
+      "sha256": "934417153f5007a4af0d4c5f87bafba955717e46853efce01bcd305c4b231085",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "silvia_test2_preview.json",
+      "bytes": 5607,
+      "sha256": "a10f171f84cb0560aa4e8df51a2d44296566bf895d35eb9e42228f11a187e736",
+      "valid_json": true,
+      "attempts": 1
+    },
+    {
+      "name": "heuristic_readonly_20261207_final.json",
+      "bytes": 5695,
+      "sha256": "9582a65337b7b0f5884480a1d0ec332ede9ec3f9472aa45853b32e8f1471ba91",
+      "valid_json": true,
+      "attempts": 1
+    }
+  ],
+  "missing_requested_or_selected_files": [],
+  "latest_recorded_game_time": {
+    "step": 22,
+    "year": 5,
+    "tick": 76907,
+    "status": "advancing_unconfirmed"
+  },
+  "decision_entries": {
+    "total": 23,
+    "completed_count": 22,
+    "in_progress_count": 1,
+    "completed": [
+      {
+        "step": 0,
+        "time": [
+          5,
+          24107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 1,
+        "time": [
+          5,
+          26507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 2,
+        "time": [
+          5,
+          28907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 3,
+        "time": [
+          5,
+          31307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 4,
+        "time": [
+          5,
+          33707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 5,
+        "time": [
+          5,
+          36107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 6,
+        "time": [
+          5,
+          38507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 7,
+        "time": [
+          5,
+          40907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 8,
+        "time": [
+          5,
+          43307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 9,
+        "time": [
+          5,
+          45707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 10,
+        "time": [
+          5,
+          48107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 11,
+        "time": [
+          5,
+          50507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 12,
+        "time": [
+          5,
+          52907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 13,
+        "time": [
+          5,
+          55307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 14,
+        "time": [
+          5,
+          57707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 15,
+        "time": [
+          5,
+          60107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 16,
+        "time": [
+          5,
+          62507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 17,
+        "time": [
+          5,
+          64907
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 18,
+        "time": [
+          5,
+          67307
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 19,
+        "time": [
+          5,
+          69707
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 20,
+        "time": [
+          5,
+          72107
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      },
+      {
+        "step": 21,
+        "time": [
+          5,
+          74507
+        ],
+        "status": "observed_after_submission_not_verified_completed"
+      }
+    ],
+    "in_progress": [
+      {
+        "step": 22,
+        "time": [
+          5,
+          76907
+        ],
+        "status": "advancing_unconfirmed"
+      }
+    ]
+  },
+  "experiment_status": "in_progress",
+  "note": "Snapshot copies are read-only evidence; any in-progress decision is preserved as recorded. The active source files were not modified."
+}

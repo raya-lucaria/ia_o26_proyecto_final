@@ -1,0 +1,67 @@
+{
+  "network": {
+    "episodes": 16,
+    "mean_survival": 60.125,
+    "median_survival": 65.5,
+    "capped_fraction": 0.5,
+    "food_unmet_mean": 49.0625,
+    "hydration_unmet_mean": 2.3125,
+    "invalid_actions": 0,
+    "search_transitions": 0,
+    "wall_seconds": 0.44852119986899197,
+    "cpu_seconds": 0.40625,
+    "peak_rss_bytes": 181743616
+  },
+  "puct": {
+    "episodes": 16,
+    "mean_survival": 60.125,
+    "median_survival": 65.5,
+    "capped_fraction": 0.5,
+    "food_unmet_mean": 49.0625,
+    "hydration_unmet_mean": 2.3125,
+    "invalid_actions": 0,
+    "search_transitions": 71354,
+    "wall_seconds": 220.2921202001162,
+    "cpu_seconds": 209.015625,
+    "peak_rss_bytes": 181731328
+  },
+  "threshold": {
+    "episodes": 16,
+    "mean_survival": 57,
+    "median_survival": 65.5,
+    "capped_fraction": 0.5,
+    "food_unmet_mean": 44.625,
+    "hydration_unmet_mean": 0,
+    "invalid_actions": 0,
+    "search_transitions": 0,
+    "wall_seconds": 0.33573059987975284,
+    "cpu_seconds": 0.328125,
+    "peak_rss_bytes": 181735424
+  },
+  "uct": {
+    "episodes": 16,
+    "mean_survival": 60.375,
+    "median_survival": 65.5,
+    "capped_fraction": 0.5,
+    "food_unmet_mean": 53,
+    "hydration_unmet_mean": 0.75,
+    "invalid_actions": 0,
+    "search_transitions": 75102,
+    "wall_seconds": 169.71472930005984,
+    "cpu_seconds": 161.515625,
+    "peak_rss_bytes": 181817344
+  },
+  "wait": {
+    "episodes": 16,
+    "mean_survival": 36.6875,
+    "median_survival": 27.0,
+    "capped_fraction": 0,
+    "food_unmet_mean": 33.875,
+    "hydration_unmet_mean": 18.4375,
+    "invalid_actions": 0,
+    "search_transitions": 0,
+    "wall_seconds": 0.19513360015116632,
+    "cpu_seconds": 0.25,
+    "peak_rss_bytes": 181735424
+  }
+}

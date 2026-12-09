@@ -1,0 +1,32 @@
+{
+  "schema": "v2c_real_calibration_protocol_v1",
+  "frozen_local_date": "2026-12-07",
+  "source_commits": {
+    "final_v2c": "52eed9025ae8aee722802125915d2428de6c8816",
+    "real_game_integration": "ca633717dc1ca04400cde80dadffb8eeb8d959de",
+    "hermy_evidence_reference": "babf33f"
+  },
+  "policies": [
+    "v1_portable",
+    "v2c_direct",
+    "v2c_adapted"
+  ],
+  "case_ids": [
+    "real_alondra_region3_readonly",
+    "synthetic_scarce_food",
+    "synthetic_scarce_drinks",
+    "synthetic_container_shortage",
+    "synthetic_inaccessible_resources",
+    "synthetic_incomplete_workshops",
+    "synthetic_blocked_pending_order"
+  ],
+  "real_record_count": 1,
+  "synthetic_control_count": 6,
+  "max_seconds": 14400,
+  "decision_cadence_days": 1,
+  "final_evaluation_seeds_used": false,
+  "hyperparameter_optimization": false,
+  "dfhack_connection": false,
+  "mutation_allowed": false,
+  "claim_boundary": "offline interface compatibility only; not survival evidence"
+}
