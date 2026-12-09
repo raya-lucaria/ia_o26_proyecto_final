@@ -22,7 +22,7 @@ Compila el jugador de entrenamiento desde el menú de Unity antes de ejecutar lo
 
 Añade esta carpeta como proyecto en Unity Hub con Unity **6000.3.18f1** y abre **GangFight → Abrir arena jugable**, o abre directamente [Play.unity](Assets/GangFight/Scenes/Play.unity). Pulsa **▶ Play** y haz clic dentro de la pestaña **Game**. También puedes compilar el juego con **GangFight → Compilar → macOS** y abrir `builds/macOS/GangFight.app`. La primera vez que abras el proyecto ejecuta **GangFight → Configurar gráficos y controles** si Unity no encuentra el pipeline URP.
 
-El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. Se incluyen **OZY_NN** (`model:OZY_NN`, red densa entrenada durante cinco millones de decisiones) y **LSTM** (`model:Lstm128`, modelo recurrente de validación técnica de 32.834 decisiones). Ambas se ejecutan localmente en Unity y se eligen en los lugares de CPU. Para iniciar directamente contra una red, usa `--gf-opponents model:OZY_NN` o `--gf-opponents model:Lstm128`. Con los pesos MiniZero del repositorio también aparecen **MiniZero**, **MiniZero red sola**, **MiniZero v2** y **MiniZero v3**, que solo juegan duelos 1 contra 1 en la plataforma. Hay ocho luchadores, muñecos de masa blandos y bamboleantes, cada uno con su traje: Chile (luchador enmascarado con cinturón de campeón), Marea (marinero de camiseta a rayas y pañoleta), Elote (elotero con gorra, bigote y mandil), Jacaranda (abuelita con chongo, lentes y rebozo), Nopal (futbolista con cinta en la frente y calcetas rojas), Pitaya (bailarina folclórica con trenzas, flor y falda amplia), Obsidiana (charro de sombrero ancho, moño y botonadura de plata) y Cempasúchil (catrina de cara pintada y sombrero con cempasúchiles). Tienen cabeza grande, cuerpo de pera, brazos y piernas que se doblan en codos y rodillas, manos de mitón y ojos sencillos que cambian con lo que pasa en la pelea. Los brazos cuelgan sueltos y se mecen al caminar, la cabeza se bambolea, el paso se contonea y en una caída larga levantan los brazos. Con un lugar seleccionado, **Enter** o **A**/**✕** (o un clic en el nombre) abre su vestidor: luchador (sin repetir), color del traje y tono de la masa, con la cámara de frente al luchador; **Enter** o **B**/**○** lo cierra. Si eliges **Jugar** con un mando, ese mando es J1; en la preparación, cualquier otro mando entra con **A**/**✕** en el primer lugar libre. Esc, Start u Options pausan la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
+El juego empieza en una pantalla de título con una pelea de CPUs de fondo. **Jugar** abre la preparación de la pelea: elige el escenario, quién ocupa cada uno de los cuatro lugares y cuántas rondas hacen falta para ganar. Cada lugar puede quedar vacío o ser una CPU fácil, normal o difícil (las CPU cargan y avientan rivales, saltan entre plataformas lanzándose con las manos por delante y trepan bordes cuando se atoran), el teclado completo, la mitad izquierda o derecha del teclado, o un mando. **Treashure hunter** (`model6:TreashureHunter`) es la red recurrente de 130.473.926 decisiones y se elige en los lugares de CPU. **AlphaTemp** está disponible para duelos 1 contra 1 en Plataforma. Hay ocho luchadores, muñecos de masa blandos y bamboleantes, cada uno con su traje: Chile (luchador enmascarado con cinturón de campeón), Marea (marinero de camiseta a rayas y pañoleta), Elote (elotero con gorra, bigote y mandil), Jacaranda (abuelita con chongo, lentes y rebozo), Nopal (futbolista con cinta en la frente y calcetas rojas), Pitaya (bailarina folclórica con trenzas, flor y falda amplia), Obsidiana (charro de sombrero ancho, moño y botonadura de plata) y Cempasúchil (catrina de cara pintada y sombrero con cempasúchiles). Tienen cabeza grande, cuerpo de pera, brazos y piernas que se doblan en codos y rodillas, manos de mitón y ojos sencillos que cambian con lo que pasa en la pelea. Los brazos cuelgan sueltos y se mecen al caminar, la cabeza se bambolea, el paso se contonea y en una caída larga levantan los brazos. Con un lugar seleccionado, **Enter** o **A**/**✕** (o un clic en el nombre) abre su vestidor: luchador (sin repetir), color del traje y tono de la masa, con la cámara de frente al luchador; **Enter** o **B**/**○** lo cierra. Si eliges **Jugar** con un mando, ese mando es J1; en la preparación, cualquier otro mando entra con **A**/**✕** en el primer lugar libre. Esc, Start u Options pausan la pelea; desde la pausa se reinicia la ronda o se vuelve al menú. Al final de la partida, la pantalla de campeón muestra los KO dados y los rivales que sacó cada luchador.
 
 La interfaz se ve como un cartel de pelea impreso: papel crema, tinta casi negra y tres tintas planas (rosa, amarillo y azul), sombras duras en vez de brillos, tipografía condensada de cartel y movimientos de resorte. Todo se dibuja por código, sin imágenes importadas (`GameHud.Style.cs`). La portada escribe el nombre del juego en algo que ya pertenece a cada escenario, con su propia forma y tamaño (`TitleSigns.cs`): tallado en una lápida rota al fondo del cenote, en el arco de flores de una trajinera, en los ríos de lava que bajan por el volcán, en nubes sobre la azotea, impreso en la lona del ring, en velas encendidas dentro de los nichos de la pirámide, en las vigas del puente colgante, en banderines de fiesta en el ITAM y en globos sobre la plataforma. La preparación es un vestíbulo: los luchadores sentados esperan de pie en el escenario elegido, cada uno arriba de su tarjeta, y con su mando o su mitad del teclado pueden alzar los brazos, golpear y patear (no caminar ni saltar, que el menú usa esos controles). Las escenas cambian detrás de franjas de papel de colores en vez de un fundido a negro.
 
@@ -30,12 +30,12 @@ La interfaz se ve como un cartel de pelea impreso: papel crema, tinta casi negra
 |---|---|---|---|---|---|
 | Moverse | W A S D | W A S D | Flechas | Stick izq. o cruceta | Stick izq. o cruceta |
 | Saltar | Espacio | Espacio | Shift der. o Enter | A | ✕ |
-| Mano izquierda | J | Q | J | LT | L2 |
-| Mano derecha | L | E | L | RT | R2 |
+| Mano izquierda | J | Q | J | LB | L1 |
+| Mano derecha | L | E | L | RB | R1 |
 | Alzar brazos · trepar | I | R | I | Y | △ |
-| Cabezazo | K | F | K | RB o LB | R1 o L1 |
+| Cabezazo | K | F | K | B | ○ |
 | Patada | , | C | , | X | □ |
-| Girar para lanzar (mantener) | E | X | . | B | ○ |
+| Girar para lanzar | E (mantener) | X (mantener) | . (mantener) | Stick izquierdo | Stick izquierdo |
 | Pausa | Esc o P | Esc o P | Esc o P | Menú (Start) | Options |
 
 **M** enciende o apaga la música y **Alt+Enter** o **Cmd+F** alterna la pantalla completa; ambas opciones también están en la pausa.
@@ -75,18 +75,18 @@ Funcionan los mandos de Xbox One y Series, de PS5 (DualSense y DualSense Edge) y
 
 - **Quién juega:** si eliges **Jugar** con un mando, ese mando es J1 y toma el lugar del teclado. En la preparación, otro mando entra con **A**/**✕** en un lugar libre o en el de una CPU. Cada lugar queda ligado a su mando, aunque otros se conecten o desconecten.
 - **Movimiento:** el stick y la cruceta mueven en ocho direcciones medidas respecto a la cámara, así que arriba en el stick es arriba en la pantalla aunque la cámara del escenario esté girada. Si sostienes el stick justo entre dos direcciones, el luchador no titubea entre ellas.
-- **Manos:** los gatillos agarran con menos de un tercio de su recorrido y sueltan un poco por debajo de donde agarraron, para que un dedo apoyado no abra y cierre la mano. Un toque rápido golpea.
-- **Cabezazo con cualquier bumper:** RB o LB (R1 o L1), para dar cabezazos con la mano que no está agarrando.
-- **Pausa:** Start/Options o Esc pausan; **B**/**○** o CONTINUAR regresan a la pelea. El botón con el que sales de la pausa no hace saltar ni girar al luchador.
+- **Distribución de combate estilo Gang Beasts:** **A** salta, **X** patea, **B** da un cabezazo y **Y** alza los brazos o levanta lo agarrado. En PlayStation corresponden a **✕**, **□**, **○** y **△**.
+- **Manos:** **LB/RB** (**L1/R1**) controlan por separado la mano izquierda y derecha: toca para golpear y mantén para agarrar. Mantén ambas y **Y/△** para levantar. LT/RT no tienen acción de combate asignada.
+- **Pausa:** Start/Options o Esc pausan; **B**/**○** o CONTINUAR regresan a la pelea. El botón con el que sales de la pausa no hace saltar ni dar un cabezazo al luchador.
 - **Si se desconecta un mando** a media pelea, el juego se pausa y dice qué jugador se quedó sin mando. Al reconectarlo vuelve solo a su luchador; también puedes pulsar **A**/**✕** en otro mando libre para tomar su lugar. La preparación no deja empezar si un lugar de mando no tiene mando conectado. En una partida en red, la computadora que se une no pausa la pelea: ese luchador suelta todo hasta que su mando vuelve o se conecta otro, que lo toma solo.
 - **Vibración y luces:** los mandos vibran con los golpes, las caídas y el volcán. En los de PlayStation, la barra de luz toma el color de tu luchador, y las luces de jugador del DualSense marcan J1 a J4. Unity solo envía la vibración y la luz del DualSense por USB; por Bluetooth el juego manda él mismo el reporte Bluetooth del DualSense (0x31 con CRC32). En Mac, los mandos de Xbox por Bluetooth vibran con su reporte HID; por cable usan la vibración de Unity, que en Mac puede no funcionar.
 - **Diagnóstico:** la pantalla **Controles** lista los mandos que el juego detecta. Si un mando no aparece ahí, el problema está en la conexión (emparejamiento, cable o permisos del sistema), no en el juego.
 
-Para lanzar girando, agarra un rival u objeto con uno o ambos gatillos, mantén **B** (**○**) y suelta los gatillos durante el giro. En teclado se gira con **E**, **X** o **.** según la mitad. Con un objeto en las manos, el luchador gira sobre su sitio y el objeto pasa alrededor de su torso. Al soltarlo durante el giro, sale en la dirección que llevaba en ese momento.
+Para lanzar, agarra al rival u objeto con **LB/RB**, alza los brazos con **Y** y suelta las manos para lanzarlo. Da impulso y gira cambiando la dirección del stick izquierdo mientras lo sujetas; **B** siempre es cabezazo y no activa un giro automático. En teclado se conserva el giro automático manteniendo **E**, **X** o **.** según la mitad. Esta distribución adapta los controles básicos de combate de Gang Beasts a las acciones que ya ofrece GangFight; no añade sus mecánicas de correr, agacharse ni cambio de cámara.
 
-La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o sufrir un KO, suelta los botones y gatillos antes de volver a usarlos. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico. El proyecto usa **Input System 1.19** con ambos sistemas de entrada activos; Unity descarga el paquete al abrir el proyecto, y si estaba abierto durante el cambio hay que cerrarlo y volver a abrirlo.
+La zona muerta ignora pequeñas desviaciones del stick. Al reiniciar la ronda o sufrir un KO, suelta los botones antes de volver a usarlos. Los mandos HID genéricos que Unity identifica únicamente como joystick necesitan un mapeo específico. El proyecto usa **Input System 1.19** con ambos sistemas de entrada activos; Unity descarga el paquete al abrir el proyecto, y si estaba abierto durante el cambio hay que cerrarlo y volver a abrirlo.
 
-La comprobación **GangFight → Pruebas → Controles de mando** usa mandos virtuales (genérico, DualSense, Xbox y Switch Pro) para revisar botones, toques rápidos, agarres independientes con su histéresis, zona muerta, las ocho direcciones con la cámara, el cabezazo con LB, el giro, el botón que sale de la pausa, la desconexión y que cada mando siga con su luchador cuando otro se va. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`.
+La comprobación **GangFight → Pruebas → Controles de mando** usa mandos virtuales (genérico, DualSense, Xbox y Switch Pro) para revisar botones, toques rápidos, agarres independientes con LB/RB, zona muerta, las ocho direcciones con la cámara, el cabezazo con B sin giro automático, el botón que sale de la pausa, la desconexión y que cada mando siga con su luchador cuando otro se va. Desde un Editor también se ejecuta con `-batchmode -nographics -quit -projectPath "$PWD" -executeMethod GangFight.Editor.ControllerChecks.Run -logFile -`; debe imprimir `GANGFIGHT_CONTROLLER_OK`.
 
 Para revisar el flujo completo sin hardware, `--gf-pad-script` (con `-batchmode`) juega con un DualSense y un Xbox virtuales: abre Controles, entra con ✕ como J1, se une el Xbox, camina, pausa y reanuda sin saltar, desconecta el Xbox y otro mando toma su lugar. Imprime `GANGFIGHT_PADS_OK`, y con `--gf-capture DIR --gf-capture-at 9999` guarda una captura de cada pantalla. `dotnet run --project tests/Rules.csproj` prueba además las direcciones del stick, la mezcla de vibración y los reportes HID (el CRC32 se compara con zlib). La vibración, la barra de luz y las luces de jugador solo se pueden comprobar con mandos físicos.
 
@@ -166,17 +166,15 @@ Todo se genera por código: mallas, texturas de los escenarios, sonidos y músic
 
 Se entrena con un simulador propio (`--gf-mode dojo`, sin ML-Agents) y PyTorch. La explicación completa, con la bitácora y las pruebas, está en [docs/Jaguar.md](docs/Jaguar.md). La lista de todas las redes del proyecto, en orden de fuerza, está en [docs/Redes.md](docs/Redes.md).
 
-## Recompensa completa
+## Treashure hunter
 
-El selector de CPU incluye **Recompensa completa**, la política recurrente V6 del piloto Brawl. Puedes iniciar un duelo directo en macOS desde el repositorio.
+**Treashure hunter** es la política recurrente V6 del paso **130.473.926**, entrenada en la última continuación contra Jaguar fase 10. Puedes iniciar una partida desde el ejecutable de macOS.
 
 ```sh
-builds/macOS/GangFight.app/Contents/MacOS/GangFight --gf-opponents model6:RecompensaCompleta --gf-stage plataforma
+builds/macOS/GangFight.app/Contents/MacOS/GangFight --gf-play --gf-seats keyboard,model6:TreashureHunter --gf-stage plataforma
 ```
 
-Los pesos de la semilla 41 se eligieron dentro de este perfil por validación. El selector también incluye **Recompensa completa +30 M** con el rol `model6:RecompensaCompleta30M`. El registro incluye los cuatro perfiles y las semillas 41, 51 y 61. [Resultados del piloto](entrenamientos.md#ppo--recompensas-en-duelos-brawl--5-y-6-de-diciembre-de-2026)
-
-[Resultados de la continuación de +30 M](entrenamientos.md#ppo--continuación-de-recompensa-completa-con-cargo-por-caída--6-y-7-de-diciembre-de-2026)
+Las ocho políticas previas de esta línea se conservan para reproducir los experimentos. Las opciones **macOS para entrenamiento** y **Linux para entrenamiento** las incorporan al jugador de entrenamiento para que sus roles históricos sigan disponibles. [Registro de entrenamiento](entrenamientos.md#ppo--recompensa-completa-contra-jaguar--8-y-9-de-diciembre-de-2026)
 
 ## Bot genético: reglas con genes evolucionados
 
@@ -193,7 +191,7 @@ El bot juega con los mismos 10 controles que una persona y decide a 25 Hz. Para 
 --gf-opponents genetic:S46g300
 ```
 
-Para verlos pelear sin jugar, `--gf-seats` acepta roles además de `cpu1`, `cpu3` y demás. Por ejemplo, `--gf-play --gf-seats genetic:S45g400,genetic:Grupo,genetic:Duelo,cpu3` arma una pelea solo de CPUs con los tres bots genéticos. También acepta `model:OZY_NN`.
+Para verlos pelear sin jugar, `--gf-seats` acepta roles además de `cpu1`, `cpu3` y demás. Por ejemplo, `--gf-play --gf-seats genetic:S46g300,genetic:Grupo,genetic:S48,cpu3` arma una pelea solo de CPUs con los tres bots genéticos del selector. También acepta `model6:TreashureHunter`.
 
 Los genomas son JSON legibles en `Assets/GangFight/Resources/Genomes/`. Un archivo `Genomes/<Nombre>.json` junto al ejecutable tiene prioridad, y `genetic:<Nombre>` lo carga sin recompilar.
 
@@ -374,6 +372,11 @@ En la prueba final, la seleccionada ganó 74/160 frente a 63/160 de v2 y cayó 3
 La candidata está disponible para duelos como **MiniZero v2** en la preparación de la pelea. Se entrenó desde cero durante 512 episodios con física real y se evaluó en 120 rondas separadas: ganó 16/20 contra el pasivo normal y 8/20 contra el perseguidor, frente a 0/20 y 3/20 de la v1 en las mismas condiciones. Es un calentamiento actor-critic con recompensa auxiliar; aún no entrena con MCTS ni autojuego AlphaZero.
 
 [Entrenamiento, método y límites](docs/MiniZero_v2_entrenamiento.md) · [Resultados completos](training/minizero/physx-v2-seed42/RESULTADOS.md). El menú **GangFight → Entrenamiento → Entrenar MiniZero v2 en fisica real** ejecuta la corrida; conserva los archivos existentes. Los pesos y las opciones v1 permanecen disponibles. La candidata usa el rol `minizero-v2-policy`.
+
+
+### AlphaTemp: modelo actual de nuestra familia
+
+La única opción de esta familia en la preparación de la pelea es **AlphaTemp** (rol `alphatemp`), que reemplaza a Alpha de borde. Usa una respuesta densa de 348 entradas con temperatura y un proxy de 347 entradas; ambos modelos vienen incluidos. Solo admite duelos 1v1 en Plataforma. Los CPU, Jaguar, genéticos y modelos de los compañeros se conservan. [Arquitectura, selección y límites](docs/AlphaTemp.md). Las secciones de MiniZero/Albatross anteriores se conservan como historial de investigación; sus nombres no son opciones adicionales del selector actual.
 
 ## Minibenchmark AlphaZero adaptado (MiniZero v1)
 

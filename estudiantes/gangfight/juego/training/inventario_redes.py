@@ -49,14 +49,18 @@ def familia(nombre):
     return "NN V4 (526 entradas)"
 
 
+def en_el_juego(nombre):
+    return nombre.startswith("Assets/GangFight/Resources/Policies/")
+
+
 def main():
     filas, por_huella = [], defaultdict(list)
     for nombre, datos in redes():
         huella = hashlib.sha256(datos).hexdigest()
         por_huella[huella].append(nombre)
-        filas.append([nombre, familia(nombre), nombre.startswith("Assets/"), len(datos), huella])
+        filas.append([nombre, familia(nombre), en_el_juego(nombre), len(datos), huella])
     # De cada grupo de copias se conserva la que usa el juego; si ninguna lo hace, la de ruta más corta.
-    original = {h: min(n, key=lambda x: (not x.startswith("Assets/"), len(x), x)) for h, n in por_huella.items()}
+    original = {h: min(n, key=lambda x: (not en_el_juego(x), len(x), x)) for h, n in por_huella.items()}
     with open(RAIZ / "docs/Redes.csv", "w", newline="", encoding="utf-8") as archivo:
         tabla = csv.writer(archivo)
         tabla.writerow(["archivo", "familia", "en_el_juego", "bytes", "copia_exacta_de", "sha256"])

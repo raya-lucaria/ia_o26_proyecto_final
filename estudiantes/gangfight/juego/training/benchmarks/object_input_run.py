@@ -55,6 +55,13 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def policy_path(project, relative):
+    assets = project / "Assets/GangFight"
+    resource = assets / "Resources/Policies" / relative
+    archived = assets / "Editor/ArchivedPolicies" / relative
+    return archived if not resource.is_file() and archived.is_file() else resource
+
+
 def prepare(output, player, total, project_snapshot, arenas):
     if platform.system() != "Darwin" or platform.machine() != "arm64":
         raise RuntimeError("El entrenamiento requiere Python nativo macOS ARM64.")

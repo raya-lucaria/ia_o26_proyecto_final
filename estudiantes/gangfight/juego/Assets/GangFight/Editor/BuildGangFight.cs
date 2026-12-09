@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
@@ -11,6 +12,9 @@ namespace GangFight.Editor
     {
         private const string PlayScene = "Assets/GangFight/Scenes/Play.unity";
         private const string TrainingScene = "Assets/GangFight/Scenes/Training.unity";
+        private const string ArchivedPolicies = "Assets/GangFight/Editor/ArchivedPolicies";
+        private const string PlayablePolicies = "Assets/GangFight/Resources/Policies";
+        private const string GeneratedPolicies = "Assets/GangFight/GeneratedTrainingPolicies";
 
         [MenuItem("GangFight/Abrir arena jugable")]
         public static void OpenArena()
@@ -53,10 +57,56 @@ namespace GangFight.Editor
                 locationPathName = destination,
                 options = BuildOptions.StrictMode
             };
-            BuildReport result = BuildPipeline.BuildPlayer(request);
-            if (result.summary.result != BuildResult.Succeeded)
-                throw new InvalidOperationException($"La compilación de {target} terminó con {result.summary.result}.");
+            ClearGeneratedPolicies();
+            try
+            {
+                if (training)
+                    StageArchivedPolicies();
+                BuildReport result = BuildPipeline.BuildPlayer(request);
+                if (result.summary.result != BuildResult.Succeeded)
+                    throw new InvalidOperationException($"La compilación de {target} terminó con {result.summary.result}.");
+            }
+            finally
+            {
+                ClearGeneratedPolicies();
+            }
             Debug.Log($"GANGFIGHT_BUILD_OK {destination}");
+        }
+
+        private static void StageArchivedPolicies()
+        {
+            var copies = Directory.GetFiles(ArchivedPolicies, "*.onnx", SearchOption.AllDirectories)
+                .Select(path => path.Replace('\\', '/'))
+                .Select(path => (source: path, relative: path.Substring(ArchivedPolicies.Length + 1)))
+                // Evaluation projects can provide their own frozen weights under the same role.
+                .Where(file => !File.Exists($"{PlayablePolicies}/{file.relative}"))
+                .Select(file => (file.source, target: $"{GeneratedPolicies}/Resources/Policies/{file.relative}"))
+                .ToArray();
+            foreach (var file in copies)
+                Directory.CreateDirectory(Path.GetDirectoryName(file.target));
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (var file in copies)
+                    if (!AssetDatabase.CopyAsset(file.source, file.target))
+                        throw new IOException($"No se pudo preparar la política histórica {file.source}.");
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        }
+
+        private static void ClearGeneratedPolicies()
+        {
+            if (!Directory.Exists(GeneratedPolicies))
+                return;
+            if (!AssetDatabase.IsValidFolder(GeneratedPolicies))
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            if (!AssetDatabase.DeleteAsset(GeneratedPolicies))
+                throw new IOException($"No se pudo limpiar {GeneratedPolicies}.");
         }
     }
 }

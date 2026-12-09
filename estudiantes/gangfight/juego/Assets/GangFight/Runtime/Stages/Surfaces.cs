@@ -36,18 +36,199 @@ namespace GangFight
         internal static readonly bool Profile = Array.IndexOf(Environment.GetCommandLineArgs(), "--gf-profile") >= 0;
         internal static float BakeSeconds;
 
+        // While true, bakes run on a worker thread and their textures fill in when they finish (Pump), so a stage can be
+        // built without stopping the game for its textures. The title's tour builds every stage this way as the game opens
+        // and changes stage behind a still picture; nothing reads these textures back, only materials sample them. A stage
+        // built the usual way that asks for a surface still on its way bakes it on the spot, as it always did.
+        internal static bool Deferred;
+
+        private sealed class Pixels
+        {
+            public Color32[] Albedo, Normals, Mask, Emission;
+            public float Seconds;
+        }
+
+        // A bake on its way. Taken: a stage built the usual way needed it at once and baked it itself.
+        private sealed class Job
+        {
+            public Surface Surface;
+            public string Key;
+            public Func<ParallelOptions, Pixels> Work;
+            public Task<Pixels> Task;
+            public volatile bool Taken;
+        }
+
+        private static readonly List<Job> pending = new();
+        // The albedo of every surface still on its way: a surface is ready once its albedo is not here.
+        private static readonly Dictionary<Texture2D, Job> baking = new();
+        // Background bakes go one after another, on half the cores: the frames keep drawing meanwhile.
+        private static Task queue = Task.CompletedTask;
+        private static TaskCompletionSource<bool> gate;
+        private static readonly ParallelOptions Everything = new(),
+            Background = new() { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount / 2) };
+        // The surfaces still on their way that were asked for since TrackNeeds, and what waits for which (WhenReady).
+        private static List<Texture2D> needs;
+        private static readonly List<(List<Texture2D> Needs, Action Then)> waiting = new();
+
         internal static Surface Bake(string key, int size, float metres, Recipe recipe, bool metal = false,
             bool glow = false, bool tile = true)
         {
             if (cache.TryGetValue(key, out Surface found) && found.Albedo)
+            {
+                if (baking.TryGetValue(found.Albedo, out Job queued))
+                {
+                    if (Deferred)
+                        needs?.Add(found.Albedo);
+                    else
+                        Take(queued);
+                }
                 return found;
+            }
+            Pixels now = Deferred ? null : Compute(size, metres, recipe, metal, glow, tile, Everything);
+            TextureWrapMode wrap = tile ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            var surface = new Surface
+            {
+                Albedo = Blank(size, false, wrap, key + " color"),
+                Normal = Blank(size, true, wrap, key + " normal"),
+                Mask = metal ? Blank(size, true, wrap, key + " metal") : null,
+                Emission = glow ? Blank(size, false, wrap, key + " glow") : null
+            };
+            cache[key] = surface;
+            if (now != null)
+            {
+                Fill(surface, key, now);
+                return surface;
+            }
+            var job = new Job { Surface = surface, Key = key, Work = options => Compute(size, metres, recipe, metal, glow, tile, options) };
+            job.Task = queue.ContinueWith(_ => job.Taken ? null : job.Work(Background), TaskScheduler.Default);
+            queue = job.Task;
+            pending.Add(job);
+            baking[surface.Albedo] = job;
+            needs?.Add(surface.Albedo);
+            return surface;
+        }
+
+        // A stage built the usual way cannot wait its turn: it bakes the surface now, on every core, and the worker skips it.
+        private static void Take(Job job)
+        {
+            job.Taken = true;
+            pending.Remove(job);
+            baking.Remove(job.Surface.Albedo);
+            Fill(job.Surface, job.Key, job.Work(Everything));
+            RunWaiting();
+        }
+
+        // Background bakes wait until Release: the stages built ahead of time as the game opens do not then compete with
+        // their own textures for the processor.
+        internal static void Hold()
+        {
+            if (gate != null)
+                return;
+            TaskCompletionSource<bool> opened = gate = new TaskCompletionSource<bool>();
+            queue = queue.ContinueWith(_ => (Task)opened.Task, TaskScheduler.Default).Unwrap();
+        }
+
+        internal static void Release()
+        {
+            gate?.TrySetResult(true);
+            gate = null;
+        }
+
+        // Starts noting which of the surfaces asked for are still on their way (see Needs).
+        internal static void TrackNeeds() => needs = new List<Texture2D>();
+
+        // The surfaces noted so far (all of those on their way if nothing is being noted); `stop` ends the noting.
+        internal static List<Texture2D> Needs(bool stop)
+        {
+            var list = new List<Texture2D>(needs ?? (IEnumerable<Texture2D>)baking.Keys);
+            if (stop)
+                needs = null;
+            return list;
+        }
+
+        internal static bool Ready(List<Texture2D> list)
+        {
+            foreach (Texture2D albedo in list)
+                if (baking.ContainsKey(albedo))
+                    return false;
+            return true;
+        }
+
+        // Runs `then` once every surface in `list` has its textures: now, or when the last one fills in (Pump).
+        internal static void WhenReady(List<Texture2D> list, Action then)
+        {
+            if (Ready(list))
+                then();
+            else
+                waiting.Add((list, then));
+        }
+
+        // Fills the textures of the background bakes that finished, a few milliseconds' worth per frame, and runs whatever
+        // was waiting for them (Atmosphere takes a stage's reflections then).
+        internal static void Pump()
+        {
+            if (pending.Count == 0)
+                return;
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            // They finish in order: stop at the first one still running.
+            while (pending.Count > 0 && pending[0].Task.IsCompleted && clock.ElapsedMilliseconds < 5)
+            {
+                Job job = pending[0];
+                pending.RemoveAt(0);
+                Finish(job);
+            }
+            RunWaiting();
+        }
+
+        private static void RunWaiting()
+        {
+            for (int i = 0; i < waiting.Count; i++)
+                if (Ready(waiting[i].Needs))
+                {
+                    Action then = waiting[i].Then;
+                    waiting.RemoveAt(i--);
+                    then();
+                }
+        }
+
+        private static void Finish(Job job)
+        {
+            baking.Remove(job.Surface.Albedo);
+            if (job.Task.IsFaulted)
+            {
+                Debug.LogException(job.Task.Exception);
+                return;
+            }
+            // A texture can only be gone if the game is closing.
+            if (job.Surface.Albedo && job.Task.Result != null)
+                Fill(job.Surface, job.Key, job.Task.Result);
+        }
+
+        private static void Fill(Surface surface, string key, Pixels pixels)
+        {
             float started = Time.realtimeSinceStartup;
+            Put(surface.Albedo, pixels.Albedo);
+            Put(surface.Normal, pixels.Normals);
+            if (surface.Mask)
+                Put(surface.Mask, pixels.Mask);
+            if (surface.Emission)
+                Put(surface.Emission, pixels.Emission);
+            float spent = pixels.Seconds + Time.realtimeSinceStartup - started;
+            BakeSeconds += spent;
+            if (Profile)
+                Debug.Log($"GANGFIGHT_BAKE {spent * 1000:F0}ms {surface.Albedo.width} {key}");
+        }
+
+        // Every texel of the recipe, its normal map from the height field, and the optional metal and glow layers.
+        private static Pixels Compute(int size, float metres, Recipe recipe, bool metal, bool glow, bool tile, ParallelOptions options)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
             int count = size * size;
             var albedo = new Color32[count];
             var mask = metal ? new Color32[count] : null;
             var emission = glow ? new Color32[count] : null;
             var height = new float[count];
-            Parallel.For(0, size, y =>
+            Parallel.For(0, size, options, y =>
             {
                 float v = (y + .5f) / size;
                 var texel = new Texel();
@@ -73,7 +254,7 @@ namespace GangFight
             // Slope of the height field: two texels apart, in metres.
             float scale = size / (2 * metres);
             var normals = new Color32[count];
-            Parallel.For(0, size, y =>
+            Parallel.For(0, size, options, y =>
             {
                 int up = tile ? (y + 1) % size : Math.Min(size - 1, y + 1);
                 int down = tile ? (y - 1 + size) % size : Math.Max(0, y - 1);
@@ -88,34 +269,23 @@ namespace GangFight
                         Byte(inverse * .5f + .5f), 255);
                 }
             });
-            TextureWrapMode wrap = tile ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
-            var surface = new Surface
-            {
-                Albedo = Upload(size, albedo, false, wrap, key + " color"),
-                Normal = Upload(size, normals, true, wrap, key + " normal"),
-                Mask = metal ? Upload(size, mask, true, wrap, key + " metal") : null,
-                Emission = glow ? Upload(size, emission, false, wrap, key + " glow") : null
-            };
-            cache[key] = surface;
-            float spent = Time.realtimeSinceStartup - started;
-            BakeSeconds += spent;
-            if (Profile)
-                Debug.Log($"GANGFIGHT_BAKE {spent * 1000:F0}ms {size} {key}");
-            return surface;
+            return new Pixels { Albedo = albedo, Normals = normals, Mask = mask, Emission = emission, Seconds = (float)clock.Elapsed.TotalSeconds };
         }
 
-        private static Texture2D Upload(int size, Color32[] pixels, bool linear, TextureWrapMode wrap, string name)
-        {
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, true, linear)
+        // A texture for a surface, filled when its bake finishes.
+        private static Texture2D Blank(int size, bool linear, TextureWrapMode wrap, string name) =>
+            new(size, size, TextureFormat.RGBA32, true, linear)
             {
                 name = name,
                 wrapMode = wrap,
                 filterMode = FilterMode.Trilinear,
                 anisoLevel = 8
             };
+
+        private static void Put(Texture2D texture, Color32[] pixels)
+        {
             texture.SetPixels32(pixels);
             texture.Apply(true, true);
-            return texture;
         }
 
         internal static byte Byte(float value) => (byte)(Mathf.Clamp01(value) * 255 + .5f);

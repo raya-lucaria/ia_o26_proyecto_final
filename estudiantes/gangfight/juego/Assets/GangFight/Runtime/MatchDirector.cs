@@ -53,6 +53,7 @@ namespace GangFight
             FighterAgent.ExperimentV5Role => "NN V5 +10 M",
             FighterAgent.CompleteRewardRole => "Recompensa completa",
             FighterAgent.CompleteReward30MRole => "Recompensa completa +30 M",
+            FighterAgent.TreashureHunterRole or FighterAgent.LegacyTreashureHunterRole => "Treashure hunter",
             _ => role.Substring(role.IndexOf(':') + 1)
         };
 
@@ -61,16 +62,16 @@ namespace GangFight
             FighterAgent.LstmRole or FighterAgent.RecurrentRole => "Red recurrente",
             FighterAgent.ExperimentV4Role => "Control · 526 entradas",
             FighterAgent.ExperimentV5Role => "Objetos · 565 entradas",
-            FighterAgent.CompleteRewardRole or FighterAgent.CompleteReward30MRole => "Red recurrente · 566 entradas",
+            FighterAgent.CompleteRewardRole or FighterAgent.CompleteReward30MRole or
+                FighterAgent.TreashureHunterRole or FighterAgent.LegacyTreashureHunterRole => "Red recurrente · 566 entradas",
             _ => "Red densa"
         };
 
         // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
-        private const string SessionMiniZeroRole = "minizero-v3-policy";
+        private const string SessionMiniZeroRole = "alphatemp";
         internal static readonly (string Role, string Name)[] MiniZeroRivals =
         {
-            ("minizero", "MiniZero"), ("minizero-policy", "MiniZero red sola"),
-            ("minizero-v2-policy", "MiniZero v2"), (SessionMiniZeroRole, "MiniZero v3")
+            (SessionMiniZeroRole, "AlphaTemp")
         };
 
         internal static string MiniZeroName(string role) => Array.Find(MiniZeroRivals, rival => rival.Role == role).Name;
@@ -207,6 +208,7 @@ namespace GangFight
             }
             hud = gameObject.AddComponent<GameHud>();
             hud.Connect(this, captureTarget ? view : null);
+            BeginTour(captureTarget ? view : null);
 
             string zoom = RunOptions.Read(args, "--gf-zoom");
             if (zoom != null)
@@ -282,6 +284,9 @@ namespace GangFight
             {
                 ShowAttract();
                 State = screen switch { "setup" => Phase.Setup, "controls" => Phase.Controls, "network" => Phase.Network, _ => Phase.Title };
+                // The title tours the stages: build the others now, while the game opens, so changing stage never waits.
+                if (State == Phase.Title)
+                    PrewarmTour();
             }
             // Scripted check with virtual pads; see PadScript.
             if (Array.IndexOf(args, "--gf-pad-script") >= 0)
@@ -495,6 +500,8 @@ namespace GangFight
             RetireArena();
             UseArena(new Arena(game.transform, Vector3.zero, options, 0, null, null, null, cast));
             titleSign = TitleSigns.Build(Arena, out titleShot);
+            // A new stage behind the title starts its stay in the tour.
+            tourSince = tourShownAt = Time.realtimeSinceStartup;
             rig.Orbit = true;
             Arena.ControlsLocked = false;
             for (int i = 0; i < 4; i++)
@@ -952,7 +959,7 @@ namespace GangFight
             foreach (var (role, _, _) in GeneticRivals)
                 if (Genetic.GenomeLibrary.Exists(role.Substring(8)))
                     options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
-            if (MiniZero.MiniZeroBot.AvailableV3)
+            if (MiniZero.MiniZeroBot.AvailableEdge)
                 options.Insert(rivals, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = SessionMiniZeroRole });
             if (JaguarBrain.Available)
                 options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = JaguarBrain.Role });
@@ -1000,6 +1007,8 @@ namespace GangFight
 
         private void Update()
         {
+            // Textures a stage of the title's tour left baking in the background arrive a few at a time.
+            Surfaces.Pump();
             UpdateNetwork();
             if (humans != null && !Paused)
             {
@@ -1018,6 +1027,7 @@ namespace GangFight
             UpdatePads();
             UpdateTransition();
             UpdateBackdrop();
+            UpdateTour();
             if (State == Phase.Setup && lobbySources != null)
                 foreach (ICommandSource source in lobbySources)
                     source.Poll();
@@ -1028,6 +1038,8 @@ namespace GangFight
             rig.ShotPosition = onTitle ? titleShot.Position : null;
             rig.ShotTarget = titleShot.Target;
             rig.ShotFov = titleShot.Fov;
+            // On tour, each stage's shot starts a little wider and slowly closes in on the name.
+            rig.ShotDolly = onTitle && Touring ? 1 + .05f * (1 - TourDolly) : 1;
             if (State == Phase.Setup && lobbySources != null && Arena.Places != null)
             {
                 KeepLobby();

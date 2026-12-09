@@ -1,3 +1,7 @@
 # Los experimentos y las políticas se verifican por checksum: en Windows deben quedar con LF, igual que en git.
 training/minizero/** text=auto eol=lf
 Assets/GangFight/Resources/Policies/** text=auto eol=lf
+Assets/GangFight/Resources/Policies/AlphaTemp/*.txt linguist-generated=true
+training/minizero/alphatemp-v1/*-frozen.txt linguist-generated=true
+training/minizero/alphatemp-v1/selected-response.txt linguist-generated=true
+training/minizero/alphatemp-v1/alpha-edge-20261208-original.txt linguist-generated=true

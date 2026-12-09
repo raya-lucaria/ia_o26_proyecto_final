@@ -249,12 +249,13 @@ namespace GangFight
         }
 
         private static bool IsMiniZero(string role) =>
-            role is "minizero" or "minizero-policy" or "minizero-random" or "minizero-v2-policy" or "minizero-v3-policy";
+            role is "minizero" or "minizero-policy" or "minizero-random" or "minizero-v2-policy" or "minizero-v3-policy"
+                or "alphatemp" or "minizero-edge-policy";
 
         private static bool ValidRole(string role) => role is
             "keyboard" or "learn" or "dojo" or "passive" or "random" or "chase" or "edge" or "brawler" or "genetic" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
-            "minizero-v2-policy" or "minizero-v3-policy" or "jaguar" ||
+            "minizero-v2-policy" or "minizero-v3-policy" or "alphatemp" or "minizero-edge-policy" or "jaguar" ||
             ModelRoles.IsModelRole(role) ||
             // Bot de reglas con genes evolucionados: carga Resources/Genomes/<Nombre>.json.
             role.StartsWith("genetic:", StringComparison.Ordinal) && role.Length > 8;

@@ -1,14 +1,16 @@
 # Registro de entrenamiento de GangFight
 
-Actualizado el 7 de diciembre de 2026.
+Actualizado el 9 de diciembre de 2026.
 
 | Línea | Base acordada | Última versión disponible | Presupuesto medido |
 | --- | --- | --- | --- |
 | **NN · PPO, 3×512 Swish** | Checkpoint denso de **8.860.119 decisiones** derivado de OZY_NN de 5 M | **NN 18,86 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4/checkpoint.pt) | **10.000.147 decisiones nuevas** en **2 h 53 min 52 s** de proceso durante la corrida nocturna |
 | **NN + LSTM · PPO, 2×512 Swish + LSTM de 128** | Transferencia de las dos primeras capas de **OZY_NN de 5 M** al actor y al crítico recurrentes | **NN + LSTM 10 M** · [ONNX final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx) · [checkpoint final](results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4/checkpoint.pt) | **10.000.050 decisiones nuevas** en **2 h 58 min 35 s** de proceso durante la corrida nocturna |
-| **LSTM · PPO de recompensas para duelos** | LSTM V5 de +30 M con una entrada adicional de reloj | **Recompensa completa**, semilla 41 · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) | **25.001.387 decisiones nuevas** entre 12 ramas, **11 h 35 min** de proceso |
-| **LSTM V6 · continuación con cargo por caída** | Recompensa completa, semilla 41, paso **2.083.386** | **Recompensa completa +30 M**, paso **32.083.461** · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) | **30.000.075 decisiones nuevas**, **12 h 56 min** de proceso |
+| **LSTM · PPO de recompensas para duelos** | LSTM V5 de +30 M con una entrada adicional de reloj | **Recompensa completa**, semilla 41 · [ONNX histórico](Assets/GangFight/Editor/ArchivedPolicies/V6/RecompensaCompleta.onnx) | **25.001.387 decisiones nuevas** entre 12 ramas, **11 h 35 min** de proceso |
+| **LSTM V6 · continuación con cargo por caída** | Recompensa completa, semilla 41, paso **2.083.386** | **Recompensa completa +30 M**, paso **32.083.461** · [ONNX histórico](Assets/GangFight/Editor/ArchivedPolicies/V6/RecompensaCompleta30M.onnx) | **30.000.075 decisiones nuevas**, **12 h 56 min** de proceso |
+| **LSTM V6 · continuación contra Jaguar fase 10** | Recompensa completa, semilla 41, paso **85.940.148** | **Treashure hunter**, paso **130.473.926** · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/TreashureHunter.onnx) | **44.533.778 decisiones nuevas**, **10 h de reloj** |
 | **MiniZero · familia AlphaZero adaptada** | Genealogía propia. La v3 continúa los pesos de MiniZero v2 | **MiniZero v3** en Unity, [V3Selected.txt](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt). El [piloto de planificación](training/minizero/planning-cooperative-evaluated/RESULTADOS.md) es la iteración experimental posterior de esta rama | **4 min 13 s** de trabajo medido para v3, incluido entrenamiento, validación y prueba. Se entrenaron **3 × 768 episodios** y se publicó el checkpoint de 512 episodios de la semilla 43 |
+| **AlphaTemp · red densa con temperatura** | Proxy congelado 347×64 y transferencia a respuesta 348×64 | **AlphaTemp**, checkpoint 32 seleccionado con validation · [Respuesta](Assets/GangFight/Resources/Policies/AlphaTemp/Response.txt) · [Proxy](Assets/GangFight/Resources/Policies/AlphaTemp/Proxy.txt) | **96 partidas**, **5,293 ejemplos**, **1 h 3 min 51 s** de ejecución con validación |
 | **Algoritmo genético · reglas con genes y maniobras** | Semillas de `chase` y `edge`, más maniobras al azar. La próxima corrida parte de **Genético duelo** y **Genético grupo** | [Duelo.json](Assets/GangFight/Resources/Genomes/Duelo.json) y [Grupo.json](Assets/GangFight/Resources/Genomes/Grupo.json) en Unity. Cada genoma es el estado completo: no hay checkpoint aparte | **4 h 51 min** de evolución en dos corridas, **588.800 rondas** simuladas |
 
 | **Jaguar · PPO con autojuego y LoRA, 3×512 Swish** | Pesos aleatorios, con entradas nuevas (343). Las redes anteriores entrenaron como rivales | **Jaguar** en Unity, [Jaguar.onnx](Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx). Explicación y bitácora en [docs/Jaguar.md](docs/Jaguar.md) | **444.448.239 decisiones** en **7 h 24 min**, semilla 41 |
@@ -19,7 +21,7 @@ En MiniZero se registran **episodios** y el tipo de tiempo informado. Algunas ci
 
 ## NN · OZY_NN
 
-La línea principal arrancó con pesos aleatorios, 526 observaciones V4, ocho ramas discretas de acción y semilla 41. El simulador usó CPU, dos procesos y cuatro arenas por proceso. Las evaluaciones congeladas y las curvas hasta 5 M están en el [resumen de la corrida](results/v1-512x3-continuacion-68min-2026-11-25-s41/summary.json) y en el [CSV de TensorBoard](results/v1-512x3-continuacion-68min-2026-11-25-s41/training-curves.csv). El rival jugable sigue siendo [OZY_NN de 5 M](Assets/GangFight/Resources/Policies/V4/OZY_NN.onnx).
+La línea principal arrancó con pesos aleatorios, 526 observaciones V4, ocho ramas discretas de acción y semilla 41. El simulador usó CPU, dos procesos y cuatro arenas por proceso. Las evaluaciones congeladas y las curvas hasta 5 M están en el [resumen de la corrida](results/v1-512x3-continuacion-68min-2026-11-25-s41/summary.json) y en el [CSV de TensorBoard](results/v1-512x3-continuacion-68min-2026-11-25-s41/training-curves.csv). La exportación de ese hito es [OZY_NN de 5 M](Assets/GangFight/Editor/ArchivedPolicies/V4/OZY_NN.onnx).
 
 | Corrida | Punto de partida | Decisiones nuevas | Total del checkpoint | Tiempo medido |
 | --- | --- | ---: | ---: | ---: |
@@ -68,7 +70,7 @@ La NN llegó al último bloque con **4,58 puntos porcentuales** más de victoria
 
 El piloto existente **arrancó con pesos aleatorios**. Su red tiene dos capas densas de 512 unidades y una LSTM de 128. El historial se entrena en secuencias de 32 decisiones. La evaluación verificó la exportación ONNX, inferencia local en Unity y 12 reinicios de memoria al terminar episodios. Su control de las mismas capas densas entrenó **32.801 decisiones en 55 s**. El cómputo de ambas variantes sumó **2 min 00 s**. [Validación del piloto](results/v1-pasos-2-y-3-2026-11-26-s41/architecture-validation.json)
 
-La corrida nocturna inició desde un checkpoint recurrente nuevo con las primeras dos capas densas de OZY_NN de 5.000.011 decisiones copiadas al actor y al crítico. Se inicializaron la memoria, las cabezas de acción y valor y el optimizador. El aprendizaje PPO empezó en el paso cero con tasa inicial de `0,0003` y descenso lineal. El rival jugable [Lstm128.onnx](Assets/GangFight/Resources/Policies/V4/Lstm128.onnx) corresponde al piloto de 32.834 decisiones.
+La corrida nocturna inició desde un checkpoint recurrente nuevo con las primeras dos capas densas de OZY_NN de 5.000.011 decisiones copiadas al actor y al crítico. Se inicializaron la memoria, las cabezas de acción y valor y el optimizador. El aprendizaje PPO empezó en el paso cero con tasa inicial de `0,0003` y descenso lineal. La exportación histórica [Lstm128.onnx](Assets/GangFight/Editor/ArchivedPolicies/V4/Lstm128.onnx) corresponde al piloto de 32.834 decisiones.
 
 ### Hitos de la corrida recurrente
 
@@ -320,7 +322,7 @@ Se jugaron 9.600 rondas en Plataforma y Cenote contra CPU difícil y Genético d
 
 **Siguiente entrenamiento recomendado.** Priorizar recuperación de borde y regreso a suelo firme en Plataforma contra CPU difícil. Empezar con duelos emparejados que incluyan caídas bajo presión y caídas sin crédito. Comparar la base congelada y un piloto de recuperación con control a igual presupuesto, conservando victorias como criterio principal. Para decidir origen de pesos, hacer una prueba separada V6 desde +30 M frente a V6 aleatoria con la misma recompensa, semillas y presupuesto.
 
-**Publicación jugable.** `model6:RecompensaCompleta` usa la semilla 41, elegida dentro de Completa por el mayor resultado de validación (145/400). El corte nominal es 2.083.334, con 2.083.386 decisiones guardadas. El reloj de la red llega a cero a los 45 s durante el juego interactivo, que conserva su reglamento normal. El ONNX tiene SHA-256 `4a989d612b774455372a5e412de95c3f27881a6c42f0cb2cdb74579608640e02`. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx)
+**Publicación jugable.** `model6:RecompensaCompleta` usa la semilla 41, elegida dentro de Completa por el mayor resultado de validación (145/400). El corte nominal es 2.083.334, con 2.083.386 decisiones guardadas. El reloj de la red llega a cero a los 45 s durante el juego interactivo, que conserva su reglamento normal. El ONNX tiene SHA-256 `4a989d612b774455372a5e412de95c3f27881a6c42f0cb2cdb74579608640e02`. [ONNX histórico](Assets/GangFight/Editor/ArchivedPolicies/V6/RecompensaCompleta.onnx)
 
 Los pesos PyTorch, los 12 ONNX seleccionados, el CSV por ronda, la selección sellada y los resultados por cruce se guardaron localmente en `results/recompensas-duelo/20261205-ppo-25m/`. [Lanzador](training/benchmarks/duel_rewards_run.py) · [Evaluador](training/evaluation/duel_rewards.py)
 
@@ -353,22 +355,60 @@ Con las semillas 337001–337100, +2 M ganó **278/800** frente a **263/800** de
 
 En el banco reservado de Plataforma se usaron las semillas 338001–338025, ambos lados y dos condiciones. Los tres checkpoints completaron **0 recuperaciones de 100** dentro de cinco segundos. Las caídas fueron **9** en el original, **2** a +2 M y **11** a +30 M. El controlador de referencia había recuperado los 20 casos de desarrollo de cada condición.
 
-La evaluación favorece conservar **Recompensa completa** como referencia. El selector también ofrece **Recompensa completa +30 M** con el rol `model6:RecompensaCompleta30M`. Este ONNX corresponde al checkpoint `30M-32083461.pt` y su SHA-256 es `b6e243a9203af030b18b3717fa4992f2e16d9e7ab715d429f959a0e490dd2d61`. El juego interactivo conserva su reglamento habitual. El cargo por caída se activa explícitamente en entrenamiento. El manifiesto, los pesos PyTorch, los ONNX de los hitos y las rondas se guardaron localmente en `results/recompensas-duelo/completa-caidas-30m-20261206/`. [ONNX de +30 M](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) · [Evaluador](training/evaluation/continue_falls.py)
+La evaluación favorece conservar **Recompensa completa** como referencia. Esta publicación añadió **Recompensa completa +30 M** con el rol `model6:RecompensaCompleta30M`. Este ONNX corresponde al checkpoint `30M-32083461.pt` y su SHA-256 es `b6e243a9203af030b18b3717fa4992f2e16d9e7ab715d429f959a0e490dd2d61`. El juego interactivo conserva su reglamento habitual. El cargo por caída se activa explícitamente en entrenamiento. El manifiesto, los pesos PyTorch, los ONNX de los hitos y las rondas se guardaron localmente en `results/recompensas-duelo/completa-caidas-30m-20261206/`. [ONNX de +30 M](Assets/GangFight/Editor/ArchivedPolicies/V6/RecompensaCompleta30M.onnx) · [Evaluador](training/evaluation/continue_falls.py)
+
+## PPO · Recompensa completa contra Jaguar · 8 y 9 de diciembre de 2026
+
+El experimento buscó medir si concentrar el entrenamiento en duelos contra **Jaguar fase 10** mejoraba el porcentaje de victorias frente a Jaguar y si la mejora se trasladaba a CPU difícil y Genético duelo. Una sola V6, semilla **41**, partió del paso **85.940.148**. Ese checkpoint venía de la continuación anterior desde **32.083.461**, que sumó **53.856.687** decisiones antes de su cierre. Se conservaron actor, crítico y momentos de Adam, las **566 observaciones**, dos capas de 512, la LSTM de 128 y la recompensa completa con cargo selectivo por caída.
+
+La corrida usó el juego de `5947c8e` con la distribución de mapas de entrenamiento, Unity **6000.3.18f1** y un Mac Apple Silicon. Todos los duelos de aprendizaje fueron contra el ONNX congelado de Jaguar fase 10, SHA-256 `c90c4e493bfca28ee42f31b089e6388ff61c329e83b4fa1a371a8862496c2913`. Se jugaron duelos Brawl de **45 s** en Plataforma, Cenote, Azotea, Barranca, Coliseo, ITAM, Templo, Trajineras y Volcán, desde ambos lados. La primera actualización usó **3e−5** de tasa de aprendizaje, **0,0015** de entropía y **0,15** de recorte, con descenso lineal por reloj. Hubo guardados reanudables cada 250.000 decisiones y exportaciones cada millón.
+
+El mayor ritmo medido fue de **1.384 decisiones/s** con **40 arenas en cinco procesos y dos hilos de PyTorch en CPU**, frente a **863/s** con ocho arenas. El tramo estable promedió **1.249/s** y la trayectoria completa guardó **44.533.778 decisiones nuevas** en **10 h de reloj**, hasta el paso absoluto **130.473.926**. La calibración empleó duelos contra el mismo Jaguar y sus decisiones válidas se conservaron. El ensayo MPS falló antes de actualizar los pesos.
+
+### Validación y prueba reservada
+
+La tasa es **victorias / todas las rondas**, incluidos empates y finales por tiempo. La validación usó **355001–355016**, los cuatro cruces del banco histórico y ambos lados. Los hitos **+0, +2, +5, +10, +20 M y el último** ganaron respectivamente **46, 33, 36, 40, 34 y 39 de 128 duelos**. El origen quedó seleccionado en validación. La prueba histórica usó **357001–357100** y la de Jaguar **359001–359100**. En ambos bancos se emparejaron semillas, lados y colocaciones entre modelos. La evaluación completó **6.768 duelos** en **1 h 31 min 45 s**, incluida la compilación.
+
+| Banco y cruce | Origen de 85,94 M | Último checkpoint | Recompensa completa jugable |
+| --- | ---: | ---: | ---: |
+| Plataforma · CPU difícil | 34/200 | 36/200 | 31/200 |
+| Plataforma · Genético duelo | 61/200 | 45/200 | 60/200 |
+| Cenote · CPU difícil | 78/200 | 75/200 | 78/200 |
+| Cenote · Genético duelo | 118/200 | 104/200 | 96/200 |
+| **Banco histórico · total** | **291/800 (36,38 %)** | **260/800 (32,50 %)** | **265/800 (33,13 %)** |
+| **Jaguar · nueve mapas** | **101/1.800 (5,61 %)** | **56/1.800 (3,11 %)** | — |
+
+El último checkpoint quedó **−3,88 pp** respecto al origen en el banco histórico (IC del 95 % de **−8,13 a +0,38 pp**) y **−0,63 pp** respecto al jugable (IC de **−4,75 a +3,25 pp**). Las mayores pérdidas puntuales frente al origen fueron contra Genético duelo en Plataforma (**−8 pp**) y Cenote (**−7 pp**). Contra Jaguar la diferencia fue de **−2,50 pp** (IC de **−3,78 a −1,17 pp**). Trajineras pasó de **50 a 19 victorias de 200** y Cenote de **23 a 11**.
+
+Frente a Jaguar bajaron las **caídas elegibles para el cargo** de **162 a 43**, con **100 de las 119 caídas menos** concentradas en Barranca. Las **caídas propias totales** subieron de **1.691 a 1.742**, y las atribuidas al rival pasaron de **1.438 a 1.603**. En el banco histórico la mediana de duración pasó de **9,90 a 13,35 s** y los finales por tiempo de **78 a 96**. La trayectoria contra Jaguar alcanzó **+10 M en 2,36 h**, frente a **3,66 h** en la anterior. El cambio de victorias a igual cantidad de decisiones fue desigual entre hitos, con distintas semillas y condiciones de entrenamiento.
+
+### Incorporación al juego
+
+**Treashure hunter** queda como única política de esta línea en la compilación jugable. Usa el rol `model6:TreashureHunter` y el ONNX del paso exacto **130.473.926**, con SHA-256 `b625229abaa7311085c1e12357bdd9ef8bbdc82ceeb1b810b287c677d9749fcf`. La prueba de victorias quedó por debajo del criterio de **+5 pp**. Las ocho políticas previas se conservan en [el archivo de entrenamiento](Assets/GangFight/Editor/ArchivedPolicies). Las compilaciones de entrenamiento las cargan con sus roles históricos. Los pesos entrenables, las configuraciones y las rondas se guardaron en `results/recompensas-duelo/v6-jaguar-10h-20261208/` en la máquina de entrenamiento. [ONNX incluido](Assets/GangFight/Resources/Policies/V6/TreashureHunter.onnx) · [Evidencia de la evaluación](docs/evidencia/nn-recompensa-completa-120m.json)
 
 ## Rivales del selector de CPU
 
-El selector de partidas ofrece **13 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, las dos versiones de Recompensa completa y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
+El selector de partidas ofrece **8 opciones de CPU**. Después de los tres niveles de CPU están **Jaguar**, **Treashure hunter**, **Genético duelo**, **Genético grupo** y **AlphaTemp**. AlphaTemp se juega en duelos 1 contra 1 en Plataforma.
 
 | Rival | Modelo incluido en la compilación |
 | --- | --- |
 | Jaguar | Red de 444 millones de decisiones con combos y golpes voladores, entrenada con los luchadores de masa. [ONNX jugable](Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx) |
-| NN 18,86 M | Política densa de **18.860.266 decisiones**. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN18860266.onnx) |
-| LSTM 10 M | Política recurrente de **10.000.050 decisiones** tras la transferencia de pesos. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx) |
-| NN V4 +10 M | Control de **10.000.153 decisiones nuevas** con 526 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx) |
-| NN V5 +10 M | Candidata de **10.000.242 decisiones nuevas** con 565 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx) |
-| Recompensa completa | Política V6 del piloto, semilla 41. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) |
-| Recompensa completa +30 M | Continuación V6 de la semilla 41 con **30.000.075 decisiones nuevas**. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) |
-| MiniZero v3 | Política seleccionada de la familia MiniZero. [Pesos jugables](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt) |
+| Treashure hunter | Continuación V6 contra Jaguar fase 10, semilla 41 y **130.473.926 decisiones acumuladas**. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/TreashureHunter.onnx) |
+| AlphaTemp | Respuesta densa 348×64 y proxy 347×64. Checkpoint 32 seleccionado con validation. [Respuesta](Assets/GangFight/Resources/Policies/AlphaTemp/Response.txt) · [Proxy](Assets/GangFight/Resources/Policies/AlphaTemp/Proxy.txt) |
+
+## Alpha histórico · Ajuste de seguridad en la orilla · 8 de diciembre de 2026
+
+Esta versión fue reemplazada por AlphaTemp en el selector. Sus pesos originales se conservan en [el archivo histórico](training/minizero/alphatemp-v1/alpha-edge-20261208-original.txt); las rutas de Resources que siguen describen aquella publicación.
+
+Se publica `Assets/GangFight/Resources/Policies/MiniZero/V3EdgeSafe.txt` como única opción **Alpha** de nuestra familia en el selector. Los CPU, genéticos, Jaguar y modelos de los compañeros se conservan. El padre fue `V3Selected.txt`, SHA-256 `07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975`. Se mantuvo la red de **24 entradas, 16 unidades ocultas y 16 acciones**. El entrenamiento se ejecutó con Unity **6000.3.18f1**, Apple M3, sobre `31dec94` más ajustes locales de búsqueda física y carga; la integración del modelo en este PR parte de `60b7e90`.
+
+**Presupuesto y método.** Se recopilaron **24 trayectorias de cuatro segundos**, **48 objetivos de búsqueda** a partir de **576 ramas físicas** y **160 ejemplos de retención** de la política padre. Hubo cuatro estados con caída propia y alternativa sin caída, cuatro ramas de caída sin crédito y cero fallos de reconstrucción. Se probaron tres tasas (`0.0003`, `0.001`, `0.003`), cada una con **16 épocas**, validando épocas 8 y 16. No es un presupuesto de decisiones PPO. La ejecución completa, incluyendo controles y validación y excluyendo arranque/importación, duró **120,3 s**. Se usa búsqueda simultánea de horizonte finito en PhysX y destilación con retención; no MCTS completo ni reentrenamiento de Albatross.
+
+**Selección.** Train usó semillas **8900000–8900023**. Validation usó **9000000–9000071**, cruzadas con ambos asientos: **144 casos por variante**, mezclando partidas normales, KO iniciales y riesgo de borde en Plataforma, física completa y ventilador cero. Los rivales de evaluación fueron `passive`, `chase`, `edge` y v3 congelada; los riesgos aislados usaron rival pasivo. Se eligió únicamente con validation la **segunda corrida, época 16, tasa 0.001**: **0.7292 puntos por ronda** frente a **0.6701** del padre con macros históricas y **0.7153** con carga habilitada. Registró **0 caídas sin crédito**, frente a **1** en cada control. La utilidad de selección resta cuatro puntos por caída sin crédito por ronda y rechaza empeorar puntos globales, partidas normales o ese contador frente a los controles.
+
+**Test posterior.** Con semillas **9100000–9100071** se evaluaron **432 rondas**, 144 por modelo, después de congelar el checkpoint. Alpha obtuvo **0.6667 puntos por ronda**, frente a **0.6736** del padre con macros históricas y **0.7014** con carga habilitada. No se demostró superioridad global ni se cambió de checkpoint al ver test. Alpha y el padre histórico tuvieron cero caídas sin crédito; las caídas propias totales fueron **28 frente a 26**. El crédito reciente es una aproximación del juego, no una prueba causal. Puntos: victoria 1, empate 0.5, derrota 0.
+
+**Exportación.** SHA-256 de `V3EdgeSafe.txt`: `55fd5de6864b79b2bc8acda827faa2e3dc03f0f65335811338451f471a87094a`. El rol `minizero-edge-policy` usa la política sin búsqueda planar durante el juego y `FinishingControl` para cargar y soltar. Solo admite 1v1 en Plataforma. Esta entrega publica el modelo de borde anterior; los ensayos posteriores de seguridad ampliada no forman parte de ella. [Procedencia de la selección](training/minizero/edge-safety-selected.json) · [Documentación de Alpha](docs/Alpha.md).
 
 ## Cómo registrar el siguiente hito
 
@@ -379,3 +419,14 @@ El selector de partidas ofrece **13 opciones**. Primero, después de los tres ni
 ### Comprobación en los PR
 
 La comprobación `registro-entrenamientos` revisa el PR completo hacia `main`. Si añade, cambia, renombra o elimina pesos, exige líneas añadidas o actualizadas en este documento. Incluye formatos como ONNX y PyTorch, las políticas de Unity y los pesos de MiniZero guardados como texto. Al revisar el PR, comprueba que la entrada documenta el modelo afectado y su presupuesto.
+
+
+## AlphaTemp · Respuesta condicionada por temperatura · 9 de diciembre de 2026
+
+Se publica `Assets/GangFight/Resources/Policies/AlphaTemp/Response.txt` junto con `Assets/GangFight/Resources/Policies/AlphaTemp/Proxy.txt`, sustituyendo el Alpha anterior en el selector y conservando los modelos de los compañeros. Proxy denso **347→64→16+valor**, respuesta **348→64→16+valor**; la entrada adicional es temperatura/10. Se mantiene política de inferencia sin MCTS en tiempo real. El adaptador nativo usa solamente secuencias completas de comandos con una macro inequívoca y recurre a temperatura 5 si falta evidencia.
+
+**Presupuesto:** 96 partidas y 5,293 ejemplos; 1 h 3 min 51 s de ejecución, incluidos controles y validación; cero reconstrucciones rechazadas. Proxy congelado procedente del piloto de ocho partidas; entrenamiento de respuesta con PUCT estocástico de 16 simulaciones y máximo seis niveles. No es PPO ni una reproducción completa de SBRLE. **Selección únicamente con validation:** checkpoint 32. Contra CPU pasó de 5/48 victorias, 18 empates y 25 derrotas a 11/48 victorias, 17 empates y 20 derrotas (0.2917→0.4063 puntos/ronda), sin caídas sin crédito. Contra proxy obtuvo 0.6771 frente a 0.6458 del padre; adaptar temperatura y fijarla dieron los mismos resultados. No se demostró ventaja de adaptación ni superioridad general.
+
+Train: semillas desde 16000000; validation proxy desde 17000000 y CPU desde 17001000. El test de publicación queda separado desde 18001000 y evalúa el modelo ya elegido, sin usarlo para selección. [Método, límites y resultados](docs/AlphaTemp.md) · [Protocolo y hashes](training/minizero/alphatemp-v1/selection.json).
+
+**Test final posterior a la selección:** semillas 18001000–18001005, ambos asientos, cuatro rivales, 48 casos por modelo. AlphaTemp obtuvo **9 victorias, 21 empates y 18 derrotas** (0.4063 puntos/ronda), frente a **9 victorias, 15 empates y 24 derrotas** (0.3438) del padre; cero caídas sin crédito en ambos. Se mantuvo el checkpoint 32. No se usa test para escoger otro modelo y no se atribuye la diferencia a la temperatura. [Datos y resumen](training/minizero/alphatemp-v1/release-test-summary.json).
