@@ -15,6 +15,13 @@ ESCENARIOS = "plataforma,coliseo,azotea,trajineras,templo,cenote,volcan,barranca
 MAGIA = 0x4F4A4F44
 
 
+def politica_onnx(nombre):
+    assets = RAIZ / "Assets/GangFight"
+    activa = assets / "Resources/Policies" / f"{nombre}.onnx"
+    archivada = assets / "Editor/ArchivedPolicies" / f"{nombre}.onnx"
+    return archivada if not activa.is_file() and archivada.is_file() else activa
+
+
 class Simulador:
     def __init__(self, servidor, indice, args, carpeta):
         puerto = servidor.getsockname()[1]

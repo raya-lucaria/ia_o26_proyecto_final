@@ -15,6 +15,8 @@ namespace GangFight.Genetic
         private int step, stepDecisions, gripStart = -1;
 
         public int[] ManeuverStarts { get; } = new int[Genome.ManeuverSlots];
+        /// <summary>Si al cargar a un rival cede el control a la rutina de lanzar de la CPU difícil.</summary>
+        public bool CpuToss => genome.CpuToss;
         public int ActiveManeuver { get; private set; } = -1;
 
         public GeneticController(Genome genome, int seed)

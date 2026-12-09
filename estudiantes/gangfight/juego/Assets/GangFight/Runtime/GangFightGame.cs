@@ -13,6 +13,7 @@ namespace GangFight
         private RunOptions options;
         private Arena[] arenas;
         private MatchDirector director;
+        private Genetic.EvolutionDriver evolution;
         private Academy academy;
         private StreamWriter events, duelEvents;
         private EvaluationFrames frames;
@@ -91,7 +92,7 @@ namespace GangFight
                     if (Array.IndexOf(args, "--gf-seed") < 0)
                         options.Seed = UnityEngine.Random.Range(0, int.MaxValue);
                 }
-                else if (options.Roles.Any(FighterAgent.IsModelRole) ||
+                else if (options.Roles.Concat(options.Rivals).Any(FighterAgent.IsModelRole) ||
                     options.Session && FighterAgent.SessionModelRoles.Any(role => FighterAgent.LoadModel(role) != null))
                 {
                     academy = Academy.Instance;
@@ -99,9 +100,19 @@ namespace GangFight
                 }
 
                 arenas = new Arena[options.Arenas];
+                // En evolve cada arena tiene fija una combinación de rivales del calendario (los modelos de red solo se
+                // cargan al crear la arena); el asiento 0 recibe un genoma distinto en cada ronda.
+                string[] layouts = options.Evolve
+                    ? Genetic.Schedule.ArenaLayouts(options.Arenas, options.Rounds, Genetic.Schedule.Cycle(options.Rivals, options.SparseLast))
+                    : null;
                 if (!options.Session)
                     for (int i = 0; i < arenas.Length; i++)
-                        arenas[i] = new Arena(transform, new Vector3(i * 42, 0, 0), options, i, Sink(), null, replay, duelOutput: duelEvents == null ? null : duelEvents.WriteLine);
+                    {
+                        RunOptions arenaOptions = layouts == null ? options
+                            : options.WithRoles(new[] { "genetic" }.Concat(Genetic.Schedule.RivalsOf(layouts[i])).ToArray());
+                        arenas[i] = new Arena(transform, new Vector3(i * 42, 0, 0), arenaOptions, i, Sink(), null, replay,
+                            duelOutput: duelEvents == null ? null : duelEvents.WriteLine);
+                    }
                 int observationVersion = options.Learning ? options.ObservationVersion :
                     options.Roles.Any(ModelRoles.IsClockModel) ? 6 : options.Roles.Any(ModelRoles.IsObjectModel) ? 5 : 4;
                 (string behavior, int width) = observationVersion switch
@@ -119,6 +130,12 @@ namespace GangFight
                 }
                 else if (!options.Learning)
                     Time.timeScale = options.Smoke ? 6 : 20;
+                if (options.Evolve)
+                {
+                    evolution = new Genetic.EvolutionDriver(options, arenas, layouts);
+                    Time.timeScale = 100;
+                    Time.maximumDeltaTime = 1;
+                }
 
                 if (Academy.IsInitialized)
                 {
@@ -200,6 +217,11 @@ namespace GangFight
                     frames?.Report(arenas[0].ElapsedTicks);
                     enabled = false;
                     Application.Quit();
+                }
+                else if (evolution != null && !evolution.Step())
+                {
+                    enabled = false;
+                    Application.Quit(0);
                 }
                 else if (options.Smoke)
                     TestSimulation();

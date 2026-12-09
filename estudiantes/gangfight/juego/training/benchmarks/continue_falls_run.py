@@ -25,7 +25,7 @@ BASE = PROJECT / "results/recompensas-duelo/20261205-ppo-25m/completa-s41"
 BEHAVIOR = "GangFightFighterV6"
 STAGE = "completa-s41"
 SOURCE = BASE / "run" / BEHAVIOR / f"{BEHAVIOR}-{ORIGIN}.pt"
-MODEL = PROJECT / "Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx"
+MODEL = supervisor.policy_path(PROJECT, "V6/RecompensaCompleta.onnx")
 CONFIG = BASE / "run/configuration.yaml"
 UNITY = Path.home() / "Applications/Unity/Hub/Editor/6000.3.18f1/Unity.app/Contents/MacOS/Unity"
 
@@ -66,9 +66,9 @@ def prepare(output, player, snapshot):
                         confirmation=list(evaluation.CONFIRMATION), bootstrap=dict(replicates=10_000,
                         seed=4118, confidence=.95), placement_offset=10_000_000, cuts=evaluation.CUTS)
         supervisor.write_json(evaluation_path, bin_plan)
-        policies = snapshot / "Assets/GangFight/Resources/Policies/V4"
         assets = [SOURCE, MODEL, CONFIG, executable, player.parent / "revision.txt",
-                  policies / "NN16860129.onnx", policies / "NN_V4_10M.onnx",
+                  supervisor.policy_path(snapshot, "V4/NN16860129.onnx"),
+                  supervisor.policy_path(snapshot, "V4/NN_V4_10M.onnx"),
                   data / "Managed/Assembly-CSharp.dll", data / "resources.assets"]
         if sealed_assets.is_file():
             assets.append(sealed_assets)

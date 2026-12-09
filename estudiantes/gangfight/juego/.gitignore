@@ -34,5 +34,9 @@ __pycache__/
 /Assets/Resources/PerformanceTestRun*.json.meta
 /Assets/Resources.meta
 
+# Resources staged only while building training players.
+/Assets/GangFight/GeneratedTrainingPolicies/
+/Assets/GangFight/GeneratedTrainingPolicies.meta
+
 /sonido/bin/
 /sonido/obj/

@@ -17,6 +17,13 @@ internal static partial class GeneticTests
         GenomeSeedsMatchTable();
         SeedsMatchArenaBot();
         RunControllerTests();
+        RunOperatorTests();
+        RunEvolutionTests();
+        RunOptionsTests();
+        RunFilesTests();
+        RunReportTests();
+        RunCombatBonusTests();
+        RunCpuTossTests();
         BundledGenomesLoad();
         GeneticRoleIsAccepted();
         Console.WriteLine("GANGFIGHT_GENETIC_OK");

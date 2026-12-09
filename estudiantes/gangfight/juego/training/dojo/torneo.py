@@ -2,7 +2,7 @@
 
 Cada competidor se escribe como:
   bot:brawler:3                  un bot del juego (brawler:1-3, genetic:Duelo, chase, edge, minizero-v3-policy...)
-  vieja:V4/NN_V4_10M             una red densa que ya tenía el equipo (Resources/Policies)
+  vieja:V4/NN_V4_10M             una red densa archivada del equipo
   red:results/.../jaguar.bin     una red de este entrenamiento
 
 Ejemplo:
@@ -18,7 +18,7 @@ import socket
 import numpy as np
 
 from red import SALIDAS, empacar, matrices_onnx
-from simulador import ESCENARIOS, JUGADOR, RAIZ, Simulador
+from simulador import ESCENARIOS, JUGADOR, Simulador, politica_onnx
 
 
 def competidor(texto, carpeta):
@@ -27,7 +27,7 @@ def competidor(texto, carpeta):
         return dict(id=nombre, tipo="bot", archivo=nombre)
     if tipo == "vieja":
         ruta = carpeta / (nombre.split("/")[1] + ".bin")
-        ruta.write_bytes(empacar(matrices_onnx(RAIZ / f"Assets/GangFight/Resources/Policies/{nombre}.onnx")))
+        ruta.write_bytes(empacar(matrices_onnx(politica_onnx(nombre))))
         return dict(id=nombre.split("/")[1], tipo="vieja", archivo=str(ruta))
     ruta = Path(nombre).resolve()
     return dict(id=ruta.stem, tipo="red", archivo=str(ruta))

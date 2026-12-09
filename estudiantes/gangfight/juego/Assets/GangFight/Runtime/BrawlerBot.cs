@@ -168,46 +168,12 @@ namespace GangFight
             switch (plan)
             {
                 case Plan.Carry:
-                {
-                    if (!carrying)
-                    {
-                        Switch(Plan.Approach);
-                        break;
-                    }
-                    UpdateEdge(position, true);
-                    bool moving = (position - lastPosition).sqrMagnitude > .0009f;
-                    if (moving)
-                        stuckSince = decision;
-                    lastPosition = position;
-                    bool atEdge = edgeDistance < 1.7f || decision - stuckSince > 14 || InPlan > 110;
-                    if (atEdge && InPlan > 6)
-                    {
-                        // Straight into the toss: breaking out of the switch ran the fight code instead, which
-                        // grabbed the carried rival again and restarted the carry, so the toss never happened.
-                        Switch(Plan.Toss);
-                        goto case Plan.Toss;
-                    }
-                    return Move(edgeDirection, FighterButtons.LeftGrip | FighterButtons.RightGrip |
-                        (InPlan > 4 ? FighterButtons.RaiseArms : 0));
-                }
                 case Plan.Toss:
                 {
-                    if (!carrying)
-                    {
-                        Switch(Plan.Approach);
-                        break;
-                    }
-                    if (InPlan == 0)
-                        UpdateEdge(position, true);
-                    // Raise the rival overhead, turn to face the drop, then let go of both hands. Stop short of the
-                    // drop: walking on through the windup took the thrower over the edge with the rival.
-                    Vector3 step = Safe(position, edgeDirection) ? edgeDirection : Vector3.zero;
-                    bool aimed = Vector3.Dot(self.Facing, edgeDirection) > .9f;
-                    if (InPlan < 8 || !aimed && InPlan < 30)
-                        return Move(step, FighterButtons.LeftGrip | FighterButtons.RightGrip | FighterButtons.RaiseArms);
-                    Switch(Plan.Approach);
-                    nextAttack = decision + 10;
-                    return Move(step, FighterButtons.RaiseArms);
+                    FighterCommand? command = CarryOrToss(position, carrying);
+                    if (command.HasValue)
+                        return command.Value;
+                    break;
                 }
                 case Plan.Grab:
                 {
@@ -263,6 +229,74 @@ namespace GangFight
             }
             Vector3 move = distance > .85f ? toward : Vector3.zero;
             return Move(move, buttons, careful: true);
+        }
+
+        /// <summary>
+        /// Solo la parte de cargar y lanzar, para el bot genético fusionado (Genome.CpuToss): si carga a un rival con las
+        /// dos manos, lo lleva al borde y lo lanza como la CPU. Devuelve null cuando no carga a nadie.
+        /// </summary>
+        internal FighterCommand? CarryAndToss()
+        {
+            decision++;
+            Fighter held = null;
+            if (!self.Eliminated && self.KoTime <= 0)
+                for (int i = 0; i < arena.Count && held == null; i++)
+                {
+                    Fighter other = arena.Get(i);
+                    if (other != self && !other.Eliminated && self.Holds(other, 0) && self.Holds(other, 1))
+                        held = other;
+                }
+            if (held == null)
+            {
+                Switch(Plan.Approach);
+                return null;
+            }
+            target = held;
+            if (plan is not (Plan.Carry or Plan.Toss))
+                Switch(Plan.Carry);
+            return CarryOrToss(self.Position, true);
+        }
+
+        // Carry: walk the held rival to the nearest drop with the arms up. Toss: raise, aim and let go. Null when the
+        // rival slipped away and the plan went back to approaching.
+        private FighterCommand? CarryOrToss(Vector3 position, bool carrying)
+        {
+            if (plan == Plan.Carry)
+            {
+                if (!carrying)
+                {
+                    Switch(Plan.Approach);
+                    return null;
+                }
+                UpdateEdge(position, true);
+                bool moving = (position - lastPosition).sqrMagnitude > .0009f;
+                if (moving)
+                    stuckSince = decision;
+                lastPosition = position;
+                bool atEdge = edgeDistance < 1.7f || decision - stuckSince > 14 || InPlan > 110;
+                if (!(atEdge && InPlan > 6))
+                    return Move(edgeDirection, FighterButtons.LeftGrip | FighterButtons.RightGrip |
+                        (InPlan > 4 ? FighterButtons.RaiseArms : 0));
+                // Straight into the toss: breaking out ran the fight code instead, which grabbed the carried rival
+                // again and restarted the carry, so the toss never happened.
+                Switch(Plan.Toss);
+            }
+            if (!carrying)
+            {
+                Switch(Plan.Approach);
+                return null;
+            }
+            if (InPlan == 0)
+                UpdateEdge(position, true);
+            // Raise the rival overhead, turn to face the drop, then let go of both hands. Stop short of the drop: walking
+            // on through the windup took the thrower over the edge with the rival.
+            Vector3 step = Safe(position, edgeDirection) ? edgeDirection : Vector3.zero;
+            bool aimed = Vector3.Dot(self.Facing, edgeDirection) > .9f;
+            if (InPlan < 8 || !aimed && InPlan < 30)
+                return Move(step, FighterButtons.LeftGrip | FighterButtons.RightGrip | FighterButtons.RaiseArms);
+            Switch(Plan.Approach);
+            nextAttack = decision + 10;
+            return Move(step, FighterButtons.RaiseArms);
         }
 
         private bool Roll(float chance) => random.NextDouble() < chance;

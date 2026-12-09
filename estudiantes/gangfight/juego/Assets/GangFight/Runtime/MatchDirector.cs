@@ -53,6 +53,7 @@ namespace GangFight
             FighterAgent.ExperimentV5Role => "NN V5 +10 M",
             FighterAgent.CompleteRewardRole => "Recompensa completa",
             FighterAgent.CompleteReward30MRole => "Recompensa completa +30 M",
+            FighterAgent.TreashureHunterRole or FighterAgent.LegacyTreashureHunterRole => "Treashure hunter",
             _ => role.Substring(role.IndexOf(':') + 1)
         };
 
@@ -61,7 +62,8 @@ namespace GangFight
             FighterAgent.LstmRole or FighterAgent.RecurrentRole => "Red recurrente",
             FighterAgent.ExperimentV4Role => "Control · 526 entradas",
             FighterAgent.ExperimentV5Role => "Objetos · 565 entradas",
-            FighterAgent.CompleteRewardRole or FighterAgent.CompleteReward30MRole => "Red recurrente · 566 entradas",
+            FighterAgent.CompleteRewardRole or FighterAgent.CompleteReward30MRole or
+                FighterAgent.TreashureHunterRole or FighterAgent.LegacyTreashureHunterRole => "Red recurrente · 566 entradas",
             _ => "Red densa"
         };
 
@@ -77,8 +79,10 @@ namespace GangFight
         // Bots de reglas con genes evolucionados (algoritmo genético), cada uno con su genoma en Resources/Genomes.
         internal static readonly (string Role, string Name, string Hint)[] GeneticRivals =
         {
-            ("genetic:Duelo", "Genético duelo", "Genes evolucionados para el 1 vs 1"),
+            // Los demás genomas (Duelo, S45g400...) siguen disponibles por rol, p. ej. --gf-seats genetic:Duelo.
             ("genetic:Grupo", "Genético grupo", "Genes evolucionados para 3 y 4"),
+            ("genetic:S46g300", "Genético S46", "Noquea, lanza y saca; el campeón"),
+            ("genetic:S48", "Genético S48", "Desde cero: el que más noquea y lanza"),
         };
 
         // Jaguar, la red campeona, se presenta en el selector igual que los rivales con nombre propio.
@@ -115,6 +119,8 @@ namespace GangFight
         internal int[] SeatOfSlot = new int[4];
         internal float Timer { get; private set; }
         internal const float SuddenDeathAt = 75;
+        // Lo que dura el «¡PELEA!» en pantalla; la pelea arranca cuando se va.
+        internal const float FightBanner = .9f;
         internal int RoundWinner { get; private set; } = -2;
         internal int Champion { get; private set; } = -1;
         internal int MatchRound { get; private set; }
@@ -1081,12 +1087,14 @@ namespace GangFight
                 case Phase.Countdown:
                     if (Timer >= 2.4f)
                     {
-                        Arena.ControlsLocked = false;
                         State = Phase.Fight;
                         Timer = 0;
                     }
                     break;
                 case Phase.Fight:
+                    // Nadie se mueve hasta que se va el «¡PELEA!» (GameHud lo muestra durante FightBanner segundos).
+                    if (Arena.ControlsLocked && Timer >= FightBanner)
+                        Arena.ControlsLocked = false;
                     // Sudden death after 75 s: wind grows from the centre outward over 20 s.
                     Arena.Pressure = Mathf.Clamp01((Timer - SuddenDeathAt) / 20);
                     if (Arena.Finished)

@@ -76,6 +76,8 @@ def run_round(args, number):
     command += ["--gf-zero-simulations", str(args.zero_simulations)]
     if args.record:
         command.append("--gf-record-commands")
+    if args.brawl:
+        command.append("--gf-brawl")
     try:
         subprocess.run(command, check=True, timeout=args.process_timeout)
         record = summarize_round(read_events(events), seed, seat)
@@ -99,6 +101,7 @@ def main():
     cli.add_argument("--process-timeout", type=int, default=180)
     cli.add_argument("--record", action="store_true")
     cli.add_argument("--zero-simulations", type=int, default=32)
+    cli.add_argument("--brawl", action="store_true", help="Física completa de pelea, la misma que al jugar.")
     args = cli.parse_args()
     if not 2 <= len(args.roles) <= 4 or args.rounds <= 0 or args.jobs <= 0:
         cli.error("Use two to four roles and positive values for --rounds and --jobs.")

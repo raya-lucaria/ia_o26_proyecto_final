@@ -1,16 +1,17 @@
 archivo,familia,en_el_juego,bytes,copia_exacta_de,sha256
+Assets/GangFight/Editor/ArchivedPolicies/V4/LSTM10000050.onnx,LSTM,no,3476795,,ee3bc835ff7ba0ea2a2d14f2f9581c4cf63335d571f3f3c4c97efb2738238829
+Assets/GangFight/Editor/ArchivedPolicies/V4/Lstm128.onnx,LSTM,no,3476795,,4aa56775979e97a03bd0399f2ce14f5256f725717496dbbded3d9f6db49a468f
+Assets/GangFight/Editor/ArchivedPolicies/V4/NN18860266.onnx,NN V4 (526 entradas),no,3239207,results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/00M-0.onnx,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
+Assets/GangFight/Editor/ArchivedPolicies/V4/NN_V4_10M.onnx,NN V4 (526 entradas),no,3239207,,d635704d38ea96e736427982fadc49da8c0c4a8d8271ddef9aea5cb3f962053b
+Assets/GangFight/Editor/ArchivedPolicies/V4/OZY_NN.onnx,NN V4 (526 entradas),no,3239207,,adc5fcc55accd9eca33e5e59120a30385efb24a6f159d2a92bd9ab57a25daa80
+Assets/GangFight/Editor/ArchivedPolicies/V5/NN_V5_10M.onnx,NN V5 (565 entradas),no,3319079,,77fee30503700a507994c9c137e2fdf33bddb8e0eb3541152dd6e6ff5f450e23
+Assets/GangFight/Editor/ArchivedPolicies/V6/RecompensaCompleta.onnx,LSTM V6 (566 entradas),no,3558715,,4a989d612b774455372a5e412de95c3f27881a6c42f0cb2cdb74579608640e02
+Assets/GangFight/Editor/ArchivedPolicies/V6/RecompensaCompleta30M.onnx,LSTM V6 (566 entradas),no,3558715,,b6e243a9203af030b18b3717fa4992f2e16d9e7ab715d429f959a0e490dd2d61
 Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx,Jaguar,sí,2839108,,c90c4e493bfca28ee42f31b089e6388ff61c329e83b4fa1a371a8862496c2913
 Assets/GangFight/Resources/Policies/MiniZero/Seed41.txt,MiniZero,sí,8319,,6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759
 Assets/GangFight/Resources/Policies/MiniZero/V2Seed42.txt,MiniZero,sí,8361,,bccf4850194e80f4d868b5316494c16819905ae351367076c28e045bc08cd84a
 Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt,MiniZero,sí,8308,,07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975
-Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx,LSTM,sí,3476795,,ee3bc835ff7ba0ea2a2d14f2f9581c4cf63335d571f3f3c4c97efb2738238829
-Assets/GangFight/Resources/Policies/V4/Lstm128.onnx,LSTM,sí,3476795,,4aa56775979e97a03bd0399f2ce14f5256f725717496dbbded3d9f6db49a468f
-Assets/GangFight/Resources/Policies/V4/NN18860266.onnx,NN V4 (526 entradas),sí,3239207,,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
-Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx,NN V4 (526 entradas),sí,3239207,,d635704d38ea96e736427982fadc49da8c0c4a8d8271ddef9aea5cb3f962053b
-Assets/GangFight/Resources/Policies/V4/OZY_NN.onnx,NN V4 (526 entradas),sí,3239207,,adc5fcc55accd9eca33e5e59120a30385efb24a6f159d2a92bd9ab57a25daa80
-Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx,NN V5 (565 entradas),sí,3319079,,77fee30503700a507994c9c137e2fdf33bddb8e0eb3541152dd6e6ff5f450e23
-Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx,LSTM V6 (566 entradas),sí,3558715,,4a989d612b774455372a5e412de95c3f27881a6c42f0cb2cdb74579608640e02
-Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx,LSTM V6 (566 entradas),sí,3558715,,b6e243a9203af030b18b3717fa4992f2e16d9e7ab715d429f959a0e490dd2d61
+Assets/GangFight/Resources/Policies/V6/TreashureHunter.onnx,LSTM V6 (566 entradas),sí,3558715,,b625229abaa7311085c1e12357bdd9ef8bbdc82ceeb1b810b287c677d9749fcf
 results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
 results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
 results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
@@ -79,24 +80,24 @@ results/benchmark-t4-free/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, int
 results/benchmark-t4-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
 results/benchmark-t4-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,"V3 (86 entradas, interfaz retirada)",no,728887,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.pt,3a1bef0434d45f30fbda1bb6980b6a166761a1beb1a53c632dd6f106536da1cd
 results/benchmark-t4-free/128x2-a1/GangFightFighterV3/checkpoint.pt,"V3 (86 entradas, interfaz retirada)",no,727213,results/benchmark-t1-free/128x2-a1/GangFightFighterV3/checkpoint.pt,9eb314de3f675c144f60bd33a0d95df0a42ba9fa95c0d3c371768aee3df65889
-results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/00M-0.onnx,NN V4 (526 entradas),no,3239207,Assets/GangFight/Resources/Policies/V4/NN18860266.onnx,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
+results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/00M-0.onnx,NN V4 (526 entradas),no,3239207,,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
 results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/02M-2000030.onnx,NN V4 (526 entradas),no,3239207,,c1eea206e4bb785dcc1caa34d197e44b3c55e45b7caa656dd36ae9381bf9f03f
 results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/05M-5000070.onnx,NN V4 (526 entradas),no,3239207,,e0af2256447ebc619b470b6033052586cf9ceb13497382997ffb9f9798214200
-results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/10M-10000153.onnx,NN V4 (526 entradas),no,3239207,Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx,d635704d38ea96e736427982fadc49da8c0c4a8d8271ddef9aea5cb3f962053b
+results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/10M-10000153.onnx,NN V4 (526 entradas),no,3239207,Assets/GangFight/Editor/ArchivedPolicies/V4/NN_V4_10M.onnx,d635704d38ea96e736427982fadc49da8c0c4a8d8271ddef9aea5cb3f962053b
 results/nn-v4-v5-objetos-2026-12-01/nn-v4/run/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,19241776,,852136ffe049aee64fb4152558fa487a4ae04f61af28c7add55dad04f1d94bcd
 results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/00M-0.onnx,NN V5 (565 entradas),no,3319079,,03d4956146f9d10d059b680d0466e71d2aa69b517a53821967dae82c346c886d
 results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/02M-2000099.onnx,NN V5 (565 entradas),no,3319079,,ca26a20d48e0bf4f73e8202539aa576877eb37db964141ad017568712fdbfc67
 results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/05M-5000094.onnx,NN V5 (565 entradas),no,3319079,,2aeb7557bdbd20dc95bf0e61c4da4f6633d769933951eb916a0d4d8ad183b2a5
-results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/10M-10000242.onnx,NN V5 (565 entradas),no,3319079,Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx,77fee30503700a507994c9c137e2fdf33bddb8e0eb3541152dd6e6ff5f450e23
+results/nn-v4-v5-objetos-2026-12-01/nn-v5/hitos/10M-10000242.onnx,NN V5 (565 entradas),no,3319079,Assets/GangFight/Editor/ArchivedPolicies/V5/NN_V5_10M.onnx,77fee30503700a507994c9c137e2fdf33bddb8e0eb3541152dd6e6ff5f450e23
 results/nn-v4-v5-objetos-2026-12-01/nn-v5/run/GangFightFighterV5/checkpoint.pt,NN V5 (565 entradas),no,19721008,,087dd415908102c10d700d8b8b285539d814f9044f4c2e402d203a29690d901b
 results/observations-v4-integration/128x2-a4/GangFightFighterV4.onnx,NN V4 (526 entradas),no,365945,,80e3a71e9999899a60507e14683601595fbb2acdbfd7884231996b2763823760
 results/observations-v4-integration/128x2-a4/GangFightFighterV4/GangFightFighterV4-8200.onnx,NN V4 (526 entradas),no,365945,results/observations-v4-integration/128x2-a4/GangFightFighterV4.onnx,80e3a71e9999899a60507e14683601595fbb2acdbfd7884231996b2763823760
 results/observations-v4-integration/128x2-a4/GangFightFighterV4/GangFightFighterV4-8200.pt,NN V4 (526 entradas),no,2080516,,a15cbef8801cee430f7ed02ccd7c1f6c291cf574c8318d072c56a8b5b93bfba7
 results/observations-v4-integration/128x2-a4/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,2078893,,f7d43308a70f2bca92c82b88d7a380db61c5a427a9950203dcba3a58ab6f0e14
-results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx,LSTM,no,3476795,Assets/GangFight/Resources/Policies/V4/LSTM10000050.onnx,ee3bc835ff7ba0ea2a2d14f2f9581c4cf63335d571f3f3c4c97efb2738238829
+results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4.onnx,LSTM,no,3476795,Assets/GangFight/Editor/ArchivedPolicies/V4/LSTM10000050.onnx,ee3bc835ff7ba0ea2a2d14f2f9581c4cf63335d571f3f3c4c97efb2738238829
 results/overnight-2026-11-30-10m-10m/nn-lstm/run/GangFightFighterV4/checkpoint.pt,LSTM,no,20743952,,12a646c25ae6668ab4776dc660d4b94ddb53c22529582c86251d73bede14d06e
 results/overnight-2026-11-30-10m-10m/nn/hitos/08M-16860129.onnx,NN V4 (526 entradas),no,3239207,,472694afc6e9436980b1f3289573e2745c17b38a4483b75c8b826466692c5fbb
-results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4.onnx,NN V4 (526 entradas),no,3239207,Assets/GangFight/Resources/Policies/V4/NN18860266.onnx,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
+results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4.onnx,NN V4 (526 entradas),no,3239207,results/nn-v4-v5-objetos-2026-12-01/nn-v4/hitos/00M-0.onnx,5dfe5a0a23906df26d3b5ffd3fb17a821e6e71684ecb4b898b2566d4c7836e4f
 results/overnight-2026-11-30-10m-10m/nn/run/GangFightFighterV4/checkpoint.pt,NN V4 (526 entradas),no,19241776,,e2849b6116309c035125ee751fec9181efd08a05a88e9e8d232b423c3ab16ec6
 results/pilot-1000s/128x2-a4/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,b5a0fa373dabb2760a6bbadeb8594f6ed8b2bf7334c737813f4586a8c2f2cc87
 results/pilot-1000s/128x2-a4/GangFightFighterV3/GangFightFighterV3-1099744.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,,da501e3578189870d83f60fae0e0de2b38e8e32f718d7768ddbb4b8e262b359c

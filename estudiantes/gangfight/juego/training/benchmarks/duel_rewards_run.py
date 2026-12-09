@@ -115,8 +115,8 @@ def prepare(output, player, snapshot, initial):
         frozen = [TEACHER, RECIPE, executable, player.parent / "revision.txt",
                   data / "Managed/Assembly-CSharp.dll", data / "resources.assets",
                   PROJECT / "training/evaluation/duel_rewards.py", PROJECT / "training/evaluation/object_input.py",
-                  snapshot / "Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx",
-                  snapshot / "Assets/GangFight/Resources/Policies/V4/NN16860129.onnx"]
+                  supervisor.policy_path(snapshot, "V4/NN_V4_10M.onnx"),
+                  supervisor.policy_path(snapshot, "V4/NN16860129.onnx")]
         integrity = {str(path): supervisor.sha256(path) for path in frozen}
         for path in sorted((snapshot / "Assets/GangFight/Runtime").rglob("*.cs")):
             integrity[str(path)] = supervisor.sha256(path)
