@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Borrar mi cuenta") }} · Genevieve{% endblock %}
+{% block content %}
+  <h1>{{ t("Borrar mi cuenta") }}</h1>
+  <p class="intro">{{ t("Se borra todo: tu perfil, tu material original y editado, tus propuestas, tus decisiones y tu cuenta. No se puede deshacer.") }}</p>
+  <p>{{ t("Si quieres conservar algo, primero descarga tus datos.") }} <a href="/cuenta/exportar">{{ t("Descargar mis datos") }}</a></p>
+  <p class="tenue">{{ t("Tu clave de OpenRouter se borra de Genevieve. Para anularla del todo, revócala también en tu cuenta de OpenRouter.") }}</p>
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/cuenta/borrar" class="bloque">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="campo"><label for="confirm">{{ t("Escribe {word} para confirmar", word=word) }}</label>
+      <input id="confirm" name="confirm" autocomplete="off" required></div>
+    <button type="submit">{{ t("Borrar mi cuenta para siempre") }}</button>
+  </form>
+{% endblock %}

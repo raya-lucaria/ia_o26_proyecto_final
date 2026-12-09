@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Inicio") }} · Genevieve{% endblock %}
+{% block content %}
+  {% from "_cabecera.html" import cabecera with context %}
+  {{ cabecera("Tu estudio") }}
+  <h1>{% if name %}{{ t("Hola, {name}", name=name) }}{% else %}{{ t("Hola") }}{% endif %}</h1>
+  {% if instagram_notice %}<p role="status">{{ t(instagram_notice) }}</p>{% endif %}
+  {% if just_connected %}<p role="status">{{ t("Listo: tu OpenRouter quedó conectado. Ya puedes pedirle trabajos a Genevieve.") }} <a href="/trabajos">{{ t("Pedirle algo") }}</a></p>{% endif %}
+
+  {# Para empezar: una lista numerada. Solo el PRIMER paso pendiente lleva botón;
+     los demás esperan su turno (una sola acción principal por pantalla). #}
+  {% if not has_profile or not model_connected or not has_consent %}
+    <p class="intro">{{ t("Tres pasos y Genevieve puede empezar a trabajar contigo.") }}</p>
+    {% set steps = [
+      (has_consent, "Cómo cuidamos tu material", "Antes de subir algo, lee en pocas palabras qué hace Genevieve con tu obra y acéptalo.", "/consentimiento", "Leer y aceptar"),
+      (has_profile, "Cuéntale quién eres", "Tu obra, tus temas y lo que nunca quieres publicar. Así todo lo que prepare se parece a ti.", "/perfil", "Crear mi perfil"),
+      (model_connected, "Conecta tu OpenRouter", "Genevieve trabaja con tu propio cupo gratuito. Nadie más paga ni ve tu cuenta.", "/conectar/openrouter", "Conectar con OpenRouter"),
+    ] %}
+    {% set ns = namespace(next_found=false) %}
+    <ol class="primeros-pasos">
+    {% for done, title, text, href, action in steps %}
+      {% set is_next = not done and not ns.next_found %}
+      {% if is_next %}{% set ns.next_found = true %}{% endif %}
+      <li class="{{ 'hecho' if done else ('siguiente' if is_next else 'despues') }}">
+        <h3>{{ t(title) }}</h3>
+        {% if done %}<p class="tenue">{{ t("Listo.") }}</p>
+        {% else %}
+          <p>{{ t(text) }}</p>
+          {% if is_next %}<p><a class="boton" href="{{ href }}">{{ t(action) }}</a></p>
+          {% else %}<p><a href="{{ href }}">{{ t(action) }}</a></p>{% endif %}
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  {% else %}
+    {# La obra al centro: lo que espera su mirada, en grande, con la nota de Genevieve al lado. #}
+    {% if featured %}
+      {% set rec = featured.proposal.recommendation %}
+      <section class="destacada" aria-labelledby="destacada-titulo">
+        <p class="antetitulo">I. {{ t("Espera tu mirada") }}</p>
+        <h2 id="destacada-titulo">{{ t(featured.format_name) }} · <mark>{{ t(featured.weekday) }}</mark> {{ featured.day.day }}/{{ featured.day.month }}</h2>
+        <div class="con-margen">
+          <a class="obra-destacada" href="/propuestas/{{ featured.proposal.id }}">
+            {% if featured.cover %}
+              <img src="/editado/{{ featured.cover.id }}/miniatura" alt="{{ t('Versión editada') }}">
+              {% if featured.cover.recipe.output_kind != "image" %}<span class="reproducir">{{ icono("reproducir") }}</span>{% endif %}
+            {% endif %}
+          </a>
+          <aside class="nota">{{ rec.rationale | sin_markdown | primera_frase }}</aside>
+        </div>
+        <p class="acciones"><a class="boton" href="/propuestas/{{ featured.proposal.id }}">{{ t("Revisar") }}</a>
+          {% if to_review > 1 %}<a href="/calendario">{{ t("Ver las {n} en el calendario", n=to_review) }}</a>{% endif %}</p>
+      </section>
+    {% else %}
+      <section class="destacada banda">
+        <p class="antetitulo">I. {{ t("Todo en calma") }}</p>
+        <h2>{{ t("¿Qué quieres preparar?") }}</h2>
+        <p class="nota">{% if working %}{{ t("Estoy trabajando en lo que me pediste. Te aviso aquí cuando esté listo.") }}{% else %}{{ t("Sube material o pídeme algo, y lo preparo para que tú decidas.") }}{% endif %}</p>
+        <p class="acciones"><a class="boton" href="/trabajos">{{ t("Pedirle algo a Genevieve") }}</a><a href="/material">{{ t("Subir material") }}</a></p>
+      </section>
+    {% endif %}
+    {# Instagram a la vista (Paso 50): antes solo estaba al final, en «Tu cuenta», y no se encontraba. #}
+    {% if instagram_enabled and not instagram %}
+    <ol class="primeros-pasos instagram-invitacion">
+      <li class="siguiente">
+        <h3>{{ t("Conecta tu Instagram") }}</h3>
+        <p>{{ t("Opcional y de solo lectura: Genevieve ve tus publicaciones y métricas para recomendarte con datos. Nunca publica nada.") }}</p>
+        <p><a class="boton" href="/conectar/instagram">{{ t("Conectar mi Instagram") }}</a></p>
+      </li>
+    </ol>
+    {% endif %}
+    {# Las cifras, ya no al centro: una línea al pie, en la letra de Genevieve. #}
+    <div class="resumen">
+      <a href="/calendario"><strong>{{ to_review }}</strong><span>{{ t("por revisar") }}</span></a>
+      <a href="/trabajos"><strong>{{ working | length }}</strong><span>{{ t("en proceso") }}</span></a>
+      <a href="/material"><strong>{{ pieces }}</strong><span>{{ t("en tu biblioteca") }}</span></a>
+    </div>
+    {% if featured %}<p class="acciones"><a href="/trabajos">{{ t("Pedirle algo a Genevieve") }}</a><a href="/material">{{ t("Subir material") }}</a></p>{% endif %}
+  {% endif %}
+
+  {# Tu cuenta: una lista de filas, no una fila de botones. #}
+  <h2>{{ t("Tu cuenta") }}</h2>
+  <ul class="lista-enlaces">
+    <li><a href="/ajustes">{{ t("Apariencia e idioma") }}</a></li>
+    <li><a href="/cuenta/exportar">{{ t("Descargar mis datos") }}</a></li>
+    <li><a href="/cuenta/borrar">{{ t("Borrar mi cuenta") }}</a></li>
+    {# Instagram de solo lectura (Paso 42): ve tus publicaciones y métricas; nunca publica. #}
+    {% if instagram_enabled %}
+      {% if instagram %}
+      <li><form method="post" action="/instagram/actualizar">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="fila-boton">{{ t("Actualizar mis métricas de Instagram") }}<span class="tenue">@{{ instagram.username }}{% if instagram.last_import_at %} · {{ t("al día del {fecha}", fecha=instagram.last_import_at.strftime("%d/%m")) }}{% endif %}</span></button>
+      </form></li>
+      <li><form method="post" action="/desconectar/instagram">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="fila-boton">{{ t("Desconectar Instagram") }}<span class="tenue">{{ t("Solo lectura: Genevieve no publica nada.") }}</span></button>
+      </form></li>
+      {% else %}
+      <li><a href="/conectar/instagram">{{ t("Conectar mi Instagram") }}<span class="tenue">{{ t("Solo lectura: ve tus publicaciones y métricas, nunca publica.") }}</span></a></li>
+      {% endif %}
+    {% endif %}
+    {% if model_connected %}
+    <li><form method="post" action="/desconectar/openrouter">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="fila-boton">{{ t("Desconectar OpenRouter") }}<span class="tenue">{{ t("Tu cuenta de OpenRouter está conectada.") }}</span></button>
+    </form></li>
+    {% endif %}
+    <li><form method="post" action="/salir">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="fila-boton">{{ t("Salir") }}</button>
+    </form></li>
+  </ul>
+  <p class="tenue identificador">{{ t("Tu cuenta:") }} {{ artist_id }}</p>
+{% endblock %}

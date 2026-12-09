@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_invitacion.html" import invitacion with context %}
+{% block title %}{{ t("Entrar") }} · Genevieve{% endblock %}
+{% block nav %}{% endblock %}
+{% block clase_pagina %}con-rizo{% endblock %}
+{% block content %}
+  {# La puerta de Genevieve. Sirve también a quien llega por primera vez sin que nadie
+     le haya explicado nada: primero qué es y quién la hizo (breve), luego entrar o crear
+     cuenta (es el mismo paso), y al final la invitación opcional al estudio. #}
+  {% if notice %}<p role="status">{{ notice }}</p>{% endif %}
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+
+  <header class="bienvenida">
+    <p class="marca marca-grande"><img src="/static/logo-mark.svg" alt=""><span>Genevieve</span></p>
+    <p class="antetitulo">{{ t("Hecha por una artista e ingeniera, para artistas") }}</p>
+    <h1>{{ t("Te damos la bienvenida") }}</h1>
+    {# Paso 41: tres renglones que se leen de un vistazo, en vez de un párrafo. #}
+    <ul class="beneficios">
+      <li>{{ icono("biblioteca") }}{{ t("Ordena tu material") }}</li>
+      <li>{{ icono("calendario") }}{{ t("Te propone publicaciones con tu voz") }}</li>
+      <li>{{ icono("pedir") }}{{ t("Prepara las ediciones") }}</li>
+    </ul>
+    <p class="intro">{{ t("Tú creas. La última palabra es tuya.") }}</p>
+    <p class="tenue">{{ t("Proyecto de investigación en curso.") }}</p>
+    <p><a class="enlace-flecha" href="/conoce">{{ t("Conoce más sobre Genevieve") }}</a></p>
+  </header>
+
+  <section aria-labelledby="entrar-titulo">
+    {% if waitlist %}
+    {# Lista de espera (Paso 31): las cuentas nuevas necesitan un lugar aprobado. #}
+    <h2 id="entrar-titulo">{{ t("Entra a tu cuenta") }}</h2>
+    <p class="tenue">{{ t("Te mandamos un enlace de un solo uso. Sin contraseñas.") }}</p>
+    {% else %}
+    <h2 id="entrar-titulo">{{ t("Entra o crea tu cuenta") }}</h2>
+    <p class="tenue">{{ t("Te mandamos un enlace de un solo uso. Sin contraseñas.") }}</p>
+    {% endif %}
+    {# Enlace por correo: sin contraseñas. #}
+    <form method="post" action="/entrar/correo" class="entrar">
+      <div class="campo">
+        <label for="email">{{ t("Tu correo") }}</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit">{{ t("Mandarme un enlace") }}</button>
+    </form>
+    {% if google_enabled %}
+      <p class="acciones"><a class="boton secundario" href="/entrar/google?next={{ next | urlencode }}">{{ t("Entrar con Google") }}</a></p>
+    {% endif %}
+    <p class="tenue">{{ t("Al entrar por primera vez te pediremos confirmar tu edad y aceptar los") }} <a href="/terminos">{{ t("términos de uso") }}</a> {{ t("y el") }} <a href="/privacidad">{{ t("aviso de privacidad") }}</a>.</p>
+  </section>
+
+  {% if waitlist %}
+  <section aria-labelledby="espera-titulo">
+    <h2 id="espera-titulo">{{ t("¿Primera vez?") }}</h2>
+    <p>{{ t("Genevieve es solo para artistas con obra 100 % humana, y cada lugar lo reviso a mano.") }}</p>
+    <p class="acciones"><a class="boton secundario" href="/lista-de-espera">{{ t("Pedir mi lugar") }}</a></p>
+  </section>
+  {% endif %}
+
+  {{ invitacion(research_form_url) }}
+{% endblock %}

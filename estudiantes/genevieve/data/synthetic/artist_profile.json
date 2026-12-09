@@ -1,0 +1,114 @@
+{
+  "id": "artist-synthetic-01",
+  "name": "Artista Sintética A",
+  "description": "PERFIL FICTICIO PARA PRUEBAS. No corresponde a ninguna persona real. Cantautora y fotógrafa independiente que trabaja con la memoria, el mar y la vida en la ciudad.",
+  "disciplines": ["cantautora", "fotografía", "escritura"],
+  "themes": ["memoria", "mar", "ciudad de noche", "despedidas"],
+  "languages": ["es", "en"],
+  "target_audience": "Personas de 18 a 30 años interesadas en folk y fotografía analógica.",
+  "visual_style": "Fotografía analógica con grano, tonos fríos y luz de atardecer.",
+  "voice": "Captions breves y poéticos, en minúsculas, sin emojis.",
+  "goals": [
+    {
+      "id": "G-01",
+      "description": "Dar a conocer el sencillo 'Muelle' antes de su lanzamiento en diciembre.",
+      "project_ids": ["P-01"]
+    },
+    {
+      "id": "G-02",
+      "description": "Mostrar el proceso creativo detrás de la serie fotográfica 'Ciudad azul'.",
+      "project_ids": ["P-02"]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "B-01",
+      "description": "No mostrar a mi familia ni a personas que no hayan dado su consentimiento."
+    },
+    {
+      "id": "B-02",
+      "description": "No publicar fragmentos de canciones sin terminar.",
+      "blocked_material_ids": ["M-03"]
+    },
+    {
+      "id": "B-03",
+      "description": "No usar contenido generado por IA como si fuera obra mía."
+    }
+  ],
+  "preferences": [
+    {
+      "id": "PR-01",
+      "description": "Prefiero no publicar los lunes.",
+      "rule": {"kind": "avoid_weekday", "value": "lunes"}
+    },
+    {
+      "id": "PR-02",
+      "description": "Prefiero carruseles a publicaciones de una sola imagen.",
+      "rule": {"kind": "prefer_format", "value": "carousel"}
+    }
+  ],
+  "projects": [
+    {
+      "id": "P-01",
+      "title": "Muelle",
+      "kind": "song",
+      "status": "in_progress",
+      "description": "Sencillo sobre una despedida en el puerto."
+    },
+    {
+      "id": "P-02",
+      "title": "Ciudad azul",
+      "kind": "photo_series",
+      "status": "in_progress",
+      "description": "Serie de fotografías nocturnas de la ciudad."
+    }
+  ],
+  "materials": [
+    {
+      "id": "M-01",
+      "kind": "image",
+      "title": "Retrato en el muelle",
+      "provenance": "Sintético: foto propia ficticia, sesión de octubre.",
+      "description": "Retrato a contraluz en el muelle al atardecer.",
+      "project_id": "P-01",
+      "tags": ["retrato", "mar", "atardecer"]
+    },
+    {
+      "id": "M-02",
+      "kind": "text",
+      "title": "Letra de 'Muelle' (fragmento del coro)",
+      "provenance": "Sintético: texto ficticio escrito por la artista.",
+      "description": "Coro terminado de la canción.",
+      "project_id": "P-01",
+      "tags": ["letra", "coro"]
+    },
+    {
+      "id": "M-03",
+      "kind": "audio",
+      "title": "Demo de guitarra de 'Muelle'",
+      "provenance": "Sintético: grabación ficticia en casa.",
+      "description": "Demo con voz y guitarra; la canción aún no está terminada.",
+      "project_id": "P-01",
+      "tags": ["demo", "guitarra"]
+    },
+    {
+      "id": "M-04",
+      "kind": "image",
+      "title": "Avenida bajo la lluvia",
+      "provenance": "Sintético: foto propia ficticia, serie nocturna.",
+      "description": "Avenida con reflejos azules en el pavimento mojado.",
+      "project_id": "P-02",
+      "tags": ["ciudad", "noche", "lluvia"]
+    },
+    {
+      "id": "M-05",
+      "kind": "video",
+      "title": "Proceso de revelado",
+      "provenance": "Sintético: video ficticio grabado en el cuarto oscuro.",
+      "description": "Timelapse del revelado de los negativos de la serie.",
+      "project_id": "P-02",
+      "tags": ["proceso", "analógico"]
+    }
+  ],
+  "data_origin": "synthetic"
+}

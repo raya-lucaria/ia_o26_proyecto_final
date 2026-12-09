@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Lista de espera") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Panel de la creadora (Paso 31): solo lo ve un correo de GENEVIEVE_ADMIN_EMAILS.
+     Aprobar avisa por correo; rechazar BORRA la solicitud (minimización de datos). #}
+  <h1>{{ t("Lista de espera") }}</h1>
+  <p class="tenue"><a href="/admin/mejoras">{{ t("Mejora continua") }}</a></p>
+  <p class="tenue">
+    {% if enabled %}{{ t("Activa: solo entran cuentas existentes y correos que apruebes.") }}
+    {% else %}{{ t("Apagada: cualquier correo puede crear su cuenta.") }}{% endif %}
+    {{ t("Aprobadas hasta hoy: {n}.", n=approved_count) }}
+  </p>
+  {% if not pending %}
+    <p>{{ t("No hay solicitudes pendientes.") }}</p>
+  {% endif %}
+  {% for r in pending %}
+    <article class="bloque">
+      <h2>{{ r.artist_name }}</h2>
+      <p class="tenue">{{ t(disciplines.get(r.discipline, r.discipline)) }} · {{ r.email }} · {{ r.created_at.strftime("%Y-%m-%d") }}</p>
+      {% if r.link %}<p><a href="{{ r.link }}" target="_blank" rel="noopener noreferrer nofollow">{{ r.link }}</a></p>{% endif %}
+      <pre>{{ r.statement }}</pre>
+      <div class="acciones">
+        <form method="post" action="/admin/lista-de-espera/{{ r.id }}/aprobar" class="en-linea">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit">{{ t("Aprobar y avisarle") }}</button>
+        </form>
+        <form method="post" action="/admin/lista-de-espera/{{ r.id }}/rechazar" class="en-linea">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="secundario">{{ t("Rechazar y borrar") }}</button>
+        </form>
+      </div>
+    </article>
+  {% endfor %}
+{% endblock %}

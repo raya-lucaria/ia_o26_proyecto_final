@@ -1,0 +1,24 @@
+{# Componente: en qué idioma(s) publicar ESTA vez. Lo decide la artista en cada encargo;
+   no depende del idioma de su app. Se usa en Pedir, en la selección de la biblioteca y en
+   "Pedir cambios".
+   - options: i18n.PUBLISH_LANGUAGES (código → nombre en su propio idioma, nombre en español).
+   - defaults: los idiomas de su perfil, marcados de entrada y siempre a la vista.
+   Se importa "with context" para que t() sepa el idioma de quien mira. #}
+{% macro field(options, defaults, max_languages) %}
+<fieldset class="opciones idiomas">
+  <legend>{{ t("¿En qué idioma vas a publicar?") }}</legend>
+  <span class="ayuda">{{ t("Uno, o hasta {n} si quieres algo bilingüe. No depende del idioma de la app.", n=max_languages) }}</span>
+  <div class="idiomas-lista">
+  {% for code, names in options.items() if code in defaults %}
+    <label class="opcion compacta" lang="{{ code }}"><input type="checkbox" name="publish_languages" value="{{ code }}" checked><span>{{ names[0] }}</span></label>
+  {% endfor %}
+  </div>
+  <details><summary>{{ t("Otros idiomas") }}</summary>
+    <div class="idiomas-lista">
+    {% for code, names in options.items() if code not in defaults %}
+      <label class="opcion compacta" lang="{{ code }}"><input type="checkbox" name="publish_languages" value="{{ code }}"><span>{{ names[0] }}</span></label>
+    {% endfor %}
+    </div>
+  </details>
+</fieldset>
+{% endmacro %}

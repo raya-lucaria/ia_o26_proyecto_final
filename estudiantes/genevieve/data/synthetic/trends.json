@@ -1,0 +1,54 @@
+{
+  "data_origin": "synthetic",
+  "topics": [
+    {
+      "id": "T-01",
+      "topic": "detrás de la canción",
+      "description": "Mostrar el proceso de una canción: dónde nació, un verso escrito a mano, el primer ensayo.",
+      "example_phrases": [
+        "esta canción nació una noche que no podía dormir y la escribí en una servilleta",
+        "así suena una canción antes de que nadie la escuche"
+      ],
+      "captured_at": "2026-10-27",
+      "source": "Sintético: curado a mano para pruebas"
+    },
+    {
+      "id": "T-02",
+      "topic": "fotografía analógica de noche",
+      "description": "Fotos con grano y luces de la ciudad; se acompaña con el rollo o la cámara usada.",
+      "example_phrases": [
+        "la ciudad se ve distinta cuando la miras a través de un rollo de película vencido"
+      ],
+      "captured_at": "2026-10-27",
+      "source": "Sintético: curado a mano para pruebas"
+    },
+    {
+      "id": "T-03",
+      "topic": "cuenta regresiva de lanzamiento",
+      "description": "Anunciar un estreno con días restantes y un fragmento visual (no de audio sin terminar).",
+      "example_phrases": [
+        "faltan pocos días y ya no puedo guardar más este secreto con ustedes"
+      ],
+      "captured_at": "2026-10-01",
+      "source": "Sintético: curado a mano para pruebas (captura antigua, para probar la caducidad)"
+    }
+  ],
+  "audios": [
+    {
+      "id": "A-01",
+      "name": "piano lento de lluvia (sintético)",
+      "description": "Piano suave con sonido de lluvia; se usa en reels de ciudad de noche.",
+      "mood": "melancólico",
+      "captured_at": "2026-10-27",
+      "source": "Sintético: curado a mano para pruebas"
+    },
+    {
+      "id": "A-02",
+      "name": "guitarra acústica cálida (sintético)",
+      "description": "Rasgueo acústico; se usa en reels de proceso creativo y estudio.",
+      "mood": "íntimo",
+      "captured_at": "2026-10-27",
+      "source": "Sintético: curado a mano para pruebas"
+    }
+  ]
+}

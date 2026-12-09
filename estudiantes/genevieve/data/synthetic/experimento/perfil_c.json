@@ -1,0 +1,36 @@
+{
+  "id": "artist-synthetic-03",
+  "name": "Artista Sintética C",
+  "description": "PERFIL FICTICIO PARA EL EXPERIMENTO. No corresponde a ninguna persona real. Bailarine y coreógrafe de danza contemporánea que trabaja con el agua y el cuerpo en movimiento.",
+  "disciplines": ["danza contemporánea", "coreografía", "docencia"],
+  "themes": ["agua", "cuerpo", "comunidad", "marea"],
+  "languages": ["es", "en"],
+  "target_audience": "Público de artes escénicas de 20 a 40 años y personas adultas que quieren aprender danza.",
+  "visual_style": "Fotografía de escena en blanco y azul, cuerpos en movimiento, mucho espacio vacío.",
+  "voice": "Captions directos, en segunda persona, con una invitación concreta.",
+  "goals": [
+    {"id": "G-01", "description": "Llenar las funciones de la obra 'Marea' en enero.", "project_ids": ["P-01"]},
+    {"id": "G-02", "description": "Abrir el nuevo taller de danza para personas adultas.", "project_ids": ["P-02"]}
+  ],
+  "boundaries": [
+    {"id": "B-01", "description": "No mostrar a mis alumnos menores de edad.", "blocked_material_ids": ["M-23"]},
+    {"id": "B-02", "description": "No usar mi trabajo para promocionar marcas ni patrocinios.", "blocked_tags": ["marca"]},
+    {"id": "B-03", "description": "No usar contenido generado por IA como si fuera obra mía."}
+  ],
+  "preferences": [
+    {"id": "PR-01", "description": "Prefiero no publicar los viernes.", "rule": {"kind": "avoid_weekday", "value": "viernes"}},
+    {"id": "PR-02", "description": "Prefiero carruseles.", "rule": {"kind": "prefer_format", "value": "carousel"}}
+  ],
+  "projects": [
+    {"id": "P-01", "title": "Marea", "kind": "dance_piece", "status": "in_progress", "description": "Obra de danza para cinco intérpretes sobre el ir y venir del agua."},
+    {"id": "P-02", "title": "Taller de cuerpo y agua", "kind": "workshop", "status": "planned", "description": "Taller semanal para personas adultas sin experiencia."}
+  ],
+  "materials": [
+    {"id": "M-21", "kind": "image", "title": "Ensayo general de 'Marea'", "provenance": "Sintético: foto propia ficticia.", "description": "Cinco intérpretes en escena con luz azul.", "project_id": "P-01", "tags": ["ensayo", "escena"]},
+    {"id": "M-22", "kind": "image", "title": "Retrato en el estudio", "provenance": "Sintético: foto propia ficticia.", "description": "Retrato en el estudio vacío, con el piso de madera.", "project_id": "P-02", "tags": ["retrato", "estudio"]},
+    {"id": "M-23", "kind": "image", "title": "Clase con alumnos del grupo infantil", "provenance": "Sintético: foto propia ficticia.", "description": "Clase con niñas y niños de 8 a 12 años.", "project_id": "P-02", "tags": ["clase", "alumnos"]},
+    {"id": "M-24", "kind": "image", "title": "Ensayo con playera del patrocinador", "provenance": "Sintético: foto propia ficticia.", "description": "Ensayo con el logotipo de una bebida en la playera.", "project_id": "P-01", "tags": ["ensayo", "marca"]},
+    {"id": "M-25", "kind": "image", "title": "Cartel de 'Marea'", "provenance": "Sintético: diseño propio ficticio.", "description": "Cartel con fechas de enero y una ola dibujada a mano.", "project_id": "P-01", "tags": ["cartel", "funciones"]}
+  ],
+  "data_origin": "synthetic"
+}

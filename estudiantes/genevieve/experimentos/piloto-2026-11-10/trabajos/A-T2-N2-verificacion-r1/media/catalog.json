@@ -1,0 +1,40 @@
+{
+  "media": [
+    {
+      "id": "MED-cfe3991379f3",
+      "kind": "image",
+      "original_name": "retrato-muelle.jpg",
+      "original_path": "originals/MED-cfe3991379f3.jpg",
+      "working_path": "working/MED-cfe3991379f3.jpg",
+      "poster_path": null,
+      "sha256": "cfe3991379f3eba0dc5ff1bc8dbe6853ae7a0e2839e54d7d057d329d57fc8a44",
+      "size_bytes": 41810,
+      "width": 1080,
+      "height": 1350,
+      "duration_seconds": null,
+      "fps": null,
+      "has_audio": null,
+      "brightness": 0.3969,
+      "had_location": false,
+      "material_id": "M-01"
+    },
+    {
+      "id": "MED-17b0e0eb1119",
+      "kind": "image",
+      "original_name": "avenida-lluvia.jpg",
+      "original_path": "originals/MED-17b0e0eb1119.jpg",
+      "working_path": "working/MED-17b0e0eb1119.jpg",
+      "poster_path": null,
+      "sha256": "17b0e0eb1119cb801d0efddfa1dbe095e62098d8515fc2d2177318e396ba9ad2",
+      "size_bytes": 43242,
+      "width": 1080,
+      "height": 1350,
+      "duration_seconds": null,
+      "fps": null,
+      "has_audio": null,
+      "brightness": 0.2298,
+      "had_location": false,
+      "material_id": "M-04"
+    }
+  ]
+}

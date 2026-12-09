@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t("Política de cookies") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Política de cookies. La lista debe coincidir con las cookies que de verdad pone web.py:
+     tests/test_legal.py comprueba que no aparezca ninguna otra. Por eso no hay banner:
+     las tres son necesarias o las pide la propia artista, y no hay analítica ni publicidad. #}
+  <article class="legal">
+  <p class="antetitulo">{{ t("Legal") }}</p>
+  <h1>{{ t("Política de cookies") }}</h1>
+  <p>{{ t("Genevieve usa solo tres cookies propias, necesarias para que funcione. No usamos cookies de analítica, de publicidad ni de terceros, así que no hay nada que aceptar o rechazar.") }}</p>
+
+  <table class="tabla">
+    <thead><tr><th scope="col">{{ t("Cookie") }}</th><th scope="col">{{ t("Para qué") }}</th><th scope="col">{{ t("Duración") }}</th></tr></thead>
+    <tbody>
+      <tr><td><code>__Host-genevieve</code></td><td>{{ t("Mantener tu sesión abierta.") }}</td><td>{{ t("30 días, o hasta que salgas") }}</td></tr>
+      <tr><td><code>__Host-genevieve-oauth</code></td><td>{{ t("Proteger el regreso desde Google u OpenRouter al conectar tu cuenta.") }}</td><td>{{ t("10 minutos") }}</td></tr>
+      <tr><td><code>__Host-genevieve-tema</code></td><td>{{ t("Recordar el tema, el color y el idioma que elegiste.") }}</td><td>{{ t("30 días") }}</td></tr>
+    </tbody>
+  </table>
+
+  <p>{{ t("Todas viajan solo por HTTPS, solo a este sitio, y JavaScript no puede leerlas. Si las bloqueas en tu navegador, no podrás entrar.") }}</p>
+  <p>{{ t("La app instalada guarda en tu teléfono una copia de los estilos e íconos para abrir más rápido. Nunca guarda ahí tu material ni tus datos.") }}</p>
+  </article>
+{% endblock %}

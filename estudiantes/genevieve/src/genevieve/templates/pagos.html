@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_legal.html" import contacto with context %}
+{% block title %}{{ t("Pagos y reembolsos") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Pagos y reembolsos. Hoy Genevieve no cobra nada; esta página lo dice sin letra chica.
+     Si algún día hay un plan de pago, aquí se publica la política de reembolso ANTES de cobrar. #}
+  <article class="legal">
+  <p class="antetitulo">{{ t("Legal") }}</p>
+  <h1>{{ t("Pagos y reembolsos") }}</h1>
+
+  <h2>{{ t("Genevieve no te cobra nada") }}</h2>
+  <ul>
+    <li>{{ t("Sin suscripción, sin prueba gratuita que se convierta en cobro y sin tarjeta guardada.") }}</li>
+    <li>{{ t("Sin cargos ocultos: no hay comisiones, mínimos ni funciones de pago escondidas.") }}</li>
+    <li>{{ t("Genevieve solo usa modelos gratuitos de tu cuenta de OpenRouter, así que tampoco genera cargos ahí.") }}</li>
+  </ul>
+
+  <h2>{{ t("Reembolsos") }}</h2>
+  <p>{{ t("Como no hay cobros, no hay nada que reembolsar. Si alguna vez ves un cargo que crees que viene de Genevieve, escríbenos y lo revisamos contigo:") }} {{ contacto(contact) }}</p>
+  <p>{{ t("Lo que pagues directamente a OpenRouter o a otro servicio se rige por sus propias políticas.") }}</p>
+
+  {# La promesa de la invitación al estudio (entrar y /conoce), completa y sin letra chica. #}
+  <h2 id="primera-generacion">{{ t("Agradecimiento a quienes participan en el estudio") }}</h2>
+  <p>{{ t("Genevieve es un proyecto de investigación. Llenar el formulario de perfil del estudio es opcional y no cambia lo que puedes hacer en la app.") }}</p>
+  <ul>
+    <li>{{ t("Quienes lo llenen durante la etapa de investigación, con el mismo correo de su cuenta, quedan como primera generación.") }}</li>
+    <li>{{ t("La primera generación usará Genevieve gratis mientras sea posible sostenerla.") }}</li>
+    <li>{{ t("Si algún día hay planes de pago, la primera generación tendrá el menor precio disponible o descuentos exclusivos, y se le avisará antes de cualquier cambio.") }}</li>
+    <li>{{ t("Es un compromiso de buena fe de un proyecto pequeño, no un contrato de servicio permanente: si Genevieve dejara de existir, te avisaríamos con tiempo para que descargues tus datos.") }}</li>
+  </ul>
+
+  <h2>{{ t("Si esto cambia") }}</h2>
+  <p>{{ t("Si algún día Genevieve tiene un plan de pago, publicaremos aquí el precio y la política de reembolso antes de cobrar, te avisaremos y solo pagarás si lo aceptas expresamente.") }}</p>
+  </article>
+{% endblock %}

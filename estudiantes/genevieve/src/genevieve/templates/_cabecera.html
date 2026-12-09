@@ -1,0 +1,11 @@
+{# Cabecera de sección (Paso 40): como una revista o una partitura. A la izquierda la sección,
+   a la derecha el número del día y el mes; abajo el pentagrama con el rizo de la marca como
+   su clave. #}
+{% macro cabecera(seccion) %}
+  {% set meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] %}
+  {% set dia = hoy() %}
+  <div class="cabecera">
+    <p class="edicion"><span>{{ t(seccion) }}</span><span>Nº {{ "%02d" % dia.day }} · {{ t(meses[dia.month - 1]) }}</span></p>
+    <div class="clave">{{ icono("rizo") }}<div class="pentagrama" aria-hidden="true"></div></div>
+  </div>
+{% endmacro %}

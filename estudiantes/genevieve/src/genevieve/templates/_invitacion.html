@@ -1,0 +1,17 @@
+{# Invitación al formulario de perfil del estudio (entrar y /conoce).
+   Solo aparece si el servidor tiene GENEVIEVE_RESEARCH_FORM_URL (un enlace https://).
+   Es opcional y lo dice; el agradecimiento se explica completo en /pagos#primera-generacion
+   para que no haya letra chica. enlace_conmigo=False en /conoce, donde esa sección ya está arriba. El enlace se abre en otra pestaña: es un sitio externo. #}
+{% macro invitacion(url, enlace_conmigo=True) %}
+{% if url %}
+  <aside class="invitacion" aria-labelledby="invitacion-titulo">
+    <p class="antetitulo">{{ t("Opcional · unos 10 minutos") }}</p>
+    <h2 id="invitacion-titulo">{{ t("Ayúdame con la investigación") }}</h2>
+    <p>{{ t("Si llenas el formulario de perfil del estudio, me ayudas a entender cómo trabajan las artistas de verdad.") }}</p>
+    <p>{{ t("Como agradecimiento, quienes participen durante la etapa de investigación tendrán Genevieve gratis mientras pueda sostenerla, y si algún día hay planes de pago, el menor precio o descuentos exclusivos.") }}</p>
+    <p class="acciones"><a class="boton secundario" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ t("Llenar el formulario") }}</a></p>
+    <p class="tenue">{{ t("Se abre fuera de Genevieve. Usa el mismo correo de tu cuenta para que podamos reconocerte.") }} <a href="/pagos#primera-generacion">{{ t("Cómo funciona el agradecimiento") }}</a></p>
+    {% if enlace_conmigo %}<p class="tenue">{{ t("¿Ideas, opiniones o algo que no te gustó? También me sirven, con o sin formulario:") }} <a href="/conoce#conmigo">{{ t("Constrúyela conmigo") }}</a></p>{% endif %}
+  </aside>
+{% endif %}
+{% endmacro %}

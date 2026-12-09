@@ -1,0 +1,11 @@
+# Servicio de systemd que ejecuta una copia de seguridad (ver deploy/backup.sh).
+# Se instala en /etc/systemd/system/ (pasos en docs/GENEVIEVE_DESPLIEGUE.md).
+[Unit]
+Description=Copia de seguridad cifrada de Genevieve
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/home/ubuntu/genevieve-os/deploy/backup.sh

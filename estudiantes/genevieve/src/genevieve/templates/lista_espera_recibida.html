@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Solicitud recibida") }} · Genevieve{% endblock %}
+{% block nav %}{% endblock %}
+{% block clase_pagina %}con-rizo{% endblock %}
+{% block content %}
+  {# La misma respuesta siempre: no revela si el correo ya tenía solicitud o cuenta. #}
+  <p class="marca marca-grande"><img src="/static/logo-mark.svg" alt=""><span>Genevieve</span></p>
+  <h1>{{ t("Gracias, la recibí") }}</h1>
+  <p>{{ t("Reviso cada solicitud a mano. Si tu lugar se aprueba, te llega un correo y entras con ese mismo correo.") }}</p>
+  <p><a class="enlace-flecha" href="/conoce">{{ t("Mientras tanto, conoce más sobre Genevieve") }}</a></p>
+{% endblock %}

@@ -1,0 +1,29 @@
+# Demo local de las celdas (Paso 49): todo en ESTA computadora, nada en internet.
+#
+#   docker compose -p genevieve-demo --env-file .env.demo -f docker-compose.yml -f docker-compose.demo.yml \
+#     --profile celdas up -d --build
+#
+# Diferencias con el servidor:
+#   - modo "local": el enlace para entrar aparece en el registro de la web (no se manda correo);
+#   - la web se abre en http://localhost:8000 (publicada solo en 127.0.0.1); sin Caddy ni copias;
+#   - imagen y volumen propios (genevieve:demo, genevieve-demo-data): no toca nada de ~/Tesis/genevieve-os;
+#   - las celdas se apagan tras 2 minutos sin uso, para poder verlo en la presentación.
+services:
+  migrate:
+    environment:
+      GENEVIEVE_ENV: local
+  web:
+    environment:
+      GENEVIEVE_ENV: local
+      GENEVIEVE_LISTEN_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8000:8000"
+  worker:
+    environment:
+      GENEVIEVE_ENV: local
+  caddy:
+    profiles: ["solo-servidor"]
+  cell-proxy:
+    environment:
+      GENEVIEVE_BASE_URL: http://localhost:8000
+      GENEVIEVE_CELL_IDLE_SECONDS: "120"

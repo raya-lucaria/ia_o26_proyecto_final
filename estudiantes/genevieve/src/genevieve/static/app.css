@@ -1,0 +1,632 @@
+/* Estilos de Genevieve: el sistema de diseño (componentes reutilizables).
+
+   Los COLORES no viven aquí: vienen de /tema.css, generado desde
+   genevieve/design_tokens.py (temas claro y oscuro, acento elegido por la
+   artista, contraste probado). Aquí solo se usan sus variables:
+     --fondo --superficie --tinta --tenue --linea --control
+     --marca --champana --acento --sobre --suave
+     --exito --aviso --error (+ su versión -fondo)
+
+   Dirección de arte "Margen" (Paso 34, ver docs/GENEVIEVE_BRAND.md):
+   - La obra de la artista al centro y en grande; Genevieve habla AL MARGEN,
+     en letra de máquina y en voz baja (.nota). Lo humano lleva la voz
+     principal; la IA anota. Es el concepto de la tesis hecho interfaz.
+   - Editorial: títulos grandes en Fraunces, filetes finos, esquinas casi rectas.
+   - El rosa marca los momentos importantes (acción principal, selección,
+     la línea de las notas), no cubre la pantalla.
+   - Sin degradados, sin vidrio, sin sombras de adorno; sin animaciones
+     (solo un cambio de color al tocar).
+   - Móvil primero: márgenes de 16 px y controles de 44 px de alto o más.
+*/
+
+/* Fuentes con licencia OFL servidas desde aquí (CSP: nada de terceros). Solo latín:
+   ~88 KB en total, se guardan en el teléfono. Si no cargan, queda la del sistema. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/static/fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/static/fonts/fraunces-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("/static/fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/static/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/static/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --radio: 4px;
+  --radio-chico: 3px;
+  --espacio: 16px;
+  --fuente-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  /* La voz editorial (títulos, marca, cifras). */
+  --fuente-marca: "Fraunces", ui-serif, "New York", Georgia, serif;
+  /* La voz de Genevieve: letra de máquina, para que se note quién habla. */
+  --fuente-nota: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 17px/1.55 var(--fuente-ui);
+  -webkit-text-size-adjust: 100%;
+}
+
+.page { max-width: 42rem; margin: 0 auto; padding: 8px var(--espacio) 64px; }
+
+h1, h2, h3 { font-family: var(--fuente-marca); font-weight: 400; line-height: 1.12; letter-spacing: -0.012em; }
+h1 { font-size: 2.35rem; margin: 0.75rem 0 0.6rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-weight: 500; }
+/* La palabra que importa en un título, en cursiva y con marcatexto rosa (una por pantalla). */
+h1 em, mark { font-style: italic; background: var(--suave); color: var(--tinta); padding: 0 0.15em; }
+h3 { font-size: 1.08rem; margin: 0 0 0.35rem; }
+
+p { margin: 0 0 0.85rem; }
+a { color: var(--acento); text-underline-offset: 3px; }
+.tenue { color: var(--tenue); font-size: 0.95rem; }
+.intro { color: var(--tenue); font-size: 1.02rem; margin-bottom: 1.5rem; }
+
+/* --- Marca ---------------------------------------------------------------- */
+
+/* El wordmark: la serif en cursiva, como una firma. El símbolo va delante. */
+.marca { display: inline-flex; align-items: center; gap: 8px; color: var(--tinta); text-decoration: none; }
+.marca img { width: 30px; height: 30px; }
+.marca span { font-family: var(--fuente-marca); font-style: italic; font-size: 1.4rem; letter-spacing: 0; }
+.marca-grande img { width: 64px; height: 64px; }
+.marca-grande span { font-size: 2.3rem; }
+
+/* --- Navegación ----------------------------------------------------------- */
+
+.nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+  max-width: 42rem; margin: 0 auto; padding: 14px var(--espacio) 10px;
+}
+.nav .marca { margin-right: auto; }
+.nav a:not(.marca) { color: var(--tenue); text-decoration: none; padding: 8px 0; font-size: 0.98rem; }
+.nav a[aria-current="page"] { color: var(--tinta); box-shadow: inset 0 -2px 0 var(--marca); }
+@media (max-width: 480px) {
+  .nav .marca { flex-basis: 100%; }
+}
+
+/* --- Formularios y botones ------------------------------------------------ */
+
+label { display: block; margin: 0 0 6px; font-weight: 500; }
+.ayuda { display: block; color: var(--tenue); font-size: 0.9rem; font-weight: 400; margin-top: 2px; }
+input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  font: inherit; color: var(--tinta); background: var(--superficie);
+  border: 1px solid var(--control); border-radius: var(--radio-chico);
+}
+textarea { min-height: 6.5rem; resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--acento); outline-offset: 2px;
+}
+.campo { margin: 0 0 18px; }
+
+button, .boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 20px;
+  font: inherit; font-weight: 600; text-decoration: none;
+  color: var(--sobre); background: var(--acento);
+  border: 1px solid var(--acento); border-radius: 999px; cursor: pointer;
+}
+.boton.secundario, button.secundario { color: var(--acento); background: transparent; border-color: var(--control); font-weight: 500; }
+.boton.discreto, button.discreto { color: var(--tenue); background: transparent; border-color: transparent; font-weight: 500; padding-inline: 8px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 0; }
+form.en-linea { display: inline; }
+
+/* Opciones grandes (tema, acento, modo de pedir): toda la tarjeta se toca. */
+.opciones { display: grid; gap: 10px; margin: 0 0 18px; border: 0; padding: 0; }
+.opciones legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
+.opcion { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--linea);
+  border-radius: var(--radio); background: var(--superficie); cursor: pointer; font-weight: 400; margin: 0; }
+.opcion:has(input:checked) { border-color: var(--acento); background: var(--suave); }
+.opcion input { margin-top: 4px; accent-color: var(--acento); width: 18px; height: 18px; flex: none; }
+.opcion strong { display: block; }
+/* Idiomas de publicación: opciones compactas en cuadrícula. */
+.idiomas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+.opcion.compacta { padding: 10px 12px; align-items: center; }
+.opcion.compacta input { margin-top: 0; }
+.muestra { width: 22px; height: 22px; border-radius: 50%; flex: none; margin-top: 2px; border: 1px solid var(--linea); }
+
+/* --- Bloques --------------------------------------------------------------- */
+
+.bloque { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px; margin: 0 0 12px; }
+.bloque.destacado { background: var(--suave); border-color: transparent; }
+a.bloque { display: block; color: var(--tinta); text-decoration: none; }
+a.bloque.fila { display: flex; }
+a.bloque:hover { border-color: var(--control); }
+.lista { list-style: none; padding: 0; margin: 0; }
+.fila { display: flex; gap: 14px; align-items: flex-start; }
+.fila > div { min-width: 0; }
+
+/* Cifras del inicio: pocas, grandes y tranquilas. */
+.resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 8px; }
+.resumen a { display: block; padding: 14px; border-radius: var(--radio); background: var(--superficie);
+  border: 1px solid var(--linea); color: var(--tinta); text-decoration: none; }
+.resumen strong { display: block; font-family: var(--fuente-marca); font-size: 1.7rem; font-weight: 500; line-height: 1.1; }
+.resumen span { color: var(--tenue); font-size: 0.88rem; }
+
+/* --- La obra -------------------------------------------------------------- */
+
+.obra { display: block; width: 100%; height: auto; border-radius: var(--radio-chico); background: var(--linea); }
+.miniatura { width: 88px; height: 88px; object-fit: cover; border-radius: var(--radio-chico); background: var(--linea); flex: none; }
+.miniatura.audio { display: flex; align-items: center; justify-content: center; color: var(--tenue); font-size: 0.8rem; }
+
+/* La biblioteca: una cuadrícula de piezas; en pantallas anchas, más columnas. */
+.archivo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 16px 0 24px; }
+@media (min-width: 640px) { .archivo { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pieza { position: relative; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; }
+.pieza:has(input:checked) { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento); }
+.pieza .vista { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--linea); }
+.pieza .vista.audio { display: flex; align-items: center; justify-content: center; color: var(--tenue); }
+.pieza .datos { padding: 10px 12px 12px; }
+.pieza .nombre { font-size: 0.92rem; overflow-wrap: anywhere; margin: 0 0 4px; }
+.pieza .elegir { position: absolute; top: 8px; left: 8px; display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%; background: var(--superficie); border: 1px solid var(--linea); margin: 0; }
+.pieza .elegir input { width: 20px; height: 20px; accent-color: var(--acento); margin: 0; }
+.pieza details { margin-top: 6px; font-size: 0.92rem; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+details .filtros { margin-top: 10px; }
+.filtros a { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--linea); color: var(--tenue); text-decoration: none; font-size: 0.92rem; }
+.filtros a[aria-current="true"] { background: var(--suave); border-color: transparent; color: var(--tinta); }
+
+/* --- Estados ---------------------------------------------------------------- */
+
+.etiqueta { display: inline-block; font-size: 0.8rem; font-weight: 500; color: var(--tinta); background: var(--suave);
+  border-radius: 999px; padding: 2px 10px; }
+.etiqueta.neutra { background: transparent; border: 1px solid var(--linea); color: var(--tenue); }
+.etiqueta.exito { background: var(--exito-fondo); color: var(--exito); }
+.etiqueta.aviso { background: var(--aviso-fondo); color: var(--aviso); }
+.etiqueta.error { background: var(--error-fondo); color: var(--error); }
+
+/* Los pasos de un trabajo: elegido → Genevieve trabajando → para revisar. */
+.pasos { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 20px; }
+.pasos li { flex: 1; font-size: 0.82rem; color: var(--tenue); padding-top: 8px; border-top: 3px solid var(--linea); }
+.pasos li.hecho { color: var(--tinta); border-top-color: var(--marca); }
+.pasos li.actual { color: var(--tinta); font-weight: 600; border-top-color: var(--acento); }
+
+/* Lo que hizo Genevieve: una línea por paso; los guardrails que protegieron, marcados. */
+.actividad { list-style: none; padding: 0; margin: 0; }
+.actividad li { padding: 8px 0 8px 22px; position: relative; border-bottom: 1px solid var(--linea); font-size: 0.95rem; }
+.actividad li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--marca); }
+.actividad li.protegido::before { background: var(--champana); }
+.actividad li.error::before { background: var(--error); }
+
+[role="alert"] { background: var(--aviso-fondo); color: var(--aviso); padding: 12px 14px; border-radius: var(--radio-chico); }
+[role="alert"].error { background: var(--error-fondo); color: var(--error); }
+[role="status"] { background: var(--suave); color: var(--tinta); padding: 10px 14px; border-radius: var(--radio-chico); }
+
+pre { white-space: pre-wrap; font: inherit; margin: 0 0 0.85rem; }
+details summary { cursor: pointer; color: var(--acento); }
+hr { border: 0; border-top: 1px solid var(--linea); margin: 28px 0; }
+
+/* Quien pide menos movimiento no recibe ninguno (tampoco hay animaciones de inicio). */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* --- Menos cajas, más página (revisión de diseño) -------------------------------
+   Para que Genevieve no se vea "hecha en serie": líneas finas en vez de tarjetas,
+   una sola acción principal por pantalla, numeración editorial con la serif y
+   textos largos con medida de lectura cómoda. Mismos colores y formas de marca. */
+
+/* Antetítulo: una etiqueta pequeña sobre el título, en versalitas espaciadas. */
+.antetitulo { margin: 1.25rem 0 0; color: var(--tenue); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; }
+.antetitulo + h1 { margin-top: 0.25rem; }
+
+/* Primeros pasos del inicio: numerados con la serif, separados por una línea fina. */
+.primeros-pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0 0 8px; }
+.primeros-pasos li { counter-increment: paso; position: relative; padding: 18px 0 14px 48px; border-top: 1px solid var(--linea); }
+.primeros-pasos li:last-child { border-bottom: 1px solid var(--linea); }
+.primeros-pasos li::before { content: counter(paso); position: absolute; left: 0; top: 14px;
+  font-family: var(--fuente-marca); font-size: 1.7rem; line-height: 1; color: var(--marca); }
+.primeros-pasos li.hecho::before { content: ""; width: 26px; height: 26px; top: 16px; background: var(--exito);
+  -webkit-mask: url("/static/iconos/hecho.svg") center / contain no-repeat; mask: url("/static/iconos/hecho.svg") center / contain no-repeat; }
+.primeros-pasos li.hecho h3, .primeros-pasos li.despues h3 { color: var(--tenue); }
+.primeros-pasos li p:last-child { margin-bottom: 0; }
+
+/* Puntos numerados sencillos (consentimiento). */
+.puntos { padding-left: 1.3rem; margin: 0 0 1.75rem; }
+.puntos li { margin-bottom: 0.6rem; padding-left: 4px; }
+.puntos li::marker { font-family: var(--fuente-marca); color: var(--marca); }
+
+/* Casillas de consentimiento: filas separadas por líneas, sin tarjetas dentro de tarjetas. */
+.casillas { border: 0; padding: 0; margin: 0 0 12px; }
+.casillas legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.casillas label { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; margin: 0;
+  border-top: 1px solid var(--linea); font-weight: 400; cursor: pointer; }
+.casillas label:last-child { border-bottom: 1px solid var(--linea); }
+.casillas input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--acento); }
+
+/* Entrar: un solo campo no necesita marco. */
+form.entrar { margin: 0 0 18px; }
+
+/* Bienvenida (entrar): qué es Genevieve en pocas líneas, antes del formulario. */
+.bienvenida { padding: 12px 0 8px; }
+.bienvenida .marca-grande { margin-bottom: 0.5rem; }
+.bienvenida h1 { font-size: 2.1rem; }
+.bienvenida .intro { color: var(--tinta); font-size: 1.08rem; margin-bottom: 0.85rem; }
+.bienvenida + section h2 { padding-top: 1.5rem; border-top: 1px solid var(--linea); margin-top: 1.25rem; }
+
+/* Un enlace que invita a seguir leyendo, con una flecha discreta. */
+.enlace-flecha { font-weight: 500; text-decoration: none; display: inline-block; padding: 10px 0; }
+.enlace-flecha::after { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-left: 0.3em;
+  vertical-align: -0.2em; background: currentColor;
+  -webkit-mask: url("/static/iconos/flecha.svg") center / contain no-repeat; mask: url("/static/iconos/flecha.svg") center / contain no-repeat; }
+.enlace-flecha:hover { text-decoration: underline; }
+
+/* Invitación al estudio: separada por una línea, con un filete de marca a la izquierda. */
+.invitacion { margin: 2.5rem 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--marca); }
+.invitacion .antetitulo { margin-top: 0; }
+.invitacion h2 { margin: 0.25rem 0 0.6rem; }
+
+/* Conoce Genevieve: medida de lectura cómoda; la nota en video ocupa el ancho de la columna. */
+.conoce { max-width: 38rem; }
+/* Sin proporción fija: sirve igual un video vertical de teléfono que uno horizontal. */
+.nota-video { display: block; width: 100%; max-height: 80vh; background: var(--linea);
+  border-radius: var(--radio); margin: 0 0 1rem; }
+.firma { font-family: var(--fuente-marca); font-style: italic; color: var(--tenue); }
+
+/* Lista de enlaces (Tu cuenta): filas de 52 px con una flecha discreta. */
+.lista-enlaces { list-style: none; padding: 0; margin: 0 0 12px; border-top: 1px solid var(--linea); }
+.lista-enlaces li { border-bottom: 1px solid var(--linea); }
+.lista-enlaces a, .lista-enlaces .fila-boton { display: flex; flex-direction: column; justify-content: center;
+  min-height: 52px; padding: 10px 28px 10px 0; position: relative; color: var(--tinta); text-decoration: none; }
+.lista-enlaces a::after { content: ""; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; background: var(--tenue);
+  -webkit-mask: url("/static/iconos/seguir.svg") center / contain no-repeat; mask: url("/static/iconos/seguir.svg") center / contain no-repeat; }
+.lista-enlaces .fila-boton { width: 100%; align-items: flex-start; background: none; border: 0; border-radius: 0;
+  font-weight: 400; color: var(--tinta); text-align: left; }
+.lista-enlaces .fila-boton .tenue { font-size: 0.88rem; }
+.identificador { font-size: 0.82rem; margin-top: 12px; }
+
+/* Páginas legales: medida de lectura cómoda y secciones con una línea fina. */
+.legal { max-width: 38rem; }
+.legal h2 { font-size: 1.12rem; margin: 2rem 0 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+.legal ul, .legal ol { padding-left: 1.2rem; margin: 0 0 0.85rem; }
+.legal li { margin-bottom: 0.45rem; }
+.tabla { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 0.92rem; }
+.tabla th, .tabla td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--linea); }
+.tabla th { color: var(--tenue); font-weight: 600; font-size: 0.82rem; }
+.tabla code { font-size: 0.82rem; overflow-wrap: anywhere; }
+.datos-negocio { display: grid; grid-template-columns: minmax(8rem, auto) 1fr; gap: 10px 16px; margin: 1rem 0 1.5rem; }
+.datos-negocio dt { color: var(--tenue); }
+.datos-negocio dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Pie de página: pequeño y tranquilo, pero siempre ahí. Centrado, también en la compu.
+   (Antes una línea suelta de CSS justo arriba invalidaba toda esta regla: por eso en la
+   computadora el pie salía pegado a la izquierda y a todo lo ancho.) */
+.pie { max-width: 42rem; margin: 0 auto; padding: 20px var(--espacio) 40px; border-top: 1px solid var(--linea);
+  color: var(--tenue); font-size: 0.84rem; text-align: center; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-bottom: 10px; }
+.pie a { color: var(--tenue); text-decoration: none; padding: 4px 0; }
+.pie a:hover { color: var(--tinta); text-decoration: underline; }
+.pie p { margin: 0; }
+
+/* Listas (perfil, trabajos, calendario): filas separadas por líneas, no tarjetas apiladas.
+   La caja (.bloque) queda solo para formularios y avisos. */
+.lista { border-top: 1px solid var(--linea); margin-bottom: 12px; }
+.lista > li.bloque, .lista > li > a.bloque, a.bloque {
+  background: transparent; border: 0; border-bottom: 1px solid var(--linea); border-radius: 0;
+  padding: 14px 0; margin: 0;
+}
+a.bloque:hover { border-color: var(--linea); background: transparent; }
+a.bloque:hover h3, a.bloque:hover strong { color: var(--acento); }
+/* En el teléfono, cada fila de la tabla se apila: el nombre arriba, completo. */
+@media (max-width: 560px) {
+  .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tabla tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+  .tabla td { border: 0; padding: 0; }
+  .tabla td:first-child { grid-column: 1 / -1; }
+  .tabla td:last-child { color: var(--tenue); text-align: right; }
+}
+
+/* --- Barra de arriba y menú lateral -------------------------------------------
+   "Atrás" a la izquierda, la marca y el botón de menú a la derecha. El menú es un
+   <details>: en el teléfono se abre como panel lateral con un fondo que, al tocarlo,
+   lo cierra; en pantallas anchas queda fijo a la izquierda (app.js lo abre ahí). */
+.barra { display: flex; align-items: center; gap: 12px; max-width: 42rem; margin: 0 auto;
+  padding: 12px var(--espacio) 8px; padding-top: max(12px, env(safe-area-inset-top)); }
+.barra > .marca { margin-right: auto; }
+.atras { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 6px 0 0;
+  color: var(--tenue); text-decoration: none; font-size: 1rem; }
+.atras:hover { color: var(--tinta); }
+@media (max-width: 380px) { .atras span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+.menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 0 14px; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta); font-size: 0.95rem; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu[open] > summary::before { content: ""; position: fixed; inset: 0; z-index: 10; background: rgb(0 0 0 / 0.35); }
+.menu-panel { position: fixed; z-index: 11; top: 0; bottom: 0; left: 0; width: min(80vw, 280px); overflow-y: auto;
+  padding: max(18px, env(safe-area-inset-top)) 18px 24px; background: var(--superficie); border-right: 1px solid var(--linea); }
+.menu-panel .marca { margin: 0 0 18px; }
+.menu-panel ul { list-style: none; padding: 0; margin: 0; }
+.menu-panel li a { display: flex; align-items: center; min-height: 48px; padding: 0 12px; border-radius: var(--radio-chico);
+  color: var(--tinta); text-decoration: none; }
+.menu-panel li a:hover { background: var(--suave); }
+.menu-panel li a[aria-current="page"] { background: var(--suave); font-weight: 600; box-shadow: inset 3px 0 0 var(--marca); }
+
+/* Pantallas anchas: el menú es una columna fija y el contenido se recorre a la derecha. */
+@media (min-width: 1100px) {
+  body:has(.menu[open]) { padding-left: 260px; }
+  /* Sin JavaScript el menú sigue cerrado y el botón visible: nunca se queda sin navegación. */
+  .menu[open] > summary { display: none; }
+  .menu-panel { width: 260px; }
+}
+
+/* --- Texto con formato (lo que escribe el modelo, convertido desde Markdown) --- */
+.texto-rico { margin: 0 0 0.85rem; }
+.texto-rico h3, .texto-rico h4 { font-family: var(--fuente-marca); margin: 1.2rem 0 0.4rem; }
+.texto-rico h4 { font-size: 1rem; }
+.texto-rico ul, .texto-rico ol { padding-left: 1.3rem; margin: 0 0 0.85rem; }
+.texto-rico li { margin-bottom: 0.35rem; }
+.texto-rico code { font-size: 0.9em; background: var(--suave); padding: 1px 5px; border-radius: 6px; }
+.texto-rico > :last-child { margin-bottom: 0; }
+
+/* --- Conversación y progreso (Paso 27) ------------------------------------------
+   El hilo: lo que pidió la artista a la derecha, con su color; lo de Genevieve a la
+   izquierda, sobre la superficie. El progreso: un punto que respira despacio (quien
+   pide menos movimiento lo ve quieto) y la última cosa que hizo Genevieve. */
+.hilo { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 24px; }
+.turno { max-width: 88%; padding: 12px 14px; border-radius: var(--radio); }
+.turno > :last-child { margin-bottom: 0; }
+.turno.tuyo { align-self: flex-end; background: var(--suave); }
+.turno.genevieve { align-self: flex-start; background: var(--superficie); border: 1px solid var(--linea); }
+.seguir { margin: 28px 0 8px; padding-top: 20px; border-top: 1px solid var(--linea); }
+
+.en-proceso { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; margin: 0 0 20px;
+  border-radius: var(--radio); background: var(--suave); }
+.en-proceso p { margin: 0 0 4px; }
+.latido { flex: none; width: 14px; height: 14px; margin-top: 5px; border-radius: 50%; background: var(--marca);
+  animation: latido 1.8s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1); } }
+
+/* Barra de subida: aparece solo mientras sube (app.js); sin JavaScript, el formulario normal. */
+.subida-progreso { margin: 12px 0 0; }
+.subida-progreso progress { width: 100%; height: 10px; accent-color: var(--acento); }
+.subida-progreso p { margin: 6px 0 0; }
+/* Subida por S3 (Paso 44): una barra por archivo. */
+.subida-archivos { list-style: none; margin: 0; padding: 0; }
+.subida-archivos strong { display: block; overflow-wrap: anywhere; }
+
+/* Selector de idioma: pequeño, arriba a la derecha, en todas las páginas. */
+.idiomas { display: flex; justify-content: flex-end; gap: 2px; max-width: 42rem; margin: 0 auto;
+  padding: max(6px, env(safe-area-inset-top)) var(--espacio) 0; font-size: 0.8rem; }
+.idiomas a { min-width: 36px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; color: var(--tenue); text-decoration: none; letter-spacing: 0.06em; }
+.idiomas a:hover { color: var(--tinta); }
+.idiomas a[aria-current="true"] { color: var(--tinta); font-weight: 600; background: var(--suave); }
+/* La barra de abajo ya no necesita su propio margen superior para la zona segura. */
+.idiomas + .barra { padding-top: 4px; }
+
+/* Tablas del panel de la creadora (Paso 33): simples y legibles en el teléfono. */
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { color: var(--tenue); font-weight: 500; }
+
+/* --- Dirección "Margen" (Paso 34) --------------------------------------------------
+   Lo que la distingue de una app genérica: la obra manda y Genevieve anota al margen.
+   Mismos colores de marca (rosa arena, rosa bebé, rosa profundo, champaña). */
+
+/* Filete doble bajo la barra: como el encabezado de una partitura o una revista. */
+.barra { border-bottom: 3px double var(--linea); padding-bottom: 10px; margin-bottom: 4px; }
+
+/* Antetítulo en letra de máquina: la etiqueta de sección ("I. ESPERA TU MIRADA"). */
+.antetitulo { font-family: var(--fuente-nota); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.1em; }
+
+/* La nota de Genevieve: lo que explica la IA, en voz baja y siempre a un lado.
+   En el teléfono va bajo la obra con una línea rosa; en pantallas anchas, al margen. */
+.nota { font-family: var(--fuente-nota); font-size: 0.82rem; line-height: 1.55; color: var(--tenue);
+  border-left: 1px solid var(--marca); padding: 2px 0 2px 12px; margin: 10px 0 14px; }
+/* La firma: una etiqueta pequeña arriba de cada nota, para que nunca haya duda de quién habla. */
+.nota::before { content: "G. ·"; display: block; color: var(--acento); font-weight: 500; font-size: 0.72rem;
+  letter-spacing: 0.08em; margin-bottom: 4px; }
+.nota:lang(es)::before, :lang(es) .nota::before { content: "G. ANOTA"; }
+.nota:lang(en)::before, :lang(en) .nota::before { content: "G. NOTES"; }
+.nota.sin-firma::before { content: none; }
+.nota > :last-child { margin-bottom: 0; }
+.nota p { margin: 0 0 0.5rem; }
+.nota strong { color: var(--tinta); font-weight: 500; }
+@media (min-width: 900px) {
+  /* La obra a la izquierda y las notas en una columna estrecha a la derecha. */
+  .con-margen { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 0 24px; align-items: start; }
+  .con-margen > .nota { margin-top: 0; }
+  .page:has(.con-margen) { max-width: 58rem; }
+}
+
+/* Cifras del inicio: números grandes separados por filetes, sin cajas. */
+.resumen { gap: 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin: 0 0 14px; }
+.resumen a { background: transparent; border: 0; border-radius: 0; padding: 14px 12px 12px; }
+.resumen a + a { border-left: 1px solid var(--linea); }
+.resumen strong { font-size: 2.3rem; font-weight: 400; }
+.resumen a:hover strong { color: var(--acento); }
+
+/* Etiquetas como en una hoja de llamado: letra de máquina y esquinas rectas. */
+.etiqueta { font-family: var(--fuente-nota); font-size: 0.74rem; border-radius: var(--radio-chico); padding: 2px 8px; }
+
+/* La obra: casi sin esquinas, como una foto impresa. */
+.bloque { border-radius: var(--radio); }
+.pieza, .opcion { border-radius: var(--radio); }
+
+/* La conversación: Genevieve deja de ser una burbuja de chat y escribe como nota. */
+.turno.genevieve { background: transparent; border: 0; border-left: 1px solid var(--marca); border-radius: 0;
+  padding: 2px 0 2px 14px; max-width: 100%; }
+.turno.tuyo { border-radius: var(--radio); font-family: var(--fuente-marca); font-size: 1.08rem; }
+
+/* "Qué hizo": el registro de Genevieve, en su letra. */
+.actividad li { font-family: var(--fuente-nota); font-size: 0.8rem; }
+.en-proceso { border-radius: var(--radio); }
+
+/* Pasos del trabajo y primeros pasos: números editoriales. */
+.pasos li { font-family: var(--fuente-nota); font-size: 0.74rem; letter-spacing: 0.02em; border-top-width: 2px; }
+.primeros-pasos li::before { font-size: 2rem; font-style: italic; }
+
+/* Pie: la frase de Genevieve, en su letra. */
+.pie p { font-family: var(--fuente-nota); font-size: 0.74rem; }
+.pieza-obra { margin: 0 0 18px; }
+@media (min-width: 900px) { .con-margen > .nota { position: sticky; top: 16px; } }
+@media (min-width: 900px) { body:has(.con-margen) :is(.barra, .idiomas) { max-width: 58rem; } }
+
+/* --- Íconos propios (Paso 38) ---------------------------------------------------------
+   Líneas suaves en el color del texto y el punto rosa de la marca como firma.
+   Los dibuja tools/make_icons.py en /static/iconos.svg; la página los usa con <use>. */
+.icono { width: 1.35em; height: 1.35em; flex: none; vertical-align: -0.3em; fill: var(--marca); }
+.atras .icono { width: 26px; height: 26px; margin-left: -4px; }
+.menu > summary .icono { width: 22px; height: 22px; }
+.menu-panel li a { gap: 12px; }
+.menu-panel li a .icono { width: 24px; height: 24px; color: var(--tenue); }
+.menu-panel li a[aria-current="page"] .icono, .menu-panel li a:hover .icono { color: var(--acento); }
+.volver { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.volver .icono { width: 22px; height: 22px; }
+
+/* --- Inicio con la obra al centro (Paso 38) ----------------------------------------- */
+/* La "edición": a la izquierda la sección, a la derecha el número del día y el mes. */
+.edicion { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 6px;
+  font-family: var(--fuente-nota); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tenue); }
+.edicion span:first-child { color: var(--tinta); }
+/* El pentagrama: cinco líneas finas en el color de las líneas (sirve en claro y en oscuro). */
+.pentagrama { height: 13px; margin: 0 0 18px; background: var(--marca); opacity: 0.45;
+  -webkit-mask: url("/static/pentagrama.svg") 0 0 / 100% 100% no-repeat; mask: url("/static/pentagrama.svg") 0 0 / 100% 100% no-repeat; }
+.destacada { margin: 18px 0 22px; }
+.destacada .antetitulo { color: var(--acento); margin: 0 0 4px; }
+.destacada h2 { font-size: 1.75rem; margin: 0 0 14px; }
+/* La obra: grande, casi sin esquinas, como una foto impresa. */
+.obra-destacada { display: block; position: relative; border-radius: var(--radio); overflow: hidden; background: var(--linea); }
+.obra-destacada img { display: block; width: 100%; max-height: 62vh; object-fit: contain; }  /* contain: la obra entera, sin recortarla */
+.reproducir { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; }
+.reproducir .icono { width: 56px; height: 56px; fill: none; stroke-width: 1px; }
+.destacada .nota { margin-top: 12px; }
+/* Las cifras: ya no al centro, una línea discreta en la letra de Genevieve. */
+.resumen { display: flex; flex-wrap: wrap; gap: 0 18px; border-top: 1px solid var(--linea); border-bottom: 0; margin: 8px 0 4px; }
+.resumen a { flex: none; white-space: nowrap; padding: 10px 0 4px; }
+.resumen a + a { border-left: 0; padding-left: 0; }
+.resumen strong { display: inline; font-size: 1.3rem; margin-right: 6px; }
+.resumen span { font-family: var(--fuente-nota); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* --- Antes y después (Paso 39) ---------------------------------------------------------
+   Las dos imágenes, una encima de otra; el original se recorta desde la derecha según el
+   deslizador (--corte). Una línea champaña marca el corte. */
+.comparar { margin: 14px 0 6px; --corte: 50%; }
+.comparar-marco { position: relative; overflow: hidden; border-radius: var(--radio); background: var(--linea); }
+.comparar-marco img { display: block; width: 100%; max-height: 70vh; object-fit: contain; }
+.comparar-antes { position: absolute; inset: 0; height: 100%; background: var(--linea);
+  clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+.comparar-marco::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--corte); width: 2px;
+  margin-left: -1px; background: var(--champana); pointer-events: none; }
+.comparar-rotulo { position: absolute; top: 8px; padding: 2px 8px; border-radius: var(--radio-chico);
+  font-family: var(--fuente-nota); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgb(0 0 0 / 0.55); color: #fff; }
+.comparar-rotulo.antes { left: 8px; }
+.comparar-rotulo.despues { right: 8px; }
+.comparar-control { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 0.85rem; }
+.comparar-control input { flex: 1; accent-color: var(--marca); min-height: 44px; }
+.nota .cambios { margin: 0 0 0.6rem; padding-left: 1.1em; }
+.nota .cambios li { margin: 0 0 0.25rem; }
+
+/* --- Identidad: color de firma, rizo y muro (Paso 40) ----------------------------------
+   Tres cosas que se recuerdan sin sobreestimular:
+   1. El color de firma (el acento que eligió la artista, rosa profundo por omisión) llena
+      la pantalla SOLO cuando le toca a ella: decidir o empezar (.banda).
+   2. El rizo de la marca es la clave del pentagrama en cada sección, y de fondo en las
+      pantallas sin obra (.con-rizo).
+   3. La biblioteca es un muro de su obra: imágenes juntas, casi sin marco. */
+
+/* Cabecera de sección: la sección y la fecha; abajo, el rizo como clave del pentagrama. */
+.cabecera { margin: 4px 0 18px; }
+.cabecera .edicion { margin: 2px 0 4px; }
+.clave { position: relative; padding-left: 34px; margin-top: 8px; }
+.clave .icono { position: absolute; left: -2px; top: 50%; width: 38px; height: 38px; transform: translateY(-50%);
+  color: var(--champana); fill: var(--marca); }
+.clave .pentagrama { margin: 0; }
+/* Sin animación: se probó que el rizo "llegara" al abrir el inicio, pero en Chrome el
+   dibujo de <use> desaparecía al animarlo. La marca prefiere quieto y siempre visible. */
+
+/* La banda: el color de firma en grande, con su texto de contraste probado (acento/sobre). */
+.banda { background: var(--acento); color: var(--sobre); border-radius: var(--radio); padding: 20px 18px 18px; margin: 20px 0;
+  position: relative; overflow: hidden; }
+.banda h2, .banda h3, .banda p, .banda .antetitulo { color: var(--sobre); }
+.banda a:not(.boton) { color: var(--sobre); }
+.banda .boton, .banda button { background: var(--sobre); color: var(--acento); border-color: var(--sobre); }
+.banda .boton.secundario { background: transparent; color: var(--sobre); border: 1px solid var(--sobre); }
+.banda .nota { color: var(--sobre); border-left-color: var(--sobre); }
+.banda .nota::before { color: var(--sobre); }
+/* El rizo, grande y apenas visible, en la esquina de la banda. */
+.banda::after { content: ""; position: absolute; right: -28px; bottom: -34px; width: 150px; height: 150px; opacity: 0.16;
+  background: var(--sobre); pointer-events: none;
+  -webkit-mask: url("/static/iconos/rizo.svg") center / contain no-repeat; mask: url("/static/iconos/rizo.svg") center / contain no-repeat; }
+.banda > * { position: relative; z-index: 1; }
+.decision h2 { margin-top: 0; }
+
+/* Pantallas sin obra (entrar, conoce, lista de espera, sin conexión): el rizo de fondo. */
+.con-rizo { position: relative; isolation: isolate; }
+.con-rizo::before { content: ""; position: absolute; z-index: -1; top: 8px; right: -40px; width: min(62vw, 300px); aspect-ratio: 1;
+  background: var(--marca); opacity: 0.18; pointer-events: none;
+  -webkit-mask: url("/static/iconos/rizo.svg") center / contain no-repeat; mask: url("/static/iconos/rizo.svg") center / contain no-repeat; }
+body { overflow-x: clip; }  /* clip (no hidden): no rompe position: sticky */
+
+/* Calendario como agenda: el número del día grande y su nombre al lado. */
+.dia { display: flex; align-items: baseline; gap: 12px; margin: 26px 0 10px; border-top: 1px solid var(--linea); padding-top: 14px; }
+.dia-numero { font-family: var(--fuente-marca); font-size: 2.8rem; line-height: 0.9; color: var(--acento); }
+.dia-nombre { display: flex; flex-direction: column; font-size: 1.15rem; }
+.dia-mes { font-family: var(--fuente-nota); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--tenue); }
+a.bloque.fila { border: 0; border-radius: 0; background: transparent; padding: 8px 0; }
+a.bloque.fila .miniatura { width: 112px; height: 140px; border-radius: var(--radio); }
+
+/* Biblioteca como muro: la obra junta, casi sin marco; el nombre en la letra de Genevieve. */
+.archivo { gap: 6px; }
+.pieza { border: 0; border-radius: var(--radio-chico); background: transparent; }
+.pieza .vista { border-radius: var(--radio-chico); }
+.pieza .datos { padding: 6px 2px 10px; }
+.pieza .nombre { font-family: var(--fuente-nota); font-size: 0.74rem; letter-spacing: 0.02em; }
+.pieza .vista.audio { flex-direction: column; gap: 8px; background: var(--suave); color: var(--acento);
+  font-family: var(--fuente-nota); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.pieza .vista.audio .icono { width: 44px; height: 44px; }
+@media (min-width: 900px) { .archivo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Perfil: su voz en grande; los datos como ficha de revista; secciones numeradas. */
+.voz-artista { font-family: var(--fuente-marca); font-style: italic; font-size: 1.3rem; line-height: 1.45; margin: 0 0 18px; }
+.ficha { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 14px; padding: 12px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.ficha dt { font-family: var(--fuente-nota); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tenue); padding-top: 3px; }
+.ficha dd { margin: 0; }
+.numeral { font-style: italic; color: var(--acento); margin-right: 4px; }
+
+/* --- Leer en 5 segundos (Paso 41) -------------------------------------------------------
+   Primero la respuesta en una frase; los hechos como chips; la seguridad como medidor; el
+   detalle completo a un toque. Lo que hay que HACER (al publicar, revisar límites) nunca
+   se pliega. */
+.nota .en-breve { font-size: 0.92rem; color: var(--tinta); line-height: 1.45; margin-bottom: 0.6rem; }
+.medidor { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.nivel { display: inline-flex; gap: 3px; flex: none; }
+.nivel i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--acento); }
+.nivel[data-nivel="1"] i:nth-child(-n+1), .nivel[data-nivel="2"] i:nth-child(-n+2), .nivel[data-nivel="3"] i { background: var(--acento); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0; }
+.chips li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 6px; border-radius: 999px;
+  background: var(--suave); color: var(--tinta); font-size: 0.74rem; line-height: 1.2; }
+.chips .icono { width: 16px; height: 16px; color: var(--acento); }
+.al-publicar { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: var(--radio);
+  background: var(--suave); color: var(--tinta); font-size: 0.82rem; }
+.al-publicar .icono { width: 18px; height: 18px; margin-top: 1px; color: var(--acento); }
+details.mas { margin-top: 8px; }
+details.mas > summary, details.plegado > summary { cursor: pointer; color: var(--acento); font-weight: 500; min-height: 44px;
+  display: flex; align-items: center; gap: 6px; }
+details.mas[open] > summary { margin-bottom: 6px; }
+details.plegado { border-top: 1px solid var(--linea); margin: 18px 0 0; padding-top: 4px; }
+details.plegado > summary { font-family: var(--fuente-marca); font-size: 1.15rem; font-weight: 400; color: var(--tinta); }
+.cuenta { font-family: var(--fuente-nota); font-size: 0.8rem; }
+.revisar { list-style: none; padding: 0; margin: 8px 0 0; }
+.revisar li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.revisar .icono { width: 20px; height: 20px; margin-top: 2px; color: var(--acento); }
+.beneficios { list-style: none; padding: 0; margin: 12px 0; }
+.beneficios li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 1.02rem; }
+.beneficios .icono { width: 24px; height: 24px; color: var(--acento); }
+.nota .medidor { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin: 0 0 4px; }
+.nivel i { display: inline-block; flex: none; }
+
+/* Texto que Genevieve leyó de una fuente web (Paso 52): se lee, no se edita. */
+.texto-fuente { white-space: pre-line; max-height: 18rem; overflow: auto; font-size: 0.9rem;
+  color: var(--tenue); border-left: 2px solid var(--linea); padding-left: 0.75rem; }

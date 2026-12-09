@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Calendario") }} · Genevieve{% endblock %}
+{% block content %}
+  {% from "_cabecera.html" import cabecera with context %}
+  {{ cabecera("Tu agenda") }}
+  <h1>{{ t("Tu calendario") }}</h1>
+  <p class="intro">{{ t("Nada se publica solo.") }}</p>
+  {% if approved %}
+    <h2>{{ t("Aprobadas: listas para publicar") }}</h2>
+    {% for view in approved %}
+      <a class="bloque fila" href="/propuestas/{{ view.proposal.id }}">
+        {% if view.cover %}<img class="miniatura" src="/editado/{{ view.cover.id }}/miniatura" alt="{{ t('Versión editada') }}">{% endif %}
+        <div><strong>{{ t(view.format_name) }}</strong> <span class="etiqueta exito">{{ t("aprobada") }}</span><br>
+          <span class="tenue">{{ t(view.weekday) | capitalize }} {{ view.day.day }}/{{ view.day.month }}</span></div>
+      </a>
+    {% endfor %}
+  {% endif %}
+  {% if not days and not past and not approved %}
+    <div class="banda"><p>{{ t("Todavía no hay propuestas. Pídele algo a Genevieve o elige piezas en tu biblioteca.") }}</p>
+      <p class="acciones"><a class="boton" href="/trabajos">{{ t("Pedirle algo a Genevieve") }}</a><a class="boton secundario" href="/material">{{ t("Ir a la biblioteca") }}</a></p></div>
+  {% endif %}
+  {% for day in days %}
+    {# Paso 40: el día como en una agenda: el número grande y el nombre del día al lado. #}
+    <h2 class="dia"><span class="dia-numero">{{ day.day.day }}</span><span class="dia-nombre">{{ t(day.weekday) | capitalize }}<span class="dia-mes">{{ day.day.day }}/{{ day.day.month }}</span></span></h2>
+    {% for view in day.proposals %}
+      <a class="bloque fila" href="/propuestas/{{ view.proposal.id }}">
+        {% if view.cover %}<img class="miniatura" src="/editado/{{ view.cover.id }}/miniatura" alt="{{ t('Versión editada') }}">{% endif %}
+        <div><strong>{{ t(view.format_name) }}</strong> <span class="etiqueta">{{ t("por revisar") }}</span><br><span class="tenue">{{ (view.proposal.recommendation.rationale | sin_markdown)[:120] }}</span></div>
+      </a>
+    {% endfor %}
+  {% endfor %}
+  {% if past %}
+    <h2>{{ t("Con fecha pasada") }}</h2>
+    <p class="tenue">{{ t("Su día ya pasó, pero puedes revisarlas igual.") }}</p>
+    {% for view in past %}
+      <a class="bloque fila" href="/propuestas/{{ view.proposal.id }}">
+        {% if view.cover %}<img class="miniatura" src="/editado/{{ view.cover.id }}/miniatura" alt="{{ t('Versión editada') }}">{% endif %}
+        <div><strong>{{ t(view.format_name) }}</strong><br><span class="tenue">{{ view.day.isoformat() }}</span></div>
+      </a>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

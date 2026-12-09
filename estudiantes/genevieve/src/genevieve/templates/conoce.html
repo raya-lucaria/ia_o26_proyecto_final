@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_invitacion.html" import invitacion with context %}
+{% block title %}{{ t("Conoce Genevieve") }}{% endblock %}
+{% block nav %}
+  {# Sin cuenta, el menú de la app no sirve: solo la marca, que lleva a entrar. #}
+  {% if signed_in %}{{ super() }}{% else %}
+  <nav class="nav" aria-label="{{ t('Principal') }}">
+    <a class="marca" href="/entrar"><img src="/static/logo-mark.svg" alt=""><span>Genevieve</span></a>
+  </nav>
+  {% endif %}
+{% endblock %}
+{% block clase_pagina %}con-rizo{% endblock %}
+{% block content %}
+  {# Conoce Genevieve: para quien llega sin contexto. Qué es, quién la hizo, qué hace y
+     qué no, y que es un proyecto de investigación. Pública: se lee sin cuenta.
+     La nota en video es opcional (ver CREATOR_NOTE_FILES en web.py).
+     A propósito, explica el POR QUÉ de Genevieve y no el CÓMO: la forma en que funciona
+     por dentro es la contribución de la tesis y no se describe en una página pública. #}
+  <article class="conoce">
+  <p class="antetitulo">{{ t("Conoce Genevieve") }}</p>
+  <h1>{{ t("Hecha por una artista, para artistas") }}</h1>
+  <p class="intro">{{ t("Publicar en Instagram se come horas que podrían ser de creación. Genevieve se encarga de lo de alrededor (ordenar, proponer y editar) sin quitarte tu voz ni tus decisiones.") }}</p>
+
+  <h2>{{ t("Nota de la creadora") }}</h2>
+  {% if has_video %}
+    {# preload="metadata": no descarga el video completo hasta que alguien lo reproduce. #}
+    <video class="nota-video" controls playsinline preload="metadata"{% if has_poster %} poster="/conoce/nota-de-creadora.jpg"{% endif %}>
+      <source src="/conoce/nota-de-creadora.mp4" type="video/mp4">
+      {% if has_captions %}<track kind="captions" src="/conoce/nota-de-creadora.vtt" srclang="es" label="Español" default>{% endif %}
+      {{ t("Tu navegador no puede reproducir este video.") }}
+    </video>
+  {% endif %}
+  <p>{{ t("Me llamo Genevieve, y le puse mi nombre a propósito: quiero que sepas que detrás hay una persona real haciendo esta investigación para ayudarte a ti.") }}</p>
+  <p>{{ t("Soy artista desde niña: compongo, y he hecho teatro, ballet y música. También estudio Ingeniería en Computación. Hice Genevieve porque vi que a muchas artistas, incluida yo, el contenido nos quitaba el tiempo y la energía que queríamos para crear.") }}</p>
+  <p>{{ t("La diseñé para que la tecnología trabaje para ti y no al revés: que te conozca, que respete tus límites y que nunca decida por ti.") }}</p>
+  {% if creator_name %}<p class="firma">— {{ creator_name }}, {{ t("creadora de Genevieve") }}</p>{% endif %}
+
+  <h2>{{ t("Por qué es diferente") }}</h2>
+  <p>{{ t("Hoy cualquiera puede armar una app de IA en una tarde. Genevieve no nace de ahí: nace de escuchar a artistas y se construye con ellas, paso a paso.") }}</p>
+  <ul class="puntos">
+    <li>{{ t("Quienes hacemos arte no queremos ser solo «creadores de contenido». Queremos que nuestra obra llegue a otras personas.") }}</li>
+    <li>{{ t("Conectar tu cuenta a un modelo de IA más potente no es lo mismo. Genevieve empieza por ti (tu voz, tus límites y tu material) y la tecnología se adapta a eso, no al revés.") }}</li>
+    <li>{{ t("No crea por ti. Te ayuda con lo de alrededor, de forma responsable, para que tu tiempo vuelva al arte.") }}</li>
+    <li>{{ t("Es solo para artistas y solo para obra hecha por personas. Tu arte es el centro: la edición está para mostrarlo, no para reemplazarlo. No acepta material generado con IA.") }}</li>
+  </ul>
+  <p>{{ t("En una época con tanta distancia entre las personas, creo que la tecnología puede ayudar a que algo tan humano como el arte llegue a más gente. Para eso existe Genevieve.") }}</p>
+
+  <h2>{{ t("Qué hace") }}</h2>
+  <ol class="puntos">
+    <li>{{ t("Aprende tu perfil: tu estilo, tu público y lo que no quieres publicar.") }}</li>
+    <li>{{ t("Ordena tu biblioteca de fotos, videos y audio.") }}</li>
+    <li>{{ t("Te propone publicaciones apoyadas en tu propio material y las acomoda en un calendario.") }}</li>
+    <li>{{ t("Prepara las ediciones (recortes, texto sobre la imagen, video con música) para que las revises.") }}</li>
+  </ol>
+
+  <h2>{{ t("Lo que nunca hace") }}</h2>
+  <ul class="puntos">
+    <li>{{ t("Publicar por ti: tú revisas, decides y publicas.") }}</li>
+    <li>{{ t("Inventar: cada propuesta muestra de qué parte de tu material sale.") }}</li>
+    <li>{{ t("Usar tu obra para entrenar modelos de IA, mostrarte anuncios o rastrearte.") }}</li>
+    <li>{{ t("Cobrarte: hoy es gratis y solo usa modelos gratuitos de tu propia cuenta de OpenRouter.") }}</li>
+  </ul>
+
+  <h2>{{ t("Un proyecto de investigación") }}</h2>
+  <p>{{ t("Genevieve es parte de mi tesis de Ingeniería en Computación en el ITAM. Investiga cómo podemos convivir con agentes de IA cada vez más autónomos: cuánta autonomía queremos darles, qué decisiones deben quedarse siempre con nosotras y cómo cuidar nuestro material artístico en el camino.") }}</p>
+  <p>{{ t("Por eso las artistas van primero, y por eso todavía puede cambiar o fallar. Tus datos se tratan como dice el") }} <a href="/privacidad">{{ t("aviso de privacidad") }}</a>, {{ t("y participar en el estudio es opcional.") }}</p>
+
+  <h2 id="conmigo">{{ t("Constrúyela conmigo") }}</h2>
+  <p>{{ t("Genevieve se hace de la mano de artistas. Si tienes opiniones, ideas, dudas o algo que no te gustó, escríbeme cuando quieras: antes, durante o después del formulario, o aunque no lo llenes.") }}</p>
+  {% if contact %}<p><a class="enlace-flecha" href="mailto:{{ contact }}">{{ t("Escríbeme a") }} {{ contact }}</a></p>{% endif %}
+
+  <p class="acciones">
+    {% if signed_in %}<a class="boton" href="/">{{ t("Ir a tu inicio") }}</a>
+    {% else %}<a class="boton" href="/entrar">{{ t("Entrar o crear cuenta") }}</a>{% endif %}
+  </p>
+  </article>
+
+  {{ invitacion(research_form_url, enlace_conmigo=False) }}
+{% endblock %}

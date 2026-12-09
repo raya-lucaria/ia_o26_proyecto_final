@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_legal.html" import borrador, contacto with context %}
+{% block title %}{{ t("Términos de uso") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Términos de uso. Borrador del prototipo de tesis: deben revisarse con una persona
+     con conocimiento legal antes de abrir Genevieve al público. Cambiarlos de fondo exige
+     subir privacy.CONSENT_VERSION para que cada artista los acepte de nuevo. #}
+  <article class="legal">
+  <p class="antetitulo">{{ t("Legal") }}</p>
+  <h1>{{ t("Términos de uso") }}</h1>
+  <p class="tenue">{{ t("Versión {version}.", version=version) }}</p>
+  {{ borrador(controller) }}
+
+  <h2>{{ t("Qué es Genevieve") }}</h2>
+  <p>{{ t("Una herramienta que te ayuda a preparar propuestas de contenido para Instagram a partir de tu propio material. Es un prototipo de investigación (tesis de Ingeniería en Computación, ITAM) y puede cambiar o tener fallas.") }}</p>
+
+  <h2>{{ t("Quién puede usarla") }}</h2>
+  <p>{{ t("Artistas de 18 años o más que crean su propia obra y aceptan estos términos y el aviso de privacidad. Tu cuenta es personal: no la compartas.") }}</p>
+
+  <h2>{{ t("Tu obra sigue siendo tuya") }}</h2>
+  <p>{{ t("Todo lo que subes y todo lo que Genevieve prepara con ello te pertenece. Nos das solo el permiso necesario para guardarlo, procesarlo y mostrártelo mientras uses el servicio. Ese permiso termina cuando borras tu material o tu cuenta.") }}</p>
+
+  <h2>{{ t("Lo que subes") }}</h2>
+  <ul>
+    <li>{{ t("Sube solo material que sea tuyo o que tengas derecho a usar, incluida la música.") }}</li>
+    <li>{{ t("Solo obra hecha por personas: no se acepta material generado con IA. Los archivos cuyos datos declaran que se generaron con IA se rechazan al subirlos.") }}</li>
+    <li>{{ t("Si aparecen otras personas, asegúrate de tener su permiso para publicarlas.") }}</li>
+    <li>{{ t("No subas contenido ilegal, que dañe a alguien o que infrinja derechos de terceros.") }}</li>
+  </ul>
+
+  <h2>{{ t("Sobre las propuestas de la IA") }}</h2>
+  <p>{{ t("Genevieve propone; tú decides. Revisa cada propuesta antes de publicarla: la IA puede equivocarse. Genevieve nunca publica por ti, y la decisión y la responsabilidad de publicar son tuyas.") }}</p>
+  <p>{{ t("No prometemos resultados: más seguidores, alcance o ventas dependen de muchas cosas fuera de nuestro control.") }}</p>
+
+  <h2>{{ t("Tu cuenta de OpenRouter") }}</h2>
+  <p>{{ t("Genevieve usa la IA a través de tu propia cuenta de OpenRouter, con sus condiciones. Genevieve solo usa modelos gratuitos, así que no genera cargos en tu cuenta. Puedes desconectarla cuando quieras.") }}</p>
+
+  <h2>{{ t("Precio") }}</h2>
+  <p>{{ t("Genevieve es gratuita durante el prototipo. Si algún día tiene un costo, lo anunciaremos antes y nunca te cobraremos sin que lo aceptes.") }} <a href="/pagos">{{ t("Pagos y reembolsos") }}</a></p>
+
+  <h2>{{ t("Si algo sale mal") }}</h2>
+  <p>{{ t("Ofrecemos Genevieve tal como está, sin garantías, en la medida en que la ley lo permita. Guarda tus originales también en otro lugar. Podemos suspender una cuenta que incumpla estos términos; tú puedes borrar la tuya cuando quieras.") }}</p>
+
+  <h2>{{ t("Ley aplicable") }}</h2>
+  <p>{{ t("Estos términos se rigen por las leyes de México. Si eres consumidora, conservas los derechos que te da la ley de tu país.") }}</p>
+
+  <h2>{{ t("Contacto") }}</h2>
+  <p>{{ contacto(contact) }}</p>
+  </article>
+{% endblock %}

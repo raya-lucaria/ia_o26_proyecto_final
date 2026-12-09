@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t("Licencias") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Licencias de lo que Genevieve usa y muestra. El detalle técnico (cada paquete de
+     Python con su licencia) está en docs/GENEVIEVE_TERCEROS.md. #}
+  <article class="legal">
+  <p class="antetitulo">{{ t("Legal") }}</p>
+  <h1>{{ t("Licencias") }}</h1>
+
+  <h2>{{ t("Imágenes e íconos") }}</h2>
+  <p>{{ t("El símbolo de Genevieve, los íconos de la app y las muestras de color son obra original de este proyecto, generados con su propio código. No usamos fotos de banco, ilustraciones de terceros ni imágenes generadas por IA en la interfaz.") }}</p>
+  <p>{{ t("Las fotos, videos y música que ves dentro de tu cuenta son tuyos.") }}</p>
+
+  <h2>{{ t("Tipografías") }}</h2>
+  <p>{{ t("La interfaz usa las tipografías de tu propio dispositivo (por ejemplo, San Francisco y New York en iPhone). No descargamos ni distribuimos tipografías.") }}</p>
+  <p>{{ t("En el servidor, el texto que Genevieve pone sobre tus fotos y videos se dibuja con DejaVu Sans o Noto Sans, de licencia libre, que permiten usarlas en obras publicadas.") }}</p>
+
+  <h2>{{ t("Música y tendencias") }}</h2>
+  <p>{{ t("Genevieve no incluye música de terceros. Cuando sugiere un audio en tendencia, solo te dice cuál buscar: lo añades tú en Instagram, con su biblioteca y sus licencias.") }}</p>
+
+  <h2>{{ t("Software") }}</h2>
+  <p>{{ t("Genevieve está hecha con software libre, entre otros: Python, FastAPI, Jinja2, SQLAlchemy, Pillow, FFmpeg, Authlib y cryptography. Cada uno conserva su licencia: MIT, BSD o Apache 2.0, y GPL en el caso de FFmpeg, que corre en nuestro servidor sin modificarse.") }}</p>
+
+  <h2>{{ t("Reseñas y testimonios") }}</h2>
+  <p>{{ t("Genevieve no muestra reseñas, calificaciones ni testimonios. Si algún día los hay, serán de personas reales que hayan usado la app y hayan dado su permiso.") }}</p>
+  </article>
+{% endblock %}

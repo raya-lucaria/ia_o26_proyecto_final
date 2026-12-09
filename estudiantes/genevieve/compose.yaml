@@ -1,0 +1,8 @@
+# Solo construye la imagen de Genevieve, sin secretos ni puertos, para el check del curso.
+# La demo es la PWA desplegada: https://meetgenevieve.com
+# El despliegue real (Caddy, celdas, copias cifradas) está en docker-compose.yml y necesita un .env
+# con secretos que no se suben; la guía está en docs/GENEVIEVE_DESPLIEGUE.md.
+services:
+  genevieve:
+    build: .
+    image: genevieve:curso

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_legal.html" import borrador, contacto with context %}
+{% block title %}{{ t("Quién está detrás") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Datos del negocio. Salen de .env (GENEVIEVE_PRIVACY_CONTROLLER, GENEVIEVE_PRIVACY_CONTACT,
+     GENEVIEVE_BUSINESS_ADDRESS, GENEVIEVE_BUSINESS_TAX_ID); lo que falte dice "pendiente". #}
+  <article class="legal">
+  <p class="antetitulo">{{ t("Legal") }}</p>
+  <h1>{{ t("Quién está detrás") }}</h1>
+  {{ borrador(controller) }}
+  <dl class="datos-negocio">
+    <dt>{{ t("Responsable") }}</dt><dd>{{ controller or t("[Nombre de la responsable, pendiente]") }}</dd>
+    <dt>{{ t("Contacto") }}</dt><dd>{{ contacto(contact) }}</dd>
+    <dt>{{ t("Domicilio") }}</dt><dd>{{ address or t("[pendiente]") }}</dd>
+    <dt>{{ t("RFC o registro fiscal") }}</dt><dd>{{ tax_id or t("[pendiente]") }}</dd>
+  </dl>
+  <p>{{ t("Genevieve nace como proyecto de tesis de Ingeniería en Computación en el ITAM.") }}</p>
+  </article>
+{% endblock %}

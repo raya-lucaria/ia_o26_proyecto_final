@@ -1,0 +1,60 @@
+# Ficha técnica del proyecto (estándar PEP 621).
+# La lee pip al instalar y pytest al ejecutar las pruebas.
+
+[build-system]
+# Herramienta que convierte src/genevieve en un paquete instalable.
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genevieve"
+version = "0.1.0"
+description = "Agente de estrategia creativa centrado en la artista (prototipo de tesis)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Fotos: abrir, girar, medir brillo y guardar sin metadatos (Día 1).
+    "Pillow>=11",
+    # Trae un ffmpeg ya compilado para editar videos, sin instalarlo aparte (Día 1).
+    "imageio-ffmpeg>=0.5",
+    # Servidor MCP para que Hermes use las herramientas de Genevieve (Día 3).
+    # Versión 2: FastMCP se llama MCPServer. Trae uvicorn (servidor web).
+    "mcp>=2.3,<3",
+    # Registro de artistas en una base de datos (Día 6). Hoy SQLite (un
+    # archivo); para crecer, PostgreSQL cambiando solo la dirección.
+    "sqlalchemy>=2.0,<3",
+    # Backend web de la PWA y sus páginas HTML (Día 7).
+    "fastapi>=0.115,<1",
+    "jinja2>=3.1,<4",
+    # Inicio de sesión con Google (OpenID Connect). Trae joserfc, la
+    # biblioteca de los mismos autores que verifica la firma de los tokens.
+    "authlib>=1.3,<2",
+    # Cifrar la clave de OpenRouter de cada artista (Fernet).
+    "cryptography>=43",
+    # Peticiones HTTP de Authlib y cliente de pruebas de FastAPI.
+    "httpx>=0.27,<1",
+    # Migraciones de la base (Día 12): cambiar tablas en el servidor sin perder datos.
+    "alembic>=1.13,<2",
+    # Subida directa a S3 en pedazos (Paso 44): firmar permisos y bajar lo que llegó.
+    # Las credenciales salen del rol de la instancia; ninguna clave en archivos.
+    "boto3>=1.35,<2",
+]
+
+[project.optional-dependencies]
+# Solo para desarrollar: pip install -e ".[dev]"
+# moto: un S3 de mentira para las pruebas de la subida directa (Paso 44).
+dev = ["pytest>=8", "moto[s3]>=5,<6"]
+# Subtítulos automáticos (Paso 32): Whisper local y cuantizado (CTranslate2). Opcional:
+# sin esto, las ediciones siguen sin subtítulos. El Dockerfile lo instala.
+voz = ["faster-whisper>=1.2,<2"]
+
+[tool.setuptools.packages.find]
+# El código vive en src/ (layout "src").
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Las páginas HTML y los archivos de la PWA viajan dentro del paquete.
+genevieve = ["templates/*.html", "static/*", "static/muestras/*", "locales/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

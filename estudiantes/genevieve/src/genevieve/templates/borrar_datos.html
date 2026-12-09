@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_legal.html" import contacto with context %}
+{% block title %}{{ t("Borrar mis datos") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Instrucciones públicas para borrar los datos. Dos caminos: desde la cuenta (inmediato)
+     o por correo, para quien ya no puede entrar. #}
+  <article class="legal">
+  <p class="antetitulo">{{ t("Tus datos") }}</p>
+  <h1>{{ t("Borrar mis datos") }}</h1>
+  <p class="intro">{{ t("Puedes borrar todo lo que Genevieve guarda de ti, cuando quieras y sin dar explicaciones.") }}</p>
+
+  <h2>{{ t("Si puedes entrar: un minuto") }}</h2>
+  <ol>
+    <li>{{ t("Si quieres conservar algo, descarga primero tus datos.") }}</li>
+    <li>{{ t("Abre «Borrar mi cuenta» y confirma.") }}</li>
+  </ol>
+  <p class="acciones">
+    {% if signed_in %}<a class="boton" href="/cuenta/borrar">{{ t("Borrar mi cuenta") }}</a><a class="boton secundario" href="/cuenta/exportar">{{ t("Descargar mis datos") }}</a>
+    {% else %}<a class="boton" href="/entrar?next=/cuenta/borrar">{{ t("Entrar para borrar mi cuenta") }}</a>{% endif %}
+  </p>
+
+  <h2>{{ t("Si no puedes entrar") }}</h2>
+  <p>{{ t("Escríbenos desde el correo con el que entrabas, con el asunto «Borrar mis datos»:") }} {{ contacto(contact) }}</p>
+  <p>{{ t("Solo comprobaremos que el correo es tuyo; no te pediremos documentos. Lo borramos y te confirmamos en un máximo de 20 días hábiles.") }}</p>
+
+  <h2>{{ t("Qué se borra") }}</h2>
+  <p>{{ t("Todo: tu perfil, tu material original y editado, tus propuestas y decisiones, tu registro de actividad, tu clave de OpenRouter y tu cuenta. Se elimina de inmediato del servidor y, en un máximo de 30 días, de las copias de seguridad cifradas. No se puede deshacer.") }}</p>
+  <p>{{ t("Lo que ya publicaste en Instagram vive en Instagram: bórralo desde allí si quieres.") }}</p>
+  </article>
+{% endblock %}

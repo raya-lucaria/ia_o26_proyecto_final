@@ -1,0 +1,6 @@
+# Los datos de tu proyecto. Llena todo; el check del PR lo revisa.
+estado = "entrega"   # "propuesta" en el primer PR; "entrega" en el segundo
+titulo = "Genevieve: un agente con harness propio para artistas independientes"
+tema = "Agente de IA con herramientas (MCP), guardrails verificables y aprobación humana; usa la unidad de agentes y ambientes"
+equipo = ["gennmtz", "mayelmais"]   # logins de GitHub
+demo = "https://meetgenevieve.com"   # la PWA desplegada

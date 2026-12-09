@@ -1,0 +1,146 @@
+# Genevieve en el servidor (Día 12). Uso: docker compose up -d --build
+#
+# Servicios:
+#   migrate  una sola vez al arrancar: aplica las migraciones de la recepción (alembic upgrade head)
+#            y las de cada celda (python -m genevieve.cell_migration, Paso 45)
+#   web      la aplicación (FastAPI). NO publica puertos: solo Caddy llega a ella
+#   worker   ejecuta los trabajos de la cola, uno a la vez
+#   caddy    HTTPS automático (Let's Encrypt), el único expuesto a internet (80 y 443)
+#   backup   copia cifrada con restic a S3 (no corre solo: lo llama deploy/backup.sh)
+#   cell-proxy  (perfil "celdas", Paso 46) el ÚNICO con docker.sock: prende y apaga la celda
+#            de cada artista con opciones fijas. Se enciende con GENEVIEVE_CELL_RUNNER=docker
+#            en .env y `docker compose --profile celdas up -d`.
+#
+# Los secretos están en .env y .env.backup (en el servidor, permisos 600), nunca en este archivo.
+
+x-genevieve: &genevieve
+  build: .
+  image: ${GENEVIEVE_IMAGE:-genevieve:local}
+  env_file: ${GENEVIEVE_ENV_FILE:-.env}
+  environment:
+    GENEVIEVE_ENV: production
+    # La IP fija de Caddy: la única de la que se creen las cabeceras X-Forwarded-*.
+    GENEVIEVE_TRUSTED_PROXY: 172.28.0.10
+    # Celdas (Paso 46): "proceso" = todo en este contenedor (como antes); "docker" = una celda por artista.
+    GENEVIEVE_CELL_RUNNER: ${GENEVIEVE_CELL_RUNNER:-proceso}
+    GENEVIEVE_CELL_PROXY_URL: http://cell-proxy:2375
+  volumes:
+    - genevieve-data:/app/data/private
+  restart: unless-stopped
+  networks: [interna, control]
+  # Límites para que un video pesado no tumbe el servidor entero.
+  mem_limit: 1500m
+
+services:
+  migrate:
+    <<: *genevieve
+    # Primero la base de la recepción; después, la de cada celda (Paso 45).
+    command: ["sh", "-c", "alembic upgrade head && python -m genevieve.cell_migration"]
+    restart: "no"
+
+  web:
+    <<: *genevieve
+    # Nombre fijo: el proxy conecta este contenedor (la recepción) a la red de cada celda.
+    container_name: genevieve-web
+    command: ["python", "-m", "genevieve.web"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/entrar', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    <<: *genevieve
+    command: ["python", "-m", "genevieve.worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  caddy:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    # Caddy solo recibe lo que necesita (nada de claves): compose toma los valores de .env.
+    environment:
+      GENEVIEVE_DOMAIN: ${GENEVIEVE_DOMAIN}
+      GENEVIEVE_PRIVACY_CONTACT: ${GENEVIEVE_PRIVACY_CONTACT}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [web]
+    networks:
+      interna:
+        ipv4_address: 172.28.0.10
+
+  cell-proxy:
+    image: ${GENEVIEVE_IMAGE:-genevieve:local}
+    profiles: ["celdas"]
+    command: ["python", "-m", "genevieve.cell_proxy"]
+    restart: unless-stopped
+    # Root DENTRO del contenedor solo para abrir docker.sock (su dueño es root); sin capacidades,
+    # sin escalar privilegios y con la raíz de solo lectura. No tiene internet (red "control").
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    # Sin env_file: el proxy no recibe la llave maestra ni ningún otro secreto de .env.
+    environment:
+      GENEVIEVE_CELL_PROXY_TOKEN: ${GENEVIEVE_CELL_PROXY_TOKEN:-}
+      GENEVIEVE_CELL_IMAGE: ${GENEVIEVE_IMAGE:-genevieve:local}
+      GENEVIEVE_DATA_VOLUME: ${GENEVIEVE_DATA_VOLUME:-genevieve-os_genevieve-data}
+      GENEVIEVE_RECEPTION_CONTAINER: genevieve-web
+      GENEVIEVE_RECEPTION_URL: http://genevieve-web:8000
+      GENEVIEVE_BASE_URL: ${GENEVIEVE_BASE_URL:-}
+      GENEVIEVE_S3_MATERIAL_BUCKET: ${GENEVIEVE_S3_MATERIAL_BUCKET:-}
+      GENEVIEVE_CELL_IDLE_SECONDS: "900"
+      # Endurecimiento (Paso 47): límites de cada celda; GENEVIEVE_CELL_RUNTIME=runsc usa gVisor
+      # (hay que instalarlo antes en el servidor; ver la guía §18).
+      GENEVIEVE_CELL_MEMORY_MB: ${GENEVIEVE_CELL_MEMORY_MB:-1024}
+      GENEVIEVE_CELL_CPUS: ${GENEVIEVE_CELL_CPUS:-1}
+      GENEVIEVE_CELL_RUNTIME: ${GENEVIEVE_CELL_RUNTIME:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [control]
+    mem_limit: 128m
+
+  backup:
+    image: restic/restic:0.17.3
+    profiles: ["backup"]
+    # Archivo aparte: la contraseña de las copias no llega a la web ni al worker.
+    env_file: .env.backup
+    # Red del servidor: así restic obtiene las credenciales del rol IAM de la instancia
+    # (sin guardar claves de AWS en ningún archivo).
+    network_mode: host
+    volumes:
+      - genevieve-data:/data:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        restic snapshots >/dev/null 2>&1 || restic init;
+        restic backup /data --exclude /data/genevieve.db --exclude /data/genevieve.db-wal --exclude /data/genevieve.db-shm
+        --exclude '/data/accounts/*/cell.db' --exclude '/data/accounts/*/cell.db-wal' --exclude '/data/accounts/*/cell.db-shm' &&
+        restic forget --keep-within 30d --prune
+
+volumes:
+  genevieve-data:
+    # Nombre explícito: el proxy monta subcarpetas de ESTE volumen en cada celda.
+    # (Es el nombre que compose ya le daba en ~/genevieve-os; ver la guía §17.)
+    name: ${GENEVIEVE_DATA_VOLUME:-genevieve-os_genevieve-data}
+  caddy-data:
+  caddy-config:
+
+networks:
+  # Recepción, worker y proxy. Interna: el proxy no llega a internet.
+  control:
+    internal: true
+  interna:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

@@ -1,0 +1,11 @@
+# Temporizador de systemd: una copia de seguridad al día, a las 4:00.
+# Persistent=true: si el servidor estaba apagado a esa hora, la hace al encender.
+[Unit]
+Description=Copia de seguridad diaria de Genevieve
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

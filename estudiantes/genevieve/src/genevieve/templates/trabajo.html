@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Trabajo") }} · Genevieve{% endblock %}
+{# Mientras el trabajo está pendiente, la página se recarga sola cada 5 segundos (sin JavaScript). #}
+{% block head %}{% if job.is_active %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+{% block content %}
+  <p><a href="/trabajos" class="volver">{{ icono("flecha-atras") }}{{ t("Lo que le has pedido") }}</a></p>
+  {# La conversación hasta aquí: solo los turnos de ESTE hilo. #}
+  {% if thread %}
+    <section class="hilo" aria-label="{{ t('La conversación hasta aquí') }}">
+    {% for turn in thread %}
+      <div class="turno tuyo"><p>{{ turn.task }}</p></div>
+      {% if turn.final_text %}<div class="turno genevieve">{{ turn.final_text | markdown }}</div>
+      {% else %}<div class="turno genevieve"><p class="tenue">{{ t(turn.stop_reason or "Sin respuesta.") }}</p></div>{% endif %}
+    {% endfor %}
+    </section>
+  {% endif %}
+  <h1>{{ t(status_names.get(job.status, job.status)) }}</h1>
+  <p class="intro">{{ t("Pediste:") }} {{ job.task }}</p>
+  {% if job.publish_languages %}<p class="tenue">{{ t("Para publicar en:") }} {% for code in job.publish_languages %}{{ publish_options[code][0] }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+
+  {# Las etapas: lo que elegiste → Genevieve trabajando → para que lo revises. #}
+  {% set terminado = not job.is_active %}
+  <ol class="pasos" aria-label="{{ t('Etapas') }}">
+    <li class="hecho">{% if job.media_ids %}{{ t("Elegiste {n}", n=job.media_ids | length) }}{% else %}{{ t("Lo pediste") }}{% endif %}</li>
+    <li class="{% if job.is_active %}actual{% else %}hecho{% endif %}">{{ t("Genevieve trabaja") }}</li>
+    <li class="{% if terminado and proposals %}actual{% endif %}">{{ t("Para que lo revises") }}</li>
+  </ol>
+
+  {# Mientras trabaja: algo tranquilo que se mueve y lo último que hizo, para que se note que avanza.
+     La página se recarga sola; la artista puede salir y volver cuando quiera. #}
+  {% if job.is_active %}
+    <div class="en-proceso" role="status" aria-live="polite">
+      <span class="latido" aria-hidden="true"></span>
+      <div>
+        <p><strong>{% if job.status == "en_cola" %}{{ t("En la fila: empieza en unos segundos.") }}{% else %}{{ t("Genevieve está trabajando.") }}{% endif %}</strong>
+          {% if activity %}<br><span class="tenue">{{ t("Ahora:") }} {{ t(activity[-1].text) }}</span>{% endif %}</p>
+        <p class="tenue">{{ t("1–4 min. Puedes salir: aquí lo encontrarás.") }}</p>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if job.status == "en_cola" %}
+    <form method="post" action="/trabajos/{{ job.id }}/cancelar">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="secundario">{{ t("Cancelar") }}</button>
+    </form>
+  {% endif %}
+
+  {% if selected %}
+    <h2>{{ t("Lo que elegiste") }}</h2>
+    <div class="fila">{% for item in selected %}{% if item.kind != "audio" %}<img class="miniatura" src="/material/{{ item.id }}/miniatura" alt="{{ t('Foto de tu biblioteca') if item.kind == 'image' else t('Video de tu biblioteca') }}">{% else %}<div class="miniatura audio" role="img" aria-label="{{ t('música') }}">{{ icono("conoce") }}</div>{% endif %}{% endfor %}</div>
+  {% endif %}
+
+  {% if job.stop_reason %}<p role="alert">{{ t(job.stop_reason) }}</p>{% endif %}
+  {% for note in job.notes %}<p role="alert">{{ t("Aviso:") }} {{ t(note) }}</p>{% endfor %}
+
+  {# Lo GUARDADO, nunca el resumen del modelo (lección del Día 4). #}
+  {% if proposals %}
+    <h2>{{ t("Listo para que decidas") }}</h2>
+    {% for view in proposals %}
+      <a class="bloque fila" href="/propuestas/{{ view.proposal.id }}">
+        {% if view.cover %}<img class="miniatura" src="/editado/{{ view.cover.id }}/miniatura" alt="{{ t('Versión editada') }}">{% endif %}
+        <div><strong>{{ t(view.format_name) }}</strong> <span class="etiqueta">{{ t("por revisar") }}</span><br>
+          <span class="tenue">{{ t(view.weekday) | capitalize }} {{ view.day.day }}/{{ view.day.month }} · {{ view.proposal.recommendation.rationale | sin_markdown | primera_frase }}</span></div>
+      </a>
+    {% endfor %}
+  {% elif terminado and job.autonomy == 2 %}
+    <p class="tenue">{{ t("Este trabajo no dejó ninguna propuesta guardada.") }}</p>
+  {% endif %}
+
+  {% if job.final_text %}
+    <h2>{% if job.autonomy == 1 %}{{ t("Su respuesta") }}{% else %}{{ t("Lo que te dice Genevieve") }}{% endif %}</h2>
+    {% if job.autonomy == 2 %}<p class="tenue">{{ t("Su resumen. Lo que cuenta es lo guardado arriba.") }}</p>{% endif %}
+    {{ job.final_text | markdown }}
+  {% endif %}
+
+  {# Seguir la conversación: un trabajo nuevo en el mismo hilo, con lo mismo elegido. #}
+  {% if not job.is_active %}
+    <form method="post" action="/trabajos/{{ job.id }}/seguir" class="seguir">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="seguir">{{ t("Seguir conversando") }} <span class="ayuda">{{ t("Recuerda esta conversación.") }}</span></label>
+      <textarea id="seguir" name="task" maxlength="{{ max_task }}" required></textarea>
+      <p class="acciones"><button type="submit">{{ t("Enviar") }}</button></p>
+    </form>
+  {% endif %}
+
+  {# Paso 41: el registro completo sigue aquí, a un toque; el título dice cuántos pasos
+     y si tus límites la frenaron, para saberlo sin abrirlo. #}
+  {% if activity %}
+    {% set frenos = activity | selectattr("kind", "equalto", "protegido") | list | length %}
+    <details class="plegado"><summary>{{ t("Qué hizo") }} <span class="tenue">· {{ t("{n} pasos", n=activity | length) }}{% if frenos %} · {{ t("tus límites la frenaron {n} vez/veces", n=frenos) }}{% endif %}</span></summary>
+      <p class="tenue">{{ t("Desde su registro, no desde lo que dice. Dorado: tus límites la frenaron.") }}</p>
+      <ul class="actividad">{% for step in activity %}<li class="{{ step.kind }}">{{ t(step.text) }}{% if step.count > 1 %} ×{{ step.count }}{% endif %}</li>{% endfor %}</ul>
+    </details>
+  {% endif %}
+{% endblock %}

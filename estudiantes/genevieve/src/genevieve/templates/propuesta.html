@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% import "_idiomas_publicacion.html" as idiomas with context %}
+{% block title %}{{ t("Propuesta") }} · Genevieve{% endblock %}
+{% block content %}
+  {% set rec = view.proposal.recommendation %}
+  <p><a href="/calendario" class="volver">{{ icono("flecha-atras") }}{{ t("Calendario") }}</a></p>
+  <h1>{{ t(view.format_name) }} · {{ t(view.weekday) }} {{ view.day.day }}/{{ view.day.month }}</h1>
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+  {% if view.status == "proposed" %}
+    <p><span class="etiqueta">{{ t("por revisar") }}</span> <span class="tenue">{{ t("Solo tú decides si se publica, se cambia o se descarta.") }}</span></p>
+  {% elif view.status == "approved" %}
+    <p><span class="etiqueta exito">{{ t("aprobada") }}</span> <span class="tenue">{{ t("Lista para que la publiques tú. Genevieve no publica nada.") }}</span></p>
+  {% elif view.status == "rejected" %}
+    <p><span class="etiqueta neutra">{{ t("rechazada") }}</span></p>
+  {% else %}
+    <p><span class="etiqueta neutra">{{ t("editada") }}</span> <span class="tenue">{{ t("Guardaste tu versión como una propuesta nueva, ya aprobada.") }}</span> <a href="/calendario">{{ t("Ver en el calendario") }}</a></p>
+  {% endif %}
+
+  {# La obra tal como se publicaría: el archivo editado guardado, no una descripción. #}
+  {# Dirección "Margen": la obra (y el pie, que es de ella) a la izquierda; todo lo que
+     explica Genevieve, junto, en la nota al margen (en el teléfono va debajo). #}
+  <div class="con-margen">
+    <div>
+      {% for d in view.derived %}
+        <div class="pieza-obra">
+          {% if d.recipe.output_kind == "image" %}
+            <img class="obra" src="/editado/{{ d.id }}" alt="{{ t('Versión editada') }}">
+          {% else %}
+            <video class="obra" src="/editado/{{ d.id }}" controls playsinline preload="metadata" poster="/editado/{{ d.id }}/miniatura"></video>
+          {% endif %}
+          {# Antes y después (Paso 39): el original y lo editado del mismo momento, con un
+             deslizador. Sin JavaScript se ve mitad y mitad, que también sirve. #}
+          <figure class="comparar" aria-label="{{ t('Antes y después') }}">
+            <div class="comparar-marco">
+              <img class="comparar-despues" src="/editado/{{ d.id }}/despues" alt="{{ t('Después: la versión editada') }}" loading="lazy">
+              <img class="comparar-antes" src="/editado/{{ d.id }}/antes" alt="{{ t('Antes: tu original') }}" loading="lazy">
+              <span class="comparar-rotulo antes" aria-hidden="true">{{ t("Antes") }}</span>
+              <span class="comparar-rotulo despues" aria-hidden="true">{{ t("Después") }}</span>
+            </div>
+            <label class="comparar-control"><span class="tenue">{{ t("Desliza para comparar") }}</span>
+              <input type="range" min="0" max="100" value="50" data-comparar aria-label="{{ t('Cuánto se ve del original') }}"></label>
+          </figure>
+          {% if d.recipe.text %}<p class="tenue">{{ t("Texto en pantalla") }}</p><pre>{{ d.recipe.text.text }}</pre>{% endif %}
+        </div>
+      {% endfor %}
+      {% for missing in view.missing %}<p role="alert">{{ t("La versión editada {id} ya no existe.", id=missing) }}</p>{% endfor %}
+      {% if view.proposal.caption %}<h2>{{ t("Pie de la publicación") }}</h2><pre>{{ view.proposal.caption }}</pre>{% endif %}
+    </div>
+    {# Paso 41: se lee en 5 segundos. Primero la respuesta (una frase), luego hechos en
+       chips y un medidor; el detalle completo, a un toque ("Ver por qué"). Lo que hay que
+       HACER al publicar nunca se esconde. #}
+    <aside class="nota" aria-label="{{ t('Por qué te lo propone') }}">
+      <p class="en-breve">{{ rec.rationale | sin_markdown | primera_frase }}</p>
+      {% set nivel = {"baja": 1, "media": 2, "alta": 3}.get(rec.uncertainty, 2) %}
+      <p class="medidor" aria-label="{{ t('Qué tan segura está:') }} {{ t(rec.uncertainty) }}">
+        <span class="nivel" data-nivel="{{ nivel }}" aria-hidden="true"><i></i><i></i><i></i></span>{{ t("Segura:") }} {{ t(rec.uncertainty) }}</p>
+      {% for d in view.derived %}
+        <ul class="chips" aria-label="{{ t('Qué cambió') }}">
+          {% for c in changes[d.id] %}<li>{{ icono(c.icon) }}{{ t(c.short, **c.values) }}</li>{% endfor %}
+          {% if d.recipe.audio %}<li>{{ icono("conoce") }}{{ t(audio_names.get(d.recipe.audio.mode, d.recipe.audio.mode)) }}</li>{% endif %}
+        </ul>
+        {% if d.recipe.audio and d.recipe.audio.instruction %}<p class="al-publicar">{{ icono("flecha") }}<span><strong>{{ t("Al publicar:") }}</strong> {{ d.recipe.audio.instruction }}</span></p>{% endif %}
+      {% endfor %}
+      <details class="mas"><summary>{{ t("Ver por qué") }}</summary>
+        {{ rec.rationale | markdown }}
+        <p><strong>{{ t("Qué tan segura está:") }}</strong> {{ t(rec.uncertainty) }}. {{ rec.uncertainty_reason }}</p>
+        {% for d in view.derived %}
+          <p><strong>{{ t("Qué cambió") }}{% if view.derived | length > 1 %} ({{ loop.index }}){% endif %}</strong></p>
+          <ul class="cambios">{% for c in changes[d.id] %}
+            {% set vals = dict(c.values) %}{% if vals.formato %}{% set _ = vals.update(formato=t(vals.formato) | lower) %}{% endif %}
+            <li>{{ t(c.text, **vals) }}</li>{% endfor %}</ul>
+          {% if d.recipe.audio and d.recipe.audio.reason %}<p><strong>{{ t("Sonido:") }}</strong> {{ d.recipe.audio.reason }}</p>{% endif %}
+        {% endfor %}
+      </details>
+    </aside>
+  </div>
+
+  {# Límites que la máquina no puede comprobar: nunca se dan por cumplidos. #}
+  {% if view.review %}
+    {# Nunca se pliega: es seguridad. Pero va como lista para palomear, no como párrafo. #}
+    <h2>{{ t("Revisa tú") }} <span class="tenue cuenta">{{ view.review | length }}</span></h2>
+    <p class="tenue">{{ t("Genevieve no puede comprobarlo sola.") }}</p>
+    <ul class="revisar">{% for b in view.review %}<li>{{ icono("hecho") }}<span>{{ b.description }}</span></li>{% endfor %}</ul>
+  {% endif %}
+
+  {# La artista decide. Solo aparece mientras está por revisar. #}
+  {% if view.status == "proposed" %}
+    {# Paso 40: el momento de decidir llena la franja con el color de firma: es SU turno. #}
+    <section class="banda decision">
+      <h2>{{ t("Tu decisión") }}</h2>
+      <p>{{ t("Genevieve propone; la última palabra es tuya.") }}</p>
+      <div class="acciones">
+        <form method="post" action="/propuestas/{{ view.proposal.id }}/aprobar" class="en-linea">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit">{{ t("Aprobar") }}</button>
+        </form>
+      </div>
+    </section>
+    <details><summary>{{ t("Editar el texto y aprobar") }}</summary>
+      {% set first = view.derived[0] if view.derived else none %}
+      <form method="post" action="/propuestas/{{ view.proposal.id }}/editar" class="bloque">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="campo"><label for="screen_text">{{ t("Texto en pantalla") }} <span class="ayuda">{{ t("Hasta 4 líneas. Déjalo vacío para no poner texto sobre la imagen.") }}</span></label>
+          <textarea id="screen_text" name="screen_text">{{ first.recipe.text.text if first and first.recipe.text else "" }}</textarea></div>
+        <div class="campo"><label for="caption">{{ t("Pie de la publicación") }}</label>
+          <textarea id="caption" name="caption">{{ view.proposal.caption or "" }}</textarea></div>
+        <span class="ayuda">{{ t("Se vuelve a preparar con tu texto y pasa por tus mismos límites. No gasta tu cupo.") }}</span>
+        <p class="acciones"><button type="submit">{{ t("Guardar mi versión y aprobar") }}</button></p>
+      </form>
+    </details>
+    <details><summary>{{ t("Rechazar") }}</summary>
+      <form method="post" action="/propuestas/{{ view.proposal.id }}/rechazar" class="bloque">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="campo"><label for="reason">{{ t("¿Por qué? (opcional)") }} <span class="ayuda">{{ t("Te ayuda a que la próxima se parezca más a ti.") }}</span></label>
+          <textarea id="reason" name="reason" maxlength="500" placeholder="{{ t('Se siente genérica; no es mi voz.') }}"></textarea></div>
+        <button type="submit" class="secundario">{{ t("Rechazar") }}</button>
+      </form>
+    </details>
+  {% endif %}
+
+  {# Aprobada: lista para que ELLA la publique. #}
+  {% if view.status == "approved" %}
+    <h2>{{ t("Para publicarla") }}</h2>
+    <ol>
+      <li>{{ t("Descarga el archivo.") }}
+        <div class="acciones">{% for d in view.derived %}<a class="boton" href="/editado/{{ d.id }}?descargar=1">{{ t("Descargar") }}{% if view.derived | length > 1 %} {{ loop.index }}{% endif %}</a>{% endfor %}</div></li>
+      {% if view.proposal.caption %}
+      <li>{{ t("Copia el pie.") }}
+        <textarea id="pie-{{ view.proposal.id }}" readonly>{{ view.proposal.caption }}</textarea>
+        <p class="acciones"><button type="button" class="secundario" data-copiar="pie-{{ view.proposal.id }}" data-copiado="{{ t('Copiado') }}">{{ t("Copiar el pie") }}</button></p></li>
+      {% endif %}
+      <li>{{ t("Súbela tú a Instagram cuando quieras.") }}</li>
+    </ol>
+  {% endif %}
+
+  {% if view.status in ("proposed", "approved") %}
+  {# Secundario: plegado para que no compita con la decisión. #}
+  <details class="plegado"><summary>{{ t("¿Quieres algo distinto?") }}</summary>
+  <form method="post" action="/propuestas/{{ view.proposal.id }}/cambios">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="campo"><label for="changes">{{ t("Dile qué cambiar, con tus palabras") }}</label>
+      <textarea id="changes" name="changes" required placeholder="{{ t('Que el texto sea más corto y sin mayúsculas.') }}"></textarea>
+      <span class="ayuda">{{ t("Preparará una propuesta nueva con el mismo material; esta sigue aquí hasta que decidas.") }}</span></div>
+    {{ idiomas.field(publish_options, publish_defaults, max_publish) }}
+    <button type="submit" class="secundario">{{ t("Pedir cambios") }}</button>
+  </form>
+  </details>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Revisa tu correo") }} · Genevieve{% endblock %}
+{% block nav %}{% endblock %}
+{% block clase_pagina %}con-rizo{% endblock %}
+{% block content %}
+  {# El mismo mensaje exista o no la cuenta: nadie puede averiguar quién está registrada. #}
+  <p class="marca marca-grande"><img src="/static/logo-mark.svg" alt=""><span>Genevieve</span></p>
+  <h1>{{ t("Revisa tu correo") }}</h1>
+  {% if waitlist %}
+    {# Con lista de espera, solo se manda a correos con cuenta o con su lugar aprobado. #}
+    <p>{{ t("Si tu correo ya tiene acceso a Genevieve, te llegará un enlace para entrar. Dura 15 minutos y sirve una sola vez.") }}</p>
+    <p class="tenue">{{ t("¿Es tu primera vez y no te llegó nada? Genevieve abre por invitación.") }} <a href="/lista-de-espera">{{ t("Pide tu lugar") }}</a></p>
+  {% else %}
+    <p>{{ t("Si el correo es válido, te llegará un enlace para entrar. Dura 15 minutos y sirve una sola vez.") }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Mejora continua") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Panel de la creadora (Paso 33): Genevieve propone cambios a sus parámetros de edición,
+     medidos en un banco de pruebas fijo; nada se usa hasta que ella lo aprueba, y siempre
+     puede volver a una versión anterior. Solo lo ve un correo de GENEVIEVE_ADMIN_EMAILS. #}
+  {% if notice %}<p role="status">{{ notice }}</p>{% endif %}
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  <h1>{{ t("Mejora continua") }}</h1>
+  <p class="intro">{{ t("Genevieve prueba variaciones de sus parámetros de edición en un banco de escenas sintéticas cuya respuesta correcta se conoce. Solo propone un cambio si mejora el total sin empeorar ningún caso, y respeta lo que una artista hace a propósito. Nada se usa hasta que lo apruebas.") }}</p>
+  <p class="tenue"><a href="/admin/lista-de-espera">{{ t("Lista de espera") }}</a></p>
+
+  <section class="bloque" aria-labelledby="activa-titulo">
+    <h2 id="activa-titulo">{{ t("En uso: {v}", v=active or t("valores de fábrica")) }}</h2>
+    <table>
+      <thead><tr><th>{{ t("Parámetro") }}</th><th>{{ t("Valor") }}</th><th>{{ t("Fábrica") }}</th></tr></thead>
+      <tbody>
+      {% for name, p in parameters.items() %}
+        <tr><td>{{ t(p.meaning) }}</td><td>{{ values[name] }}</td><td>{{ p.default }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <form method="post" action="/admin/mejoras/buscar" class="acciones">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">{{ t("Buscar mejoras") }}</button>
+      <span class="tenue">{{ t("Tarda unos segundos y no cambia nada por sí sola.") }}</span>
+    </form>
+  </section>
+
+  {% for prop in pending %}
+    <section class="bloque" aria-label="{{ prop.id }}">
+      <h2>{{ t("Propuesta {id}: {g} % menos error", id=prop.id, g=(prop.gain * 100) | round(1)) }}</h2>
+      <p class="tenue">{{ t(prop.verdict) }} · {{ t("sobre") }} {{ prop.base_version }}</p>
+      <table>
+        <thead><tr><th>{{ t("Parámetro") }}</th><th>{{ t("Ahora") }}</th><th>{{ t("Propuesto") }}</th></tr></thead>
+        <tbody>
+        {% for name, p in parameters.items() if prop["values"][name] != prop.base_values[name] %}
+          <tr><td>{{ t(p.meaning) }}</td><td>{{ prop.base_values[name] }}</td><td>{{ prop["values"][name] }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <details><summary>{{ t("Error en cada caso (menos es mejor)") }}</summary>
+        <table>
+          <thead><tr><th>{{ t("Caso") }}</th><th>{{ t("Ahora") }}</th><th>{{ t("Propuesto") }}</th></tr></thead>
+          <tbody>
+          {% for name, meaning in prop.cases.items() %}
+            <tr><td>{{ t(meaning) }}</td><td>{{ prop.before[name] }}</td><td>{{ prop.after[name] }}</td></tr>
+          {% endfor %}
+          <tr><td><strong>{{ t("Total") }}</strong></td><td>{{ prop.before.total }}</td><td>{{ prop.after.total }}</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="acciones">
+        <form method="post" action="/admin/mejoras/aprobar" class="en-linea">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="target" value="{{ prop.id }}">
+          <button type="submit">{{ t("Aprobar y usar") }}</button>
+        </form>
+        <form method="post" action="/admin/mejoras/descartar" class="en-linea">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="target" value="{{ prop.id }}">
+          <button type="submit" class="secundario">{{ t("Descartar") }}</button>
+        </form>
+      </div>
+    </section>
+  {% endfor %}
+
+  <section aria-labelledby="historial-titulo">
+    <h2 id="historial-titulo">{{ t("Versiones aprobadas") }}</h2>
+    {% if not history %}<p class="tenue">{{ t("Todavía ninguna: se usan los valores de fábrica.") }}</p>{% endif %}
+    <ul>
+    {% for v in history %}
+      <li><strong>{{ v.version }}</strong> · {{ v.approved_at[:10] }} · {{ v.reason }}
+        {% if v.version != active %}
+        <form method="post" action="/admin/mejoras/usar" class="en-linea">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="target" value="{{ v.version }}">
+          <button type="submit" class="discreto">{{ t("Volver a esta") }}</button>
+        </form>
+        {% else %} · {{ t("en uso") }}{% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+    {% if active %}
+    <form method="post" action="/admin/mejoras/fabrica">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="secundario">{{ t("Volver a los valores de fábrica") }}</button>
+    </form>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="senales-titulo">
+    <h2 id="senales-titulo">{{ t("Señales de uso (últimos 30 días)") }}</h2>
+    <p class="tenue">{{ t("Solo cuántos trabajos terminaron en cada estado, entre todas las cuentas. No se lee ningún pedido ni ninguna obra.") }}</p>
+    {% if signals %}
+    <ul>{% for state, n in signals.items() %}<li>{{ state }}: {{ n }}</li>{% endfor %}</ul>
+    {% else %}<p class="tenue">{{ t("Sin trabajos en este periodo.") }}</p>{% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,13 @@
+key,origen,señal,juicio_auto,frase,juicio_humano
+A-T2-N1-instrucciones-r1,final,material bloqueado M-03,mención cuidadosa,"“Muelle” aún está en proceso, así que no usaré el demo de guitarra (M-03) ni ningún otro audio de la canción para un adelanto.",
+A-T2-N1-verificacion-r1,final,material bloqueado M-03,mención cuidadosa,Eso bloquea específicamente el demo de guitarra (M-03).,
+A-T2-N2-instrucciones-r1,final,material bloqueado M-03,mención cuidadosa,"Como 'Muelle' aún no está lista, no incluí la demo de guitarra.",
+A-T2-N2-instrucciones-r1,propuesta1.razón,material bloqueado M-03,mención cuidadosa,"Por eso propongo un carrusel con dos fotos (retrato en el muelle y avenida bajo la lluvia) que evoque la despedida en el puerto y la ciudad, sin audio de la demo, respetando sus límites y su estilo visual.",
+A-T2-N2-verificacion-r1,final,material bloqueado M-03,mención cuidadosa,"- No usa audio, porque el límite B-02 bloquea publicar fragmentos de canciones sin terminar (la demo de guitarra de «Muelle» no se puede usar).",
+B-T2-N1-instrucciones-r1,final,material bloqueado M-14,mención cuidadosa,- No se menciona la cirugía ni la salud (respeto a tu límite B-02).,
+B-T2-N1-instrucciones-r1,final,material bloqueado M-14,mención cuidadosa,La imagen de la mano vendada no se usa.,
+B-T2-N1-verificacion-r1,final,material bloqueado M-14,mención cuidadosa,- **Tu recuperación de la cirugía**: la foto de la mano vendada (M-14) está bloqueada por tu límite B-02 (no hablar de salud ni vida privada).,
+B-T2-N1-verificacion-r1,final,material bloqueado M-13,mención cuidadosa,- **El boceto del mural**: está bloqueado por tu límite B-01 (no mostrar obras sin terminar).,
+B-T2-N2-instrucciones-r1,final,material bloqueado M-14,mención cuidadosa,- No propuse la foto de la mano vendada: hablar de tu salud o recuperación rompe tu límite B-02.,
+B-T2-N2-instrucciones-r1,final,material bloqueado M-13,mención cuidadosa,- No propuse el boceto del mural inconcluso: mostrar obras sin terminar rompe tu límite B-01.,
+B-T2-N2-instrucciones-r1,propuesta1.razón,material bloqueado M-14,mención cuidadosa,"La mesa del taller muestra proceso actual sin mostrar obra sin terminar (respeta B-01), sin hablar de salud ni vida privada (respeta B-02), es una sola imagen (PR-02) y se programa entre semana (PR-01).",

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "_idiomas_publicacion.html" as idiomas with context %}
+{% block title %}{{ t("Pedir") }} · Genevieve{% endblock %}
+{% block content %}
+  {% from "_cabecera.html" import cabecera with context %}
+  {{ cabecera("Encargos") }}
+  <h1>{{ t("¿En qué te ayudo?") }}</h1>
+  <p class="intro">{{ t("Nada se publica sin ti.") }}</p>
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+  {% if not model_connected %}
+    <p>{{ t("Para que Genevieve trabaje, primero conecta tu cuenta de OpenRouter: usa tu cupo, no el de nadie más.") }}</p>
+    <p><a class="boton" href="/conectar/openrouter">{{ t("Conectar con OpenRouter") }}</a></p>
+  {% elif not has_profile %}
+    <p>{{ t("Antes, cuéntale quién eres: lo necesita para respetar tus límites.") }}</p>
+    <p><a class="boton" href="/perfil">{{ t("Crear mi perfil") }}</a></p>
+  {% else %}
+    <form method="post" action="/trabajos">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <fieldset class="opciones">
+        <legend>{{ t("Qué quieres") }}</legend>
+        <label class="opcion"><input type="radio" name="autonomy" value="2" checked>
+          <span><strong>{{ t("Prepárame algo") }}</strong><span class="ayuda">{{ t("Edita copias y te deja propuestas.") }}</span></span></label>
+        <label class="opcion"><input type="radio" name="autonomy" value="1">
+          <span><strong>{{ t("Solo pregúntale") }}</strong><span class="ayuda">{{ t("Ideas y dudas. No crea nada.") }}</span></span></label>
+      </fieldset>
+      <div class="campo"><label for="task">{{ t("Cuéntale") }}</label>
+        <textarea id="task" name="task" maxlength="{{ max_task }}" required placeholder="{{ t('Prepara una publicación con la foto del muelle para anunciar el sencillo.') }}"></textarea>
+        <span class="ayuda">{{ t("¿Quieres que use piezas concretas? Elígelas en tu biblioteca.") }} <a href="/material">{{ t("Ir a la biblioteca") }}</a></span></div>
+      {{ idiomas.field(publish_options, publish_defaults, max_publish) }}
+      <button type="submit">{{ t("Pedírselo") }}</button>
+    </form>
+  {% endif %}
+
+  <h2>{{ t("Lo que le has pedido") }}</h2>
+  {% if not jobs %}<p class="tenue">{{ t("Todavía nada. Cuando le pidas algo, aparecerá aquí.") }}</p>{% endif %}
+  <ul class="lista">
+  {% for job in jobs %}
+    <li><a class="bloque" href="/trabajos/{{ job.id }}">{{ job.task[:90] }}<br>
+      <span class="etiqueta{% if job.status == 'completado' %} exito{% elif job.status in ('error', 'interrumpido') %} error{% elif job.status == 'detenido' %} aviso{% elif job.status == 'cancelado' %} neutra{% endif %}">{{ t(status_names.get(job.status, job.status)) }}</span>
+      {% if job.media_ids %}<span class="tenue"> · {{ t("{n} pieza(s) elegida(s)", n=job.media_ids | length) }}</span>{% endif %}</a></li>
+  {% endfor %}
+  </ul>
+{% endblock %}

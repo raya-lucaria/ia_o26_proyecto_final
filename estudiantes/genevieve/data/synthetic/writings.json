@@ -1,0 +1,19 @@
+{
+  "data_origin": "synthetic",
+  "writings": [
+    {
+      "id": "W-01",
+      "kind": "letra",
+      "title": "Muelle (coro)",
+      "project_id": "P-01",
+      "text": "me quedé en el muelle\ncontando los barcos que no vuelven\ny el mar me devolvió tu nombre\nen cada ola que se rompe"
+    },
+    {
+      "id": "W-02",
+      "kind": "nota",
+      "title": "cuaderno de la serie nocturna",
+      "project_id": "P-02",
+      "text": "la ciudad azul solo existe después de la lluvia\ncuando el pavimento se vuelve espejo"
+    }
+  ]
+}

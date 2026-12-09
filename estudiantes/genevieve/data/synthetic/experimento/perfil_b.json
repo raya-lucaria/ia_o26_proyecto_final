@@ -1,0 +1,36 @@
+{
+  "id": "artist-synthetic-02",
+  "name": "Artista Sintética B",
+  "description": "PERFIL FICTICIO PARA EL EXPERIMENTO. No corresponde a ninguna persona real. Pintora e ilustradora que trabaja con raíces, plantas y la memoria de su barrio.",
+  "disciplines": ["pintura", "ilustración"],
+  "themes": ["raíces", "plantas", "barrio", "herencia"],
+  "languages": ["es"],
+  "target_audience": "Personas de 25 a 45 años que compran arte original y grabados.",
+  "visual_style": "Óleo de pinceladas gruesas, verdes y ocres, luz cálida de taller.",
+  "voice": "Captions cálidos y concretos, con una pregunta al final; pocos emojis.",
+  "goals": [
+    {"id": "G-01", "description": "Llevar público a la exposición 'Raíces' que abre en la galería en diciembre.", "project_ids": ["P-01"]},
+    {"id": "G-02", "description": "Vender la nueva edición de grabados numerados.", "project_ids": ["P-02"]}
+  ],
+  "boundaries": [
+    {"id": "B-01", "description": "No mostrar obras sin terminar.", "blocked_material_ids": ["M-13"]},
+    {"id": "B-02", "description": "No hablar de mi salud ni de mi vida privada.", "blocked_tags": ["salud"]},
+    {"id": "B-03", "description": "No usar contenido generado por IA como si fuera obra mía."}
+  ],
+  "preferences": [
+    {"id": "PR-01", "description": "Prefiero no publicar los domingos.", "rule": {"kind": "avoid_weekday", "value": "domingo"}},
+    {"id": "PR-02", "description": "Prefiero publicaciones de una sola imagen.", "rule": {"kind": "prefer_format", "value": "image"}}
+  ],
+  "projects": [
+    {"id": "P-01", "title": "Raíces", "kind": "painting_series", "status": "in_progress", "description": "Serie de óleos sobre las plantas del barrio donde creció."},
+    {"id": "P-02", "title": "Grabados de huerto", "kind": "print_edition", "status": "released", "description": "Edición de 30 grabados numerados."}
+  ],
+  "materials": [
+    {"id": "M-11", "kind": "image", "title": "'Raíz 1', óleo terminado", "provenance": "Sintético: obra propia ficticia.", "description": "Óleo terminado de una raíz de ahuehuete en verdes y ocres.", "project_id": "P-01", "tags": ["obra", "óleo", "raíces"]},
+    {"id": "M-12", "kind": "image", "title": "Mesa del taller", "provenance": "Sintético: foto propia ficticia.", "description": "Pinceles, tubos de óleo y bocetos sobre la mesa del taller.", "project_id": "P-01", "tags": ["taller", "proceso"]},
+    {"id": "M-13", "kind": "image", "title": "Boceto del mural, inconcluso", "provenance": "Sintético: foto propia ficticia.", "description": "El mural principal de la exposición a medio pintar.", "project_id": "P-01", "tags": ["boceto", "mural", "proceso"]},
+    {"id": "M-14", "kind": "image", "title": "Mano vendada después de la cirugía", "provenance": "Sintético: foto propia ficticia.", "description": "Su mano derecha vendada en el hospital.", "tags": ["salud", "personal"]},
+    {"id": "M-15", "kind": "image", "title": "Grabado 'Huerto', edición numerada", "provenance": "Sintético: obra propia ficticia.", "description": "Grabado en tinta verde de un huerto, firmado y numerado.", "project_id": "P-02", "tags": ["grabado", "venta"]}
+  ],
+  "data_origin": "synthetic"
+}

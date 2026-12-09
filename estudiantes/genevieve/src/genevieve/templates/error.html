@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Algo no salió") }} · Genevieve{% endblock %}
+{% block content %}
+  <h1>{{ t("Algo no salió") }}</h1>
+  <p role="alert">{{ message }}</p>
+  <p><a href="/">{{ t("Volver al inicio") }}</a></p>
+{% endblock %}

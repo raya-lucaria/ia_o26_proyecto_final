@@ -1,0 +1,61 @@
+# =========================================================
+# .gitignore de Genevieve
+# Git NO rastreará ni subirá los archivos que coincidan con
+# estos patrones. Se creó ANTES del primer commit para que
+# ningún secreto ni dato privado entre nunca al historial.
+# =========================================================
+
+# --- Secretos y credenciales --------------------------------
+# Variables de entorno con claves API, tokens, etc.
+.env
+.env.*
+!.env.example
+!respaldo.env.example
+# Llaves y certificados
+*.key
+*.pem
+# Archivos de credenciales comunes
+auth.json
+credentials.json
+secrets.*
+
+# --- Datos privados de la artista ---------------------------
+# Datos reales (publicaciones, métricas, obra) van aquí y
+# nunca se versionan. Los datos sintéticos de prueba sí.
+data/private/
+
+# --- Entorno virtual de Python ------------------------------
+.venv/
+venv/
+env/
+
+# --- Cachés y archivos generados por Python -----------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- Sistema operativo y editores ---------------------------
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# --- Documentos de tesis fuera del código -------------------
+# Por si alguna vez se copian aquí por error.
+*.docx
+~$*
+
+# --- Experimento de la tesis (Paso 43) ----------------------
+# Las fotos sintéticas y las versiones editadas de cada trabajo se regeneran con el código;
+# se versionan los resultados, las trazas y las recetas.
+experimentos/*/trabajos/*/fuentes/
+experimentos/*/trabajos/*/media/**/*.jpg
+experimentos/*/trabajos/*/media/**/*.png
+experimentos/*/trabajos/*/media/**/*.mp4

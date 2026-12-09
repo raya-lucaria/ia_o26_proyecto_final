@@ -1,0 +1,285 @@
+[
+  {
+    "id": "POST-001",
+    "published_at": "2026-09-05T19:00:00-06:00",
+    "format": "image",
+    "is_collaboration": false,
+    "caption": "la ciudad se vuelve azul cuando llueve",
+    "hashtags": ["#fotografiaanalogica", "#ciudadazul"],
+    "project_id": "P-02",
+    "material_ids": ["M-04"],
+    "tags": ["ciudad azul"],
+    "metrics": {
+      "collected_at": "2026-09-12T12:00:00-06:00",
+      "reach": 420,
+      "views": 610,
+      "follows": null,
+      "likes": 58,
+      "comments": 3,
+      "shares": 1,
+      "saves": 9
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-002",
+    "published_at": "2026-09-09T20:30:00-06:00",
+    "format": "carousel",
+    "is_collaboration": false,
+    "caption": "seis noches, una avenida",
+    "hashtags": ["#fotografiaanalogica", "#ciudadazul", "#nocturna"],
+    "project_id": "P-02",
+    "material_ids": ["M-04"],
+    "tags": ["ciudad azul"],
+    "metrics": {
+      "collected_at": "2026-09-16T12:00:00-06:00",
+      "reach": 690,
+      "views": 1450,
+      "follows": 4,
+      "likes": 102,
+      "comments": 8,
+      "shares": 5,
+      "saves": 31
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-003",
+    "published_at": "2026-09-13T13:15:00-06:00",
+    "format": "reel",
+    "is_collaboration": false,
+    "caption": "así nace una foto: revelado en casa",
+    "hashtags": ["#analogico", "#cuartooscuro", "#proceso"],
+    "project_id": "P-02",
+    "material_ids": ["M-05"],
+    "tags": ["proceso", "ciudad azul"],
+    "metrics": {
+      "collected_at": "2026-09-20T12:00:00-06:00",
+      "reach": 2300,
+      "views": 3900,
+      "follows": 19,
+      "likes": 210,
+      "comments": 14,
+      "shares": 22,
+      "saves": 48,
+      "avg_watch_time_seconds": 6.2,
+      "retention_curve": [
+        {"second": 0, "percent": 100},
+        {"second": 2, "percent": 74},
+        {"second": 5, "percent": 51},
+        {"second": 10, "percent": 33},
+        {"second": 15, "percent": 29}
+      ],
+      "like_moments": [
+        {"second": 3, "likes": 40},
+        {"second": 9, "likes": 95},
+        {"second": 14, "likes": 31}
+      ],
+      "audience": {
+        "gender": {"female": 0.61, "male": 0.36},
+        "country": {"MX": 0.68, "AR": 0.07, "CO": 0.06, "ES": 0.05}
+      }
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-004",
+    "published_at": "2026-09-16T10:00:00-06:00",
+    "format": "story",
+    "is_collaboration": false,
+    "tags": ["personal"],
+    "metrics": {
+      "collected_at": "2026-09-17T10:00:00-06:00",
+      "reach": 180,
+      "views": 240,
+      "likes": 12,
+      "shares": 1,
+      "story_replies": 2,
+      "story_exits": 14,
+      "story_taps_forward": 51,
+      "story_taps_back": 3,
+      "story_rewatches": 7
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-005",
+    "published_at": "2026-09-20T19:45:00-06:00",
+    "format": "image",
+    "is_collaboration": false,
+    "caption": "el muelle a contraluz",
+    "hashtags": ["#muelle", "#cantautora"],
+    "project_id": "P-01",
+    "material_ids": ["M-01"],
+    "tags": ["muelle"],
+    "metrics": {
+      "collected_at": "2026-09-27T12:00:00-06:00",
+      "reach": 510,
+      "views": 700,
+      "follows": null,
+      "likes": 77,
+      "comments": 5,
+      "shares": 2,
+      "saves": null
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-006",
+    "published_at": "2026-09-25T21:00:00-06:00",
+    "format": "carousel",
+    "is_collaboration": false,
+    "caption": "un coro para despedirse del puerto",
+    "hashtags": ["#muelle", "#cantautora", "#letra"],
+    "project_id": "P-01",
+    "material_ids": ["M-01", "M-02"],
+    "tags": ["muelle", "letra"],
+    "metrics": {
+      "collected_at": "2026-10-02T12:00:00-06:00",
+      "reach": 880,
+      "views": 1900,
+      "follows": 6,
+      "likes": 140,
+      "comments": 12,
+      "shares": 9,
+      "saves": 40,
+      "audience": {
+        "gender": {"female": 0.55, "male": 0.41},
+        "country": {"MX": 0.72, "AR": 0.08}
+      }
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-007",
+    "published_at": "2026-09-29T18:30:00-06:00",
+    "format": "reel",
+    "is_collaboration": true,
+    "caption": "muelle, en vivo en el estudio",
+    "hashtags": ["#muelle", "#envivo"],
+    "project_id": "P-01",
+    "material_ids": ["M-01"],
+    "tags": ["muelle"],
+    "metrics": {
+      "collected_at": "2026-10-06T12:00:00-06:00",
+      "reach": 1600,
+      "views": 2500,
+      "follows": 12,
+      "likes": 160,
+      "comments": 20,
+      "shares": 11,
+      "saves": 25,
+      "avg_watch_time_seconds": 4.8,
+      "retention_curve": [
+        {"second": 0, "percent": 100},
+        {"second": 2, "percent": 66},
+        {"second": 5, "percent": 40},
+        {"second": 8, "percent": 43},
+        {"second": 12, "percent": 27}
+      ]
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-008",
+    "published_at": "2026-10-03T12:00:00-06:00",
+    "format": "image",
+    "is_collaboration": false,
+    "caption": "domingo sin guitarra",
+    "hashtags": [],
+    "tags": ["personal"],
+    "metrics": {
+      "collected_at": "2026-10-10T12:00:00-06:00",
+      "reach": 300,
+      "views": 390,
+      "follows": 0,
+      "likes": 41,
+      "comments": 2,
+      "shares": 0,
+      "saves": 3
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-009",
+    "published_at": "2026-10-08T20:00:00-06:00",
+    "format": "reel",
+    "is_collaboration": false,
+    "caption": "negativos secándose",
+    "hashtags": ["#analogico", "#proceso"],
+    "project_id": "P-02",
+    "material_ids": ["M-05"],
+    "tags": ["proceso", "ciudad azul"],
+    "metrics": {
+      "collected_at": "2026-10-09T20:00:00-06:00",
+      "reach": 640,
+      "views": 900,
+      "follows": null,
+      "likes": 55,
+      "comments": 4,
+      "shares": 3,
+      "saves": null,
+      "avg_watch_time_seconds": 5.1
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-010",
+    "published_at": "2026-10-12T19:30:00-06:00",
+    "format": "carousel",
+    "is_collaboration": false,
+    "caption": "ciudad azul, segunda parte",
+    "hashtags": ["#fotografiaanalogica", "#ciudadazul"],
+    "project_id": "P-02",
+    "material_ids": ["M-04"],
+    "tags": ["ciudad azul"],
+    "metrics": {
+      "collected_at": "2026-10-19T12:00:00-06:00",
+      "reach": 750,
+      "views": 1600,
+      "follows": 5,
+      "likes": 118,
+      "comments": 9,
+      "shares": 6,
+      "saves": 35
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-011",
+    "published_at": "2026-10-17T09:30:00-06:00",
+    "format": "story",
+    "is_collaboration": false,
+    "project_id": "P-01",
+    "tags": ["muelle"],
+    "metrics": {
+      "collected_at": "2026-10-18T09:30:00-06:00",
+      "reach": 260,
+      "views": 330,
+      "likes": 19,
+      "shares": null,
+      "story_replies": 6,
+      "story_exits": 18,
+      "story_taps_forward": 70,
+      "story_taps_back": 9,
+      "story_rewatches": 11,
+      "audience": {
+        "country": {"MX": 0.81}
+      }
+    },
+    "data_origin": "synthetic"
+  },
+  {
+    "id": "POST-012",
+    "published_at": "2026-10-24T19:00:00-06:00",
+    "format": "reel",
+    "is_collaboration": false,
+    "caption": "falta poco para muelle",
+    "hashtags": ["#muelle", "#cantautora"],
+    "project_id": "P-01",
+    "material_ids": ["M-01"],
+    "tags": ["muelle", "adelanto"],
+    "metrics": null,
+    "data_origin": "synthetic"
+  }
+]

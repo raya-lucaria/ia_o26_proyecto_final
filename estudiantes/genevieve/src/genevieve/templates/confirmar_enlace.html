@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Entrar") }} · Genevieve{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+  {# Abrir el enlace NO gasta el enlace: algunos programas de correo abren los
+     enlaces solos para revisarlos. Solo el botón (POST) lo usa. #}
+  <p class="marca marca-grande"><img src="/static/logo-mark.svg" alt=""><span>Genevieve</span></p>
+  <h1>{{ t("Hola de nuevo") }}</h1>
+  <form method="post" action="/entrar/enlace">
+    <input type="hidden" name="t" value="{{ token }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">{{ t("Entrar") }}</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Tu perfil") }} · Genevieve{% endblock %}
+{% block content %}
+  {% from "_cabecera.html" import cabecera with context %}
+  {{ cabecera("Quién eres") }}
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+
+  {% if profile is none %}
+    {# Lo mínimo para empezar: lo demás se añade cuando ella quiera. #}
+    <h1>{{ t("Cuéntale quién eres") }}</h1>
+    <p class="intro">{{ t("Con esto Genevieve entiende tu obra y tus límites. Puedes cambiarlo cuando quieras.") }}</p>
+    <form method="post" action="/perfil/crear">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="campo"><label for="name">{{ t("Tu nombre artístico") }}</label><input id="name" name="name" required></div>
+      <div class="campo"><label for="description">{{ t("¿De qué trata tu obra?") }}</label><textarea id="description" name="description" required></textarea></div>
+      <div class="campo"><label for="disciplines">{{ t("Lo que haces") }} <span class="ayuda">{{ t("Separado por comas: cantautora, fotografía…") }}</span></label><input id="disciplines" name="disciplines" required></div>
+      <div class="campo"><label for="themes">{{ t("Los temas a los que vuelves") }} <span class="ayuda">{{ t("Separados por comas: memoria, mar…") }}</span></label><input id="themes" name="themes" required></div>
+      <div class="campo"><label for="languages">{{ t("Idiomas en los que sueles publicar") }} <span class="ayuda">{{ t("Códigos de dos letras: es, en… Saldrán marcados al pedir algo, y siempre podrás elegir otro.") }}</span></label><input id="languages" name="languages" value="{{ language(request) }}" required></div>
+      <div class="campo"><label for="goal">{{ t("¿Para qué quieres Instagram ahora?") }}</label><textarea id="goal" name="goal" required></textarea></div>
+      <div class="campo"><label for="boundary">{{ t("Algo que nunca quieres que se publique") }} <span class="ayuda">{{ t("Genevieve no lo cruza jamás. Podrás añadir más.") }}</span></label><textarea id="boundary" name="boundary" required></textarea></div>
+      <div class="campo"><label for="voice">{{ t("Cómo escribes") }} <span class="ayuda">{{ t("Opcional: frases cortas, en minúsculas, sin emojis…") }}</span></label><input id="voice" name="voice"></div>
+      <div class="campo"><label for="visual_style">{{ t("Tu estilo visual") }} <span class="ayuda">{{ t("Opcional: analógico, tonos fríos…") }}</span></label><input id="visual_style" name="visual_style"></div>
+      <button type="submit">{{ t("Crear mi perfil") }}</button>
+    </form>
+  {% else %}
+    <h1>{{ profile.name }}</h1>
+    {# Paso 40: el perfil es SU voz; va en grande, en la letra editorial, como una entrada de revista. #}
+    <p class="voz-artista">{{ profile.description }}</p>
+    <dl class="ficha">
+      <dt>{{ t("Disciplinas") }}</dt><dd>{{ profile.disciplines | join(" · ") }}</dd>
+      <dt>{{ t("Temas") }}</dt><dd>{{ profile.themes | join(", ") }}</dd>
+      <dt>{{ t("Idiomas") }}</dt><dd>{{ profile.languages | join(", ") }}</dd>
+      {% if profile.voice %}<dt>{{ t("Cómo escribes") }}</dt><dd>{{ profile.voice }}</dd>{% endif %}
+      {% if profile.visual_style %}<dt>{{ t("Estilo visual") }}</dt><dd>{{ profile.visual_style }}</dd>{% endif %}
+    </dl>
+    <p><a href="/ajustes" class="enlace-flecha">{{ t("Apariencia e idioma") }}</a></p>
+
+    <h2><span class="numeral">I.</span> {{ t("Lo que buscas") }}</h2>
+    <ul class="lista">{% for g in profile.goals %}<li class="bloque">{{ g.description }} <span class="etiqueta neutra">{{ g.id }}</span></li>{% endfor %}</ul>
+    <details><summary>{{ t("Añadir un objetivo") }}</summary>
+      <form method="post" action="/perfil/objetivo" class="bloque">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="campo"><label for="goal-new">{{ t("Nuevo objetivo") }}</label><input id="goal-new" name="description" required></div>
+        <button type="submit" class="secundario">{{ t("Añadir") }}</button>
+      </form>
+    </details>
+
+    <h2><span class="numeral">II.</span> {{ t("Tus límites") }}</h2>
+    <p class="tenue">{{ t("Genevieve nunca los cruza. Los que no tienen etiquetas los revisas tú en cada propuesta.") }}</p>
+    <ul class="lista">{% for b in profile.boundaries %}<li class="bloque">{{ b.description }} <span class="etiqueta neutra">{{ b.id }}</span>{% if b.blocked_tags %}<br><span class="tenue">{{ t("Bloquea:") }} {{ b.blocked_tags | join(", ") }}</span>{% endif %}</li>{% endfor %}</ul>
+    <details><summary>{{ t("Añadir un límite") }}</summary>
+      <form method="post" action="/perfil/limite" class="bloque">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="campo"><label for="boundary-new">{{ t("Nuevo límite") }}</label><input id="boundary-new" name="description" required></div>
+        <div class="campo"><label for="blocked">{{ t("Etiquetas que bloquea") }} <span class="ayuda">{{ t("Opcional. Con ellas, Genevieve lo comprueba sola.") }}</span></label><input id="blocked" name="blocked_tags"></div>
+        <button type="submit" class="secundario">{{ t("Añadir") }}</button>
+      </form>
+    </details>
+
+    <h2><span class="numeral">III.</span> {{ t("Tus proyectos") }}</h2>
+    <ul class="lista">{% for p in profile.projects %}<li class="bloque">{{ p.title }} <span class="etiqueta neutra">{{ t(p.kind) }}</span></li>{% endfor %}</ul>
+    <details><summary>{{ t("Añadir un proyecto") }}</summary>
+      <form method="post" action="/perfil/proyecto" class="bloque">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="campo"><label for="project-title">{{ t("Título") }}</label><input id="project-title" name="title" required></div>
+        <div class="campo"><label for="project-kind">{{ t("Tipo") }}</label><select id="project-kind" name="kind">{% for k in project_kinds %}<option value="{{ k }}">{{ t(k) }}</option>{% endfor %}</select></div>
+        <div class="campo"><label for="project-description">{{ t("De qué trata") }}</label><input id="project-description" name="description" required></div>
+        <button type="submit" class="secundario">{{ t("Añadir") }}</button>
+      </form>
+    </details>
+
+    <h2><span class="numeral">IV.</span> {{ t("Fichas de tu material") }}</h2>
+    <ul class="lista">{% for m in profile.materials %}<li class="bloque">{{ m.title }} <span class="etiqueta neutra">{{ m.id }}</span></li>{% endfor %}</ul>
+    <p class="tenue">{{ t("Las fichas nacen desde tu biblioteca: dices qué es cada pieza y tus límites la protegen.") }} <a href="/material">{{ t("Ir a la biblioteca") }}</a></p>
+
+    {# Memoria de preferencias: reglas escritas que ella ve, confirma y borra. Empieza apagada. #}
+    <h2 id="aprendizaje"><span class="numeral">V.</span> {{ t("Lo que Genevieve aprende de ti") }}</h2>
+    <p class="tenue">{{ t("Aprende de cómo escribes, de lo que corriges y de tus métricas, para que lo que proponga suene a ti y no a todo lo demás. Todo vive en tu carpeta: no entrena ningún modelo de IA y lo puedes apagar.") }}</p>
+    <form method="post" action="/preferencias/activar" class="en-linea">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if memory.enabled %}
+        <p><span class="etiqueta exito">{{ t("Activado") }}</span> <button type="submit" name="enabled" value="0" class="discreto">{{ t("Apagar") }}</button></p>
+      {% else %}
+        <p><button type="submit" name="enabled" value="1" class="secundario">{{ t("Activar el aprendizaje") }}</button></p>
+      {% endif %}
+    </form>
+    {% if memory.enabled %}
+      <details><summary>{{ t("Ver lo que Genevieve sabe de ti") }}</summary>
+        {% if learned.text %}
+          <p class="tenue">{{ t("Esto entra a cada pedido, junto con tu perfil y tus límites (además, tus pedidos recientes de otras conversaciones).") }}</p>
+          <pre class="bloque memoria">{{ learned.text }}</pre>
+        {% else %}
+          <p class="tenue">{{ t("Todavía nada: conecta tu Instagram o decide sobre algunas propuestas y aquí verás lo que aprende.") }}</p>
+        {% endif %}
+      </details>
+    {% endif %}
+    {% if memory.suggestions %}
+      <h3>{{ t("Sugerencias para confirmar") }}</h3>
+      <ul class="lista">{% for p in memory.suggestions %}
+        <li class="bloque">{{ p.text }}
+          <form method="post" action="/preferencias/{{ p.id }}/confirmar" class="en-linea"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="discreto">{{ t("Confirmar") }}</button></form>
+          <form method="post" action="/preferencias/{{ p.id }}/borrar" class="en-linea"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="discreto">{{ t("Descartar") }}</button></form>
+        </li>{% endfor %}</ul>
+    {% endif %}
+    {% if memory.rules %}
+      <h3>{{ t("Tus preferencias") }}{% if not memory.enabled %} <span class="etiqueta neutra">{{ t("en pausa") }}</span>{% endif %}</h3>
+      <ul class="lista">{% for p in memory.rules %}
+        <li class="bloque">{{ p.text }}
+          <form method="post" action="/preferencias/{{ p.id }}/borrar" class="en-linea"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="discreto">{{ t("Borrar") }}</button></form>
+        </li>{% endfor %}</ul>
+    {% endif %}
+    <details><summary>{{ t("Escribir una preferencia") }}</summary>
+      <form method="post" action="/preferencias/agregar" class="bloque">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="campo"><label for="pref-text">{{ t("Tu preferencia") }} <span class="ayuda">{{ t("Por ejemplo: cortes al ritmo de la música, sin texto largo sobre la pintura.") }}</span></label><input id="pref-text" name="text" maxlength="200" required></div>
+        <button type="submit" class="secundario">{{ t("Añadir") }}</button>
+      </form>
+    </details>
+
+    <h2 id="fuentes"><span class="numeral">VI.</span> {{ t("Lo que se dice de ti en la web") }}</h2>
+    <p class="tenue">{{ t("Pega enlaces a páginas públicas sobre ti: tu sitio, una wiki, notas de prensa. Genevieve las lee y tú revisas lo que sacó; solo usa las que apruebas.") }}</p>
+    {% if sources %}
+      <ul class="lista"{% if sources_waiting %} data-esperando-fuentes{% endif %}>{% for s in sources %}
+        <li class="bloque">
+          <a href="{{ s.url }}" rel="noopener noreferrer nofollow" target="_blank">{{ s.title or s.url }}</a>
+          {% if s.status == "en_cola" %}<span class="etiqueta neutra">{{ t("leyendo…") }}</span>
+          {% elif s.status == "por_revisar" %}<span class="etiqueta aviso">{{ t("por revisar") }}</span>
+          {% elif s.status == "aprobada" %}<span class="etiqueta exito">{{ t("aprobada") }}</span>
+          {% else %}<span class="etiqueta error">{{ t("no se pudo leer") }}</span>{% endif %}
+          {% if s.status == "error" and s.message %}<br><span class="tenue">{{ t(s.message) }}</span>{% endif %}
+          {% if s.text %}
+            <details{% if s.status == "por_revisar" %} open{% endif %}><summary>{{ t("Lo que leyó Genevieve") }}</summary>
+              <p class="texto-fuente">{{ s.text | truncate(1500) }}</p>
+            </details>
+          {% endif %}
+          {% if s.status == "por_revisar" %}
+            <form method="post" action="/fuentes/{{ s.id }}/aprobar" class="en-linea"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="secundario">{{ t("Es correcto, úsalo") }}</button></form>
+          {% endif %}
+          {% if s.status != "en_cola" %}
+            <form method="post" action="/fuentes/{{ s.id }}/releer" class="en-linea"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="discreto">{{ t("Volver a leer") }}</button></form>
+          {% endif %}
+          <form method="post" action="/fuentes/{{ s.id }}/borrar" class="en-linea"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="discreto">{{ t("Borrar") }}</button></form>
+        </li>{% endfor %}</ul>
+    {% endif %}
+    <form method="post" action="/fuentes/agregar" class="bloque">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="campo"><label for="fuente-url">{{ t("Enlace") }} <span class="ayuda">{{ t("Instagram se conecta aparte, en Ajustes.") }}</span></label><input id="fuente-url" name="url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="https://" required></div>
+      <button type="submit" class="secundario">{{ t("Agregar fuente") }}</button>
+    </form>
+  {% endif %}
+{% endblock %}

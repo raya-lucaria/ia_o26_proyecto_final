@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% import "_idiomas_publicacion.html" as idiomas with context %}
+{% block title %}{{ t("Tu biblioteca") }} · Genevieve{% endblock %}
+{% block content %}
+  {% from "_cabecera.html" import cabecera with context %}
+  {{ cabecera("Tu archivo") }}
+  <h1>{{ t("Tu biblioteca") }}</h1>
+  <p class="intro">{{ t("Usar una pieza no la gasta.") }}</p>
+  {% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+
+  {# data-subida: app.js muestra cuánto lleva la subida. Sin JavaScript se envía igual.
+     data-s3 (Paso 44): con la zona de llegada configurada, app.js sube cada archivo directo a S3
+     en pedazos (si el navegador no puede, usa la subida normal). #}
+  <form method="post" action="/material" enctype="multipart/form-data" class="bloque" data-subida
+        {% if s3 %}data-s3="1" data-s3-paralelo="{{ s3_parallel }}" data-texto-en-espera="{{ t('En espera') }}"{% endif %}
+        {% if waiting_uploads %}data-esperando-subidas{% endif %}
+        data-texto-subiendo="{{ t('Subiendo {pct} % · {hecho} de {total} MB') }}"
+        data-texto-guardando="{{ t('Ya llegó. Guardando en tu biblioteca…') }}"
+        data-texto-error="{{ t('Se cortó la conexión. Revisa tu internet y vuelve a intentarlo.') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {# Sin HEIC en "accept": Safari en iPhone convierte las fotos a JPEG al subirlas. #}
+    <div class="campo"><label for="files">{{ t("Subir fotos, videos o música") }} <span class="ayuda">{{ t("Varios a la vez, si quieres.") }}</span></label>
+      <input id="files" type="file" name="files" accept="{{ accept }}" multiple required></div>
+    <button type="submit">{{ t("Subir") }}</button>
+  </form>
+
+  {% if total %}
+    {# Filtros: enlaces simples (?tipo=…&estado=…), sin JavaScript. Solo los tipos a la vista;
+       lo demás, plegado, para no llenar la pantalla. #}
+    <nav class="filtros" aria-label="{{ t('Filtrar por tipo') }}">
+      <a href="/material"{% if not filters.kind and not filters.state and not filters.project_id %} aria-current="true"{% endif %}>{{ t("Todo") }}</a>
+      {% for key, name in kind_names.items() %}<a href="/material?tipo={{ key }}"{% if filters.kind == key %} aria-current="true"{% endif %}>{{ t(name) }}</a>{% endfor %}
+    </nav>
+    <details{% if filters.state or filters.project_id %} open{% endif %}><summary>{{ t("Más filtros") }}</summary>
+      <nav class="filtros" aria-label="{{ t('Filtrar por estado o proyecto') }}">
+        {% for key, name in state_names.items() %}<a href="/material?estado={{ key }}"{% if filters.state == key %} aria-current="true"{% endif %}>{{ t(name) }}</a>{% endfor %}
+        {% for p in projects %}<a href="/material?proyecto={{ p.id }}"{% if filters.project_id == p.id %} aria-current="true"{% endif %}>{{ p.title }}</a>{% endfor %}
+      </nav>
+    </details>
+  {% endif %}
+
+  {% if not total %}
+    <div class="banda"><h3>{{ t("Tu archivo empieza aquí") }}</h3><p>{{ t("Sube lo que tengas: fotos, clips, demos. Genevieve no usa nada sin que tú lo pidas.") }}</p></div>
+  {% elif not pieces %}
+    <p class="tenue">{{ t("Nada con ese filtro.") }} <a href="/material">{{ t("Ver todo") }}</a></p>
+  {% endif %}
+
+  {% if pieces %}
+    <ul class="archivo">
+    {% for piece in pieces %}
+      {% set item = piece.media %}
+      <li class="pieza">
+        <label class="elegir" title="{{ t('Elegir') }}"><input type="checkbox" name="media_ids" value="{{ item.id }}" form="seleccion" aria-label="{{ t('Elegir {name}', name=item.original_name) }}"></label>
+        {% if item.kind != "audio" %}<img class="vista" src="/material/{{ item.id }}/miniatura" alt="{{ piece.material_title or (t('Foto de tu biblioteca') if item.kind == 'image' else t('Video de tu biblioteca')) }}" loading="lazy">
+        {% else %}<div class="vista audio">{{ icono("conoce") }}<span>{{ t("música") }}</span></div>{% endif %}
+        <div class="datos">
+          <p class="nombre">{{ piece.material_title or item.original_name }}</p>
+          <span class="etiqueta{% if piece.state == 'disponible' %} neutra{% endif %}">{{ t(state_names[piece.state]) }}</span>
+          {% if not item.material_id %}<span class="etiqueta aviso">{{ t("sin ficha") }}</span>{% endif %}
+          {% if profile is not none %}
+            {# Vincular la pieza a lo que ES: así los límites del perfil también la protegen. #}
+            <details><summary>{% if item.material_id %}{{ t("Ficha {id}", id=item.material_id) }}{% else %}{{ t("Decir qué es") }}{% endif %}</summary>
+              {% if materials %}
+              <form method="post" action="/material/{{ item.id }}/ficha">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="mode" value="existente">
+                <div class="campo"><label for="m-{{ item.id }}">{{ t("Es la ficha") }}</label>
+                  <select id="m-{{ item.id }}" name="material_id">{% for m in materials %}<option value="{{ m.id }}"{% if item.material_id == m.id %} selected{% endif %}>{{ m.title }}</option>{% endfor %}</select></div>
+                <button type="submit" class="secundario">{{ t("Vincular") }}</button>
+              </form>
+              {% endif %}
+              <form method="post" action="/material/{{ item.id }}/ficha">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="mode" value="nueva">
+                <p class="tenue">{{ t("O crea una ficha nueva:") }}</p>
+                <div class="campo"><label>{{ t("Título") }} <input name="title" required></label></div>
+                <div class="campo"><label>{{ t("Qué es") }} <input name="description" required></label></div>
+                <div class="campo"><label>{{ t("Quién lo hizo y con qué derechos") }} <input name="provenance" required></label></div>
+                {% if projects %}<div class="campo"><label>{{ t("Proyecto") }} <select name="project_id"><option value="">{{ t("ninguno") }}</option>{% for p in projects %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}</select></label></div>{% endif %}
+                <div class="campo"><label>{{ t("Etiquetas") }} <input name="tags" placeholder="{{ t('opcional') }}"></label></div>
+                <button type="submit" class="secundario">{{ t("Crear ficha nueva") }}</button>
+              </form>
+            </details>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+    </ul>
+
+    {# Elegir piezas: las casillas pertenecen al formulario "seleccion" (atributo form), aunque estén en cada tarjeta. #}
+    <form id="seleccion" method="post" action="/trabajos" class="bloque destacado">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <h3>{{ t("Trabajar con lo que elijas") }}</h3>
+      <p class="tenue">{{ t("Hasta {n} piezas. Genevieve solo usará esas.", n=max_selected) }}</p>
+      {% if model_connected and profile is not none %}
+        <div class="campo"><label for="task-sel">{{ t("¿Qué quieres que prepare con ellas?") }}</label>
+          <textarea id="task-sel" name="task" required placeholder="{{ t('Un reel con estos clips del ensayo, para anunciar el sencillo.') }}"></textarea></div>
+        {{ idiomas.field(publish_options, publish_defaults, max_publish) }}
+        <button type="submit">{{ t("Pedírselo a Genevieve") }}</button>
+      {% else %}
+        <p>{{ t("Antes, completa los dos pasos del inicio.") }} <a href="/">{{ t("Ir al inicio") }}</a></p>
+      {% endif %}
+    </form>
+  {% endif %}
+  {% if profile is none and total %}<p class="tenue">{{ t("Para decir qué es cada pieza, primero crea tu perfil.") }} <a href="/perfil">{{ t("Crear mi perfil") }}</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,81 @@
+{# Plantilla base de todas las páginas.
+   - lang: el idioma de quien mira (Ajustes o su navegador; ver i18n.py).
+   - t("…"): cada texto se escribe en español y se muestra en ese idioma.
+   - data-theme / data-accent: el tema y el color que eligió la artista;
+     los colores vienen de /tema.css (genevieve/design_tokens.py).
+   - Jinja2 escapa automáticamente todo lo que se inserta con {{ }}: un texto
+     con <script> se muestra como texto, nunca se ejecuta. #}
+{% set look = appearance(request) %}
+{% set path = request.url.path %}
+<!doctype html>
+<html lang="{{ language(request) }}" data-accent="{{ look.accent }}"{% if look.theme != "auto" %} data-theme="{{ look.theme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Genevieve{% endblock %}</title>
+  {# Instalable: manifiesto (Android, computadora) e íconos y modo app (iPhone). #}
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/static/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <meta name="theme-color" content="#F6DCE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1B1F" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Genevieve">
+  <link rel="stylesheet" href="/tema.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {# Idioma de la página: arriba a la derecha en TODAS las páginas (también las de entrar, que
+     no tienen menú). Son enlaces normales: funcionan sin JavaScript y sin cuenta. #}
+  {% set actual = language(request) %}
+  <nav class="idiomas" aria-label="{{ t('Idioma') }}">
+    {% for codigo, nombre in app_languages.items() %}<a href="/idioma/{{ codigo }}?next={{ (path ~ ('?' ~ request.url.query if request.url.query else '')) | urlencode }}" lang="{{ codigo }}" hreflang="{{ codigo }}" title="{{ nombre }}"{% if codigo == actual %} aria-current="true"{% endif %}>{{ codigo | upper }}</a>{% endfor %}
+  </nav>
+  {# Barra de arriba: "Atrás" (la app instalada no tiene botón de regresar), la marca
+     y el menú. El menú es un <details>: se abre y se cierra sin JavaScript; en el
+     teléfono sale como panel lateral y en pantallas anchas queda fijo a la izquierda
+     (app.js lo deja abierto ahí). #}
+  {% block nav %}
+  {% set atras = back_target(path) %}
+  {% set secciones = [
+    ("/", "Inicio", path == "/", "inicio"),
+    ("/trabajos", "Pedir", path.startswith("/trabajos"), "pedir"),
+    ("/material", "Biblioteca", path.startswith("/material"), "biblioteca"),
+    ("/calendario", "Calendario", path.startswith("/calendario") or path.startswith("/propuestas"), "calendario"),
+    ("/perfil", "Perfil", path.startswith("/perfil"), "perfil"),
+    ("/ajustes", "Apariencia e idioma", path.startswith("/ajustes"), "apariencia"),
+    ("/conoce", "Conoce Genevieve", path.startswith("/conoce"), "conoce"),
+  ] %}
+  <header class="barra">
+    {% if atras %}<a class="atras" href="{{ atras }}" data-atras>{{ icono("atras") }}<span>{{ t("Atrás") }}</span></a>{% endif %}
+    <a class="marca" href="/"><img src="/static/logo-mark.svg" alt=""><span>Genevieve</span></a>
+    <details class="menu" data-menu>
+      <summary>{{ icono("menu") }}<span>{{ t("Menú") }}</span></summary>
+      <nav class="menu-panel" aria-label="{{ t('Principal') }}">
+        <a class="marca" href="/"><img src="/static/logo-mark.svg" alt=""><span>Genevieve</span></a>
+        <ul>
+        {% for ruta, nombre, actual, simbolo in secciones %}
+          <li><a href="{{ ruta }}"{% if actual %} aria-current="page"{% endif %}>{{ icono(simbolo) }}{{ t(nombre) }}</a></li>
+        {% endfor %}
+        </ul>
+      </nav>
+    </details>
+  </header>
+  {% endblock %}
+  {# clase_pagina: p. ej. "con-rizo" pone el rizo de la marca de fondo (Paso 40). #}
+  <main class="page {% block clase_pagina %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  {# Pie de todas las páginas (también las de entrar): los documentos legales siempre
+     a un toque, y "Borrar mis datos" visible sin tener que buscarlo. #}
+  <footer class="pie">
+    <nav aria-label="{{ t('Documentos legales') }}">
+      {% for ruta, nombre in legal_pages %}<a href="{{ ruta }}">{{ t(nombre) }}</a>{% endfor %}
+    </nav>
+    <p>Genevieve · {{ t("Hecho en México, para artistas de todo el mundo.") }}</p>
+  </footer>
+</body>
+</html>

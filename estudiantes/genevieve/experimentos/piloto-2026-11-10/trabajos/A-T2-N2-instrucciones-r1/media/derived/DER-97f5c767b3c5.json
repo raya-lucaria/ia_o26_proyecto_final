@@ -1,0 +1,55 @@
+{
+  "id": "DER-97f5c767b3c5",
+  "output_path": "derived/DER-97f5c767b3c5.jpg",
+  "recipe": {
+    "media_id": "MED-17b0e0eb1119",
+    "source_sha256": "17b0e0eb1119cb801d0efddfa1dbe095e62098d8515fc2d2177318e396ba9ad2",
+    "source_kind": "image",
+    "source_path": "working/MED-17b0e0eb1119.jpg",
+    "target_format": "carousel",
+    "output_kind": "image",
+    "width": 1080,
+    "height": 1350,
+    "framing": {
+      "mode": "fit",
+      "loss": 0.0,
+      "crop_box": null,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "trim": null,
+    "tone": {
+      "exponent": 0.7139,
+      "contrast": 1.05,
+      "brightness_before": 0.2298,
+      "brightness_target": 0.35
+    },
+    "loudness": false,
+    "text": null,
+    "audio": null,
+    "notes": [
+      "encuadre: se encaja completa sobre fondo difuminado porque apagaste el recorte",
+      "color: brillo 23 % -> 35 %",
+      "color: balance de blancos, más contraste, color más sobrio"
+    ],
+    "segments": [],
+    "enhance": {
+      "audio_cleanup": false,
+      "music_cleanup": false,
+      "saturation": 1.0,
+      "sharpen": 0.0,
+      "stabilize": false
+    },
+    "grade": {
+      "red_gain": 1.25,
+      "green_gain": 1.064,
+      "blue_gain": 0.8,
+      "contrast": 1.3,
+      "saturation": 0.85,
+      "gamma": 1.0
+    },
+    "captions": []
+  }
+}

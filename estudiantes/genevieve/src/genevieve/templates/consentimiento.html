@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Cómo cuidamos tu material") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Consentimiento (privacy.CONSENT_VERSION). Cinco casillas, cada una un consentimiento
+     distinto, ninguna marcada de antemano; web.py comprueba las cinco en el servidor. #}
+  <p class="antetitulo">{{ t("Antes de empezar") }}</p>
+  <h1>{{ t("Cómo cuidamos tu material") }}</h1>
+  <p class="intro">{{ t("Lo esencial, en pocas palabras.") }}</p>
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+  <ol class="puntos">
+    <li>{{ t("Genevieve es para artistas: trabaja solo con la obra que tú creaste, hecha por personas. No acepta material generado con IA.") }}</li>
+    <li>{{ t("Tu obra es tuya. Genevieve la guarda en tu espacio, separada de las demás artistas, y nunca publica nada.") }}</li>
+    <li>{{ t("Cuando le pides algo, las fotos y textos que necesita mirar se envían al modelo de IA a través de TU cuenta de OpenRouter. Solo eso, y solo en ese momento.") }}</li>
+    <li>{{ t("Puedes descargar todos tus datos o borrar tu cuenta cuando quieras, desde el inicio.") }}</li>
+  </ol>
+  <form method="post" action="/consentimiento">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    <fieldset class="casillas">
+      <legend>{{ t("Para seguir, confirma:") }}</legend>
+      <label><input type="checkbox" name="mayor_de_edad" value="1" required>
+        <span>{{ t("Tengo 18 años o más.") }}</span></label>
+      <label><input type="checkbox" name="acepto_terminos" value="1" required>
+        <span>{{ t("Acepto los") }} <a href="/terminos" target="_blank" rel="noopener">{{ t("términos de uso") }}</a>.</span></label>
+      <label><input type="checkbox" name="acepto_aviso" value="1" required>
+        <span>{{ t("Leí y acepto el") }} <a href="/privacidad" target="_blank" rel="noopener">{{ t("aviso de privacidad") }}</a>.</span></label>
+      <label><input type="checkbox" name="obra_propia" value="1" required>
+        <span>{{ t("Solo subiré obra creada por mí (o con las personas con quienes la hice), sin contenido generado con IA.") }}</span></label>
+      <label><input type="checkbox" name="acepto_modelo" value="1" required>
+        <span>{{ t("Entiendo que, cuando le pido algo a Genevieve, lo que necesita mirar se envía al modelo de IA a través de mi cuenta de OpenRouter.") }}</span></label>
+    </fieldset>
+    <p class="acciones"><button type="submit">{{ t("Aceptar y seguir") }}</button></p>
+  </form>
+{% endblock %}

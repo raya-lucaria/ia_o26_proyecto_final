@@ -1,0 +1,37 @@
+# Caddy: la puerta de entrada de Genevieve (Día 12).
+# - Pide y renueva solo el certificado HTTPS de GENEVIEVE_DOMAIN (Let's Encrypt).
+# - Redirige http:// a https:// automáticamente.
+# - Limita el tamaño de cada petición (la app vuelve a comprobarlo).
+# - Pasa la IP real a la app (X-Forwarded-For); la app solo la cree si viene de aquí.
+{
+	# Correo para los avisos de Let's Encrypt (p. ej. si un certificado no se renueva).
+	email {$GENEVIEVE_PRIVACY_CONTACT}
+}
+
+{$GENEVIEVE_DOMAIN} {
+	encode zstd gzip
+
+	request_body {
+		# Igual que uploads.MAX_REQUEST_BYTES (subir varias piezas a la vez).
+		max_size 520MB
+	}
+
+	header {
+		# HTTPS siempre, durante un año, también en subdominios.
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		# Caddy no anuncia su versión.
+		-Server
+	}
+
+	# /interno/ es solo para las celdas (Paso 46): desde internet no existe.
+	@interno path /interno/*
+	respond @interno 404
+
+	reverse_proxy web:8000 {
+		# Un video grande tarda en subir: no cortar la conexión antes de tiempo.
+		transport http {
+			read_timeout 10m
+			write_timeout 10m
+		}
+	}
+}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_legal.html" import borrador, contacto with context %}
+{% block title %}{{ t("Aviso de privacidad") }} · Genevieve{% endblock %}
+{% block content %}
+  {# Aviso de privacidad (LFPDPPP, México). Es un borrador del prototipo de tesis:
+     antes de abrirlo a artistas reales debe revisarlo una persona con conocimiento legal,
+     y la responsable debe configurar su nombre y contacto (GENEVIEVE_PRIVACY_CONTROLLER/CONTACT). #}
+  <article class="legal">
+  <p class="antetitulo">{{ t("Legal") }}</p>
+  <h1>{{ t("Aviso de privacidad") }}</h1>
+  <p class="tenue">{{ t("Versión {version}.", version=version) }}</p>
+  {{ borrador(controller) }}
+
+  <h2>{{ t("Quién es responsable") }}</h2>
+  <p>{{ controller or t("[Nombre de la responsable, pendiente]") }} · {{ contacto(contact) }}</p>
+  <p>{{ t("Los datos completos del negocio están en") }} <a href="/legal">{{ t("Quién está detrás") }}</a>.</p>
+
+  <h2>{{ t("Qué datos guardamos") }}</h2>
+  <p>{{ t("Solo los necesarios para que Genevieve funcione. No pedimos tu nombre legal, teléfono, fecha de nacimiento ni dirección.") }}</p>
+  <ul>
+    <li>{{ t("Para entrar: tu correo o el identificador de tu cuenta de Google.") }}</li>
+    <li>{{ t("Tu perfil artístico: lo que escribes sobre tu obra, tus objetivos y tus límites.") }}</li>
+    <li>{{ t("Tu material: fotos, videos, música y textos que subes, y las versiones que Genevieve prepara. A las copias de trabajo les quitamos la ubicación GPS.") }}</li>
+    <li>{{ t("Tus métricas de Instagram, solo si decides importarlas.") }}</li>
+    <li>{{ t("Tus preferencias, solo si activas el aprendizaje: reglas escritas sacadas de tus decisiones (por ejemplo, el motivo con que rechazas una propuesta). No usan tu obra ni entrenan ningún modelo; las ves, confirmas y borras en tu perfil.") }}</li>
+    <li>{{ t("Lo que le pides a Genevieve, sus propuestas, tus decisiones y el registro de lo que hizo.") }}</li>
+    <li>{{ t("Tu clave de OpenRouter, cifrada.") }}</li>
+    <li>{{ t("Datos técnicos: tres cookies necesarias (ver la política de cookies) y una huella de tu dirección IP durante 15 minutos para frenar abusos. No guardamos tu IP en claro.") }}</li>
+  </ul>
+
+  <h2>{{ t("Para qué") }}</h2>
+  <p>{{ t("Solo para preparar propuestas de contenido para ti, que tú decides si publicas, y para mantener tu cuenta segura. No vendemos tus datos ni los usamos para anuncios. Si participas en el estudio de la tesis, se te pedirá un consentimiento aparte.") }}</p>
+  <p>{{ t("No usamos tu obra para entrenar modelos de IA, ni la mostramos a otras artistas.") }}</p>
+
+  <h2>{{ t("Con quién se comparten") }}</h2>
+  <ul>
+    <li>{{ t("OpenRouter y el proveedor del modelo de IA que use: reciben las fotos y textos que Genevieve necesita mirar cuando le pides algo, a través de tu propia cuenta. Sus condiciones también aplican.") }}</li>
+    <li>{{ t("Google, si entras con Google.") }}</li>
+    <li>{{ t("El servicio de correo que envía tu enlace para entrar, y el proveedor del servidor donde vive Genevieve.") }}</li>
+    <li>{{ t("El formulario de perfil del estudio, si decides llenarlo: vive en un servicio de formularios externo, tiene su propio consentimiento de investigación y solo usamos tu correo de ahí para reconocerte como parte de la primera generación.") }}</li>
+  </ul>
+  <p>{{ t("Algunos de estos proveedores están fuera de México (por ejemplo, en Estados Unidos o la Unión Europea). Solo reciben lo necesario para su parte del servicio.") }}</p>
+
+  <h2 id="lista-de-espera">{{ t("Lista de espera") }}</h2>
+  <p>{{ t("Si pides tu lugar, guardamos tu correo, tu nombre artístico, tu disciplina, el enlace a tu obra (si lo das), lo que nos cuentas de ella y tus dos confirmaciones. Solo la creadora de Genevieve lo lee, y solo para decidir tu lugar.") }}</p>
+  <p>{{ t("Si no se aprueba, la solicitud se borra por completo. Si se aprueba, se conserva como constancia de lo que confirmaste y se borra junto con tu cuenta. Para borrarla antes, escríbenos.") }}</p>
+
+  <h2>{{ t("Edad mínima") }}</h2>
+  <p>{{ t("Genevieve es solo para personas de 18 años o más. No recopilamos a sabiendas datos de menores; si descubrimos una cuenta de una persona menor de edad, la borramos.") }}</p>
+
+  <h2>{{ t("Tus derechos (ARCO)") }}</h2>
+  <ul>
+    <li>{{ t("Acceso: descarga todos tus datos desde el inicio, en «Descargar mis datos».") }}</li>
+    <li>{{ t("Rectificación: cambia tu perfil cuando quieras.") }}</li>
+    <li>{{ t("Cancelación: borra tu cuenta desde el inicio; se borra todo.") }}</li>
+    <li>{{ t("Oposición: desconecta tu OpenRouter para que Genevieve deje de enviar nada al modelo, o escríbenos.") }}</li>
+  </ul>
+  <p>{{ t("Si no puedes entrar a tu cuenta, sigue los pasos de") }} <a href="/borrar-mis-datos">{{ t("Borrar mis datos") }}</a>. {{ t("Respondemos cualquier solicitud en un máximo de 20 días hábiles. Si no estás conforme con la respuesta, puedes acudir a la autoridad de protección de datos de México.") }}</p>
+
+  <h2>{{ t("Cuánto tiempo") }}</h2>
+  <p>{{ t("Mientras tengas tu cuenta. Al borrarla, tus datos se eliminan de inmediato del servidor y, en un máximo de 30 días, de las copias de seguridad cifradas.") }}</p>
+
+  <h2>{{ t("Cambios a este aviso") }}</h2>
+  <p>{{ t("Si cambia, verás la versión nueva y te pediremos aceptarla antes de seguir.") }}</p>
+  </article>
+{% endblock %}

@@ -1,0 +1,11 @@
+{# Piezas comunes de las páginas legales.
+   - contacto(): el correo de la responsable, o "pendiente" si aún no se configuró.
+     Nunca se inventan datos del negocio: salen de Settings (GENEVIEVE_BUSINESS_* en .env).
+   - borrador(): aviso visible mientras falten esos datos.
+   Los enlaces entre páginas legales están en el pie de base.html (LEGAL_PAGES en web.py). #}
+
+{% macro borrador(controller) %}
+  {% if not controller %}<p role="alert">{{ t("Borrador: falta configurar el nombre y el contacto de la responsable. No uses Genevieve con material real hasta que este aviso esté completo.") }}</p>{% endif %}
+{% endmacro %}
+
+{% macro contacto(contact) %}{% if contact %}<a href="mailto:{{ contact }}">{{ contact }}</a>{% else %}{{ t("[correo de contacto, pendiente]") }}{% endif %}{% endmacro %}

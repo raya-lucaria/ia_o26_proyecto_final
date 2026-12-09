@@ -1,0 +1,16 @@
+# Lo que NUNCA entra a la imagen de Docker: secretos, datos privados y basura local.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+auth.json
+credentials.json
+data/private/
+.venv/
+**/__pycache__/
+.pytest_cache/
+.git/
+.claude/
+*.docx
+.DS_Store
