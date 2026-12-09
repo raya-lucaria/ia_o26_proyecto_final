@@ -267,7 +267,7 @@ La candidata está disponible para duelos como **MiniZero v2** en la preparació
 
 ### AlphaTemp: modelo actual de nuestra familia
 
-La única opción de esta familia en la preparación de la pelea es **AlphaTemp** (rol `alphatemp`), que reemplaza a Alpha de borde. Usa una respuesta densa de 348 entradas con temperatura y un proxy de 347 entradas; ambos modelos vienen incluidos. Solo admite duelos 1v1 en Plataforma. Los CPU, Jaguar, genéticos y modelos de los compañeros se conservan. [Arquitectura, selección y límites](docs/AlphaTemp.md) · [Compilar para Docker y ejecutar sin instalar Unity](docs/Compilar_para_Docker.md). Las secciones de MiniZero/Albatross anteriores se conservan como historial de investigación; sus nombres no son opciones adicionales del selector actual.
+La única opción de esta familia en la preparación de la pelea es **AlphaTemp** (rol `alphatemp`), que reemplaza a Alpha de borde. Usa una respuesta densa de 348 entradas con temperatura y un proxy de 347 entradas; ambos modelos vienen incluidos. Solo admite duelos 1v1 en Plataforma. Los CPU, Jaguar, genéticos y modelos de los compañeros se conservan. [Arquitectura, selección y límites](docs/AlphaTemp.md). Las secciones de MiniZero/Albatross anteriores se conservan como historial de investigación; sus nombres no son opciones adicionales del selector actual.
 
 ## Minibenchmark AlphaZero adaptado (MiniZero v1)
 
