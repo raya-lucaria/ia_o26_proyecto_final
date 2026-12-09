@@ -1,0 +1,63 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "id": "botgd.rl_bridge",
+    "name": "GD RL Bridge",
+    "version": "v0.1.0",
+    "developer": "bot_geometry_dash",
+    "description": "Local TCP state and input bridge for training reinforcement learning agents in Geometry Dash.",
+    "settings": {
+        "enabled": {
+            "type": "bool",
+            "name": "Enable Bridge",
+            "description": "Enable the local TCP bridge server while playing levels.",
+            "default": true
+        },
+        "port": {
+            "type": "int",
+            "name": "TCP Port",
+            "description": "Localhost TCP port for Python RL client connections.",
+            "default": 5555,
+            "min": 1024,
+            "max": 65535
+        },
+        "sync_mode": {
+            "type": "bool",
+            "name": "Synchronous Step Mode",
+            "description": "Wait for an action from Python on each physics update (recommended for RL training).",
+            "default": true
+        },
+        "speed_scale": {
+            "type": "float",
+            "name": "Time Scale",
+            "description": "Simulation time multiplier per frame during training (1.0 = normal speed).",
+            "default": 1.0,
+            "min": 0.1,
+            "max": 20.0
+        },
+        "auto_restart": {
+            "type": "bool",
+            "name": "Instant Auto-Restart",
+            "description": "Immediately restart the level after reporting death to Python.",
+            "default": true
+        },
+        "lookahead_range": {
+            "type": "float",
+            "name": "Lookahead Range",
+            "description": "Horizontal lookahead distance (in GD units) for upcoming objects.",
+            "default": 600.0,
+            "min": 100.0,
+            "max": 2000.0
+        },
+        "max_objects": {
+            "type": "int",
+            "name": "Max Lookahead Objects",
+            "description": "Maximum number of nearest non-decorative objects sent per frame.",
+            "default": 24,
+            "min": 8,
+            "max": 64
+        }
+    }
+}

@@ -1,0 +1,9 @@
+estado = "entrega"
+
+titulo = "Bot para niveles lineales de Geometry Dash mediante sistemas dinamicos y aprendizaje automatico"
+
+tema = "Modelado dinamico discreto, aprendizaje por imitacion, aprendizaje por refuerzo y exploracion adaptativa"
+
+equipo = ["franpt0510", "chenix1", "mnavbao"]
+
+demo = "https://drive.google.com/file/d/1L9Z49SAtzyt_OViprSTMjtNAb81i4Jva/view?usp=sharing"

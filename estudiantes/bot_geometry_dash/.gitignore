@@ -1,0 +1,45 @@
+# Lo pesado se queda en tu computadora. El README dice cómo conseguirlo.
+datos/
+modelos/
+
+# Secretos: nunca se suben. Sube un .env.example sin valores.
+.env
+.env.*
+!.env.example
+
+# Agrega aquí lo tuyo (resultados, cachés, etc.)
+__pycache__/
+*.pyc
+geode_bridge/build/
+*.geode
+
+# Python environments
+.venv/
+venv/
+
+# Training artifacts
+modelos/
+datos/
+checkpoints/
+logs/
+archive/
+
+*.pt
+*.pth
+*.npz
+*.jsonl
+*.zip
+
+# Build artifacts
+*.geode
+geode_bridge/build/
+geode_bridge/out/
+CMakeFiles/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local settings
+.vscode/

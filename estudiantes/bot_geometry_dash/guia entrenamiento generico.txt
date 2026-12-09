@@ -1,0 +1,131 @@
+powershell act:
+
+& "D:\Environments\gd-rl\Scripts\Activate.ps1"
+
+cd D:\Projects\ia_o26_proyecto_final\estudiantes\bot_geometry_dash
+
+$env:TEMP = "D:\Temp"
+$env:TMP = "D:\Temp"
+
+$checkpoints = "D:\GD-Training\checkpoints"
+$logs = "D:\GD-Training\logs"
+
+-------------------------------------------------------------------------
+Conf universal (cambia nombre de nivel para guardar files):
+
+$level = "nivel_editor_01"
+
+$minutes = 90
+$attempts = 300
+$stall = 40
+$span = 850
+$beam = 6
+
+$resume = $false
+
+-------------------------------------------------------------------------
+refrescar conocimientos:
+
+Get-ChildItem "$checkpoints\live_v42_*.json" |
+  Where-Object {
+    $_.Name -match '^live_v42_[^.]+\.json$'
+  } |
+  Sort-Object LastWriteTime -Descending |
+  Select-Object -First 10 Name, LastWriteTime
+
+-------------------------------------------------------------------------
+Prompt de entrenamiento
+
+$run = [guid]::NewGuid().ToString("N").Substring(0,12)
+
+$destination = "$checkpoints\live_v42_${level}_$run"
+
+$banks = @()
+$extra = @()
+
+foreach ($suffix in @(
+    ".npz",
+    ".ship.npz",
+    ".mechanics.npz",
+    ".winning.npz"
+)) {
+    if (Test-Path "${source}${suffix}") {
+        $banks += "${source}${suffix}"
+    }
+}
+
+if (Test-Path "${source}.mechanics.pt") {
+    $extra += @(
+        "--initial-mechanics",
+        "${source}.mechanics.pt"
+    )
+}
+elseif (Test-Path "$checkpoints\mechanics_46a1e2c65291.pt") {
+    $extra += @(
+        "--mechanics",
+        "$checkpoints\mechanics_46a1e2c65291.pt"
+    )
+}
+
+if ($banks.Count -gt 0) {
+    $extra += "--experience"
+    $extra += $banks
+}
+
+if ($resume) {
+
+    if (-not (Test-Path "${source}.frontier.json")) {
+        throw "No existe un recorrido anterior para continuar."
+    }
+
+    $extra += @(
+        "--resume-plan",
+        "${source}.frontier.json",
+        "--resume-checks",
+        "3"
+    )
+
+    if (Test-Path "${source}.memory.jsonl") {
+        $extra += @(
+            "--memory",
+            "${source}.memory.jsonl"
+        )
+    }
+}
+
+if (-not (Test-Path "${source}.pt")) {
+    throw "No existe el modelo de cubo."
+}
+
+if (-not (Test-Path "${source}.ship.pt")) {
+    throw "No existe el modelo de nave."
+}
+
+$seed = Get-Random -Minimum 10000 -Maximum 999999
+
+Write-Host "LEVEL: $level"
+Write-Host "SOURCE: $source"
+Write-Host "OUTPUT: $destination"
+Write-Host "RESUME: $resume"
+Write-Host "SEED: $seed"
+
+python -u train_live_adaptive_v42.py `
+  --cube "${source}.pt" `
+  --ship "${source}.ship.pt" `
+  --metadata "$checkpoints\bc_vertical_5e3654a6f0ef.json" `
+  --save "${destination}.pt" `
+  --attempts $attempts `
+  --minutes $minutes `
+  --span $span `
+  --beam $beam `
+  --stall $stall `
+  --train-every 12 `
+  --replay 24 `
+  --holdout 12 `
+  --epochs 5 `
+  --threads 6 `
+  --no-local `
+  --seed $seed `
+  @extra `
+  2>&1 | Tee-Object "$logs\live_v42_${level}_$run.txt"
+

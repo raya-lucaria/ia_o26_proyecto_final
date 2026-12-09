@@ -1,0 +1,23 @@
+Required Python source closure for training, evaluation and the existing adaptive V4 tests:
+train_live_adaptive_v42.py
+train_live_adaptive_v4.py
+eval_adaptive_v4.py
+train_mechanics_v4.py
+mechanics_v4.py
+test_adaptive_v4.py
+ship_calibrated.py
+cube_local_guard.py
+gd_session.py
+gd_bridge.py
+gd_env.py
+gd_cubo.py
+gd_modos.py
+gd_niveles.py
+train_rl.py
+stereo_geometry_probe_v2.py
+train_cube_timing.py
+train_curriculum_ppo.py
+train_dagger_vertical.py
+train_bc_vertical.py
+
+Also keep original project main.py, tests, documentation, LICENSE, requirements, Dockerfile, compose.yaml, proyecto.toml, and all geode_bridge source/config files. Keep train_ship_calibrated.py, calibrate_ship.py, train_endurance.py, train_multimode_endurance.py and other prior scripts if documenting training provenance. Do not commit model/data files or build products. This list is based on imports of the delivered versions, not a scan of your Windows working tree.
