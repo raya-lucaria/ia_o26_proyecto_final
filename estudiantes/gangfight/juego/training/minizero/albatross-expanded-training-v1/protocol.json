@@ -1,0 +1,115 @@
+{
+  "experiment": "expanded interaction data with unchanged response training recipe",
+  "parent": "albatross-continuation-v2",
+  "old_roots": "albatross-focused-training-v1/refined-roots.jsonl",
+  "rejected_previous_candidate": "albatross-focused-training-v1/candidate-frozen.txt",
+  "collection": {
+    "training_episodes": 16,
+    "validation_episodes": 8,
+    "profiles": {
+      "1": "strike/jump",
+      "2": "grab/carry",
+      "3": "retreat/recover/return to center",
+      "4": "frozen MiniZero v3 policy"
+    },
+    "training_seeds": [
+      76001,
+      76002,
+      76003,
+      76004,
+      76005,
+      76006,
+      76007,
+      76008
+    ],
+    "validation_seeds": [
+      77001,
+      77002,
+      77003,
+      77004
+    ],
+    "max_training_states": 32,
+    "max_validation_states": 8,
+    "minimum_new_training_states": 16,
+    "minimum_validation_states": 6,
+    "minimum_training_profiles": 3,
+    "continuation_samples": 4,
+    "action_pairs": 256,
+    "temperatures": [
+      0,
+      10
+    ],
+    "root_horizon_ticks": 60,
+    "first_macro_ticks": 10,
+    "timeout_seconds": 10,
+    "controls": "paired held-macro and replanning matrices",
+    "rejected_episode": "discard all roots if any gate or budget failure"
+  },
+  "training": {
+    "updates": 8192,
+    "learning_rate": 0.003,
+    "sampler_seed": 91,
+    "anchor_every": 4,
+    "anchor": "parent response policy and value at tau5",
+    "temperatures": [
+      0,
+      10
+    ],
+    "sampler": "equal probability old/new bank, then uniform state; independent of anchor index",
+    "old_bank_states": 21,
+    "architecture": "unchanged 25->16->17,705 parameters",
+    "played_episode_counter": "24 unchanged; offline SGD counted separately",
+    "checkpoint": "fixed final update count; no tuning on held-out roots or duels"
+  },
+  "evaluation": {
+    "rounds": 352,
+    "seeds": [
+      78001,
+      78002,
+      78003,
+      78004,
+      78005,
+      78006,
+      78007,
+      78008
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "variants": [
+      "v3",
+      "parent-fixed",
+      "parent-adaptive",
+      "parent-oracle",
+      "previous-adaptive",
+      "candidate-fixed",
+      "candidate-adaptive",
+      "candidate-oracle"
+    ],
+    "opponents": [
+      "proxy-tau0",
+      "proxy-tau10",
+      "frozen-v3"
+    ],
+    "timeout_seconds": 20,
+    "primary": [
+      "candidate-adaptive vs parent-adaptive",
+      "candidate-adaptive vs v3"
+    ],
+    "previous_candidate": "frozen rejected candidate from focused run, diagnostic only",
+    "oracle": "privileged diagnostic; excluded for unknown-temperature v3",
+    "search": false,
+    "training": false,
+    "bootstrap": "10000 percentile resamples by environment seed,Random95,exploratory with only8 clusters",
+    "automatic_promotion": false
+  },
+  "limits": [
+    "new states are on scripted or v3 trajectories, labels still use frozen parent/proxy continuations",
+    "old bank has mixed Monte Carlo precision8/4; new bank uniform4",
+    "new data and equal bank weighting jointly change training distribution",
+    "root features do not describe full articulated pose; replay tolerances remain unchanged",
+    "four validation seeds and at most8 states remain small",
+    "critic is approximate; policy imitation need not improve combat performance"
+  ]
+}

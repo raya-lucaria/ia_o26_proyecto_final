@@ -1,0 +1,13 @@
+{
+  "resource": "Policies/MiniZero/V3EdgeSafe",
+  "role": "minizero-edge-policy",
+  "label": "Alpha",
+  "selection_split": "validation",
+  "selected_run": 1,
+  "selected_epoch": 16,
+  "sha256": "55fd5de6864b79b2bc8acda827faa2e3dc03f0f65335811338451f471a87094a",
+  "parent_sha256": "07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975",
+  "default_replaced": false,
+  "controls": "FinishingControl; policy-only; 1v1",
+  "only_minizero_in_selector": true
+}

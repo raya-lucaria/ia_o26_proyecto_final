@@ -1,0 +1,133 @@
+{
+  "algorithm": "Albatross-inspired root-matrix proxy and response",
+  "paper": "https://arxiv.org/html/2402.03136v2",
+  "physics_profile": "isolated-physx-synchronous-grip-lifetime-v1",
+  "proxy": {
+    "episodes": 16,
+    "seed_base": 320001,
+    "temperatures": [
+      0,
+      0,
+      2,
+      2,
+      5,
+      5,
+      10,
+      10,
+      0,
+      0,
+      2,
+      2,
+      5,
+      5,
+      10,
+      10
+    ],
+    "slots": [
+      0,
+      1
+    ],
+    "timeout_seconds": 12
+  },
+  "response": {
+    "episodes": 16,
+    "seed_base": 420001,
+    "temperatures": [
+      0,
+      0,
+      2,
+      2,
+      5,
+      5,
+      10,
+      10,
+      0,
+      0,
+      2,
+      2,
+      5,
+      5,
+      10,
+      10
+    ],
+    "slot": 0,
+    "timeout_seconds": 12,
+    "own_inverse_temperature": 10
+  },
+  "networks": {
+    "inputs": 25,
+    "hidden": 16,
+    "policy_outputs": 16,
+    "value_outputs": 1,
+    "parameters_each": 705,
+    "warm_start": "parent proxy and response, 8 trained episodes each; architecture unchanged",
+    "proxy_uniform_at_zero": true,
+    "response_uniform_at_zero": false
+  },
+  "learning": {
+    "updates_per_accepted_episode": 128,
+    "rate": 0.005,
+    "replay_capacity": 4096,
+    "value_target": "root expected utility with critic bootstrap",
+    "minimum_accepted_per_temperature_per_stage": 1,
+    "proxy_replay_imported": 718,
+    "response_replay_imported": 0,
+    "response_replay_reason": "old targets refer to old proxy; fresh targets use newly frozen proxy",
+    "sgd_sampling_seed": 71,
+    "rng_resume": "new deterministic sampler; weights and proxy replay continued, RNG state restarted"
+  },
+  "search": {
+    "candidates_per_player": 4,
+    "pairs": 16,
+    "horizon_seconds": 0.4,
+    "logit_iterations": 2048,
+    "damping": 0.01,
+    "max_residual": 0.01,
+    "full_tree": false,
+    "importance_correction": false
+  },
+  "estimation": {
+    "past_completed_actions": 32,
+    "tau_min": 0,
+    "tau_max": 10,
+    "tau_step": 0.25,
+    "initial_tau": 5,
+    "uninformative_nll_span": 0.01
+  },
+  "evaluation": {
+    "rounds": 72,
+    "variants": [
+      "v3",
+      "fixed",
+      "adaptive"
+    ],
+    "opponents": [
+      "proxy-tau1",
+      "proxy-tau8",
+      "frozen-v3"
+    ],
+    "seeds": [
+      63001,
+      63002,
+      63003,
+      63004
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "timeout_seconds": 20,
+    "search": false,
+    "training": false,
+    "primary_comparison": "adaptive versus fixed using identical response weights"
+  },
+  "limitations": [
+    "root-only shortlist approximation",
+    "model-matched proxy opponents",
+    "two evaluation seeds per cell",
+    "completed macro labels are observable in pilot only",
+    "offline physics profile differs in joint cleanup timing",
+    "no claim of superiority or faithful paper reproduction"
+  ],
+  "parent": "training/minizero/albatross-pilot-v1"
+}

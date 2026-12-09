@@ -1,0 +1,17 @@
+              competidor    Elo  victorias
+  1            brawler:1   1153     69.4%
+  2            NN_V5_10M   1151     69.2%
+  3            brawler:3   1142     68.1%
+  4            brawler:2   1142     68.1%
+  5            NN_V4_10M   1124     65.7%
+  6        genetic:Grupo   1115     64.1%
+  7                 edge   1002     46.5%
+  8   minizero-v3-policy    992     47.0%
+  9   minizero-v2-policy    991     46.6%
+ 10                chase    985     46.3%
+ 11        genetic:Duelo    943     39.7%
+ 12           NN18860266    908     36.7%
+ 13               OZY_NN    903     36.5%
+ 14      minizero-policy    894     32.6%
+ 15              passive    890     31.7%
+ 16               random    667     12.6%

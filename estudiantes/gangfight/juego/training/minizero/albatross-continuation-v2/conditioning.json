@@ -1,0 +1,30 @@
+{
+  "scope": "post-training sensitivity on up to 128 training states; not held-out calibration or playing strength",
+  "states": 128,
+  "models": {
+    "proxy-frozen": {
+      "mean_total_variation_tau1_tau8": 0.020410344338660402,
+      "max_total_variation_tau1_tau8": 0.024511612782569796,
+      "different_argmax": 6,
+      "observations": 128
+    },
+    "response-frozen": {
+      "mean_total_variation_tau1_tau8": 0.013606668385969266,
+      "max_total_variation_tau1_tau8": 0.01616845436893095,
+      "different_argmax": 2,
+      "observations": 128
+    },
+    "initial-proxy": {
+      "mean_total_variation_tau1_tau8": 0.005280278253214187,
+      "max_total_variation_tau1_tau8": 0.006510927828479672,
+      "different_argmax": 0,
+      "observations": 128
+    },
+    "initial-response": {
+      "mean_total_variation_tau1_tau8": 0.007630048140707429,
+      "max_total_variation_tau1_tau8": 0.009021480879960471,
+      "different_argmax": 1,
+      "observations": 128
+    }
+  }
+}
