@@ -357,7 +357,7 @@ La evaluación favorece conservar **Recompensa completa** como referencia. El se
 
 ## Rivales del selector de CPU
 
-El selector de partidas ofrece **13 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, las dos versiones de Recompensa completa y MiniZero v3. MiniZero v3 se juega en duelos 1 contra 1 en Plataforma.
+El selector de partidas ofrece **13 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, las dos versiones de Recompensa completa y Alpha. Alpha se juega en duelos 1 contra 1 en Plataforma.
 
 | Rival | Modelo incluido en la compilación |
 | --- | --- |
@@ -368,7 +368,19 @@ El selector de partidas ofrece **13 opciones**. Primero, después de los tres ni
 | NN V5 +10 M | Candidata de **10.000.242 decisiones nuevas** con 565 entradas. [ONNX jugable](Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx) |
 | Recompensa completa | Política V6 del piloto, semilla 41. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) |
 | Recompensa completa +30 M | Continuación V6 de la semilla 41 con **30.000.075 decisiones nuevas**. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) |
-| MiniZero v3 | Política seleccionada de la familia MiniZero. [Pesos jugables](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt) |
+| Alpha | Candidata de borde de MiniZero, seleccionada con validation (segunda corrida, época 16). [Pesos jugables](Assets/GangFight/Resources/Policies/MiniZero/V3EdgeSafe.txt) |
+
+## Alpha · Ajuste de seguridad en la orilla · 8 de diciembre de 2026
+
+Se publica `Assets/GangFight/Resources/Policies/MiniZero/V3EdgeSafe.txt` como única opción **Alpha** de nuestra familia en el selector. Los CPU, genéticos, Jaguar y modelos de los compañeros se conservan. El padre fue `V3Selected.txt`, SHA-256 `07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975`. Se mantuvo la red de **24 entradas, 16 unidades ocultas y 16 acciones**. El entrenamiento se ejecutó con Unity **6000.3.18f1**, Apple M3, sobre `31dec94` más ajustes locales de búsqueda física y carga; la integración del modelo en este PR parte de `60b7e90`.
+
+**Presupuesto y método.** Se recopilaron **24 trayectorias de cuatro segundos**, **48 objetivos de búsqueda** a partir de **576 ramas físicas** y **160 ejemplos de retención** de la política padre. Hubo cuatro estados con caída propia y alternativa sin caída, cuatro ramas de caída sin crédito y cero fallos de reconstrucción. Se probaron tres tasas (`0.0003`, `0.001`, `0.003`), cada una con **16 épocas**, validando épocas 8 y 16. No es un presupuesto de decisiones PPO. La ejecución completa, incluyendo controles y validación y excluyendo arranque/importación, duró **120,3 s**. Se usa búsqueda simultánea de horizonte finito en PhysX y destilación con retención; no MCTS completo ni reentrenamiento de Albatross.
+
+**Selección.** Train usó semillas **8900000–8900023**. Validation usó **9000000–9000071**, cruzadas con ambos asientos: **144 casos por variante**, mezclando partidas normales, KO iniciales y riesgo de borde en Plataforma, física completa y ventilador cero. Los rivales de evaluación fueron `passive`, `chase`, `edge` y v3 congelada; los riesgos aislados usaron rival pasivo. Se eligió únicamente con validation la **segunda corrida, época 16, tasa 0.001**: **0.7292 puntos por ronda** frente a **0.6701** del padre con macros históricas y **0.7153** con carga habilitada. Registró **0 caídas sin crédito**, frente a **1** en cada control. La utilidad de selección resta cuatro puntos por caída sin crédito por ronda y rechaza empeorar puntos globales, partidas normales o ese contador frente a los controles.
+
+**Test posterior.** Con semillas **9100000–9100071** se evaluaron **432 rondas**, 144 por modelo, después de congelar el checkpoint. Alpha obtuvo **0.6667 puntos por ronda**, frente a **0.6736** del padre con macros históricas y **0.7014** con carga habilitada. No se demostró superioridad global ni se cambió de checkpoint al ver test. Alpha y el padre histórico tuvieron cero caídas sin crédito; las caídas propias totales fueron **28 frente a 26**. El crédito reciente es una aproximación del juego, no una prueba causal. Puntos: victoria 1, empate 0.5, derrota 0.
+
+**Exportación.** SHA-256 de `V3EdgeSafe.txt`: `55fd5de6864b79b2bc8acda827faa2e3dc03f0f65335811338451f471a87094a`. El rol `minizero-edge-policy` usa la política sin búsqueda planar durante el juego y `FinishingControl` para cargar y soltar. Solo admite 1v1 en Plataforma. Esta entrega publica el modelo de borde anterior; los ensayos posteriores de seguridad ampliada no forman parte de ella. [Procedencia de la selección](training/minizero/edge-safety-selected.json) · [Documentación de Alpha](docs/Alpha.md).
 
 ## Cómo registrar el siguiente hito
 
