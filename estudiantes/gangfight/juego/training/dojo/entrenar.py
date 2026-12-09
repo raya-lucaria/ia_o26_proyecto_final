@@ -19,7 +19,7 @@ import numpy as np
 import torch
 
 from red import BOTONES, RUMBOS, SALIDAS, Adam, Red, con_inercia, empacar, matrices_onnx, probabilidades
-from simulador import JUGADOR, RAIZ, Simulador
+from simulador import JUGADOR, Simulador, politica_onnx
 
 ENTRADAS = 343          # lo que escribe Senses.cs
 NOQUEADO = 70           # posición de «estoy noqueado» en la entrada: ahí las acciones no hacen nada
@@ -41,7 +41,7 @@ class Liga:
             self.fijos.append(dict(id=rol, tipo="bot", archivo=rol))
         for nombre in () if args.sin_fijos else VIEJAS:
             ruta = self.carpeta / (nombre.split("/")[1] + ".bin")
-            ruta.write_bytes(empacar(matrices_onnx(RAIZ / f"Assets/GangFight/Resources/Policies/{nombre}.onnx")))
+            ruta.write_bytes(empacar(matrices_onnx(politica_onnx(nombre))))
             self.fijos.append(dict(id=nombre.split("/")[1], tipo="vieja", archivo=str(ruta)))
         for ruta in args.liga:
             self.pasadas.append(dict(id=Path(ruta).stem, tipo="red", archivo=str(Path(ruta).resolve())))

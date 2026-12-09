@@ -34,10 +34,9 @@ namespace GangFight
         internal const string ExperimentV5Role = "model5:NN_V5_10M";
         internal const string CompleteRewardRole = "model6:RecompensaCompleta";
         internal const string CompleteReward30MRole = "model6:RecompensaCompleta30M";
-        internal const string CompleteReward120MPlusRole = "model6:RecompensaCompleta120MPlus";
-        internal static readonly string[] SessionModelRoles =
-            { DenseRole, RecurrentRole, ExperimentV4Role, ExperimentV5Role, CompleteRewardRole, CompleteReward30MRole,
-                CompleteReward120MPlusRole };
+        internal const string TreashureHunterRole = "model6:TreashureHunter";
+        internal const string LegacyTreashureHunterRole = "model6:RecompensaCompleta120MPlus";
+        internal static readonly string[] SessionModelRoles = { TreashureHunterRole };
         private Arena arena;
         private Fighter fighter;
         private ModelAsset activeModel;
@@ -52,6 +51,8 @@ namespace GangFight
 
         internal static ModelAsset LoadModel(string role)
         {
+            if (role == LegacyTreashureHunterRole)
+                role = TreashureHunterRole;
             if (ModelRoles.IsClockModel(role))
                 return Resources.Load<ModelAsset>($"{ClockModelFolder}/{role.Substring(7)}");
             if (IsObjectModel(role))

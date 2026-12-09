@@ -1,9 +1,9 @@
 {
   "run": "v6-jaguar-10h-20261208",
-  "name": "NN recompensa completa 120 M+",
+  "name": "Treashure hunter",
   "game_commit": "5947c8e81887b7a706ff6534e0ab6dbc3b766a9f",
-  "model_asset": "Assets/GangFight/Resources/Policies/V6/RecompensaCompleta120MPlus.onnx",
-  "model_role": "model6:RecompensaCompleta120MPlus",
+  "model_asset": "Assets/GangFight/Resources/Policies/V6/TreashureHunter.onnx",
+  "model_role": "model6:TreashureHunter",
   "training_seed": 41,
   "opponent": "Jaguar fase 10",
   "jaguar_onnx_sha256": "c90c4e493bfca28ee42f31b089e6388ff61c329e83b4fa1a371a8862496c2913",
