@@ -1,0 +1,233 @@
+[
+  {
+    "dataset": "Iris",
+    "tarea": "classification",
+    "particiones": {
+      "train": 117,
+      "val": 15,
+      "test": 15
+    },
+    "hiperparametros": {
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "epochs": 100,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "hidden_layers": [
+        16
+      ],
+      "dropout": 0.1,
+      "patience": 15,
+      "seed": 42
+    },
+    "semillas": [
+      1,
+      2,
+      3
+    ],
+    "epocas_corridas": 54.7,
+    "mejor_epoca": 39.7,
+    "early_stopping": true,
+    "segundos": 0.8,
+    "test": {
+      "accuracy": 0.9333,
+      "f1_macro": 0.9327
+    },
+    "test_desv": {
+      "accuracy": 0.0,
+      "f1_macro": 0.0
+    },
+    "corridas": [
+      {
+        "semilla": 1,
+        "epocas_corridas": 49,
+        "mejor_epoca": 34,
+        "early_stopping": true,
+        "segundos": 0.6,
+        "test": {
+          "accuracy": 0.9333,
+          "f1_macro": 0.9327
+        }
+      },
+      {
+        "semilla": 2,
+        "epocas_corridas": 62,
+        "mejor_epoca": 47,
+        "early_stopping": true,
+        "segundos": 0.1,
+        "test": {
+          "accuracy": 0.9333,
+          "f1_macro": 0.9327
+        }
+      },
+      {
+        "semilla": 3,
+        "epocas_corridas": 53,
+        "mejor_epoca": 38,
+        "early_stopping": true,
+        "segundos": 0.1,
+        "test": {
+          "accuracy": 0.9333,
+          "f1_macro": 0.9327
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "Wine Quality (tinto)",
+    "tarea": "regression",
+    "particiones": {
+      "train": 1089,
+      "val": 135,
+      "test": 135
+    },
+    "hiperparametros": {
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "epochs": 100,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "dropout": 0.2,
+      "patience": 10,
+      "seed": 42
+    },
+    "semillas": [
+      1,
+      2,
+      3
+    ],
+    "epocas_corridas": 37.7,
+    "mejor_epoca": 27.7,
+    "early_stopping": true,
+    "segundos": 0.8,
+    "test": {
+      "mae": 0.4775,
+      "rmse": 0.6201,
+      "r2": 0.3853
+    },
+    "test_desv": {
+      "mae": 0.0145,
+      "rmse": 0.0099,
+      "r2": 0.093
+    },
+    "corridas": [
+      {
+        "semilla": 1,
+        "epocas_corridas": 38,
+        "mejor_epoca": 28,
+        "early_stopping": true,
+        "segundos": 0.3,
+        "test": {
+          "mae": 0.4829,
+          "rmse": 0.6123,
+          "r2": 0.4041
+        }
+      },
+      {
+        "semilla": 2,
+        "epocas_corridas": 26,
+        "mejor_epoca": 16,
+        "early_stopping": true,
+        "segundos": 0.2,
+        "test": {
+          "mae": 0.4577,
+          "rmse": 0.6139,
+          "r2": 0.4886
+        }
+      },
+      {
+        "semilla": 3,
+        "epocas_corridas": 49,
+        "mejor_epoca": 39,
+        "early_stopping": true,
+        "segundos": 0.3,
+        "test": {
+          "mae": 0.492,
+          "rmse": 0.634,
+          "r2": 0.2633
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "MNIST (2000 imágenes)",
+    "tarea": "classification",
+    "particiones": {
+      "train": 1600,
+      "val": 200,
+      "test": 200
+    },
+    "hiperparametros": {
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "epochs": 40,
+      "optimizer": "adam",
+      "weight_decay": 0.0001,
+      "hidden_layers": [
+        128
+      ],
+      "dropout": 0.25,
+      "patience": 10,
+      "seed": 42,
+      "augment": true,
+      "batch_norm": true,
+      "lr_scheduler": "plateau"
+    },
+    "semillas": [
+      1,
+      2,
+      3
+    ],
+    "epocas_corridas": 39.7,
+    "mejor_epoca": 34.3,
+    "early_stopping": false,
+    "segundos": 38.0,
+    "test": {
+      "accuracy": 0.9783,
+      "f1_macro": 0.9784
+    },
+    "test_desv": {
+      "accuracy": 0.0024,
+      "f1_macro": 0.0024
+    },
+    "corridas": [
+      {
+        "semilla": 1,
+        "epocas_corridas": 39,
+        "mejor_epoca": 29,
+        "early_stopping": true,
+        "segundos": 12.5,
+        "test": {
+          "accuracy": 0.98,
+          "f1_macro": 0.9802
+        }
+      },
+      {
+        "semilla": 2,
+        "epocas_corridas": 40,
+        "mejor_epoca": 34,
+        "early_stopping": false,
+        "segundos": 12.8,
+        "test": {
+          "accuracy": 0.98,
+          "f1_macro": 0.9799
+        }
+      },
+      {
+        "semilla": 3,
+        "epocas_corridas": 40,
+        "mejor_epoca": 40,
+        "early_stopping": false,
+        "segundos": 12.7,
+        "test": {
+          "accuracy": 0.975,
+          "f1_macro": 0.975
+        }
+      }
+    ]
+  }
+]
