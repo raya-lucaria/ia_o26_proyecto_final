@@ -10,6 +10,7 @@ Actualizado el 9 de diciembre de 2026.
 | **LSTM V6 · continuación con cargo por caída** | Recompensa completa, semilla 41, paso **2.083.386** | **Recompensa completa +30 M**, paso **32.083.461** · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) | **30.000.075 decisiones nuevas**, **12 h 56 min** de proceso |
 | **LSTM V6 · continuación contra Jaguar fase 10** | Recompensa completa, semilla 41, paso **85.940.148** | **NN recompensa completa 120 M+**, paso **130.473.926** · [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta120MPlus.onnx) | **44.533.778 decisiones nuevas**, **10 h de reloj** |
 | **MiniZero · familia AlphaZero adaptada** | Genealogía propia. La v3 continúa los pesos de MiniZero v2 | **MiniZero v3** en Unity, [V3Selected.txt](Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt). El [piloto de planificación](training/minizero/planning-cooperative-evaluated/RESULTADOS.md) es la iteración experimental posterior de esta rama | **4 min 13 s** de trabajo medido para v3, incluido entrenamiento, validación y prueba. Se entrenaron **3 × 768 episodios** y se publicó el checkpoint de 512 episodios de la semilla 43 |
+| **AlphaTemp · red densa con temperatura** | Proxy congelado 347×64 y transferencia a respuesta 348×64 | **AlphaTemp**, checkpoint 32 seleccionado con validation · [Respuesta](Assets/GangFight/Resources/Policies/AlphaTemp/Response.txt) · [Proxy](Assets/GangFight/Resources/Policies/AlphaTemp/Proxy.txt) | **96 partidas**, **5,293 ejemplos**, **1 h 3 min 51 s** de ejecución con validación |
 | **Algoritmo genético · reglas con genes y maniobras** | Semillas de `chase` y `edge`, más maniobras al azar. La próxima corrida parte de **Genético duelo** y **Genético grupo** | [Duelo.json](Assets/GangFight/Resources/Genomes/Duelo.json) y [Grupo.json](Assets/GangFight/Resources/Genomes/Grupo.json) en Unity. Cada genoma es el estado completo: no hay checkpoint aparte | **4 h 51 min** de evolución en dos corridas, **588.800 rondas** simuladas |
 
 | **Jaguar · PPO con autojuego y LoRA, 3×512 Swish** | Pesos aleatorios, con entradas nuevas (343). Las redes anteriores entrenaron como rivales | **Jaguar** en Unity, [Jaguar.onnx](Assets/GangFight/Resources/Policies/Jaguar/Jaguar.onnx). Explicación y bitácora en [docs/Jaguar.md](docs/Jaguar.md) | **444.448.239 decisiones** en **7 h 24 min**, semilla 41 |
@@ -387,7 +388,7 @@ Frente a Jaguar bajaron las **caídas elegibles para el cargo** de **162 a 43**,
 
 ## Rivales del selector de CPU
 
-El selector de partidas ofrece **14 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, las tres versiones de Recompensa completa y Alpha. Alpha se juega en duelos 1 contra 1 en Plataforma.
+El selector de partidas ofrece **14 opciones**. Primero, después de los tres niveles de CPU, está **Jaguar**. A ellos se suman Genético duelo, Genético grupo, la NN densa de 18,86 M, la LSTM de 10 M, los dos modelos del experimento de objetos, las tres versiones de Recompensa completa y AlphaTemp. AlphaTemp se juega en duelos 1 contra 1 en Plataforma.
 
 | Rival | Modelo incluido en la compilación |
 | --- | --- |
@@ -399,9 +400,11 @@ El selector de partidas ofrece **14 opciones**. Primero, después de los tres ni
 | Recompensa completa | Política V6 del piloto, semilla 41. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) |
 | Recompensa completa +30 M | Continuación V6 de la semilla 41 con **30.000.075 decisiones nuevas**. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx) |
 | NN recompensa completa 120 M+ | Continuación V6 contra Jaguar fase 10, semilla 41 y **130.473.926 decisiones acumuladas**. [ONNX jugable](Assets/GangFight/Resources/Policies/V6/RecompensaCompleta120MPlus.onnx) |
-| Alpha | Candidata de borde de MiniZero, seleccionada con validation (segunda corrida, época 16). [Pesos jugables](Assets/GangFight/Resources/Policies/MiniZero/V3EdgeSafe.txt) |
+| AlphaTemp | Respuesta densa 348×64 y proxy 347×64. Checkpoint 32 seleccionado con validation. [Respuesta](Assets/GangFight/Resources/Policies/AlphaTemp/Response.txt) · [Proxy](Assets/GangFight/Resources/Policies/AlphaTemp/Proxy.txt) |
 
-## Alpha · Ajuste de seguridad en la orilla · 8 de diciembre de 2026
+## Alpha histórico · Ajuste de seguridad en la orilla · 8 de diciembre de 2026
+
+Esta versión fue reemplazada por AlphaTemp en el selector. Sus pesos originales se conservan en [el archivo histórico](training/minizero/alphatemp-v1/alpha-edge-20261208-original.txt); las rutas de Resources que siguen describen aquella publicación.
 
 Se publica `Assets/GangFight/Resources/Policies/MiniZero/V3EdgeSafe.txt` como única opción **Alpha** de nuestra familia en el selector. Los CPU, genéticos, Jaguar y modelos de los compañeros se conservan. El padre fue `V3Selected.txt`, SHA-256 `07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975`. Se mantuvo la red de **24 entradas, 16 unidades ocultas y 16 acciones**. El entrenamiento se ejecutó con Unity **6000.3.18f1**, Apple M3, sobre `31dec94` más ajustes locales de búsqueda física y carga; la integración del modelo en este PR parte de `60b7e90`.
 
@@ -422,3 +425,14 @@ Se publica `Assets/GangFight/Resources/Policies/MiniZero/V3EdgeSafe.txt` como ú
 ### Comprobación en los PR
 
 La comprobación `registro-entrenamientos` revisa el PR completo hacia `main`. Si añade, cambia, renombra o elimina pesos, exige líneas añadidas o actualizadas en este documento. Incluye formatos como ONNX y PyTorch, las políticas de Unity y los pesos de MiniZero guardados como texto. Al revisar el PR, comprueba que la entrada documenta el modelo afectado y su presupuesto.
+
+
+## AlphaTemp · Respuesta condicionada por temperatura · 9 de diciembre de 2026
+
+Se publica `Assets/GangFight/Resources/Policies/AlphaTemp/Response.txt` junto con `Assets/GangFight/Resources/Policies/AlphaTemp/Proxy.txt`, sustituyendo el Alpha anterior en el selector y conservando los modelos de los compañeros. Proxy denso **347→64→16+valor**, respuesta **348→64→16+valor**; la entrada adicional es temperatura/10. Se mantiene política de inferencia sin MCTS en tiempo real. El adaptador nativo usa solamente secuencias completas de comandos con una macro inequívoca y recurre a temperatura 5 si falta evidencia.
+
+**Presupuesto:** 96 partidas y 5,293 ejemplos; 1 h 3 min 51 s de ejecución, incluidos controles y validación; cero reconstrucciones rechazadas. Proxy congelado procedente del piloto de ocho partidas; entrenamiento de respuesta con PUCT estocástico de 16 simulaciones y máximo seis niveles. No es PPO ni una reproducción completa de SBRLE. **Selección únicamente con validation:** checkpoint 32. Contra CPU pasó de 5/48 victorias, 18 empates y 25 derrotas a 11/48 victorias, 17 empates y 20 derrotas (0.2917→0.4063 puntos/ronda), sin caídas sin crédito. Contra proxy obtuvo 0.6771 frente a 0.6458 del padre; adaptar temperatura y fijarla dieron los mismos resultados. No se demostró ventaja de adaptación ni superioridad general.
+
+Train: semillas desde 16000000; validation proxy desde 17000000 y CPU desde 17001000. El test de publicación queda separado desde 18001000 y evalúa el modelo ya elegido, sin usarlo para selección. [Método, límites y resultados](docs/AlphaTemp.md) · [Protocolo y hashes](training/minizero/alphatemp-v1/selection.json).
+
+**Test final posterior a la selección:** semillas 18001000–18001005, ambos asientos, cuatro rivales, 48 casos por modelo. AlphaTemp obtuvo **9 victorias, 21 empates y 18 derrotas** (0.4063 puntos/ronda), frente a **9 victorias, 15 empates y 24 derrotas** (0.3438) del padre; cero caídas sin crédito en ambos. Se mantuvo el checkpoint 32. No se usa test para escoger otro modelo y no se atribuye la diferencia a la temperatura. [Datos y resumen](training/minizero/alphatemp-v1/release-test-summary.json).

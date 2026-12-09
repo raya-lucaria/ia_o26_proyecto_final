@@ -1,0 +1,11 @@
+using System;using System.IO;using GangFight;using GangFight.MiniZero;
+class Check{
+ static void Need(bool b,string s){if(!b)throw new Exception(s);}
+ static void Main(string[] args){
+ var options=RunOptions.Parse(new[]{"--gf-mode","play","--gf-opponents","alphatemp"},false);Need(options.Fighters==2&&options.Roles[1]=="alphatemp","Role rejected");try{RunOptions.Parse(new[]{"--gf-mode","play","--gf-opponents","alphatemp,edge"},false);throw new Exception("FFA accepted");}catch(ArgumentException){}
+ var response=PolicyValueNetwork.Load(File.ReadAllText(args[0]));var proxy=PolicyValueNetwork.Load(File.ReadAllText(args[1]));Need(response.FeatureCount==348&&proxy.FeatureCount==347&&response.Width==64,"Wrong shape");var f=new float[348];f[347]=.5f;float v=response.Evaluate(f,out var p);float sum=0;foreach(float x in p){Need(float.IsFinite(x)&&x>=0,"Invalid policy");sum+=x;}Need(Math.Abs(sum-1)<1e-6&&float.IsFinite(v),"Invalid network");
+ var own=new DuelUnit{X=0,Z=0};var other=new DuelUnit{X=1,Z=2};var evidence=new MacroEvidence();for(int phase=0;phase<5;phase++)evidence.Observe(FinishingControl.Command(11,own,other,phase),own,other);Need(evidence.CompletedAction()==11,"Kick not identified");
+ evidence.Reset();for(int phase=0;phase<5;phase++)evidence.Observe(new FighterCommand(0,0,FighterButtons.Headbutt),own,other);Need(evidence.CompletedAction()==-1,"Unsupported action fabricated");
+ evidence.Reset();for(int phase=0;phase<5;phase++)evidence.Observe(FinishingControl.Command(14,own,other,phase),own,other);Need(evidence.CompletedAction()==-1,"Ambiguous retreat fabricated");
+ evidence.Reset();for(int phase=0;phase<4;phase++)evidence.Observe(FinishingControl.Command(11,own,other,phase),own,other);Need(evidence.CompletedAction()==-1,"Incomplete action revealed");
+ Console.WriteLine("AlphaTemp role, shapes, policies and conservative completed-macro evidence passed");}}

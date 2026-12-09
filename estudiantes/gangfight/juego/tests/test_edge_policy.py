@@ -17,5 +17,5 @@ class EdgePolicyTests(unittest.TestCase):
             compile=subprocess.run([str(SDK/'NetCoreRuntime/dotnet'),str(SDK/'DotNetSdkRoslyn/csc.dll'),'@'+str(rsp)],capture_output=True,text=True)
             self.assertEqual(compile.returncode,0,compile.stdout+compile.stderr)
             (tmp/'Check.runtimeconfig.json').write_text(json.dumps({'runtimeOptions':{'tfm':'net6.0','framework':{'name':'Microsoft.NETCore.App','version':'6.0.21'}}}))
-            run=subprocess.run([str(SDK/'NetCoreRuntime/dotnet'),str(tmp/'Check.dll'),str(ROOT/'Assets/GangFight/Resources/Policies/MiniZero/V3EdgeSafe.txt')],capture_output=True,text=True)
+            run=subprocess.run([str(SDK/'NetCoreRuntime/dotnet'),str(tmp/'Check.dll'),str(ROOT/'training/minizero/alphatemp-v1/parent-frozen.txt')],capture_output=True,text=True)
             self.assertEqual(run.returncode,0,run.stdout+run.stderr)

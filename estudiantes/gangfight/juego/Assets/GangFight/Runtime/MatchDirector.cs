@@ -68,10 +68,10 @@ namespace GangFight
         };
 
         // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
-        private const string SessionMiniZeroRole = "minizero-edge-policy";
+        private const string SessionMiniZeroRole = "alphatemp";
         internal static readonly (string Role, string Name)[] MiniZeroRivals =
         {
-            (SessionMiniZeroRole, "Alpha")
+            (SessionMiniZeroRole, "AlphaTemp")
         };
 
         internal static string MiniZeroName(string role) => Array.Find(MiniZeroRivals, rival => rival.Role == role).Name;
