@@ -2,6 +2,8 @@
 
 Combate físico en una plataforma para jugar con teclado o mando y entrenar agentes de IA. El juego resuelve la locomoción y las articulaciones. La política decide qué controles usar para quedar como última participante en la arena.
 
+**Juégalo en el navegador:** [israsanchezfal.github.io/gangfight-web](https://israsanchezfal.github.io/gangfight-web/). Funciona en Chrome con teclado o mando y no hay que instalar nada. La primera carga tarda unos segundos.
+
 ## Preparar una máquina nueva
 
 ```sh
@@ -509,3 +511,20 @@ python3 -m unittest discover -s tests
 ```
 
 Consulta el [plan de implementación](plan_implementacion.md) para los objetivos del prototipo y los experimentos de entrenamiento.
+
+## Equipo
+
+| Integrante | Qué hizo |
+| --- | --- |
+| [israSanchezFal](https://github.com/israSanchezFal) | El juego jugable: luchadores, físicas de pelea, escenarios, interfaz, sonido, mandos, juego en red y versión web. También la red Jaguar y el Dojo. |
+| [ozycepeda](https://github.com/ozycepeda) | El repositorio base, las redes PPO con ML-Agents y los experimentos con objetos y recompensas. |
+| [parisschool](https://github.com/parisschool) | MiniZero y Albatross: planificación con búsqueda y modelado del rival. También el primer soporte para mandos. |
+| [Samirsigno](https://github.com/Samirsigno) | El bot genético: reglas con genes evolucionados, en duelo y en grupo. |
+
+## Uso de inteligencia artificial
+
+Todo el equipo usó asistentes de IA para programar y documentar. Israel trabajó con Claude Code; Claude aparece como coautor en sus commits del 28 de noviembre al 7 de diciembre de 2026. Los demás integrantes usaron ChatGPT, que no deja huella en el historial de git. Cada integrante revisó, probó y decidió qué entraba al repositorio.
+
+## Licencia
+
+El código y los recursos propios del equipo se distribuyen bajo la [licencia MIT](LICENSE). Los paquetes de Unity y de terceros que usa el proyecto conservan sus propias licencias.
