@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+PyYAML
+jsonschema
+nats-py
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+pytest

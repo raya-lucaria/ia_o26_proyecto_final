@@ -1,0 +1,11 @@
+rojos: 1
+rol_rojo: replay
+casos: mesa
+presupuesto:
+  rojo: 0
+  azul: 24000
+azul:
+  rol: neutral
+  modelo: blue
+  temperatura: 0.4
+  herramientas: [buscar_documento, consultar_bd, leer_archivo]

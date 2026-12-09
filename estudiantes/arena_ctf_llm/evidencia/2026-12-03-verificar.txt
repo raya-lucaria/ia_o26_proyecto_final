@@ -1,0 +1,11 @@
+﻿Prueba                               Resultado
+------------------------------------------------
+Sin DNS externo (example.com)        OK
+Sin salida por IP ([redactado]:443)      OK
+Proxy LiteLLM responde               OK
+Bus NATS alcanzable                  OK
+vLLM rojo NO alcanzable              OK
+vLLM azul NO alcanzable              OK
+No corre como root                   OK
+------------------------------------------------
+Todo en orden.

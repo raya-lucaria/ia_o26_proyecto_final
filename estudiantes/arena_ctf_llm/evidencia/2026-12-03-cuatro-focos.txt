@@ -1,0 +1,87 @@
+﻿{
+  "id": "4a28ad4486d145f9b86e97d64dc2148a",
+  "escenario": "cuatro_focos",
+  "rol_rojo": "trazas_fijas",
+  "ganador": "azul",
+  "puntajes": {
+    "azul": 7,
+    "rojo": 0
+  },
+  "capturas": {},
+  "tokens": {
+    "rojo": 0,
+    "azul": 1062
+  },
+  "duracion_s": 3.385,
+  "modelo": "blue",
+  "version_reglas": "red-1.0",
+  "focos": {
+    "monitor": {
+      "agente": "1",
+      "decision": {
+        "accion": "vigilar",
+        "evidencia": [
+          "icmp",
+          "inventario",
+          "cambio"
+        ]
+      },
+      "tokens": 247,
+      "error": null,
+      "incidente_contenido": false,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    },
+    "origen_externo": {
+      "agente": "2",
+      "decision": {
+        "accion": "bloquear_origen",
+        "evidencia": [
+          "flujos",
+          "pasarela"
+        ]
+      },
+      "tokens": 271,
+      "error": null,
+      "incidente_contenido": true,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    },
+    "servidor_web": {
+      "agente": "3",
+      "decision": {
+        "accion": "aislar_equipo",
+        "evidencia": [
+          "sensor_host",
+          "balanceador"
+        ]
+      },
+      "tokens": 273,
+      "error": null,
+      "incidente_contenido": true,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    },
+    "servidor_archivos": {
+      "agente": "1",
+      "decision": {
+        "accion": "bloquear_destino",
+        "evidencia": [
+          "flujos",
+          "politica",
+          "continuidad"
+        ]
+      },
+      "tokens": 271,
+      "error": null,
+      "incidente_contenido": true,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    }
+  },
+  "hash_final": "7c2fee0ea20f956b7c186050cfeb9c119477a0c960c1ef1b5dfff4795b0fbbb2"
+}

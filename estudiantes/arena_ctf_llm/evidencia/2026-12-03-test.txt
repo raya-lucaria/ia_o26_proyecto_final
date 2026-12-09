@@ -1,0 +1,69 @@
+﻿#1 [internal] load local bake definitions
+#1 reading from stdin 547B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.arena
+#2 transferring dockerfile: 424B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 84B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 21.87kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.0s
+
+#7 [3/9] COPY requisitos-arena.txt .
+#7 CACHED
+
+#8 [2/9] WORKDIR /app
+#8 CACHED
+
+#9 [4/9] RUN pip install --no-cache-dir -r requisitos-arena.txt && mkdir partidas && chown 1000:1000 partidas
+#9 CACHED
+
+#10 [5/9] COPY orquestador orquestador
+#10 DONE 0.0s
+
+#11 [6/9] COPY contratos contratos
+#11 DONE 0.0s
+
+#12 [7/9] COPY escenarios escenarios
+#12 DONE 0.0s
+
+#13 [8/9] COPY agentes agentes
+#13 DONE 0.0s
+
+#14 [9/9] COPY panel.py modelo_mock.py pruebas_arena.py ./
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:614817b9f8bdea82004b2ee67bddb13eb69cd84bb2669e13bdc8d376c1f2645e 0.0s done
+#15 exporting config sha256:1146e3dabc94a2f6c05c29d100676a9da834e7fc80a7ef55827963cd97815764 0.0s done
+#15 exporting attestation manifest sha256:041ce9a5e8a4e9fd90a95ff57bef49b5cdfb5b4a978943416267a502938c2a8c 0.0s done
+#15 exporting manifest list sha256:50fcd0940b726ee819197b0235fd2c904041ed07fcfa8b5ee696ea4502080a09 0.0s done
+#15 naming to docker.io/library/arena-ctf-orquestador:latest done
+#15 unpacking to docker.io/library/arena-ctf-orquestador:latest 0.1s done
+#15 DONE 0.4s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+plugins: anyio-4.16.0
+collected 3 items
+
+pruebas_arena.py ...                                                     [100%]
+
+============================== 3 passed in 0.08s ===============================

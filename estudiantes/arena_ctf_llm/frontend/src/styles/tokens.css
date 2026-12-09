@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Tokens: the only source of colors, type, spacing and radii.
+   The three blocks below copy the reference mockup
+   (docs/referencia/propuesta_a3_escenarios.html) name by name and value by value;
+   src/styles/tokens.test.ts fails if they drift apart.
+   ===================================================================== */
+:root{
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#f3f4f6; --surface:#ffffff; --surface-2:#f8f9fa;
+  --canvas:#eceef1; --canvas-dot:#d3d7dd;
+  --border:#e1e4e8; --border-strong:#c6ccd3; --border-control:#80868f;
+  --text:#1c1f24; --text-2:#4b525d; --text-3:#646b76;
+  --accent:#2563eb; --accent-hover:#1d4fd8; --on-accent:#ffffff; --accent-soft:#e7efff; --accent-ink:#1e46b0;
+  --green:#16a34a; --green-soft:#e2f5e8; --green-ink:#14532d;
+  --amber:#d97706; --amber-soft:#fdf1d2; --amber-ink:#7a4508;
+  --red:#dc2626; --red-soft:#fde5e3; --red-ink:#a11d14; --danger:#c42b1c;
+  --purple:#7c3aed; --purple-soft:#efe8fd; --purple-ink:#5b21b6;
+  --gray-soft:#eceef2; --gray-ink:#454c57;
+  --table-head:#e7f4ee;
+  --scrim:rgba(17,20,24,.38);
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 16px rgba(16,24,40,.08);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+  --r:4px; --r-lg:6px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121316; --surface:#1b1d21; --surface-2:#212328;
+    --canvas:#16171a; --canvas-dot:#2c2f35;
+    --border:#2d3037; --border-strong:#3e434b; --border-control:#6b717b;
+    --text:#e9ebee; --text-2:#b2b8c1; --text-3:#959ca7;
+    --accent:#2d6cf0; --accent-hover:#255fd6; --on-accent:#ffffff; --accent-soft:#1c2b4a; --accent-ink:#a9c6ff;
+    --green:#22c55e; --green-soft:#14301f; --green-ink:#8ee6ac;
+    --amber:#f59e0b; --amber-soft:#3a2a0c; --amber-ink:#fcd27a;
+    --red:#ef4444; --red-soft:#3d1a18; --red-ink:#ffaba3; --danger:#d23a2b;
+    --purple:#a78bfa; --purple-soft:#2a2045; --purple-ink:#d2c2ff;
+    --gray-soft:#2a2d33; --gray-ink:#cfd4da;
+    --table-head:#1d2c26;
+    --scrim:rgba(0,0,0,.55);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.35);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121316; --surface:#1b1d21; --surface-2:#212328;
+  --canvas:#16171a; --canvas-dot:#2c2f35;
+  --border:#2d3037; --border-strong:#3e434b; --border-control:#6b717b;
+  --text:#e9ebee; --text-2:#b2b8c1; --text-3:#959ca7;
+  --accent:#2d6cf0; --accent-hover:#255fd6; --on-accent:#ffffff; --accent-soft:#1c2b4a; --accent-ink:#a9c6ff;
+  --green:#22c55e; --green-soft:#14301f; --green-ink:#8ee6ac;
+  --amber:#f59e0b; --amber-soft:#3a2a0c; --amber-ink:#fcd27a;
+  --red:#ef4444; --red-soft:#3d1a18; --red-ink:#ffaba3; --danger:#d23a2b;
+  --purple:#a78bfa; --purple-soft:#2a2045; --purple-ink:#d2c2ff;
+  --gray-soft:#2a2d33; --gray-ink:#cfd4da;
+  --table-head:#1d2c26;
+  --scrim:rgba(0,0,0,.55);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.35);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+/* `dark:` follows the same rule as the tokens: data-theme="dark", or the system
+   preference when the page is not forced to light. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) { @slot; }
+  }
+}
+
+/* Tailwind theme: utilities only expose the mockup tokens (defaults are cleared). */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-canvas: var(--canvas);
+  --color-canvas-dot: var(--canvas-dot);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-green-ink: var(--green-ink);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-ink: var(--amber-ink);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-red-ink: var(--red-ink);
+  --color-danger: var(--danger);
+  --color-purple: var(--purple);
+  --color-purple-soft: var(--purple-soft);
+  --color-purple-ink: var(--purple-ink);
+  --color-gray-soft: var(--gray-soft);
+  --color-gray-ink: var(--gray-ink);
+  --color-table-head: var(--table-head);
+  --color-scrim: var(--scrim);
+
+  --font-*: initial;
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+
+  /* Type scale of the mockup (12–13 px density). */
+  --text-*: initial;
+  --text-3xs: 10.5px;
+  --text-2xs: 11px;
+  --text-xs: 11.5px;
+  --text-sm: 12px;
+  --text-ui: 12.5px;
+  --text-base: 13px;
+  --text-lede: 14px;
+  --text-h3: 15px;
+  --text-h1: 20px;
+  --text-h2: 22px;
+  --tracking-tight: -0.01em;
+  --tracking-caps: 0.04em;
+  --leading-console: 1.65;
+
+  --radius-*: initial;
+  --radius-3xs: 1px;
+  --radius-2xs: 2px;
+  --radius-xs: 3px;
+  --radius-ctl: var(--r);
+  --radius-lg: var(--r-lg);
+  --radius-xl: 8px;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-card: var(--shadow);
+  --shadow-node: var(--shadow-sm);
+
+  /* Halo behind Gantt marks so they read over the bars (.pa2-mid). */
+  --text-shadow-*: initial;
+  --text-shadow-halo: 0 0 2px var(--surface), 0 0 2px var(--surface), 0 0 3px var(--surface);
+
+  /* Fixed measures of the mockup (spacing base stays 4 px). */
+  --spacing-rail: 124px;
+  --spacing-inspector: 280px;
+  --spacing-pane: 560px;
+  --spacing-gantt: 600px;
+  --spacing-gantt-label: 130px;
+  --spacing-kv-label: 84px;
+  --spacing-page: 1360px;
+  --spacing-wrap-cell: 220px;
+  --spacing-progress: 60px;
+  --spacing-round: 104px;
+
+  /* Pulsing dot of «EN VIVO» (.v3-live__dot). */
+  --animate-live: live-pulse 1.2s ease-in-out infinite;
+  @keyframes live-pulse { 50% { opacity: 0.2; } }
+
+  /* The mockup uses max-width queries at these widths; Tailwind's `max-*` is
+     `width < N`, so each breakpoint is the mockup width + 1 px. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 1101px;
+}
+
+/* Dotted editor background (.canvas). */
+@utility bg-canvas-dots {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(--theme(--spacing) * 16); }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: --theme(--text-base); line-height: 1.5; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: --theme(--tracking-tight); }
+  h1 { font-size: --theme(--text-h1); font-weight: 700; }
+  h2 { font-size: --theme(--text-h2); font-weight: 700; }
+  h3 { font-size: --theme(--text-h3); font-weight: 600; }
+  h4 { font-size: --theme(--text-base); font-weight: 600; }
+  a { color: var(--accent-ink); }
+  code { font-family: var(--mono); font-size: --theme(--text-sm); background: var(--gray-soft); padding: 1px --theme(--spacing); border-radius: --theme(--radius-xs); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  abbr[title] { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 2px; cursor: help; }
+  button { font: inherit; color: inherit; }
+}

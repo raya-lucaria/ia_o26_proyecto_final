@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requisitos-arena.txt .
+RUN pip install --no-cache-dir -r requisitos-arena.txt && mkdir partidas && chown 1000:1000 partidas
+COPY orquestador orquestador
+COPY contratos contratos
+COPY escenarios escenarios
+COPY agentes agentes
+COPY ctf_ad ctf_ad
+COPY compose.yaml compose.ad.yaml compose.laboratorio.yaml ./
+COPY panel.py lanzador.py modelo_mock.py pruebas_arena.py pruebas_red.py pruebas_lanzador.py ./
+USER 1000:1000

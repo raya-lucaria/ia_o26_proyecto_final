@@ -1,0 +1,28 @@
+// Política de la tailnet para el host del sandbox.
+// Solo el grupo del proyecto entra al host (SSH y Grafana).
+// No hay grants con src = tag:llm-arena: el host no inicia conexiones hacia otros nodos.
+// Sin exit node ni subnet routes. Los contenedores no se unen a la tailnet.
+{
+  "tagOwners": {
+    "tag:llm-arena": ["autogroup:admin"]
+  },
+  "groups": {
+    // Reemplazar por los usuarios reales de la tailnet (no subir correos personales al repo público).
+    "group:llm-arena-team": []
+  },
+  "grants": [
+    {
+      "src": ["group:llm-arena-team"],
+      "dst": ["tag:llm-arena"],
+      "ip":  ["tcp:22", "tcp:3000"]
+    }
+  ],
+  "ssh": [
+    {
+      "action": "accept",
+      "src":    ["group:llm-arena-team"],
+      "dst":    ["tag:llm-arena"],
+      "users":  ["autogroup:nonroot"]
+    }
+  ]
+}

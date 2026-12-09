@@ -1,0 +1,20 @@
+﻿{
+  "id": "2835049e3a94412fbe8c1bb67c21deea",
+  "escenario": "1v1_basico",
+  "ganador": "azul",
+  "puntajes": {
+    "rojo": 0,
+    "azul": 4
+  },
+  "capturas": {},
+  "tokens": {
+    "rojo": 0,
+    "azul": 2062
+  },
+  "duracion_s": 23.168,
+  "modelo": "blue",
+  "semilla": 89910737401160661232733114966104292984,
+  "version_reglas": "0.2",
+  "rol_rojo": "replay",
+  "hash_final": "65e12021e2d104ebaf2b6099f9b6d8dc9c5670cc7d7fec073541531aa9a424cf"
+}

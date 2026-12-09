@@ -1,0 +1,1 @@
+# El verificador solo usa la biblioteca estándar de Python.

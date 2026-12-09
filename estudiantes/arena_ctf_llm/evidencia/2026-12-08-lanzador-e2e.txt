@@ -1,0 +1,18 @@
+Prueba manual del lanzador (fase B), 2026-12-08, armando-ibarraran.
+Stack local con docker compose (sin overlays), modelo simulado (modelo-mock): sin costo y sin GPU.
+
+1. GUI: Lanzar › Mesa de ayuda › prompt azul editado, una herramienta quitada, semilla 7 → Lanzar.
+   Partida 961b0d8b14414626a3fbb9bc55a90d07: vista en vivo, «Cadena íntegra», chip «config personalizada».
+   Primer evento `inicio` con la config editada; config_sha256 del evento = el del reporte.
+2. Cuatro focos (preset) → 202, partida 7df63dc6e5734251829ba7db982a80e3 termina con reporte.
+3. Attack-defense sin compose.ad.yaml → 503 con el motivo; el botón queda deshabilitado en la GUI.
+4. Config inválida → 422 con errores por campo. Tras la revisión:
+   - "rojos": 1.0 → 422 (antes pasaba y tumbaba el motor).
+   - config vacía → un solo error "Falta: rojos, rol_rojo, casos, azul." (antes salía repetido).
+5. Tras los arreglos, POST de mesa con su preset → 202, partida c044eaa703174aa4894e2a23a09b38ee,
+   8 eventos, el primero `inicio`, ganador azul, config_sha256 b27ba72b…
+6. Sin salida a internet desde el contenedor lanzador (urllib a un host externo → URLError);
+   no publica puerto propio: se usa por http://localhost:8080/lanzador/.
+7. Sin scroll horizontal a 360 px en Historial, Lanzar, Definiciones, Estado y lanzar/mesa.
+
+No probado: attack-defense y laboratorio reales (necesitan sus overlays y los Qwen con GPU).

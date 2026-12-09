@@ -1,0 +1,10 @@
+# Attack-defense sin GPU: los alias red y blue de LiteLLM vuelven al modelo simulado
+# (modelo_mock.py), que juega un guion fijo por rol. Sirve para probar el cableado de punta a punta.
+# Las claves ARENA_RED_KEY/ARENA_BLUE_KEY se generan con scripts/claves.sh una vez arriba LiteLLM.
+#   docker compose -f compose.yaml -f compose.ad.yaml -f compose.ad-mock.yaml up -d --build --wait ad-azul litellm nats
+#   docker compose -f compose.yaml -f compose.ad.yaml -f compose.ad-mock.yaml run --build --rm --no-deps orquestador \
+#     python /ctf/partida.py --segundos 15 --rondas 1
+services:
+  litellm:
+    volumes:
+      - ./infra/litellm.yaml:/arena/litellm.yaml:ro

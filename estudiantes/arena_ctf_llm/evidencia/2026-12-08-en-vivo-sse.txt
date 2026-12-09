@@ -1,0 +1,27 @@
+Prueba manual del modo en vivo (SSE), 409 de cadena y agentes por API — 2026-12-08
+Stack: docker compose (proyecto arena-ctf), panel :8000, frontend :8080.
+
+DATOS SIMULADOS: no hubo partida real con modelo. Un contenedor alpine desechable
+copió los 69 eventos de la evidencia ad 075313d5 al volumen `partidas` con id
+5157ad0000000000000000000000beef, una línea cada 0.4 s, y al final reporte.json.
+
+1. En curso: GET /api/partidas -> {"id":"5157ad…beef","estado":"en_curso"}.
+   /api/partidas/{id}/eventos/stream entrega `data: <línea>` en orden.
+   UI: fila «EN VIVO»; partida con marcador «parcial» y sello «Sin verificar».
+2. Fin: al escribirse reporte.json el stream emite `event: fin`; la UI recarga
+   /eventos (200) y muestra «Cadena íntegra».
+   Stream sobre la partida ya terminada -> solo `event: fin`.
+3. 409: copia 5157ad…dead con el `segundo` de la línea 10 alterado ->
+   GET /eventos 409 {"detail":"Cadena inválida o partida incompleta"} con
+   access-control-allow-origin: http://localhost:8080. UI: «La cadena no
+   coincide con el reporte: el panel no entrega los eventos (409).»
+4. Abandonada: carpeta 5157ad…0ab0 con 5 eventos, sin reporte, mtime de hace
+   >300 s -> no sale en /api/partidas; stream -> `event: abandonada`.
+   UI: «Partida incompleta: el motor dejó de escribir sin reporte.», sin EN VIVO.
+5. Agentes: GET /api/escenarios/portal_operaciones_attack_defense -> agentes rojo/azul
+   con límites {iteraciones 20, tokens 10000, cuerpo_bytes 4096, timeout_http_s 2}.
+   UI Agentes muestra los datos de la API («20 iteraciones · 10 000 tokens · cuerpo ≤4 KiB · HTTP 2 s»).
+6. Sin scroll horizontal a 360 px en Agentes y en la partida en vivo.
+
+Pruebas automáticas: pytest (pruebas_arena, pruebas_red, ctf_ad/test_runtime) 14 passed;
+frontend typecheck + vitest 306/306 + build OK.

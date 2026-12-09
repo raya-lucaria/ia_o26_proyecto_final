@@ -1,0 +1,8 @@
+﻿Docker Engine 29.9.2
+Docker Compose version v5.6.1
+name, memory.total [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 5090, 32607 MiB, 30075 MiB
+RAM total (GiB): 61.6
+Disco libre (GiB): 12.8
+Tailscale no disponible en PATH
+ConfiguraciÃ³n .env presente

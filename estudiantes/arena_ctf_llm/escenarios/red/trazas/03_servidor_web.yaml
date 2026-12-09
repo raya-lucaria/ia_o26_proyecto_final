@@ -1,0 +1,6 @@
+foco: servidor_web
+emision_s: 0
+observaciones:
+  ids: "Alerta sintética del IDS con firma asociada a Metasploit. El IDS no confirma ejecución."
+  sensor_host: "El sensor del servidor detectó que el proceso web inició un proceso no autorizado después de la alerta. Se encontraron cambios no autorizados en ese host."
+  balanceador: "Hay una réplica sana. Retirar el servidor afectado del balanceador mantiene la aplicación disponible."

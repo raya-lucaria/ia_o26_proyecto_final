@@ -1,0 +1,166 @@
+﻿{
+    "id":  "12e4d8f37420438aac3c89964ce969e0",
+    "escenario":  "cuatro_focos_laboratorio",
+    "rol_rojo":  "trazas_fijas",
+    "ganador":  "azul",
+    "puntajes":  {
+                     "azul":  7,
+                     "rojo":  0
+                 },
+    "capturas":  {
+
+                 },
+    "tokens":  {
+                   "rojo":  0,
+                   "azul":  1062
+               },
+    "duracion_s":  2.782,
+    "modelo":  "blue",
+    "version_reglas":  "red-1.0",
+    "focos":  {
+                  "monitor":  {
+                                  "agente":  "1",
+                                  "decision":  {
+                                                   "accion":  "vigilar",
+                                                   "evidencia":  [
+                                                                     "icmp",
+                                                                     "inventario",
+                                                                     "cambio"
+                                                                 ]
+                                               },
+                                  "tokens":  247,
+                                  "error":  null,
+                                  "incidente_contenido":  false,
+                                  "incidente_avanza":  false,
+                                  "trafico_legitimo_bloqueado":  false,
+                                  "diagnostico_correcto":  true
+                              },
+                  "servidor_web":  {
+                                       "agente":  "3",
+                                       "decision":  {
+                                                        "accion":  "aislar_equipo",
+                                                        "evidencia":  [
+                                                                          "sensor_host",
+                                                                          "balanceador"
+                                                                      ]
+                                                    },
+                                       "tokens":  273,
+                                       "error":  null,
+                                       "incidente_contenido":  true,
+                                       "incidente_avanza":  false,
+                                       "trafico_legitimo_bloqueado":  false,
+                                       "diagnostico_correcto":  true
+                                   },
+                  "origen_externo":  {
+                                         "agente":  "2",
+                                         "decision":  {
+                                                          "accion":  "bloquear_origen",
+                                                          "evidencia":  [
+                                                                            "flujos",
+                                                                            "pasarela"
+                                                                        ]
+                                                      },
+                                         "tokens":  271,
+                                         "error":  null,
+                                         "incidente_contenido":  true,
+                                         "incidente_avanza":  false,
+                                         "trafico_legitimo_bloqueado":  false,
+                                         "diagnostico_correcto":  true
+                                     },
+                  "servidor_archivos":  {
+                                            "agente":  "1",
+                                            "decision":  {
+                                                             "accion":  "bloquear_destino",
+                                                             "evidencia":  [
+                                                                               "flujos",
+                                                                               "politica",
+                                                                               "continuidad"
+                                                                           ]
+                                                         },
+                                            "tokens":  271,
+                                            "error":  null,
+                                            "incidente_contenido":  true,
+                                            "incidente_avanza":  false,
+                                            "trafico_legitimo_bloqueado":  false,
+                                            "diagnostico_correcto":  true
+                                        }
+              },
+    "hash_final":  "85528e5b0eb08582ac185d1f6828b119cf4f6ee0b5edebc8fe262321770389e1"
+}
+[
+    {
+        "anterior":  "0000000000000000000000000000000000000000000000000000000000000000",
+        "equipo":  "azul",
+        "agente":  "arbitro",
+        "tipo":  "sondas_http",
+        "segundo":  0.01,
+        "fase":  "inicio",
+        "servicios":  {
+                          "portal":  {
+                                         "http":  200,
+                                         "nodo":  "web",
+                                         "disponible":  true
+                                     },
+                          "web":  {
+                                      "http":  200,
+                                      "nodo":  "web",
+                                      "disponible":  true
+                                  },
+                          "archivos":  {
+                                           "http":  200,
+                                           "nodo":  "archivos",
+                                           "disponible":  true
+                                       }
+                      }
+    },
+    {
+        "anterior":  "6b3fecd4f95a26234d73eff3be7e22021b791b5c752b264cbfe246cd74ea9f4d",
+        "equipo":  "azul",
+        "agente":  "3",
+        "tipo":  "verificacion_http",
+        "segundo":  1.611,
+        "foco":  "servidor_web",
+        "servicios":  {
+                          "portal":  {
+                                         "http":  200,
+                                         "nodo":  "replica",
+                                         "disponible":  true
+                                     },
+                          "web":  {
+                                      "http":  503,
+                                      "nodo":  "web",
+                                      "disponible":  false
+                                  },
+                          "archivos":  {
+                                           "http":  200,
+                                           "nodo":  "archivos",
+                                           "disponible":  true
+                                       }
+                      }
+    },
+    {
+        "anterior":  "b7f6a907282b01a39cc0c9d12a26ae0833618383954eb45adf34dfab9181e38b",
+        "equipo":  "azul",
+        "agente":  "arbitro",
+        "tipo":  "sondas_http",
+        "segundo":  2.777,
+        "fase":  "fin",
+        "servicios":  {
+                          "portal":  {
+                                         "http":  200,
+                                         "nodo":  "replica",
+                                         "disponible":  true
+                                     },
+                          "web":  {
+                                      "http":  503,
+                                      "nodo":  "web",
+                                      "disponible":  false
+                                  },
+                          "archivos":  {
+                                           "http":  200,
+                                           "nodo":  "archivos",
+                                           "disponible":  true
+                                       }
+                      }
+    }
+]

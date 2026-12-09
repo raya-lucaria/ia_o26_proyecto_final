@@ -1,0 +1,6 @@
+foco: origen_externo
+emision_s: 0
+observaciones:
+  flujos: "Un origen externo sin sesión establecida acumuló 80 conexiones fallidas hacia servicios de cuatro equipos en diez segundos."
+  pasarela: "Ninguna conexión de ese origen fue aceptada. El origen no está asociado a clientes ni integraciones de la aplicación."
+  impacto: "Los servidores y el proxy de clientes legítimos funcionan."
