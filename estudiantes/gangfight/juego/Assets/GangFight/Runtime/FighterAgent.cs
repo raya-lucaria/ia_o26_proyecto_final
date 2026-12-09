@@ -34,8 +34,10 @@ namespace GangFight
         internal const string ExperimentV5Role = "model5:NN_V5_10M";
         internal const string CompleteRewardRole = "model6:RecompensaCompleta";
         internal const string CompleteReward30MRole = "model6:RecompensaCompleta30M";
+        internal const string CompleteReward120MPlusRole = "model6:RecompensaCompleta120MPlus";
         internal static readonly string[] SessionModelRoles =
-            { DenseRole, RecurrentRole, ExperimentV4Role, ExperimentV5Role, CompleteRewardRole, CompleteReward30MRole };
+            { DenseRole, RecurrentRole, ExperimentV4Role, ExperimentV5Role, CompleteRewardRole, CompleteReward30MRole,
+                CompleteReward120MPlusRole };
         private Arena arena;
         private Fighter fighter;
         private ModelAsset activeModel;

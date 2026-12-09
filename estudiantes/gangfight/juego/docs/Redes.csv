@@ -10,6 +10,7 @@ Assets/GangFight/Resources/Policies/V4/NN_V4_10M.onnx,NN V4 (526 entradas),sí,3
 Assets/GangFight/Resources/Policies/V4/OZY_NN.onnx,NN V4 (526 entradas),sí,3239207,,adc5fcc55accd9eca33e5e59120a30385efb24a6f159d2a92bd9ab57a25daa80
 Assets/GangFight/Resources/Policies/V5/NN_V5_10M.onnx,NN V5 (565 entradas),sí,3319079,,77fee30503700a507994c9c137e2fdf33bddb8e0eb3541152dd6e6ff5f450e23
 Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx,LSTM V6 (566 entradas),sí,3558715,,4a989d612b774455372a5e412de95c3f27881a6c42f0cb2cdb74579608640e02
+Assets/GangFight/Resources/Policies/V6/RecompensaCompleta120MPlus.onnx,LSTM V6 (566 entradas),sí,3558715,,b625229abaa7311085c1e12357bdd9ef8bbdc82ceeb1b810b287c677d9749fcf
 Assets/GangFight/Resources/Policies/V6/RecompensaCompleta30M.onnx,LSTM V6 (566 entradas),sí,3558715,,b6e243a9203af030b18b3717fa4992f2e16d9e7ab715d429f959a0e490dd2d61
 results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1
 results/benchmark-baseline-clean/128x2-a1/GangFightFighterV3/GangFightFighterV3-24642.onnx,"V3 (86 entradas, interfaz retirada)",no,140663,results/benchmark-t1-free/128x2-a1/GangFightFighterV3.onnx,b3bc1ad2adf85aa131e0b952aa686cbe684990ef3197ed8ca1b3001fd62843f1

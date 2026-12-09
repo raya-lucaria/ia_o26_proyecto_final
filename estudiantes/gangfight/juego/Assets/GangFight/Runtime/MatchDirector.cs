@@ -53,6 +53,7 @@ namespace GangFight
             FighterAgent.ExperimentV5Role => "NN V5 +10 M",
             FighterAgent.CompleteRewardRole => "Recompensa completa",
             FighterAgent.CompleteReward30MRole => "Recompensa completa +30 M",
+            FighterAgent.CompleteReward120MPlusRole => "NN recompensa completa 120 M+",
             _ => role.Substring(role.IndexOf(':') + 1)
         };
 
@@ -61,7 +62,8 @@ namespace GangFight
             FighterAgent.LstmRole or FighterAgent.RecurrentRole => "Red recurrente",
             FighterAgent.ExperimentV4Role => "Control · 526 entradas",
             FighterAgent.ExperimentV5Role => "Objetos · 565 entradas",
-            FighterAgent.CompleteRewardRole or FighterAgent.CompleteReward30MRole => "Red recurrente · 566 entradas",
+            FighterAgent.CompleteRewardRole or FighterAgent.CompleteReward30MRole or
+                FighterAgent.CompleteReward120MPlusRole => "Red recurrente · 566 entradas",
             _ => "Red densa"
         };
 
