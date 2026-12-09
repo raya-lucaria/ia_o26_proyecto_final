@@ -78,10 +78,10 @@ namespace GangFight
         // Bots de reglas con genes evolucionados (algoritmo genético), cada uno con su genoma en Resources/Genomes.
         internal static readonly (string Role, string Name, string Hint)[] GeneticRivals =
         {
-            ("genetic:Duelo", "Genético duelo", "Genes evolucionados para el 1 vs 1"),
+            // Los demás genomas (Duelo, S45g400...) siguen disponibles por rol, p. ej. --gf-seats genetic:Duelo.
             ("genetic:Grupo", "Genético grupo", "Genes evolucionados para 3 y 4"),
-            ("genetic:S45g400", "Genético S45", "Física de pelea; el mejor en peleas de 3 y 4"),
-            ("genetic:S46g300", "Genético S46", "Noquea, lanza y saca; el mejor en duelos"),
+            ("genetic:S46g300", "Genético S46", "Noquea, lanza y saca; el campeón"),
+            ("genetic:S48", "Genético S48", "Desde cero: el que más noquea y lanza"),
         };
 
         // Jaguar, la red campeona, se presenta en el selector igual que los rivales con nombre propio.

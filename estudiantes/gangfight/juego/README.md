@@ -180,7 +180,7 @@ Los pesos de la semilla 41 se eligieron dentro de este perfil por validación. E
 
 ## Bot genético: reglas con genes evolucionados
 
-Los lugares de CPU incluyen cuatro bots entrenados con un algoritmo genético: **Genético duelo** (`genetic:Duelo`), **Genético grupo** (`genetic:Grupo`), **Genético S45** (`genetic:S45g400`) y **Genético S46** (`genetic:S46g300`). No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras.
+El selector de rivales incluye tres bots entrenados con un algoritmo genético: **Genético grupo** (`genetic:Grupo`), **Genético S46** (`genetic:S46g300`), el campeón, y **Genético S48** (`genetic:S48`), el que más noquea y lanza. No son redes neuronales. Cada uno es un genoma de 15 genes y 8 maniobras. **Genético duelo** (`genetic:Duelo`) y **Genético S45** (`genetic:S45g400`) salieron del selector, pero siguen disponibles por su rol, por ejemplo con `--gf-seats`.
 
 - **Genes base:** ajustan reglas parecidas a las de `chase` y `edge`, como a qué distancia agarrar o atacar, cuánto margen dejar al borde, el ritmo de patadas, cabezazos y puñetazos, y cuánto sostener un agarre.
 - **Maniobras:** cada una es una secuencia corta de controles con su condición de disparo (distancia, en el aire o en el suelo, rival en KO, cerca del borde, agarrando) y su probabilidad.
@@ -259,6 +259,40 @@ El mejor genoma de toda la corrida salió en la generación 71 con suerte (16 ro
 | `brawler:1` + `NN18860266` + `brawler:2` (4, no vistos) | **51 %** (41–61) | 34 % (25–44) |
 
 S46 completa 0,59 combos de noqueo, lanzamiento y fuera por ronda, contra 0,41 de S45 (+44 %), y agota el tiempo en la mitad de rondas que S45 (13 contra 29 de 800). Noquea menos (1,2 contra 2,1 por ronda), pero aprovecha mejor cada noqueo. Gana más duelos y pierde en peleas de 4: la agresividad lo expone cuando hay varios rivales. Por eso quedan los dos.
+
+### Genético S47 y S48: castigar que lo noqueen
+
+S46 se exponía mucho: para buscar el combo dejaba que lo noquearan. Dos corridas más intentaron corregirlo. Ambas usaron la física de pelea y un *fitness* que castiga cada noqueo recibido. También bajaron los bonos de combate: lanzar +0,03, noquear +0,04, noquear y sacar +0,1, y noquear, lanzar y sacar +0,2. Las dos usaron la rutina de cargar y lanzar de la CPU difícil (`-CpuToss`): al cargar a un rival con las dos manos, el genético la usaba. V5, el rival más caro, solo aparecía en su duelo y en un trío (`-SparseLast`).
+
+- **S47** partió de S45 y corrió 320 generaciones contra `brawler:1`, `brawler:2`, `brawler:3` y V5. Usó la versión 6 de las reglas: −0,1 por noqueo recibido, con un tope de −0,3 por ronda. Su mejor corte fue el de la generación 100.
+- **S48** partió de cero, desde `chase` y `edge`, con el castigo doble de la versión 7: −0,2 por noqueo, con un tope de −0,6. Sus rivales fueron `brawler:2`, `brawler:3`, S46 y V5. Corrió 837 generaciones. Aprendió a lanzar hasta después de la 600. **Genético S48** es su corte de la generación 800 sin la rutina de la CPU: así lanza con sus propias maniobras. En 446 rondas ganó lo mismo con y sin la rutina.
+
+**Análisis global.** Todos los genéticos pelearon contra los bots y redes del equipo, y todos contra todos, con 75 rondas por enfrentamiento: 7965 rondas, sin ventilador, semilla 777001 y física de pelea.
+
+| Genético | Contra bots y redes | Todos contra todos | Noqueos por ronda | Lanzamientos por ronda |
+| --- | --- | --- | --- | --- |
+| **S46** (`S46g300`) | **56,7 %** | **66 %** | 1,30 | 4,30 |
+| S47 (corte 100) | 54,8 % | 62 % | 1,59 | 1,75 |
+| S47 (corte 25) | 52,5 % | 57 % | 1,26 | 2,39 |
+| S45 (`S45g400`) | 44,7 % | 47 % | 1,84 | 3,70 |
+| **S48** (corte 800, sin la rutina) | 43,5 % | 43 % | **2,27** | 3,23 |
+| S48 (corte 230) | 42,6 % | 45 % | 1,63 | 0,32 |
+| Grupo | 41,4 % | 40 % | 1,62 | 0,51 |
+| S48 (corte 186) | 37,2 % | 44 % | 1,11 | 0,68 |
+| Duelo | 25,0 % | 43 % | 1,13 | 0,43 |
+
+S46 sigue siendo el campeón. Le gana a todos los genéticos, aunque contra S47 (corte 100) apenas: 53 a 47. La forma principal de perder es que lo lancen fuera, y S46 es el que mejor lo resiste. Nadie le gana a Jaguar (0–8 %).
+
+![Victorias por rival](docs/genetico/victorias.png)
+![Todos contra todos](docs/genetico/todos_contra_todos.png)
+![Cómo pierde cada genético](docs/genetico/fallas.png)
+
+Para repetir el análisis, copia los genomas de `training/evolution/genomas/` y de `Assets/GangFight/Resources/Genomes/` en `builds/Windows-training/Genomes/`. Al de S48 cópialo también como `S48g800sin.json`. Después corre:
+
+```powershell
+python training/evaluation/genetico_global.py --repo . --player builds/Windows-training/GangFight.exe --output results/analisis-global
+python training/evaluation/plot_genetico_global.py results/analisis-global/analisis.json
+```
 
 ### Entrenar el genético
 
