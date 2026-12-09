@@ -1,33 +1,53 @@
-# Compilar y abrir GangFight en otra computadora
+# Compilar para Docker y ejecutar sin instalar Unity
 
-## Camino recomendado: Unity en la computadora del profesor
+El objetivo de entrega es que quien prueba el juego solo necesite **Docker**, sin instalar Unity Hub, Unity Editor, Python ni herramientas de entrenamiento en su computadora.
 
-1. Descargar o clonar la rama `alpha-temp` de `https://github.com/ozycepeda/GangFight` (después de integrar su PR bastará `main`). En una clonación existente guardar primero el trabajo propio, cambiar a la rama y ejecutar `git pull --ff-only`.
-2. Instalar Unity Hub y el Editor **6000.3.18f1**, indicado en `ProjectSettings/ProjectVersion.txt`. Añadir el soporte de compilación del sistema de destino desde las instalaciones del Hub.
-3. En Hub, **Add / Añadir proyecto desde disco** y seleccionar la carpeta que contiene `Assets`, `Packages` y `ProjectSettings`. Abrirla con esa versión. Esperar la importación de paquetes y la compilación de scripts.
-4. Para probar sin exportar: **GangFight → Abrir arena jugable**, pulsar Play y hacer clic dentro de Game. Para AlphaTemp elegir **Plataforma**, dos luchadores (los otros lugares vacíos) y la CPU **AlphaTemp**. No necesita Python, entrenador, GPU de IA ni descargar pesos adicionales: los dos modelos van en Resources.
-5. Para generar una aplicación, usar el menú según el equipo donde se jugará:
+## Entrega recomendada: imagen con el juego ya compilado
 
-| Destino | Menú | Salida |
+El proyecto se compila una vez en la máquina de desarrollo o en CI. El resultado se incorpora a una imagen de ejecución. Quien recibe la imagen descarga y ejecuta el contenedor; no compila Unity ni necesita activar el Editor.
+
+Hay que distinguir dos operaciones:
+
+| Operación | Contenido necesario | Qué necesita quien lo ejecuta |
 |---|---|---|
-| Windows de 64 bits | GangFight → Compilar → Windows | `builds/Windows/GangFight.exe` |
-| macOS Apple Silicon | GangFight → Compilar → macOS | `builds/macOS/GangFight.app` |
-| Linux de 64 bits | GangFight → Compilar → Linux jugable | `builds/Linux-play/GangFight.x86_64` |
+| Construir una imagen con un ejecutable ya compilado | Dockerfile y carpeta completa de la compilación Linux | Docker; el ejecutable debe entregarse previamente |
+| Ejecutar una imagen ya preparada | Imagen de ejecución que incluye el juego | Docker; no Unity Editor |
+| Compilar el proyecto desde `Assets`, `Packages` y `ProjectSettings` dentro de Docker | Imagen con Unity Editor 6000.3.18f1, módulo del destino y activación válida | Docker y la configuración de activación; el Editor se descarga dentro de la imagen |
 
-Para Windows y Linux hay que distribuir **la carpeta completa** de la compilación, incluidos datos, bibliotecas y ejecutable; un `.exe` solo no basta. En macOS se distribuye el paquete `.app` completo. Una compilación para un sistema no funciona automáticamente en otro. El menú macOS actual genera ARM64: para un Mac Intel se necesita ajustar y verificar ese destino antes de compilar.
+Para cumplir el objetivo de **no descargar el Editor en la computadora de destino**, se recomienda entregar la imagen de ejecución ya preparada. Encapsular el Editor en Docker evita instalarlo directamente en el host, pero no elimina su descarga ni su activación.
 
-La compilación requiere el Editor instalado y activado. El tiempo depende de la computadora, de la primera importación y del destino; no se promete un tiempo fijo.
+## Ver y jugar
 
-## Qué hace el Docker existente
+Un contenedor Linux no abre automáticamente una ventana del juego en el escritorio de Windows o macOS. Para usar únicamente Docker y el navegador, la entrega debe incluir además una pantalla virtual y un acceso web al escritorio (por ejemplo noVNC). El juego corre dentro del contenedor y el navegador muestra su pantalla y envía teclado/ratón: es visualización remota local, no una compilación Unity WebGL ni multijugador.
 
-Sí existe [`training/docker/Dockerfile`](../training/docker/Dockerfile). Parte de Python y contiene `mlagents-learn`; **no contiene Unity Editor y no compila el proyecto**. Su etapa `gangfight` copia una compilación Linux ya existente desde `builds/Linux/`. Además, `.dockerignore` excluye los scripts y assets de Unity del contexto de esa imagen.
+La alternativa es una compilación WebGL servida por un contenedor HTTP, que ejecutaría el juego en el navegador. Es un artefacto distinto; alojar una compilación nativa en HTTP no la convierte en WebGL.
 
-Ese contenedor sirve para entrenar o evaluar sin gráficos un jugador Linux que ya se construyó con **GangFight → Compilar → Linux para entrenamiento**. No es el camino recomendado para mostrar el juego interactivo al profesor, ni convierte una compilación Linux en una aplicación de Windows o macOS.
+Un contenedor de pruebas sin gráficos no sirve como demostración visual. Tampoco un jugador Linux dentro de Docker se convierte en un `.exe` de Windows o un `.app` de macOS.
 
-Si el profesor sí quiere el entrenador en Docker, primero debe compilar ese jugador Linux y después, desde la raíz del repo:
+## Qué está disponible actualmente
+
+El repo ya incluye [`training/docker/Dockerfile`](../training/docker/Dockerfile). Contiene Python y `mlagents-learn`, y su etapa `gangfight` copia el jugador desde `builds/Linux/`. **No contiene Unity Editor, no compila el código fuente y no incluye una pantalla web del juego.** `.dockerignore` excluye los scripts y assets de Unity de ese contexto.
+
+Ese flujo sigue siendo válido para entrenamiento con una compilación Linux previamente entregada:
 
 ```sh
 docker build --platform linux/amd64 -f training/docker/Dockerfile -t gangfight:local .
 ```
 
-La ejecución en AMD64 de un Mac ARM requiere emulación y el README registra una limitación previa de Mono en ese escenario. Para jugar en clase, usar el Editor o la aplicación nativa evita esa ruta. No se construyó ni ejecutó la imagen Docker como parte de esta publicación; se verificaron su contenido y sus requisitos.
+El comando requiere que exista `builds/Linux/GangFight.x86_64` junto con sus archivos de datos. Esa carpeta no se obtiene solamente con clonar el repo. No se publica aquí un comando `docker pull` para una imagen jugable inexistente.
+
+## Preparación de la entrega en desarrollo o CI
+
+1. Compilar el código actualizado con los dos recursos de AlphaTemp incluidos. El menú **GangFight → Compilar → Linux jugable** genera `builds/Linux-play/`; el menú Linux para entrenamiento genera `builds/Linux/`.
+2. Conservar la carpeta completa del jugador, no solo el ejecutable.
+3. Empaquetarla en una imagen Linux de ejecución. Si se requiere juego visual desde cualquier sistema con Docker, añadir pantalla virtual, renderizado y acceso web; publicar el puerto únicamente en `127.0.0.1` para una demostración local.
+4. Verificar arranque, controles y una partida en la arquitectura de destino antes de distribuir la imagen. La versión x86-64 requiere emulación en Apple Silicon; el README registra una limitación anterior de Mono en esa combinación.
+5. Entregar la imagen como archivo de Docker o publicarla en un registro, junto con su comando de ejecución y su versión. Quien la recibe solo necesita Docker y, para la opción visual web, un navegador.
+
+**Estado verificado:** el Docker de entrenamiento existe; la imagen de ejecución visual de AlphaTemp todavía no está construida ni publicada. En el Mac de desarrollo se verificaron los módulos Mac y Web del Editor, sin Linux Build Support, y no se encontró el comando Docker. No se ha probado un contenedor jugable. Este documento describe la entrega requerida y no afirma que ya funcione.
+
+## Si se necesita compilar desde fuente con Docker
+
+GameCI publica imágenes `unityci/editor` especializadas para compilación por línea de comandos. Se necesita una imagen que corresponda a Unity 6000.3.18f1 y al destino, y una activación compatible. Los requisitos del contenedor son distintos de los del jugador final; no se deben incorporar cuentas, contraseñas ni archivos de licencia a la imagen distribuida.
+
+Fuentes: [imágenes de Unity para Docker de GameCI](https://game.ci/docs/docker/docker-images/) y [activación del Editor en GameCI](https://game.ci/docs/github/activation/).
