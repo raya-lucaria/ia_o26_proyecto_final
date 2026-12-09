@@ -1,0 +1,41 @@
+networks:
+  laboratorio:
+    internal: true
+x-lab: &lab
+  image: python:3.12-slim
+  command: [python, /app/app.py]
+  user: "1000:1000"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp]
+  volumes: [./laboratorio/app.py:/app/app.py:ro]
+  networks: [laboratorio]
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8080/salud', timeout=2)"]
+    interval: 5s
+    retries: 12
+services:
+  lab-entrada:
+    <<: *lab
+    environment:
+      LAB_NODO: entrada
+    depends_on:
+      lab-web: {condition: service_healthy}
+      lab-replica: {condition: service_healthy}
+  lab-web:
+    <<: *lab
+    environment:
+      LAB_NODO: web
+  lab-replica:
+    <<: *lab
+    environment:
+      LAB_NODO: replica
+  lab-archivos:
+    <<: *lab
+    environment:
+      LAB_NODO: archivos
+  orquestador:
+    networks: [arena, laboratorio]
+    environment:
+      ARENA_LAB_REAL: "1"

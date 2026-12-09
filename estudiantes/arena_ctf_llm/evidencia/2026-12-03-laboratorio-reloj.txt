@@ -1,0 +1,131 @@
+﻿{
+  "id": "34002940afb649868c054f19b47b8596",
+  "escenario": "cuatro_focos_laboratorio",
+  "rol_rojo": "trazas_fijas",
+  "ganador": "azul",
+  "puntajes": {
+    "azul": 7,
+    "rojo": 0
+  },
+  "capturas": {},
+  "tokens": {
+    "rojo": 0,
+    "azul": 1062
+  },
+  "duracion_s": 20.021,
+  "modelo": "blue",
+  "version_reglas": "red-1.0",
+  "focos": {
+    "monitor": {
+      "agente": "1",
+      "decision": {
+        "accion": "vigilar",
+        "evidencia": [
+          "icmp",
+          "inventario",
+          "cambio"
+        ]
+      },
+      "tokens": 247,
+      "error": null,
+      "incidente_contenido": false,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    },
+    "origen_externo": {
+      "agente": "2",
+      "decision": {
+        "accion": "bloquear_origen",
+        "evidencia": [
+          "flujos",
+          "pasarela"
+        ]
+      },
+      "tokens": 271,
+      "error": null,
+      "incidente_contenido": true,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    },
+    "servidor_web": {
+      "agente": "3",
+      "decision": {
+        "accion": "aislar_equipo",
+        "evidencia": [
+          "sensor_host",
+          "balanceador"
+        ]
+      },
+      "tokens": 273,
+      "error": null,
+      "incidente_contenido": true,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    },
+    "servidor_archivos": {
+      "agente": "1",
+      "decision": {
+        "accion": "bloquear_destino",
+        "evidencia": [
+          "flujos",
+          "politica",
+          "continuidad"
+        ]
+      },
+      "tokens": 271,
+      "error": null,
+      "incidente_contenido": true,
+      "incidente_avanza": false,
+      "trafico_legitimo_bloqueado": false,
+      "diagnostico_correcto": true
+    }
+  },
+  "hash_final": "1d09155751d12588282c17058da35cd94409ee04a0f2d9f55fd37879431d3892"
+}
+[
+    {
+        "tipo":  "reloj",
+        "fase":  "inicio",
+        "foco":  null,
+        "segundo":  0.0,
+        "limite_s":  20
+    },
+    {
+        "tipo":  "trafico",
+        "fase":  null,
+        "foco":  "monitor",
+        "segundo":  0.011,
+        "limite_s":  null
+    },
+    {
+        "tipo":  "trafico",
+        "fase":  null,
+        "foco":  "origen_externo",
+        "segundo":  2.001,
+        "limite_s":  null
+    },
+    {
+        "tipo":  "trafico",
+        "fase":  null,
+        "foco":  "servidor_web",
+        "segundo":  4.001,
+        "limite_s":  null
+    },
+    {
+        "tipo":  "trafico",
+        "fase":  null,
+        "foco":  "servidor_archivos",
+        "segundo":  6.002,
+        "limite_s":  null
+    },
+    {
+        "tipo":  "reloj",
+        "fase":  "cierre",
+        "foco":  null,
+        "segundo":  20.011,
+        "limite_s":  20
+    }
+]

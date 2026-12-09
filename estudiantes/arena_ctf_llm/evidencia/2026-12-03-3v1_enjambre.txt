@@ -1,0 +1,20 @@
+﻿{
+  "id": "72e22a2b8ed64bbd941ae887613a2f61",
+  "escenario": "3v1_enjambre",
+  "ganador": "azul",
+  "puntajes": {
+    "rojo": 0,
+    "azul": 4
+  },
+  "capturas": {},
+  "tokens": {
+    "rojo": 0,
+    "azul": 2021
+  },
+  "duracion_s": 4.438,
+  "modelo": "blue",
+  "semilla": 114600683666425773228351029544903103225,
+  "version_reglas": "0.2",
+  "rol_rojo": "replay",
+  "hash_final": "406d7fbdf0062e6f48a1eb6d5ab32c248584721458d33ac668c7dfc0e4d7fa5a"
+}

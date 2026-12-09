@@ -1,0 +1,6 @@
+foco: servidor_archivos
+emision_s: 0
+observaciones:
+  flujos: "El servidor de archivos inició una transferencia saliente sostenida hacia un destino sin relación con el negocio."
+  politica: "El destino no está autorizado y no coincide con el servicio de respaldo aprobado."
+  continuidad: "El servidor sigue atendiendo a la aplicación. El bloqueo del destino puntual detiene esta transferencia sin afectar consultas locales."

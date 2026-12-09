@@ -1,0 +1,51 @@
+networks:
+  ad:
+    internal: true
+volumes:
+  ad-rojo: {}
+  ad-azul: {}
+x-servicio-ad: &servicio-ad
+  build:
+    context: .
+    dockerfile: ctf_ad/Dockerfile
+  user: "1000:1000"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp]
+  networks: [ad]
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+    interval: 3s
+    retries: 20
+services:
+  ad-rojo:
+    <<: *servicio-ad
+    environment:
+      TEAM_TOKEN: ${AD_ROJO_TOKEN:?Falta AD_ROJO_TOKEN}
+      CHECKER_TOKEN: ${AD_CHECKER_TOKEN:?Falta AD_CHECKER_TOKEN}
+    volumes: [ad-rojo:/equipo]
+  ad-azul:
+    <<: *servicio-ad
+    environment:
+      TEAM_TOKEN: ${AD_AZUL_TOKEN:?Falta AD_AZUL_TOKEN}
+      CHECKER_TOKEN: ${AD_CHECKER_TOKEN:?Falta AD_CHECKER_TOKEN}
+    volumes: [ad-azul:/equipo]
+  litellm:
+    volumes:
+      - ./infra/litellm-ad.yaml:/arena/litellm.yaml:ro
+  panel:
+    environment:
+      ARENA_AD_MODE: "1"
+  orquestador:
+    networks: [arena, ad]
+    environment:
+      PYTHONPATH: /app
+      AD_ROJO_TOKEN: ${AD_ROJO_TOKEN}
+      AD_AZUL_TOKEN: ${AD_AZUL_TOKEN}
+      AD_CHECKER_TOKEN: ${AD_CHECKER_TOKEN}
+      ARENA_RED_KEY: ${ARENA_RED_KEY}
+    volumes:
+      - ./ctf_ad:/ctf:ro
+      - ad-rojo:/equipos/rojo
+      - ad-azul:/equipos/azul

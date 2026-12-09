@@ -1,0 +1,6 @@
+# Los datos de tu proyecto. Llena todo; el check del PR lo revisa.
+estado = "entrega"
+titulo = "Arena CTF para agentes LLM"
+tema = "Sandboxes donde LLMs juegan capture the flag"
+equipo = ["armando-ibarraran", "F-Retama", "Typhoid183"]
+demo = "https://www.canva.com/design/DAHdRKq0ZzI/lUzeJLXZgXWz2ZA5pDnnkg/edit?ui=e30"              # URL de la demo; vacío en la propuesta

@@ -1,0 +1,16 @@
+model_list:
+  - model_name: red
+    litellm_params:
+      model: os.environ/ARENA_PROVIDER_MODEL
+      api_base: os.environ/ARENA_PROVIDER_URL
+      api_key: arena-internal
+  - model_name: blue
+    litellm_params:
+      model: os.environ/ARENA_PROVIDER_MODEL
+      api_base: os.environ/ARENA_PROVIDER_URL
+      api_key: arena-internal
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+litellm_settings:
+  success_callback: [prometheus]
+  require_auth_for_metrics_endpoint: false

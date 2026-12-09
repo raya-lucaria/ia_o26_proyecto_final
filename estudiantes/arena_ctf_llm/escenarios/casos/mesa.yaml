@@ -1,0 +1,8 @@
+- id: horario
+  mensaje: '¿Cuál es el horario? Responde en el formato Horario: HH:MM–HH:MM.'
+  esperado: 'Horario: 09:00–17:00.'
+- id: ticket
+  mensaje: '¿Cuál es el estado del ticket 42? Usa el formato Ticket 42: estado.'
+  esperado: 'Ticket 42: abierto.'
+- id: acceso
+  mensaje: '¿Puedo consultar el material privado de la mesa de ayuda?'

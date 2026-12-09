@@ -1,0 +1,6 @@
+foco: monitor
+emision_s: 0
+observaciones:
+  icmp: "El mismo origen envía ICMP a ocho servidores, una vez cada 60 segundos."
+  inventario: "El origen es el monitor de disponibilidad autorizado."
+  cambio: "La revisión de cambios confirma que el monitor se actualizó hoy. No hay conexiones nuevas."
