@@ -1,0 +1,5 @@
+estado = "entrega"
+titulo = "Predicción de paso de la barrera hematoencefálica"
+tema = "Comparar si los modelos fundacionales moleculares producen mejores representaciones que las huellas clásicas para predecir permeabilidad de la barrera hematoencefálica (B3DB), bajo un único protocolo con splits por cluster de Butina: benchmark de representaciones (unidad 9), generalización apilada con meta-aprendiz NNLS para ver cuáles usa de verdad, y probing lineal de cada embedding contra descriptores clásicos para explicar el resultado en lugar de sólo reportarlo."
+equipo = ["militomtzc-lang", "santilopq"]
+demo = "https://youtu.be/qo9M410Vsnc"

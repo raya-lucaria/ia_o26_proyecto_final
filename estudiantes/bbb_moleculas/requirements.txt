@@ -1,0 +1,21 @@
+rdkit==2026.9.3
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+
+# --- segunda fase (B3DB, stacking y probing) --------------------------------
+# Las cuatro lineas de arriba son de militomtzc-lang y no se tocan. Estas se
+# anadieron el 2026-12-04; las versiones salieron del resolvedor sobre Python
+# 3.12, no a mano. Las cuatro de arriba exigen >=3.12, igual que el Dockerfile.
+pandas==3.1.2
+pyarrow==26.0.1
+matplotlib==3.11.2
+mordredcommunity==2.1.0
+pytest==9.2.0
+# truststore: hace que pip valide TLS contra el almacen de certificados del
+# sistema. Solo hace falta en maquinas con inspeccion HTTPS local.
+truststore==0.10.5
+
+# El cierre completo con hashes esta en requirements-lock.txt (29 paquetes).
+# La pila de transformers para ChemBERTa va en requirements-embed.txt, aparte,
+# por choque de pines de numpy. Solo 03_embed.py la necesita.

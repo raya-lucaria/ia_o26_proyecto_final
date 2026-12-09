@@ -1,0 +1,11 @@
+{
+  "capa": null,
+  "checksum_moleculas": "3575e74c8e95cbdc0d29bf6dbd035d7d9c3e4505571e06880b068dc0bc85be21",
+  "formula_checksum": "sha256('\\n'.join(inchikeys_en_orden))",
+  "n_columnas": 1613,
+  "n_moleculas": 7260,
+  "nombre": "mordred_imputado",
+  "nota": "mordredcommunity 2.1.0, ignore_3D, todas las columnas; los NaN se imputan con la mediana DENTRO del loop interno",
+  "pooling": null,
+  "revision_modelo": "rdkit+mordred"
+}

@@ -1,0 +1,31 @@
+# Lo pesado se queda en tu computadora. El README dice cómo conseguirlo.
+datos/
+modelos/
+
+# Secretos: nunca se suben. Sube un .env.example sin valores.
+.env
+.env.*
+!.env.example
+
+# Agrega aquí lo tuyo (resultados, cachés, etc.)
+
+# Matrices de representaciones: una sola pasa de los 5 MB por archivo.
+# Un ECFP4 de 2048 bits en float64 son 16 KB por molécula. Sólo se suben los
+# manifests, que viven en `manifests/` (fuera de datos/) y SÍ se versionan:
+# son un archivo por matriz, para que dos personas no choquen al añadir la suya.
+embeddings/*.npy
+*.npy
+
+# Sandbox de datos sintéticos: se regenera con `python -m src.sintetico`.
+# La barra del principio ANCLA el patrón a esta carpeta. Sin ella, `sintetico/`
+# ignoraría cualquier carpeta con ese nombre a cualquier profundidad, incluida
+# `resultados/sintetico/`, que SÍ se sube: son los CSV de resultados.
+/sintetico/
+
+# Matrices OOF intermedias de 04_base.py: pesan y se recalculan.
+resultados/**/oof/
+
+# Caché de pip y de pytest
+.pytest_cache/
+*.pyc
+__pycache__/

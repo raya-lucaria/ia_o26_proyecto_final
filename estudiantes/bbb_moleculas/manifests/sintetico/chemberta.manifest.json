@@ -1,0 +1,11 @@
+{
+  "capa": "ultima",
+  "checksum_moleculas": "5295c6f28e2cdd691f86690eb36fd13e51068d9c9dd927a5dc0ccbf9f2f22c7f",
+  "formula_checksum": "sha256('\\n'.join(inchikeys_en_orden))",
+  "n_columnas": 384,
+  "n_moleculas": 400,
+  "nombre": "chemberta",
+  "nota": "matriz sintetica, fuerza de senal 0.7",
+  "pooling": "mean",
+  "revision_modelo": "sintetico"
+}

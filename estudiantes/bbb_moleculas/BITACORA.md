@@ -1,0 +1,35 @@
+# Bitácora
+
+Una fila por entrada. La evidencia es un link (https://…) o un archivo de esta carpeta
+(por ejemplo `evidencia/2026-11-20-prueba.png`). Sin evidencia, la fila no cuenta.
+Lo que ya queda en GitHub (commits, PRs, issues) no hace falta copiarlo aquí.
+No subas caras ni datos personales: el repo es público.
+
+| fecha | login | qué hice | evidencia |
+|---|---|---|---|
+| 2026-12-02 | militomtzc-lang | Script de descarga de BBBP en SMILES; 2050 moléculas verificadas | scripts/descargar_datos.py |
+| 2026-12-02 | militomtzc-lang | Limpieza de BBBP (1928 moléculas), splits azar/scaffold y primera tabla de resultados con 10 semillas | resultados/resumen.md |
+| 2026-12-04 | santilopq | Entorno Python 3.12 con 29 paquetes instalados con `--require-hashes`; los 29 hashes contrastados contra PyPI por un canal que no pasa por la inspección TLS local, sin discrepancias | requirements-lock.txt |
+| 2026-12-04 | santilopq | Protocolo congelado de la segunda fase: dataset B3DB, splits por Butina a Tanimoto 0.6, orden canónico por InChIKey con checksum, ROC-AUC y accuracy balanceada por fold | README.md |
+| 2026-12-04 | santilopq | Pipeline 04→05→06 corriendo entero contra matrices sintéticas: benchmark, stacking NNLS y probing lineal. El encoder aleatorio saca peso exactamente 0.000 en los cinco folds y R² −0.017 | resultados/sintetico/stack_pesos_por_fold.csv |
+| 2026-12-04 | santilopq | 32 tests sobre datos con resultado conocido: particiones de folds, checksums, desempeño de azar, imputación dentro del fold y que ningún cluster de Butina se parte entre folds. Los 32 pasan | tests/test_apilado.py |
+| 2026-12-04 | santilopq | Tres figuras generadas y revisadas a ojo: benchmark con dispersión por fold, peso de stacking contra AUC en solitario, y heatmap de probing con escala divergente | figures/01_benchmark.png |
+| 2026-12-05 | militomtzc-lang | Embeddings de ChemBERTa-77M-MTR (mean-pooling de la última capa, 7260×384) y control con pesos aleatorios, sobre B3DB limpio; checksum de moléculas idéntico al de santilopq | manifests/chemberta.manifest.json |
+| 2026-12-05 | militomtzc-lang | Diagnóstico de checksum distinto al regenerar la tabla: RDKit 2026.03.1 vs 2026.09.3 del lock; con 2026.09.3 coincide (3575e74c…) | manifests/chemberta_aleatorio.manifest.json |
+| 2026-12-05 | militomtzc-lang | Revisión del stacking: los folds internos al azar inflan p_train (AUC interno 0.908 vs 0.880 agrupado en BBBP); parche con StratifiedGroupKFold por cluster | src/apilado.py |
+| 2026-12-05 | santilopq | Splits congelados de B3DB en una sola corrida de 02_splits.py: Butina a Tanimoto 0.6 (cutoff de distancia 0.4), 2681 clusters, 5 folds externos de 1452 con tasa de positivas 0.654-0.655. Verificados contra un ensayo en seco previo: ningún cluster cruza folds externos ni los 15 pares de folds internos | congelados/splits.json |
+| 2026-12-05 | santilopq | Benchmark y stacking sobre B3DB real con las cinco matrices (7260 moléculas). ROC-AUC por fold: mordred_imputado 0.890 ± 0.018, mordred_sin_nan 0.884 ± 0.024, chemberta 0.873 ± 0.037, ecfp4 0.857 ± 0.021, chemberta_aleatorio 0.834 ± 0.010, mayoritaria 0.500 exacto | resultados/base_por_fold.csv |
+| 2026-12-05 | santilopq | Limpieza de B3DB auditada sin reescribir nada: 7807 filas → 7804 estandarizadas → 7286 InChIKeys → 7260 tras descartar 26 con etiquetas en conflicto (0.36 %). La réplica reproduce el checksum 3575e74c… exacto, así que la política queda confirmada y documentada | README.md |
+| 2026-12-05 | santilopq | Faltaba el paso que escribe los descriptores RDKit: `06_probe.py` nunca había corrido sobre datos reales, sólo contra el sandbox, que se los fabricaba. Escrito `01b_descriptores.py` con los 10 de `src.datos.DESCRIPTORES` y checksum de moléculas al lado del parquet | src/01b_descriptores.py |
+| 2026-12-05 | santilopq | Probing sobre B3DB real: el control sin entrenar `chemberta_aleatorio` da R² **+0.844**, no negativo. Acierta lo que se cuenta (HeavyAtoms +0.994, MolWt +0.980) y falla donde hace falta química (HBD +0.598, RotB +0.652), que es justo donde el preentrenado mejora (0.974 y 0.866). Criterio del control enmendado en CLAUDE.md | resultados/probing_media.csv |
+| 2026-12-05 | santilopq | Rejilla de C extendida a 7 valores tras ver que la vieja se clavaba en su borde inferior en 23 de 25 celdas, e instrumentada en `resultados/tuning_c.csv` con el AUC interno de CADA C. El óptimo de ECFP4 estaba dos pasos por debajo del suelo viejo: su ROC-AUC sube de 0.857 a 0.890 y pasa a empatar con Mordred | resultados/tuning_c.csv |
+| 2026-12-05 | santilopq | Umbral de la accuracy balanceada implementado: elegido sobre las predicciones out-of-fold del train externo y aplicado tal cual al fold de test, con la columna de control a 0.5 fijo al lado. Las dos en todas las tablas y en la figura 1 | resultados/base_por_fold.csv |
+| 2026-12-05 | militomtzc-lang | Verificación de build y ejecución de la plantilla Docker en Mac M4 (aarch64, RDKit 2026.09.3) en el puerto 8000 | compose.yaml |
+| 2026-12-07 | militomtzc-lang | Verificación de los dos preprints previos contra sus PDF (arXiv 2610.18651 y 2607.02140), para enmarcar el control aleatorio y el probing | README.md |
+| 2026-12-07 | militomtzc-lang | Controles anti-fuga sobre B3DB: permutación de etiquetas, baseline de 11 conteos del SMILES y similitud máxima test→train (Butina contra azar); resultados y limitaciones documentados | docs/CONTROLES_ANTIFUGA.md |
+| 2026-12-08 | militomtzc-lang | Solape BBBP/B3DB medido con la limpieza del proyecto: 1823 de 1959 (93.1 %), no 89.6 %; script reproducible que aborta si el checksum no es 3575e74c | scripts/solape_bbbp_b3db.py |
+| 2026-12-08 | militomtzc-lang | Auditoría independiente de la validación: splits recalculados, replicación de AUC por fold, etiquetas barajadas con el pipeline real y AUC por tramo de similitud (3 de 5 matrices) | docs/AUDITORIA_VALIDACION.md |
+| 2026-12-08 | militomtzc-lang | Las cifras de la fila del 2026-12-05 (mordred_imputado 0.890, ecfp4 0.857) quedaron superadas tras ampliar la rejilla de C (commit 34ed0c5): valores vigentes 0.891 ± 0.019 y 0.890 ± 0.027; CLAUDE.md y README corregidos | docs/CONTROLES_ANTIFUGA.md |
+| 2026-12-08 | santilopq | App web en el contenedor: SMILES a dibujo, probabilidad media de los cinco modelos ECFP4 de los folds externos, desviación entre ellos y similitud Tanimoto máxima. Los pesos reproducen el ROC-AUC por fold del benchmark (0.914, 0.915, 0.879, 0.891, 0.850). 12 tests nuevos; los 47 pasan | evidencia/2026-12-08-app.png |
+| 2026-12-08 | santilopq | Controles con las matrices de Mordred: permutación de etiquetas (20 × 5 folds, C=0.01) con ROC-AUC 0.494 ± 0.064 (sin_nan) y 0.494 ± 0.058 (imputado), dentro del umbral 0.50 ± 0.02 fijado antes; y AUC por tramo de similitud test→train en las cinco matrices, entre 0.017 y 0.029 menor sin vecinos ≥ 0.6. Límites documentados | docs/CONTROLES_MORDRED.md |
+| 2026-12-08 | santilopq | Grabación del video de demostración de la app | https://youtu.be/qo9M410Vsnc |
