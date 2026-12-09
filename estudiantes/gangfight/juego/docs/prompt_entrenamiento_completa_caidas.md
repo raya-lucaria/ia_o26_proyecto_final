@@ -17,7 +17,7 @@ En el piloto, Recompensa completa ganó 814/2.400 rondas frente a 815/2.400 del 
 - Usar Plataforma y Cenote, dos arenas por mapa, Brawl, ventilador apagado, multiplicador de lanzamiento **1,08** y límite de **45 s**. Entrenar contra las redes congeladas `model:NN_V4_10M` y `model:NN16860129` con ambos lados de salida. Conservar las semillas de simulador **41 y 42** y la semilla de colocación **62041**. Registrar el reparto real de decisiones y rondas por mapa, rival y lado.
 - Sellar revisión, ejecutables, checkpoint inicial, ONNX, hashes de rivales y YAML efectivo. La misma compilación nativa de evaluación debe ejecutar el modelo inicial y los hitos.
 
-[Checkpoint de partida](../results/recompensas-duelo/20261205-ppo-25m/completa-s41/run/GangFightFighterV6/GangFightFighterV6-2083386.pt) · [ONNX congelado](../Assets/GangFight/Resources/Policies/V6/RecompensaCompleta.onnx) · [YAML efectivo del piloto](../results/recompensas-duelo/20261205-ppo-25m/completa-s41/run/configuration.yaml)
+[Checkpoint de partida](../results/recompensas-duelo/20261205-ppo-25m/completa-s41/run/GangFightFighterV6/GangFightFighterV6-2083386.pt) · [ONNX congelado](../Assets/GangFight/Editor/ArchivedPolicies/V6/RecompensaCompleta.onnx) · [YAML efectivo del piloto](../results/recompensas-duelo/20261205-ppo-25m/completa-s41/run/configuration.yaml)
 
 ## 2. Implementar el cargo terminal
 
