@@ -121,6 +121,8 @@ namespace GangFight
         internal int[] SeatOfSlot = new int[4];
         internal float Timer { get; private set; }
         internal const float SuddenDeathAt = 75;
+        // Lo que dura el «¡PELEA!» en pantalla; la pelea arranca cuando se va.
+        internal const float FightBanner = .9f;
         internal int RoundWinner { get; private set; } = -2;
         internal int Champion { get; private set; } = -1;
         internal int MatchRound { get; private set; }
@@ -1076,12 +1078,14 @@ namespace GangFight
                 case Phase.Countdown:
                     if (Timer >= 2.4f)
                     {
-                        Arena.ControlsLocked = false;
                         State = Phase.Fight;
                         Timer = 0;
                     }
                     break;
                 case Phase.Fight:
+                    // Nadie se mueve hasta que se va el «¡PELEA!» (GameHud lo muestra durante FightBanner segundos).
+                    if (Arena.ControlsLocked && Timer >= FightBanner)
+                        Arena.ControlsLocked = false;
                     // Sudden death after 75 s: wind grows from the centre outward over 20 s.
                     Arena.Pressure = Mathf.Clamp01((Timer - SuddenDeathAt) / 20);
                     if (Arena.Finished)
