@@ -1,0 +1,16 @@
+services:
+  courtside:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: courtside:academic
+
+    ports:
+      - "8500:8501"
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
