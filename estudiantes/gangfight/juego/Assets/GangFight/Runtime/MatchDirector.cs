@@ -66,11 +66,10 @@ namespace GangFight
         };
 
         // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
-        private const string SessionMiniZeroRole = "minizero-v3-policy";
+        private const string SessionMiniZeroRole = "minizero-edge-policy";
         internal static readonly (string Role, string Name)[] MiniZeroRivals =
         {
-            ("minizero", "MiniZero"), ("minizero-policy", "MiniZero red sola"),
-            ("minizero-v2-policy", "MiniZero v2"), (SessionMiniZeroRole, "MiniZero v3")
+            (SessionMiniZeroRole, "Alpha")
         };
 
         internal static string MiniZeroName(string role) => Array.Find(MiniZeroRivals, rival => rival.Role == role).Name;
@@ -954,7 +953,7 @@ namespace GangFight
             foreach (var (role, _, _) in GeneticRivals)
                 if (Genetic.GenomeLibrary.Exists(role.Substring(8)))
                     options.Insert(rivals++, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = role });
-            if (MiniZero.MiniZeroBot.AvailableV3)
+            if (MiniZero.MiniZeroBot.AvailableEdge)
                 options.Insert(rivals, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = SessionMiniZeroRole });
             if (JaguarBrain.Available)
                 options.Insert(4, new Seat { Kind = SeatKind.Cpu, Level = 2, Role = JaguarBrain.Role });

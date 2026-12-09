@@ -1,0 +1,29 @@
+using System;
+using System.IO;
+using GangFight;
+using GangFight.MiniZero;
+public static class EdgePolicyChecks
+{
+    private static void Need(bool ok){if(!ok)throw new Exception("Edge policy contract failed");}
+    public static void Main(string[] args)
+    {
+        var options=RunOptions.Parse(new[]{"--gf-mode","play","--gf-opponents","minizero-edge-policy"},false);
+        Need(options.Fighters==2 && options.Roles[1]=="minizero-edge-policy");
+        bool rejected=false;
+        try{RunOptions.Parse(new[]{"--gf-mode","play","--gf-opponents","minizero-edge-policy,edge"},false);}catch(ArgumentException){rejected=true;}
+        Need(rejected);
+        var network=PolicyValueNetwork.Load(File.ReadAllText(args[0]));Need(network.TrainingGames>0);
+        var state=DuelState.Initial(93);
+        for(int slot=0;slot<2;slot++)
+        {
+            float value=network.Evaluate(state.Features(slot),out var policy);Need(float.IsFinite(value));
+            float sum=0;foreach(float p in policy){Need(float.IsFinite(p)&&p>=0);sum+=p;}
+            Need(Math.Abs(sum-1)<.00001f);
+            network.Fit(state.Features(slot),policy,value,.001f);
+            float retained=network.Evaluate(state.Features(slot),out var retainedPolicy);
+            Need(Math.Abs(retained-value)<.00001f);
+            for(int i=0;i<16;i++)Need(Math.Abs(retainedPolicy[i]-policy[i])<.00001f);
+        }
+        Console.WriteLine("Edge role accepts 1v1, rejects FFA, and selected weights produce valid outputs");
+    }
+}

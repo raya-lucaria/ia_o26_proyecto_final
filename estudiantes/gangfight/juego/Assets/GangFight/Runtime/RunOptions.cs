@@ -160,7 +160,7 @@ namespace GangFight
 
             options.ZeroSimulations = Integer(args, "--gf-zero-simulations", 32, 1, 512);
             options.Fighters = options.Roles.Length;
-            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy");
+            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy" || role == "minizero-edge-policy");
             if (zero && options.Fighters != 2)
                 throw new ArgumentException("MiniZero v1 requiere un duelo de dos luchadores.");
             if (zero && options.Evaluate && options.FanStrength != 0)
@@ -204,7 +204,7 @@ namespace GangFight
         private static bool ValidRole(string role) => role is
             "keyboard" or "learn" or "dojo" or "passive" or "random" or "chase" or "edge" or "brawler" or
             "brawler:1" or "brawler:2" or "brawler:3" or "minizero" or "minizero-policy" or "minizero-random" or
-            "minizero-v2-policy" or "minizero-v3-policy" or "jaguar" ||
+            "minizero-v2-policy" or "minizero-v3-policy" or "minizero-edge-policy" or "jaguar" ||
             ModelRoles.IsModelRole(role) ||
             // Bot de reglas con genes evolucionados: carga Resources/Genomes/<Nombre>.json.
             role.StartsWith("genetic:", StringComparison.Ordinal) && role.Length > 8;

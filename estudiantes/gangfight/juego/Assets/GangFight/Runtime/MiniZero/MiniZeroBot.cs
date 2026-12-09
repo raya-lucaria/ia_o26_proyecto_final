@@ -10,16 +10,20 @@ namespace GangFight.MiniZero
     {
         internal const string Resource = "Policies/MiniZero/Seed41";
         internal const string ResourceV2 = "Policies/MiniZero/V2Seed42";
+        internal const string ResourceEdge = "Policies/MiniZero/V3EdgeSafe";
+        internal static bool AvailableEdge => Resources.Load<TextAsset>(ResourceEdge) != null;
         internal const string ResourceV3 = "Policies/MiniZero/V3Selected";
         internal static bool AvailableV3 => Resources.Load<TextAsset>(ResourceV3) != null;
         internal static bool AvailableV2 => Resources.Load<TextAsset>(ResourceV2) != null;
         private readonly PolicyValueNetwork network;
+        private readonly bool finishingControls;
         private readonly string modelHash;
         private System.Random random;
         private readonly int[] action = new int[2], start = { -1000, -1000 };
         internal static bool Available => Resources.Load<TextAsset>(Resource) != null;
         internal MiniZeroBot(string resource = Resource)
         {
+            finishingControls = resource == ResourceEdge;
             var asset = Resources.Load<TextAsset>(resource);
             if (!asset) throw new InvalidOperationException("Falta el modelo MiniZero en Resources/" + resource);
             network = PolicyValueNetwork.Load(asset.text);
@@ -31,6 +35,7 @@ namespace GangFight.MiniZero
         internal FighterCommand Read(Arena arena, int slot, int simulations)
         {
             if (arena.Count != 2) throw new InvalidOperationException("MiniZero v1 solo admite duelos 1v1.");
+            if (finishingControls && simulations != 0) throw new InvalidOperationException("El modelo de borde usa su política sin búsqueda planar.");
             var state = CaptureState(arena);
             if (arena.Tick - start[slot] >= 10)
             {
@@ -41,7 +46,8 @@ namespace GangFight.MiniZero
                 arena.RecordMiniZero(slot, action[slot], simulations, search?.ExpandedNodes ?? 0, watch.Elapsed.TotalMilliseconds, modelHash);
             }
             int phase = (arena.Tick - start[slot]) / Arena.DecisionPeriod;
-            return DuelState.Command(action[slot], state.Unit(slot), state.Unit(1 - slot), phase);
+            return finishingControls ? FinishingControl.Command(action[slot], state.Unit(slot), state.Unit(1 - slot), phase)
+                : DuelState.Command(action[slot], state.Unit(slot), state.Unit(1 - slot), phase);
         }
         internal static DuelState CaptureState(Arena arena) => new DuelState {
             A = Capture(arena, 0), B = Capture(arena, 1), HalfSize = arena.HalfSize,
