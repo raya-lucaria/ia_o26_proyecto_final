@@ -2,7 +2,7 @@
 
 El repositorio tenía **248 archivos de redes** y solo **145 son distintos**. Los otros 103 son copias exactas. Ninguna red se editó, movió ni borró al hacer esta lista.
 
-- La lista completa, archivo por archivo, está en [Redes.csv](Redes.csv). Incluye a Jaguar y las dos versiones de Recompensa completa, así que son 251. La columna `copia_exacta_de` dice cuáles sobran.
+- La lista completa, archivo por archivo, está en [Redes.csv](Redes.csv). Incluye a Jaguar y las tres versiones de Recompensa completa, así que son 252. La columna `copia_exacta_de` dice cuáles sobran.
 - Se vuelve a generar con `python3 training/inventario_redes.py`.
 
 ## Las que se pueden jugar, de más fuerte a más débil
@@ -25,6 +25,8 @@ Un torneo de todos contra todos en los nueve escenarios, con la física real de 
 **Recompensa completa** también está en el selector. Usa la LSTM V6 de 566 entradas y la semilla 41. En su prueba reservada de 800 duelos ganó 260 rondas. Se evaluó en un protocolo de duelos diferente del torneo de esta tabla. [Registro del piloto](../entrenamientos.md#ppo--recompensas-en-duelos-brawl--5-y-6-de-diciembre-de-2026)
 
 **Recompensa completa +30 M** corresponde al hito final de la continuación con cargo por caída. Ganó 133 de 400 rondas en su validación. [Registro de la continuación](../entrenamientos.md#ppo--continuación-de-recompensa-completa-con-cargo-por-caída--6-y-7-de-diciembre-de-2026)
+
+**NN recompensa completa 120 M+** corresponde al paso **130.473.926** tras la continuación contra Jaguar fase 10. Ganó **260 de 800** rondas en el banco histórico y **56 de 1.800** contra Jaguar en la prueba reservada. [Registro de la continuación contra Jaguar](../entrenamientos.md#ppo--recompensa-completa-contra-jaguar--8-y-9-de-diciembre-de-2026)
 
 Para comparar, en el mismo torneo la CPU del juego ganó entre 68 % y 69 %, Genético grupo 64.1 %, `chase` 46.3 %, `edge` 46.5 % y los controles al azar 12.6 %.
 
