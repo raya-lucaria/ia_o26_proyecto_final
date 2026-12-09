@@ -1,0 +1,123 @@
+/* Every colour in the app is a variable defined here. */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --bg: #f1f5f5;
+  --panel: #ffffff;
+  --text: #1c2828;
+  --muted: #5b6b6b;
+  --border: #cfdada;
+  --accent: #2b7a73;
+  --accent-text: #ffffff;
+  --error: #b3261e;
+
+  /* Board: a board theme (below) sets --board-light/--board-dark and the six piece colours.
+     Dark mode dims the squares a little; the coordinate letters follow the squares. */
+  --sq-light: var(--board-light);
+  --sq-dark: var(--board-dark);
+  --coord-on-light: color-mix(in srgb, var(--board-dark) 65%, black);
+  --coord-on-dark: color-mix(in srgb, var(--board-light) 88%, white);
+
+  --hl-last: rgba(247, 190, 50, 0.5);
+  --hl-check: rgba(224, 48, 62, 0.7);
+  --hl-error: rgba(200, 30, 120, 0.6);
+  --hl-premove: rgba(235, 120, 40, 0.55);
+  --hl-select: rgba(40, 90, 170, 0.38);
+  --dot: rgba(16, 44, 60, 0.32);
+  --dot-premove: rgba(190, 80, 10, 0.5);
+  --arrow-engine: #2563c9;
+  --arrow-user: #e0821f;
+  --circle-user: rgba(224, 130, 31, 0.9);
+  --shade: rgba(8, 16, 20, 0.55);
+  --dialog-bg: #f6f2ea;
+  --eval-white: #f5f5f0;
+  --eval-black: #2a2d33;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121819;
+  --panel: #1b2325;
+  --text: #e3ebeb;
+  --muted: #92a4a4;
+  --border: #2c3a3c;
+  --accent: #4db3a9;
+  --accent-text: #08201d;
+  --error: #ff8a80;
+
+  --sq-light: color-mix(in srgb, var(--board-light) 76%, black);
+  --sq-dark: color-mix(in srgb, var(--board-dark) 80%, black);
+  --arrow-engine: #5aa0ff;
+  --arrow-user: #f0a040;
+}
+
+/* ---- Board themes. To add one: a block here, an entry in BOARD_THEMES (ui/settings.ts). ---- */
+
+:root:not([data-board]),
+:root[data-board="seafoam"] {
+  --board-light: #dcebe8;
+  --board-dark: #5c9e96;
+  --piece-w-fill: #fbf6ec;
+  --piece-w-stroke: #26282f;
+  --piece-w-detail: #26282f;
+  --piece-b-fill: #373a44;
+  --piece-b-stroke: #0f1015;
+  --piece-b-detail: #ddd9d0;
+}
+
+:root[data-board="dusk"] {
+  --board-light: #e7e2f3;
+  --board-dark: #9387c9;
+  --piece-w-fill: #fff8ee;
+  --piece-w-stroke: #1f1a36;
+  --piece-w-detail: #1f1a36;
+  --piece-b-fill: #3d3556;
+  --piece-b-stroke: #120f21;
+  --piece-b-detail: #e3dcf5;
+}
+
+:root[data-board="terracotta"] {
+  --board-light: #f6e1d6;
+  --board-dark: #cc7d68;
+  --piece-w-fill: #fffaf0;
+  --piece-w-stroke: #3a2420;
+  --piece-w-detail: #3a2420;
+  --piece-b-fill: #4a302b;
+  --piece-b-stroke: #1c0f0c;
+  --piece-b-detail: #f1dcd2;
+  --hl-last: rgba(40, 110, 200, 0.4);
+}
+
+:root[data-board="graphite"] {
+  --board-light: #dcdee3;
+  --board-dark: #8b909b;
+  --piece-w-fill: #ffffff;
+  --piece-w-stroke: #1b1d22;
+  --piece-w-detail: #1b1d22;
+  --piece-b-fill: #2b2e35;
+  --piece-b-stroke: #000000;
+  --piece-b-detail: #e8e9ec;
+}
+
+:root[data-board="ocean"] {
+  --board-light: #d8e6f6;
+  --board-dark: #6a9bd0;
+  --piece-w-fill: #fffdf5;
+  --piece-w-stroke: #14233a;
+  --piece-w-detail: #14233a;
+  --piece-b-fill: #263a55;
+  --piece-b-stroke: #0a1422;
+  --piece-b-detail: #dfe9f7;
+}
+
+:root[data-board="contrast"] {
+  --board-light: #ffffff;
+  --board-dark: #8a8d96;
+  --piece-w-fill: #ffffff;
+  --piece-w-stroke: #000000;
+  --piece-w-detail: #000000;
+  --piece-b-fill: #1a1a1a;
+  --piece-b-stroke: #000000;
+  --piece-b-detail: #ffffff;
+  --hl-last: rgba(255, 200, 0, 0.7);
+}

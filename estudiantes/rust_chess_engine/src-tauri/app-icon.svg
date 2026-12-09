@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Original artwork: a knight (the same silhouette as the in-app piece) on a teal tile with two board squares. -->
+  <rect width="1024" height="1024" rx="224" fill="#2b6f69"/>
+  <rect x="512" y="512" width="320" height="320" fill="#3a8780"/>
+  <rect x="192" y="192" width="320" height="320" fill="#3a8780"/>
+  <g transform="translate(137 137) scale(7.5)" fill="#fbf6ec" stroke="#14302d" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 82C28 70 32 62 40 56L24 52C22 50 22 46 25 44L40 28L44 18L52 26C54 26 56 24 58 22L60 34C72 44 74 62 72 82Z"/>
+    <circle cx="42" cy="38" r="2.6" fill="#14302d" stroke="none"/>
+    <rect x="26" y="82" width="48" height="9" rx="3"/>
+  </g>
+</svg>

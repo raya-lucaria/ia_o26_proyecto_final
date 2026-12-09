@@ -1,0 +1,5 @@
+# `docker compose build` builds the engine; `docker compose run --rm engine` starts it for UCI commands.
+services:
+  engine:
+    build: .
+    stdin_open: true

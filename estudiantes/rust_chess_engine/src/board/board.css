@@ -1,0 +1,54 @@
+/* The board is drawn in a fixed 8x8 viewBox; CSS only decides how big it is. All colours are variables. */
+.board {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sq.light { fill: var(--sq-light); }
+.sq.dark { fill: var(--sq-dark); }
+.hl-last { fill: var(--hl-last); }
+.hl-check { fill: var(--hl-check); }
+.hl-error { fill: var(--hl-error); }
+.hl-premove { fill: var(--hl-premove); }
+.hl-select { fill: var(--hl-select); }
+
+.coords text { font: 700 0.2px var(--font); pointer-events: none; }
+.coords .on-light { fill: var(--coord-on-light); }
+.coords .on-dark { fill: var(--coord-on-dark); }
+
+.target { pointer-events: none; }
+.target.dot { fill: var(--dot); }
+.target.ring { fill: none; stroke: var(--dot); stroke-width: 0.09; }
+.target.dot.premove { fill: var(--dot-premove); }
+.target.ring.premove { stroke: var(--dot-premove); }
+
+.item { transition: transform var(--move-ms, 200ms) ease, opacity var(--move-ms, 200ms) ease; }
+.item.gone { opacity: 0; pointer-events: none; }
+.item.instant { transition: none; }
+.item.ghost { opacity: 0.35; }
+.item.dragged { pointer-events: none; }
+
+.piece { stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.piece.w { fill: var(--piece-w-fill); stroke: var(--piece-w-stroke); --detail: var(--piece-w-detail); }
+.piece.b { fill: var(--piece-b-fill); stroke: var(--piece-b-stroke); --detail: var(--piece-b-detail); }
+
+/* The engine's best move: a wide, translucent, solid arrow. Player-drawn arrows are thinner. */
+.arrow { pointer-events: none; }
+.arrow line { stroke-linecap: round; }
+.arrow.engine line { stroke: var(--arrow-engine); stroke-width: 0.17; opacity: 0.75; }
+.arrow.engine polygon { fill: var(--arrow-engine); opacity: 0.75; }
+.arrow.user line { stroke: var(--arrow-user); stroke-width: 0.11; opacity: 0.85; }
+.arrow.user polygon { fill: var(--arrow-user); opacity: 0.85; }
+.arrow.preview { opacity: 0.55; }
+.circle { pointer-events: none; fill: none; stroke-width: 0.08; }
+.circle.user { stroke: var(--circle-user); }
+.circle.preview { opacity: 0.55; }
+
+.promotion .shade { fill: var(--shade); }
+.promotion .choice { fill: var(--dialog-bg); stroke: var(--piece-w-stroke); stroke-width: 0.04; rx: 0.12; }

@@ -1,0 +1,6 @@
+# Los datos del proyecto para la entrega (raya-lucaria/ia_o26_proyecto_final).
+estado = "entrega"
+titulo = "Motor de ajedrez UCI en Rust"
+tema = "Búsqueda adversaria: negamax con poda alfa-beta, quiescencia y evaluación heurística; jugable desde un frontend propio"
+equipo = ["Lankonk", "JuliaRojasPe"]
+demo = "no aplica"

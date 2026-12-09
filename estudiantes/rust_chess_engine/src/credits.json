@@ -1,0 +1,2909 @@
+[
+ {
+  "name": "@jridgewell/resolve-uri",
+  "version": "3.1.3",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/jridgewell/resolve-uri",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@jridgewell/sourcemap-codec",
+  "version": "1.6.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/jridgewell/sourcemaps",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@jridgewell/trace-mapping",
+  "version": "0.3.31",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/jridgewell/sourcemaps",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@oxc-project/types",
+  "version": "0.156.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/oxc-project/oxc",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@rolldown/binding-darwin-arm64",
+  "version": "1.2.19",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/rolldown/rolldown",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@rolldown/pluginutils",
+  "version": "1.1.1",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/rolldown/plugins",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@tauri-apps/api",
+  "version": "2.12.4",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "app",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "@tauri-apps/cli",
+  "version": "2.12.4",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "@tauri-apps/cli-darwin-arm64",
+  "version": "2.12.4",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@tauri-apps/plugin-dialog",
+  "version": "2.8.4",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "npm",
+  "url": "https://github.com/tauri-apps/plugins-workspace",
+  "group": "app",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "@types/chai",
+  "version": "5.2.3",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@types/deep-eql",
+  "version": "4.0.2",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@types/estree",
+  "version": "1.0.10",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@types/node",
+  "version": "26.6.6",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "@types/react",
+  "version": "19.3.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "@types/react-dom",
+  "version": "19.3.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "@typescript/typescript-darwin-arm64",
+  "version": "7.0.2",
+  "license": "Apache-2.0",
+  "ecosystem": "npm",
+  "url": "https://github.com/microsoft/TypeScript",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@vitest/mocker",
+  "version": "5.1.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/vitest-dev/vitest",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "@vitest/spy",
+  "version": "5.1.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/vitest-dev/vitest",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "adler2",
+  "version": "2.0.1",
+  "license": "0BSD OR MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/oyvindln/adler2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "aho-corasick",
+  "version": "1.1.5",
+  "license": "Unlicense OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/BurntSushi/aho-corasick",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "alloc-no-stdlib",
+  "version": "3.0.0",
+  "license": "BSD-3-Clause",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dropbox/rust-alloc-no-stdlib",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "alloc-stdlib",
+  "version": "0.3.0",
+  "license": "BSD-3-Clause",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dropbox/rust-alloc-no-stdlib",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "anyhow",
+  "version": "1.0.104",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/anyhow",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "assertion-error",
+  "version": "2.0.1",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://www.npmjs.com/package/assertion-error",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "autocfg",
+  "version": "1.5.1",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/cuviper/autocfg",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "base64",
+  "version": "0.21.7",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/marshallpierce/rust-base64",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "base64",
+  "version": "0.23.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/marshallpierce/rust-base64",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "bit-set",
+  "version": "0.8.0",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/contain-rs/bit-set",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "bit-vec",
+  "version": "0.8.0",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/contain-rs/bit-vec",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "bitflags",
+  "version": "2.13.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/bitflags/bitflags",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "block-buffer",
+  "version": "0.10.4",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/RustCrypto/utils",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "block2",
+  "version": "0.6.2",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "brotli",
+  "version": "9.1.3",
+  "license": "BSD-3-Clause AND MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dropbox/rust-brotli",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "brotli-decompressor",
+  "version": "6.3.2",
+  "license": "BSD-3-Clause OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dropbox/rust-brotli-decompressor",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "bs58",
+  "version": "0.5.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Nullus157/bs58-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "byteorder",
+  "version": "1.5.0",
+  "license": "Unlicense OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/BurntSushi/byteorder",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "bytes",
+  "version": "1.12.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tokio-rs/bytes",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "camino",
+  "version": "1.2.6",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/camino-rs/camino",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cargo_metadata",
+  "version": "0.19.2",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/oli-obk/cargo_metadata",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cargo_toml",
+  "version": "1.0.1",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://gitlab.com/lib.rs/cargo_toml",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cargo-platform",
+  "version": "0.1.9",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/cargo",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cc",
+  "version": "1.11.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/cc-rs",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cfb",
+  "version": "0.14.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/mdsteele/rust-cfb",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cfg-if",
+  "version": "1.0.5",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/cfg-if",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "chai",
+  "version": "6.3.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/chaijs/chai",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "chrono",
+  "version": "0.4.45",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/chronotope/chrono",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cookie",
+  "version": "0.18.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/SergioBenitez/cookie-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "core-foundation",
+  "version": "0.10.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/core-foundation-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "core-foundation-sys",
+  "version": "0.8.7",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/core-foundation-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "core-graphics",
+  "version": "0.25.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/core-foundation-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "core-graphics-types",
+  "version": "0.2.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/core-foundation-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cpufeatures",
+  "version": "0.2.17",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/RustCrypto/utils",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "crc32fast",
+  "version": "1.5.5",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/srijs/rust-crc32fast",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "crossbeam-channel",
+  "version": "0.5.17",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/crossbeam-rs/crossbeam",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "crossbeam-utils",
+  "version": "0.8.23",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/crossbeam-rs/crossbeam",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "crypto-common",
+  "version": "0.1.7",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/RustCrypto/traits",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "cssparser",
+  "version": "0.37.0",
+  "license": "MPL-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-cssparser",
+  "group": "app",
+  "direct": false,
+  "status": "exception",
+  "note": "MPL-2.0 is a file-level copyleft; the code is used unmodified, so it does not change the license of this project's code. Reached through Tauri (tauri-utils → dom_query) for build-time HTML handling; no symbols of it are in the built app binary (checked with nm on the macOS arm64 debug build)."
+ },
+ {
+  "name": "cssparser-macros",
+  "version": "0.7.1",
+  "license": "MPL-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-cssparser",
+  "group": "app",
+  "direct": false,
+  "status": "exception",
+  "note": "MPL-2.0 is a file-level copyleft; the code is used unmodified, so it does not change the license of this project's code. Reached through Tauri (tauri-utils → dom_query) for build-time HTML handling; no symbols of it are in the built app binary (checked with nm on the macOS arm64 debug build)."
+ },
+ {
+  "name": "csstype",
+  "version": "3.2.3",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/frenic/csstype",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "ctor",
+  "version": "1.0.14",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/mmastrac/linktime",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "darling",
+  "version": "0.24.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/TedDriggs/darling",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "darling_core",
+  "version": "0.24.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/TedDriggs/darling",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "darling_macro",
+  "version": "0.24.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/TedDriggs/darling",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "deranged",
+  "version": "0.5.9",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/jhpratt/deranged",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "derive_more",
+  "version": "2.1.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/JelteF/derive_more",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "derive_more-impl",
+  "version": "2.1.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/JelteF/derive_more",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "detect-libc",
+  "version": "2.1.2",
+  "license": "Apache-2.0",
+  "ecosystem": "npm",
+  "url": "https://github.com/lovell/detect-libc",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "digest",
+  "version": "0.10.7",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/RustCrypto/traits",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dirs",
+  "version": "7.0.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://codeberg.org/dirs/dirs-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dirs-sys",
+  "version": "0.5.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dirs-dev/dirs-sys-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dispatch2",
+  "version": "0.3.1",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "displaydoc",
+  "version": "0.2.7",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/yaahc/displaydoc",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dom_query",
+  "version": "0.28.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/niklak/dom_query",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dpi",
+  "version": "0.1.2",
+  "license": "Apache-2.0 AND MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-windowing/winit",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dtoa",
+  "version": "1.0.11",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/dtoa",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dtoa-short",
+  "version": "0.3.5",
+  "license": "MPL-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/upsuper/dtoa-short",
+  "group": "app",
+  "direct": false,
+  "status": "exception",
+  "note": "MPL-2.0 is a file-level copyleft; the code is used unmodified, so it does not change the license of this project's code. Reached through Tauri (tauri-utils → dom_query) for build-time HTML handling; no symbols of it are in the built app binary (checked with nm on the macOS arm64 debug build)."
+ },
+ {
+  "name": "dunce",
+  "version": "1.0.5",
+  "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://gitlab.com/kornelski/dunce",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "dyn-clone",
+  "version": "1.0.20",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/dyn-clone",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "embed_plist",
+  "version": "1.2.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/nvzqz/embed-plist-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "embed-resource",
+  "version": "3.0.12",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/nabijaczleweli/rust-embed-resource",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "equivalent",
+  "version": "1.0.3",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/indexmap-rs/equivalent",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "erased-serde",
+  "version": "0.4.11",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/erased-serde",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "es-module-lexer",
+  "version": "2.3.2",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/guybedford/es-module-lexer",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "estree-walker",
+  "version": "3.0.3",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/Rich-Harris/estree-walker",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "expect-type",
+  "version": "1.4.0",
+  "license": "Apache-2.0",
+  "ecosystem": "npm",
+  "url": "https://github.com/mmkal/expect-type",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "fastrand",
+  "version": "2.5.0",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/smol-rs/fastrand",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "fdeflate",
+  "version": "0.3.7",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/image-rs/fdeflate",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "fdir",
+  "version": "6.5.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/thecodrr/fdir",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "find-msvc-tools",
+  "version": "0.1.15",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/cc-rs",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "flate2",
+  "version": "1.1.11",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/flate2-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "fnv",
+  "version": "1.0.7",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-fnv",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "foldhash",
+  "version": "0.2.0",
+  "license": "Zlib",
+  "ecosystem": "cargo",
+  "url": "https://github.com/orlp/foldhash",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "foreign-types",
+  "version": "0.5.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/sfackler/foreign-types",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "foreign-types-macros",
+  "version": "0.2.4",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/sfackler/foreign-types",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "foreign-types-shared",
+  "version": "0.3.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/sfackler/foreign-types",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "form_urlencoded",
+  "version": "1.2.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-url",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "fsevents",
+  "version": "2.3.3",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/fsevents/fsevents",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "generic-array",
+  "version": "0.14.7",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/fizyk20/generic-array.git",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "getrandom",
+  "version": "0.3.4",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-random/getrandom",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "getrandom",
+  "version": "0.4.3",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-random/getrandom",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "glob",
+  "version": "0.3.4",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/glob",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "hashbrown",
+  "version": "0.12.3",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/hashbrown",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "hashbrown",
+  "version": "0.17.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/hashbrown",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "heck",
+  "version": "0.5.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/withoutboats/heck",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "hex",
+  "version": "0.4.3",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/KokaKiwi/rust-hex",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "html5ever",
+  "version": "0.39.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/html5ever",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "http",
+  "version": "1.5.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/hyperium/http",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "iana-time-zone",
+  "version": "0.1.65",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/strawlab/iana-time-zone",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "ico",
+  "version": "0.6.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/mdsteele/rust-ico",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "icu_collections",
+  "version": "2.4.0",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "icu_locale_core",
+  "version": "2.4.0",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "icu_normalizer",
+  "version": "2.4.0",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "icu_normalizer_data",
+  "version": "2.4.0",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "icu_properties",
+  "version": "2.4.0",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "icu_properties_data",
+  "version": "2.4.0",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "icu_provider",
+  "version": "2.4.0",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "ident_case",
+  "version": "1.0.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/TedDriggs/ident_case",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "idna",
+  "version": "1.1.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-url/",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "idna_adapter",
+  "version": "1.2.2",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/hsivonen/idna_adapter",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "indexmap",
+  "version": "1.9.3",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/bluss/indexmap",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "indexmap",
+  "version": "2.14.2",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/indexmap-rs/indexmap",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "infer",
+  "version": "0.22.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/bojand/infer",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "itoa",
+  "version": "1.0.19",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/itoa",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "jiff",
+  "version": "0.2.46",
+  "license": "Unlicense OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/BurntSushi/jiff",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "jiff-core",
+  "version": "0.1.8",
+  "license": "Unlicense OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/BurntSushi/jiff",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "json-patch",
+  "version": "4.2.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/idubrov/json-patch",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "jsonptr",
+  "version": "0.7.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/chanced/jsonptr",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "keyboard-types",
+  "version": "0.8.3",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-windowing/keyboard-types",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "libc",
+  "version": "0.2.191",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/libc",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "lightningcss",
+  "version": "1.33.0",
+  "license": "MPL-2.0",
+  "ecosystem": "npm",
+  "url": "https://github.com/parcel-bundler/lightningcss",
+  "group": "tools",
+  "direct": false,
+  "status": "exception",
+  "note": "MPL-2.0 is a file-level copyleft; the code is used unmodified, so it does not change the license of this project's code. Vite's CSS tooling: a build tool only, never part of the app."
+ },
+ {
+  "name": "lightningcss-darwin-arm64",
+  "version": "1.33.0",
+  "license": "MPL-2.0",
+  "ecosystem": "npm",
+  "url": "https://github.com/parcel-bundler/lightningcss",
+  "group": "tools",
+  "direct": false,
+  "status": "exception",
+  "note": "MPL-2.0 is a file-level copyleft; the code is used unmodified, so it does not change the license of this project's code. The macOS binary of lightningcss, used by Vite at build time only."
+ },
+ {
+  "name": "litemap",
+  "version": "0.8.3",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "lock_api",
+  "version": "0.4.14",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Amanieu/parking_lot",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "log",
+  "version": "0.4.35",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/log",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "magic-string",
+  "version": "1.4.5",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/Rich-Harris/magic-string",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "markup5ever",
+  "version": "0.39.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/html5ever",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "memchr",
+  "version": "2.8.3",
+  "license": "Unlicense OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/BurntSushi/memchr",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "mime",
+  "version": "0.3.18",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/hyperium/mime",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "miniz_oxide",
+  "version": "0.8.9",
+  "license": "MIT OR Zlib OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "miniz_oxide",
+  "version": "0.9.1",
+  "license": "MIT OR Zlib OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "mio",
+  "version": "1.2.5",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tokio-rs/mio",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "muda",
+  "version": "0.20.0",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/muda",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "nanoid",
+  "version": "3.3.20",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/ai/nanoid",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "new_debug_unreachable",
+  "version": "1.0.6",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/mbrubeck/rust-debug-unreachable",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "num-conv",
+  "version": "0.2.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/jhpratt/num-conv",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "num-traits",
+  "version": "0.2.19",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-num/num-traits",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2",
+  "version": "0.6.5",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-app-kit",
+  "version": "0.3.2",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-core-foundation",
+  "version": "0.3.2",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-core-graphics",
+  "version": "0.3.2",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-encode",
+  "version": "4.1.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-exception-helper",
+  "version": "0.1.1",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-foundation",
+  "version": "0.3.2",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-io-surface",
+  "version": "0.3.2",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-quartz-core",
+  "version": "0.3.2",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "objc2-web-kit",
+  "version": "0.3.2",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/madsmtm/objc2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "obug",
+  "version": "3.0.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/sxzz/obug",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "once_cell",
+  "version": "1.21.4",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/matklad/once_cell",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "option-ext",
+  "version": "0.2.0",
+  "license": "MPL-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/soc/option-ext.git",
+  "group": "app",
+  "direct": false,
+  "status": "exception",
+  "note": "MPL-2.0 is a file-level copyleft; the code is used unmodified, so it does not change the license of this project's code. Reached through Tauri (tauri → dirs → dirs-sys). It is a tiny generic helper that the compiler inlines, so it is treated as linked."
+ },
+ {
+  "name": "parking_lot",
+  "version": "0.12.5",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Amanieu/parking_lot",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "parking_lot_core",
+  "version": "0.9.12",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Amanieu/parking_lot",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "percent-encoding",
+  "version": "2.3.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-url/",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "phf",
+  "version": "0.13.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-phf/rust-phf",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "phf_codegen",
+  "version": "0.13.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-phf/rust-phf",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "phf_generator",
+  "version": "0.13.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-phf/rust-phf",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "phf_macros",
+  "version": "0.13.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-phf/rust-phf",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "phf_shared",
+  "version": "0.13.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-phf/rust-phf",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "picocolors",
+  "version": "1.1.1",
+  "license": "ISC",
+  "ecosystem": "npm",
+  "url": "https://github.com/alexeyraspopov/picocolors",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "picomatch",
+  "version": "4.0.7",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/micromatch/picomatch",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "pin-project-lite",
+  "version": "0.2.17",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/taiki-e/pin-project-lite",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "plist",
+  "version": "1.10.3",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/ebarnard/rust-plist/",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "png",
+  "version": "0.18.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/image-rs/image-png",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "postcss",
+  "version": "8.5.33",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/postcss/postcss",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "potential_utf",
+  "version": "0.1.6",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "powerfmt",
+  "version": "0.2.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/jhpratt/powerfmt",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "precomputed-hash",
+  "version": "0.1.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/emilio/precomputed-hash",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "proc-macro2",
+  "version": "1.0.107",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/proc-macro2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "quick-xml",
+  "version": "0.42.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tafia/quick-xml",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "quote",
+  "version": "1.0.47",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/quote",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "raw-window-handle",
+  "version": "0.6.2",
+  "license": "MIT OR Apache-2.0 OR Zlib",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-windowing/raw-window-handle",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "react",
+  "version": "19.3.1",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/react/react",
+  "group": "app",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "react-dom",
+  "version": "19.3.1",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/react/react",
+  "group": "app",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "ref-cast",
+  "version": "1.0.27",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/ref-cast",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "ref-cast-impl",
+  "version": "1.0.27",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/ref-cast",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "regex",
+  "version": "1.13.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/regex",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "regex-automata",
+  "version": "0.4.18",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/regex",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "regex-syntax",
+  "version": "0.8.11",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/regex",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "rfd",
+  "version": "0.17.2",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/PolyMeilex/rfd",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "rolldown",
+  "version": "1.2.19",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/rolldown/rolldown",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "rustc_version",
+  "version": "0.4.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/djc/rustc-version-rs",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "rustc-hash",
+  "version": "2.1.3",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/rustc-hash",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "same-file",
+  "version": "1.0.6",
+  "license": "Unlicense OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/BurntSushi/same-file",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "scheduler",
+  "version": "0.28.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/react/react",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "schemars",
+  "version": "0.8.22",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/GREsau/schemars",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "schemars",
+  "version": "0.9.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/GREsau/schemars",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "schemars",
+  "version": "1.2.3",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/GREsau/schemars",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "schemars_derive",
+  "version": "0.8.22",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/GREsau/schemars",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "scopeguard",
+  "version": "1.2.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/bluss/scopeguard",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "selectors",
+  "version": "0.38.0",
+  "license": "MPL-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/stylo",
+  "group": "app",
+  "direct": false,
+  "status": "exception",
+  "note": "MPL-2.0 is a file-level copyleft; the code is used unmodified, so it does not change the license of this project's code. Reached through Tauri (tauri-utils → dom_query) for build-time HTML handling; no symbols of it are in the built app binary (checked with nm on the macOS arm64 debug build)."
+ },
+ {
+  "name": "semver",
+  "version": "1.0.28",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/semver",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde",
+  "version": "1.0.229",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/serde-rs/serde",
+  "group": "app",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_core",
+  "version": "1.0.229",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/serde-rs/serde",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_derive",
+  "version": "1.0.229",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/serde-rs/serde",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_derive_internals",
+  "version": "0.29.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/serde-rs/serde",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_json",
+  "version": "1.0.154",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/serde-rs/json",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_repr",
+  "version": "0.1.21",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/serde-repr",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_spanned",
+  "version": "1.1.3",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/toml-rs/toml",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_with",
+  "version": "3.24.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/jonasbb/serde_with/",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde_with_macros",
+  "version": "3.24.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/jonasbb/serde_with/",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serde-untagged",
+  "version": "0.1.9",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/serde-untagged",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serialize-to-javascript",
+  "version": "0.1.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/chippers/serialize-to-javascript",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "serialize-to-javascript-impl",
+  "version": "0.1.2",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/chippers/serialize-to-javascript",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "servo_arc",
+  "version": "0.4.3",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/stylo",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "sha2",
+  "version": "0.10.9",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/RustCrypto/hashes",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "shlex",
+  "version": "2.0.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/comex/rust-shlex",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "simd-adler32",
+  "version": "0.3.10",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/mcountryman/simd-adler32",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "siphasher",
+  "version": "1.0.4",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/jedisct1/rust-siphash",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "smallvec",
+  "version": "1.16.5",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-smallvec",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "socket2",
+  "version": "0.6.5",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rust-lang/socket2",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "source-map-js",
+  "version": "1.2.2",
+  "license": "BSD-3-Clause",
+  "ecosystem": "npm",
+  "url": "https://github.com/7rulnik/source-map-js",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "stable_deref_trait",
+  "version": "1.2.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/storyyeller/stable_deref_trait",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "static_vcruntime",
+  "version": "3.0.0",
+  "license": "MIT OR Apache-2.0 OR Zlib",
+  "ecosystem": "cargo",
+  "url": "https://github.com/ChrisDenton/static_vcruntime",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "std-env",
+  "version": "4.3.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/unjs/std-env",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "string_cache",
+  "version": "0.9.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/string-cache",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "string_cache_codegen",
+  "version": "0.6.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/string-cache",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "strsim",
+  "version": "0.11.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/rapidfuzz/strsim-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "swift-rs",
+  "version": "1.0.9",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Brendonovich/swift-rs",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "syn",
+  "version": "2.0.119",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/syn",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "syn",
+  "version": "3.0.10",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/syn",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "synstructure",
+  "version": "0.14.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/mystor/synstructure",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tao",
+  "version": "0.37.2",
+  "license": "Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tao",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri",
+  "version": "2.12.5",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "app",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-build",
+  "version": "2.7.4",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-codegen",
+  "version": "2.7.4",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-macros",
+  "version": "2.7.4",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-plugin",
+  "version": "2.7.2",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-plugin-dialog",
+  "version": "2.8.4",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/plugins-workspace",
+  "group": "app",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-plugin-fs",
+  "version": "2.7.1",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/plugins-workspace",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-runtime",
+  "version": "2.12.2",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-runtime-wry",
+  "version": "2.12.3",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-utils",
+  "version": "2.10.2",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tauri-winres",
+  "version": "0.3.7",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/winres",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tendril",
+  "version": "0.5.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/html5ever",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "thiserror",
+  "version": "2.0.21",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/thiserror",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "thiserror-impl",
+  "version": "2.0.21",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/thiserror",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "time",
+  "version": "0.3.55",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/time-rs/time",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "time-core",
+  "version": "0.1.9",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/time-rs/time",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "time-macros",
+  "version": "0.2.32",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/time-rs/time",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tinybench",
+  "version": "6.2.3",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/tinylibs/tinybench",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tinyexec",
+  "version": "1.3.1",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/tinylibs/tinyexec",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tinyglobby",
+  "version": "0.2.17",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/SuperchupuDev/tinyglobby",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tinystr",
+  "version": "0.8.5",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "tinyvec",
+  "version": "1.13.3",
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/Lokathor/tinyvec",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tokio",
+  "version": "1.54.1",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tokio-rs/tokio",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "toml",
+  "version": "1.2.1+spec-1.1.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/toml-rs/toml",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "toml_datetime",
+  "version": "1.1.3+spec-1.1.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/toml-rs/toml",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "toml_parser",
+  "version": "1.1.5+spec-1.1.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/toml-rs/toml",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "toml_writer",
+  "version": "1.2.0+spec-1.1.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/toml-rs/toml",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "tray-icon",
+  "version": "0.25.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tray-icon",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "typeid",
+  "version": "1.0.3",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/typeid",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "typenum",
+  "version": "1.20.1",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/paholg/typenum",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "typescript",
+  "version": "7.0.2",
+  "license": "Apache-2.0",
+  "ecosystem": "npm",
+  "url": "https://github.com/microsoft/TypeScript",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "undici-types",
+  "version": "8.9.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/nodejs/undici",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "unicode-ident",
+  "version": "1.0.27",
+  "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/unicode-ident",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "url",
+  "version": "2.5.8",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/rust-url",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "urlpattern",
+  "version": "0.6.0",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/denoland/rust-urlpattern",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "utf_types",
+  "version": "1.0.0",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/hsivonen/utf_types",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "utf8_iter",
+  "version": "1.1.0",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/hsivonen/utf8_iter",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "uuid",
+  "version": "1.29.2",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/uuid-rs/uuid",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "version_check",
+  "version": "0.9.5",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/SergioBenitez/version_check",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "vite",
+  "version": "8.3.8",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/vitejs/vite",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "vitest",
+  "version": "5.1.0",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/vitest-dev/vitest",
+  "group": "tools",
+  "direct": true,
+  "status": "allowed"
+ },
+ {
+  "name": "walkdir",
+  "version": "2.5.0",
+  "license": "Unlicense OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/BurntSushi/walkdir",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "web_atoms",
+  "version": "0.2.6",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/servo/html5ever",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "web-time",
+  "version": "1.1.0",
+  "license": "MIT OR Apache-2.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/daxpedda/web-time",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "why-is-node-running",
+  "version": "3.2.1",
+  "license": "MIT",
+  "ecosystem": "npm",
+  "url": "https://github.com/mafintosh/why-is-node-running",
+  "group": "tools",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "window-vibrancy",
+  "version": "0.8.1",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/tauri-plugin-vibrancy",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "winnow",
+  "version": "1.0.5",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/winnow-rs/winnow",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "writeable",
+  "version": "0.6.4",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "wry",
+  "version": "0.57.2",
+  "license": "Apache-2.0 OR MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/tauri-apps/wry",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ },
+ {
+  "name": "yoke",
+  "version": "0.8.4",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "yoke-derive",
+  "version": "0.8.4",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "zerofrom",
+  "version": "0.1.8",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "zerofrom-derive",
+  "version": "0.1.8",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "zerotrie",
+  "version": "0.2.5",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "zerovec",
+  "version": "0.11.9",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "zerovec-derive",
+  "version": "0.11.7",
+  "license": "Unicode-3.0",
+  "ecosystem": "cargo",
+  "url": "https://github.com/unicode-org/icu4x",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "zlib-rs",
+  "version": "0.6.8",
+  "license": "Zlib",
+  "ecosystem": "cargo",
+  "url": "https://github.com/trifectatechfoundation/zlib-rs",
+  "group": "app",
+  "direct": false,
+  "status": "extra"
+ },
+ {
+  "name": "zmij",
+  "version": "1.0.23",
+  "license": "MIT",
+  "ecosystem": "cargo",
+  "url": "https://github.com/dtolnay/zmij",
+  "group": "app",
+  "direct": false,
+  "status": "allowed"
+ }
+]

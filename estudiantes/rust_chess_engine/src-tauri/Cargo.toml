@@ -1,0 +1,18 @@
+[package]
+name = "chess-frontend"
+version = "0.1.0"
+description = "Desktop chess frontend for UCI engines"
+license = "MIT"
+edition = "2024"
+rust-version = "1.90"
+
+[lib]
+name = "chess_frontend_lib"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+tauri-plugin-dialog = "2"

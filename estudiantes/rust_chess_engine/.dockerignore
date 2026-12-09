@@ -1,0 +1,7 @@
+.git
+.env
+datos/
+modelos/
+node_modules/
+dist/
+**/target/
