@@ -1,0 +1,301 @@
+{
+  "domain": "unity-editor-physx-v1",
+  "execution": "Editor Play mode, native PhysX collision callbacks, unrendered temporary arena",
+  "model_sha256": "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759",
+  "editor": {
+    "domain": "unity-editor-physx-v1",
+    "unity_version": "6000.3.18f1",
+    "model_sha256": "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759",
+    "processor": "Apple M3",
+    "rounds_per_cell": 40,
+    "seed": 9001,
+    "simulations": 32,
+    "completed_rounds": 480,
+    "wall_seconds": 24.7066013,
+    "complete": true
+  },
+  "local_source_sha256": {
+    "Assets/GangFight/Runtime/Arena.cs": "dea6e29bf48edb2af2dc389b3512ded4e7752ebd6768d4f4e1b84c15af33640f",
+    "Assets/GangFight/Runtime/CombatSmoke.cs": "a19cc8f5d15a94cac2ae54eb7c25b528ce77174e330c0e3894f6998e1b64305f",
+    "Assets/GangFight/Runtime/CommandReplay.cs": "9898229564279e54107b3875d97ac9e389cbea57fe73ed1342ef2c43f89832c0",
+    "Assets/GangFight/Runtime/Fighter.cs": "43cf4a6c7136734248fc1cc79d96dd9e2e6723ad4407fe0de510efa95a0a30b7",
+    "Assets/GangFight/Runtime/FighterAgent.cs": "1dca2204ef8fa210c969bb60bdbde4bdd98da1618b6b43de562d09c343396454",
+    "Assets/GangFight/Runtime/FighterCommand.cs": "4b10a6f10a0c4353feb2c9525ee2cfb36ce001848a3e9e23ba96cc53ac34af0a",
+    "Assets/GangFight/Runtime/FighterContact.cs": "180175450dd5487b2d9bcbf443348a761ac3e6768d4ae0753ee21ead711e5743",
+    "Assets/GangFight/Runtime/GangFightGame.cs": "f543da492073db8e038ac919588dcf72a3aef57300d7522b5a8681e78bb43e17",
+    "Assets/GangFight/Runtime/KeyboardCommands.cs": "364262b22eecac98a75149ae8634b90a287bcd03bbf0cdcd642b31028f87db25",
+    "Assets/GangFight/Runtime/MatchRules.cs": "55fd7474e86adaab7b1b37f846daa68d04af5452359d53ee78b64d6673f7e818",
+    "Assets/GangFight/Runtime/MiniZero/DuelModel.cs": "839e35a77d4e47ca4fd0b4a977780ecca9b42093f77d09839dfadb1c7c52089b",
+    "Assets/GangFight/Runtime/MiniZero/MiniZeroBot.cs": "ece94dd2a12fc0be9014844ad5fa450c34b6085f5d524698fb558f4520b5e613",
+    "Assets/GangFight/Runtime/MiniZero/MiniZeroDiagnostics.cs": "2fde79ba17418e9b9f585a81ab0ef548021d5dd989d940aa406b0845b7e67014",
+    "Assets/GangFight/Runtime/MiniZero/PhysicsBenchmark.cs": "a1f001a5bea327f8c870a7b682a4ea16a882a7ba4341f00319da6bc2bc2d50b3",
+    "Assets/GangFight/Runtime/MiniZero/PolicyValueNetwork.cs": "04a705fade7b7cdd568d1375b5e0bc8b2a6ba1e9d36f5ac85cf8240db7de47f8",
+    "Assets/GangFight/Runtime/MiniZero/SimultaneousSearch.cs": "19f80a10d4ce34205a9d71582da18b7632e735f160b2e7d5f89e007be496b3c0",
+    "Assets/GangFight/Runtime/PlayHud.cs": "06bfb4d17a50a268e70e59bb7f65b67630b0b9a2b62d7bc3596feb0912388446",
+    "Assets/GangFight/Runtime/RunOptions.cs": "250ed8d3cd0db1c88d045e7965ae5dcb653e22e0d07ac1731e1d5a7088e4c318",
+    "Assets/GangFight/Runtime/Visuals.cs": "686a6970cec6df014f47641b67b72418b3a9609636c0e377d7d7d7ce0ccbc974",
+    "Assets/GangFight/Editor/MiniZeroEditorBenchmark.cs": "a23503351498f233eaea5ac9aadb64756fec18fc2273a72ce033092ef36f1994",
+    "ProjectSettings/DynamicsManager.asset": "fb36e677f7de32325bede8462e7e3eaf0be86ca374216d2907886fce7cb1d488"
+  },
+  "raw_events_directory": "results/minizero-unity-editor-v1",
+  "rounds_per_cell": 40,
+  "evaluation_seed": 9001,
+  "simulations": 32,
+  "physics_hz": 50,
+  "controls_hz": 25,
+  "macro_hz": 5,
+  "summary": [
+    {
+      "roles": [
+        "minizero-random",
+        "passive"
+      ],
+      "rounds": 40,
+      "wins": 1,
+      "losses": 37,
+      "draws": 0,
+      "timeouts": 2,
+      "mean_seconds": 12.6385,
+      "self_ejections": 35,
+      "minizero_decisions": 2546,
+      "minizero_total_ms": 0.15510000000000002,
+      "minizero_max_ms": 0.0465,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.025
+    },
+    {
+      "roles": [
+        "minizero-random",
+        "random"
+      ],
+      "rounds": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 5.1545000000000005,
+      "self_ejections": 3,
+      "minizero_decisions": 1047,
+      "minizero_total_ms": 0.0391,
+      "minizero_max_ms": 0.0002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.875
+    },
+    {
+      "roles": [
+        "minizero-random",
+        "chase"
+      ],
+      "rounds": 40,
+      "wins": 13,
+      "losses": 26,
+      "draws": 0,
+      "timeouts": 1,
+      "mean_seconds": 9.2165,
+      "self_ejections": 0,
+      "minizero_decisions": 1860,
+      "minizero_total_ms": 0.07540000000000001,
+      "minizero_max_ms": 0.0004,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.325
+    },
+    {
+      "roles": [
+        "minizero-random",
+        "edge"
+      ],
+      "rounds": 40,
+      "wins": 5,
+      "losses": 34,
+      "draws": 1,
+      "timeouts": 0,
+      "mean_seconds": 4.965999999999999,
+      "self_ejections": 4,
+      "minizero_decisions": 1010,
+      "minizero_total_ms": 0.0442,
+      "minizero_max_ms": 0.0002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.125
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "passive"
+      ],
+      "rounds": 40,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 40,
+      "mean_seconds": 30.0,
+      "self_ejections": 0,
+      "minizero_decisions": 6000,
+      "minizero_total_ms": 50.7864,
+      "minizero_max_ms": 1.1414,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.0
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "random"
+      ],
+      "rounds": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 5.871,
+      "self_ejections": 0,
+      "minizero_decisions": 1190,
+      "minizero_total_ms": 8.8148,
+      "minizero_max_ms": 0.019100000000000002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 1.0
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "chase"
+      ],
+      "rounds": 40,
+      "wins": 10,
+      "losses": 30,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 6.4405,
+      "self_ejections": 0,
+      "minizero_decisions": 1305,
+      "minizero_total_ms": 10.656500000000001,
+      "minizero_max_ms": 0.1396,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.25
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "edge"
+      ],
+      "rounds": 40,
+      "wins": 0,
+      "losses": 40,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 5.2915,
+      "self_ejections": 0,
+      "minizero_decisions": 1078,
+      "minizero_total_ms": 8.2561,
+      "minizero_max_ms": 0.0183,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.0
+    },
+    {
+      "roles": [
+        "minizero",
+        "passive"
+      ],
+      "rounds": 40,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 40,
+      "mean_seconds": 30.0,
+      "self_ejections": 0,
+      "minizero_decisions": 6000,
+      "minizero_total_ms": 1299.6923000000002,
+      "minizero_max_ms": 4.7902000000000005,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.0
+    },
+    {
+      "roles": [
+        "minizero",
+        "random"
+      ],
+      "rounds": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 6.5815,
+      "self_ejections": 0,
+      "minizero_decisions": 1332,
+      "minizero_total_ms": 246.9874,
+      "minizero_max_ms": 0.3673,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 1.0
+    },
+    {
+      "roles": [
+        "minizero",
+        "chase"
+      ],
+      "rounds": 40,
+      "wins": 6,
+      "losses": 32,
+      "draws": 0,
+      "timeouts": 2,
+      "mean_seconds": 8.562999999999999,
+      "self_ejections": 0,
+      "minizero_decisions": 1729,
+      "minizero_total_ms": 346.69980000000004,
+      "minizero_max_ms": 3.8829000000000002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.15
+    },
+    {
+      "roles": [
+        "minizero",
+        "edge"
+      ],
+      "rounds": 40,
+      "wins": 3,
+      "losses": 36,
+      "draws": 0,
+      "timeouts": 1,
+      "mean_seconds": 6.758500000000001,
+      "self_ejections": 0,
+      "minizero_decisions": 1369,
+      "minizero_total_ms": 278.0695,
+      "minizero_max_ms": 4.3636,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.075
+    }
+  ]
+}

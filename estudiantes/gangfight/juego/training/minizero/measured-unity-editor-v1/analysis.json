@@ -1,0 +1,311 @@
+{
+  "domain": "unity-editor-physx-v1",
+  "comparisons": {
+    "passive": {
+      "delta_score": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "random": {
+      "delta_score": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "chase": {
+      "delta_score": -0.075,
+      "paired_bootstrap_95": [
+        -0.25,
+        0.0875
+      ]
+    },
+    "edge": {
+      "delta_score": 0.0875,
+      "paired_bootstrap_95": [
+        0.0,
+        0.2125
+      ]
+    }
+  },
+  "measured_cells": [
+    {
+      "roles": [
+        "minizero-random",
+        "passive"
+      ],
+      "rounds": 40,
+      "wins": 1,
+      "losses": 37,
+      "draws": 0,
+      "timeouts": 2,
+      "mean_seconds": 12.6385,
+      "self_ejections": 35,
+      "minizero_decisions": 2546,
+      "minizero_total_ms": 0.15510000000000002,
+      "minizero_max_ms": 0.0465,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.025,
+      "selection_mean_ms": 6.091908876669285e-05,
+      "selection_p95_ms": 0.0001
+    },
+    {
+      "roles": [
+        "minizero-random",
+        "random"
+      ],
+      "rounds": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 5.1545000000000005,
+      "self_ejections": 3,
+      "minizero_decisions": 1047,
+      "minizero_total_ms": 0.0391,
+      "minizero_max_ms": 0.0002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.875,
+      "selection_mean_ms": 3.734479465138491e-05,
+      "selection_p95_ms": 0.0001
+    },
+    {
+      "roles": [
+        "minizero-random",
+        "chase"
+      ],
+      "rounds": 40,
+      "wins": 13,
+      "losses": 26,
+      "draws": 0,
+      "timeouts": 1,
+      "mean_seconds": 9.2165,
+      "self_ejections": 0,
+      "minizero_decisions": 1860,
+      "minizero_total_ms": 0.07540000000000001,
+      "minizero_max_ms": 0.0004,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.325,
+      "selection_mean_ms": 4.053763440860215e-05,
+      "selection_p95_ms": 0.0001
+    },
+    {
+      "roles": [
+        "minizero-random",
+        "edge"
+      ],
+      "rounds": 40,
+      "wins": 5,
+      "losses": 34,
+      "draws": 1,
+      "timeouts": 0,
+      "mean_seconds": 4.965999999999999,
+      "self_ejections": 4,
+      "minizero_decisions": 1010,
+      "minizero_total_ms": 0.0442,
+      "minizero_max_ms": 0.0002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.125,
+      "selection_mean_ms": 4.3762376237623764e-05,
+      "selection_p95_ms": 0.0001
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "passive"
+      ],
+      "rounds": 40,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 40,
+      "mean_seconds": 30.0,
+      "self_ejections": 0,
+      "minizero_decisions": 6000,
+      "minizero_total_ms": 50.7864,
+      "minizero_max_ms": 1.1414,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.0,
+      "selection_mean_ms": 0.0084644,
+      "selection_p95_ms": 0.012400000000000001
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "random"
+      ],
+      "rounds": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 5.871,
+      "self_ejections": 0,
+      "minizero_decisions": 1190,
+      "minizero_total_ms": 8.8148,
+      "minizero_max_ms": 0.019100000000000002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 1.0,
+      "selection_mean_ms": 0.007407394957983194,
+      "selection_p95_ms": 0.012
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "chase"
+      ],
+      "rounds": 40,
+      "wins": 10,
+      "losses": 30,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 6.4405,
+      "self_ejections": 0,
+      "minizero_decisions": 1305,
+      "minizero_total_ms": 10.656500000000001,
+      "minizero_max_ms": 0.1396,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.25,
+      "selection_mean_ms": 0.008165900383141763,
+      "selection_p95_ms": 0.0132
+    },
+    {
+      "roles": [
+        "minizero-policy",
+        "edge"
+      ],
+      "rounds": 40,
+      "wins": 0,
+      "losses": 40,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 5.2915,
+      "self_ejections": 0,
+      "minizero_decisions": 1078,
+      "minizero_total_ms": 8.2561,
+      "minizero_max_ms": 0.0183,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.0,
+      "selection_mean_ms": 0.007658719851576995,
+      "selection_p95_ms": 0.0117
+    },
+    {
+      "roles": [
+        "minizero",
+        "passive"
+      ],
+      "rounds": 40,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 40,
+      "mean_seconds": 30.0,
+      "self_ejections": 0,
+      "minizero_decisions": 6000,
+      "minizero_total_ms": 1299.6923000000002,
+      "minizero_max_ms": 4.7902000000000005,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.0,
+      "selection_mean_ms": 0.21661538333333336,
+      "selection_p95_ms": 0.2325
+    },
+    {
+      "roles": [
+        "minizero",
+        "random"
+      ],
+      "rounds": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "mean_seconds": 6.5815,
+      "self_ejections": 0,
+      "minizero_decisions": 1332,
+      "minizero_total_ms": 246.9874,
+      "minizero_max_ms": 0.3673,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 1.0,
+      "selection_mean_ms": 0.185425975975976,
+      "selection_p95_ms": 0.2179
+    },
+    {
+      "roles": [
+        "minizero",
+        "chase"
+      ],
+      "rounds": 40,
+      "wins": 6,
+      "losses": 32,
+      "draws": 0,
+      "timeouts": 2,
+      "mean_seconds": 8.562999999999999,
+      "self_ejections": 0,
+      "minizero_decisions": 1729,
+      "minizero_total_ms": 346.69980000000004,
+      "minizero_max_ms": 3.8829000000000002,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.15,
+      "selection_mean_ms": 0.20052041642567958,
+      "selection_p95_ms": 0.2268
+    },
+    {
+      "roles": [
+        "minizero",
+        "edge"
+      ],
+      "rounds": 40,
+      "wins": 3,
+      "losses": 36,
+      "draws": 0,
+      "timeouts": 1,
+      "mean_seconds": 6.758500000000001,
+      "self_ejections": 0,
+      "minizero_decisions": 1369,
+      "minizero_total_ms": 278.0695,
+      "minizero_max_ms": 4.3636,
+      "minizero_budget_overruns": 0,
+      "minizero_model_hashes": [
+        "6adb5314fb102d50c303c685b125deb7fd660abd1a6d3ef79cecc6042d703759"
+      ],
+      "win_rate": 0.075,
+      "selection_mean_ms": 0.20311869978086194,
+      "selection_p95_ms": 0.226
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+    "threshold": 0.004999999888241291,
+    "selected_horizon_ticks": 0,
+    "horizons": [
+        {
+            "horizon_ticks": 20,
+            "train_states": 14,
+            "changed_actions": 1,
+            "robust_states": 1,
+            "robust_seeds": 1
+        },
+        {
+            "horizon_ticks": 60,
+            "train_states": 14,
+            "changed_actions": 1,
+            "robust_states": 1,
+            "robust_seeds": 1
+        }
+    ],
+    "rule": "train data only; at least two robust switches on two distinct seeds; prefer horizon with more robust states, shorter on ties"
+}

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/GangFight/Runtime/FighterCommand.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/MatchRules.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/ModelRoles.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/PadMath.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/RunOptions.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/GeneTable.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/Genome.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/Perception.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/GeneticController.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/GeneticOperators.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/Fitness.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/CombatTracker.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/Schedule.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/EvolutionCore.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/RunFiles.cs" />
+    <Compile Include="../Assets/GangFight/Runtime/Genetic/RunReport.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Unity usa com.unity.nuget.newtonsoft-json; aquí, el mismo Newtonsoft desde NuGet. -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+{
+  "experiment": "frozen true-temperature diagnostic",
+  "parent": "training/minizero/albatross-continuation-v2",
+  "variants": [
+    "fixed",
+    "adaptive",
+    "oracle"
+  ],
+  "opponents": {
+    "proxy-tau1": 1,
+    "proxy-tau8": 8
+  },
+  "seeds": [
+    65001,
+    65002,
+    65003,
+    65004,
+    65005,
+    65006,
+    65007,
+    65008
+  ],
+  "seats": [
+    0,
+    1
+  ],
+  "rounds": 96,
+  "timeout_seconds": 20,
+  "training": false,
+  "search": false,
+  "policy_selection": "argmax for all variants",
+  "fixed_tau": 5,
+  "physics_profile": "isolated-physx-synchronous-grip-lifetime-v1",
+  "metrics": [
+    "wins/losses/draws",
+    "pre-action opponent NLL",
+    "temperature absolute error on decision ticks",
+    "action disagreements relative to fixed tau5 on each variants visited states"
+  ],
+  "interpretation": "Oracle is diagnostic privileged information; not a deployable agent or a guaranteed performance upper bound. No true tau is defined for frozen v3, so it is excluded. Compare within this run; previous results used other seeds."
+}

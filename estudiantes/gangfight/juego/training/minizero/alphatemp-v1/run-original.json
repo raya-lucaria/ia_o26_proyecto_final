@@ -1,0 +1,2669 @@
+{
+  "status": "complete",
+  "phase": "train",
+  "stop_reason": "complete",
+  "parent_sha256": "6a7b7e9525d675aac141005529f35bfa32a90ab482f1f28971af0f8f38987098",
+  "proxy_sha256": "2dc2e591aa39175251b7d2ddd98030bc1b5698c5ef76988bceebfe01c9c622a8",
+  "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000096-1a09e479349e43ff980c92022fc2cc38.txt",
+  "weights_sha256": "f387872f6279ac28d586509521fb8f7b80158d28408973b489debbe6db2b9109",
+  "champion": "results/alpha-adaptive-3h-v2/checkpoints/selected-game-000032.txt",
+  "champion_sha256": "b4760694bff9706522b166c70ca75128f21117166dbd88bc8a7018185ea0ea14",
+  "unity_version": "6000.3.18f1",
+  "algorithm": "frozen self-play proxy with logit temperature; conditioned dense response learned with stochastic-opponent PUCT; completed-action MLE; not paper SBRLE",
+  "games": 96,
+  "next_seed": 16000096,
+  "rejected": 0,
+  "consecutive_rejections": 0,
+  "evaluation_index": 0,
+  "selected_game": 32,
+  "deepest": 6,
+  "inflight_tick": 0,
+  "cpu_points": 0.0,
+  "adaptive_points": 0.0,
+  "fixed_points": 0.0,
+  "baseline_cpu": 0.2916666567325592,
+  "baseline_adaptive": 0.6458333134651184,
+  "best": 0.5416666865348816,
+  "cpu_falls": 0,
+  "adaptive_falls": 0,
+  "fixed_falls": 0,
+  "baseline_cpu_falls": 0,
+  "baseline_adaptive_falls": 0,
+  "elapsed_seconds": 3831.1110154999997,
+  "budget_seconds": 10800.0,
+  "training_cutoff_seconds": 10200.0,
+  "test_opened": false,
+  "finish_after_evaluation": false,
+  "records": [
+    {
+      "game": 0,
+      "seed": 16000000,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000000-3c1dbca95ec74d50b4fffbe4f853f153.jsonl",
+      "data_sha256": "63141f1a409a842a6fae194d3719392b5a8067e71342b073b6bb1d256eda1459",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000001-3c1dbca95ec74d50b4fffbe4f853f153.txt",
+      "weights_sha256": "b10988bf070d7d7c252b638afb87ec66ffc9a8f6a9caea250983de7c7c262b4d",
+      "metrics": {
+        "seed": 16000000,
+        "winner": -1,
+        "decisions": 30,
+        "simulations": 480,
+        "deepest": 2,
+        "observations": 30,
+        "seconds": 6.0,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 1,
+      "seed": 16000001,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000001-0b7e1b26fe0c4febb2a8a4f290255fc6.jsonl",
+      "data_sha256": "9cab606e646d5db708debbbc153504b93c30d6874a2b63fafa61b62eaeb4c2cf",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000002-0b7e1b26fe0c4febb2a8a4f290255fc6.txt",
+      "weights_sha256": "89c16d87928541da09df745221046255123c83ca466917c5276dc7e5f4b7eb49",
+      "metrics": {
+        "seed": 16000001,
+        "winner": 0,
+        "decisions": 18,
+        "simulations": 288,
+        "deepest": 2,
+        "observations": 18,
+        "seconds": 3.4600000381469727,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.801619291305542,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 2,
+      "seed": 16000002,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000002-badcb23070494631bc064ee8ecf9431d.jsonl",
+      "data_sha256": "519aea220e61d644fb7ce8217ab2b289d4d47a44e79e8e6a144de6d987c195d5",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000003-badcb23070494631bc064ee8ecf9431d.txt",
+      "weights_sha256": "f84b65e52d1bfcf5d7c8210eb92137d4af80b2ca11897cb920c8eac449c7d956",
+      "metrics": {
+        "seed": 16000002,
+        "winner": 0,
+        "decisions": 51,
+        "simulations": 816,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 10.059999465942383,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.6226439476013184,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 3,
+      "seed": 16000003,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000003-6ccd3dfa44a84e04b16d80985a137f51.jsonl",
+      "data_sha256": "e24b7e56f091b243e0a97bba4243c9bdbc42b2f921cb5ff86997e5a558f9082f",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000004-6ccd3dfa44a84e04b16d80985a137f51.txt",
+      "weights_sha256": "60ec7b218cbfd4f2f6db8888d6d2edd671c70b15c23b72bec3e0abfd6025cebe",
+      "metrics": {
+        "seed": 16000003,
+        "winner": 1,
+        "decisions": 43,
+        "simulations": 688,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 8.420000076293945,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.5671908855438232,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 4,
+      "seed": 16000004,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000004-b83aaeca56ca4c2b9f697d6631cfd4b7.jsonl",
+      "data_sha256": "7a82744f0842737b3b1fbaa1517f63f50291501ab706d38c44d15f8f7932ae83",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000005-b83aaeca56ca4c2b9f697d6631cfd4b7.txt",
+      "weights_sha256": "ff18ba75ff843e1198a5b17a744de84456f36caba83ebbd7c3a4655f594f6bb1",
+      "metrics": {
+        "seed": 16000004,
+        "winner": 0,
+        "decisions": 62,
+        "simulations": 992,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 12.300000190734863,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.8009371757507324,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 5,
+      "seed": 16000005,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000005-99d234f528a04e3cbabb646a104ff47b.jsonl",
+      "data_sha256": "f4ed3f64948b30e0815d0d6ac6b7136fa5b49e518ae9370beb3a67edc36e00bf",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000006-99d234f528a04e3cbabb646a104ff47b.txt",
+      "weights_sha256": "212862ae6e2a3052fccaca5d32df782e663345ab983e2b25614bdd7614bd8627",
+      "metrics": {
+        "seed": 16000005,
+        "winner": 0,
+        "decisions": 45,
+        "simulations": 720,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 8.9399995803833,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 6,
+      "seed": 16000006,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000006-02d07826f8724b97bc19fe3fa696ce9a.jsonl",
+      "data_sha256": "2c3f371d9edc27f3b772c7ef849a471e74e102069dd918640a76545b51040b3f",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000007-02d07826f8724b97bc19fe3fa696ce9a.txt",
+      "weights_sha256": "dff1265fc2c5ae8cefe42a99c199439f96787da64ea3d0f62d51ceeec1e92b4c",
+      "metrics": {
+        "seed": 16000006,
+        "winner": 0,
+        "decisions": 20,
+        "simulations": 320,
+        "deepest": 2,
+        "observations": 20,
+        "seconds": 3.879999876022339,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7835397720336914,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 7,
+      "seed": 16000007,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000007-0a598b85c1cd47a4bd27173fbad22e7f.jsonl",
+      "data_sha256": "f6c1266512b73a5a036c7a4078f27f788f5314254f93edbdfd465f32a20f56e4",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000008-0a598b85c1cd47a4bd27173fbad22e7f.txt",
+      "weights_sha256": "c4d80dc39d084931e63924dc72349d28e3c14c959fb6d48a2a9803752fed402a",
+      "metrics": {
+        "seed": 16000007,
+        "winner": 0,
+        "decisions": 30,
+        "simulations": 480,
+        "deepest": 3,
+        "observations": 30,
+        "seconds": 5.980000019073486,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7552053928375244,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 8,
+      "seed": 16000008,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000008-5a3694dfabc9440c8af73028711df11f.jsonl",
+      "data_sha256": "826302aab7dbe825a4222407de95327bb893df4c022312544944e5201c9281f2",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000009-5a3694dfabc9440c8af73028711df11f.txt",
+      "weights_sha256": "0d136e2ff5e9dbc00b6422632c084495ace7dd5cb6c6158a9f2a2f6f7f59ea53",
+      "metrics": {
+        "seed": 16000008,
+        "winner": 0,
+        "decisions": 57,
+        "simulations": 912,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 11.300000190734863,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.505230665206909,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 9,
+      "seed": 16000009,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000009-12aaca2d4e8f4975981e45035968a3c3.jsonl",
+      "data_sha256": "9470ad5d1dc8bcc48a134187f767a33e8adb313b2bc36da1dffbf79f25348a30",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000010-12aaca2d4e8f4975981e45035968a3c3.txt",
+      "weights_sha256": "fe147dae3deeca93ef49a21a1361d80f63f6960df47f5ab6c9c515e16f4d4eff",
+      "metrics": {
+        "seed": 16000009,
+        "winner": 0,
+        "decisions": 94,
+        "simulations": 1504,
+        "deepest": 5,
+        "observations": 32,
+        "seconds": 18.739999771118164,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.7862986326217651,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 10,
+      "seed": 16000010,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000010-0baac6fdf6c649f0a5dc1f587a73ac46.jsonl",
+      "data_sha256": "ebce015b344b95748a850ec3dc0767baa9fc71401744625a7f39708d15f71ee3",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000011-0baac6fdf6c649f0a5dc1f587a73ac46.txt",
+      "weights_sha256": "08dc1253dd38a4e942b9bb6c9f7cba09647e70cb70b68f9c184ed4b15376d9cb",
+      "metrics": {
+        "seed": 16000010,
+        "winner": 0,
+        "decisions": 16,
+        "simulations": 256,
+        "deepest": 3,
+        "observations": 16,
+        "seconds": 3.0999999046325684,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 11,
+      "seed": 16000011,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000011-d19133e3af9d4cbf9a2fb6a2fad3eef8.jsonl",
+      "data_sha256": "dd3439293454d705f86197a3d5e79bacad75e52f14cd9feef5dcf097a708d117",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000012-d19133e3af9d4cbf9a2fb6a2fad3eef8.txt",
+      "weights_sha256": "2f10fecc4a244d9ec115712c61113d1a21f7fc224fa1bdd14542234021fa20c3",
+      "metrics": {
+        "seed": 16000011,
+        "winner": 1,
+        "decisions": 51,
+        "simulations": 816,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 10.15999984741211,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7883782386779785,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 12,
+      "seed": 16000012,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000012-e68eba03da134c658c9b9b8ffb7cb6a1.jsonl",
+      "data_sha256": "6eaf498fa558414e589e5e388e32d3a1dd2e0fb334d21aaae24fe1e6f2257550",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000013-e68eba03da134c658c9b9b8ffb7cb6a1.txt",
+      "weights_sha256": "8b98e0de965bb977722d55fdc15a726359f76b57756581f4f4dc3e1126ce6cfb",
+      "metrics": {
+        "seed": 16000012,
+        "winner": 0,
+        "decisions": 39,
+        "simulations": 624,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 7.779999732971191,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.6591956615448,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 13,
+      "seed": 16000013,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000013-dc2fc1d9ad224e748ea0e2bc69bfe714.jsonl",
+      "data_sha256": "ed3e6a178543a7d0cacb255b890e2e4fe5effb1d60edc46ac95256396f98d27e",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000014-dc2fc1d9ad224e748ea0e2bc69bfe714.txt",
+      "weights_sha256": "15961377e266d99c41ce253c60006c0e9c9280cd4a002c87a950c5e16aacff55",
+      "metrics": {
+        "seed": 16000013,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.5140280723571777,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 14,
+      "seed": 16000014,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000014-a11f2c655f2b4ddabdc71419dc048554.jsonl",
+      "data_sha256": "c7d5b448e8134b2bee5cc873669b4e6532bbaedfc7296e2a56c78288a58b9d3b",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000015-a11f2c655f2b4ddabdc71419dc048554.txt",
+      "weights_sha256": "687a0e0c22605bfce287d79a113a56025e8c59d859d1ad86aca55b4b488548dd",
+      "metrics": {
+        "seed": 16000014,
+        "winner": 1,
+        "decisions": 35,
+        "simulations": 560,
+        "deepest": 4,
+        "observations": 32,
+        "seconds": 6.859999656677246,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.760340690612793,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 15,
+      "seed": 16000015,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000015-764a35cb688c4d98bc1ca93362af80e6.jsonl",
+      "data_sha256": "49799195ccc5e4e940b21c43288efd59f6bb18ab89c83ff99d6de4ae98ffff2e",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000016-764a35cb688c4d98bc1ca93362af80e6.txt",
+      "weights_sha256": "ede7872596e4081c08a63ae6eb5964a1fb044730cd121c861e184f74e9e1e42d",
+      "metrics": {
+        "seed": 16000015,
+        "winner": 0,
+        "decisions": 24,
+        "simulations": 384,
+        "deepest": 2,
+        "observations": 24,
+        "seconds": 4.659999847412109,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 16,
+      "seed": 16000016,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000016-1aa89219e6364ce2bc629b4be9ea7ad6.jsonl",
+      "data_sha256": "f3ffe5dc32e654a006d62bcff2d456ebb171982aebdd0f4b887d3571ca01fcdf",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000017-1aa89219e6364ce2bc629b4be9ea7ad6.txt",
+      "weights_sha256": "b0f8602e6cd80a1e5da73e7780e14f6511c4bdb5788bd3f2f48e141209ab301a",
+      "metrics": {
+        "seed": 16000016,
+        "winner": 1,
+        "decisions": 24,
+        "simulations": 384,
+        "deepest": 2,
+        "observations": 24,
+        "seconds": 4.699999809265137,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7408151626586914,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 17,
+      "seed": 16000017,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000017-07ce2d7fdd0349ee99c55bd4e0ffb4f0.jsonl",
+      "data_sha256": "20d7c1dde889ad6dd7641375350d5c9fb7f2f7b2c23af8ea194ea615e2dcaa12",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000018-07ce2d7fdd0349ee99c55bd4e0ffb4f0.txt",
+      "weights_sha256": "33eb597800bbc66de301c7c3b8fa0bb2bc0c9b635d4bd746f2459bd6373b9894",
+      "metrics": {
+        "seed": 16000017,
+        "winner": 1,
+        "decisions": 40,
+        "simulations": 640,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.919999599456787,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.6542303562164307,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 18,
+      "seed": 16000018,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000018-48cbf97eda9b4e20a79483d2379cba6e.jsonl",
+      "data_sha256": "ab19c45e5b36cbc5efe541c4ae174b672f6f4805e455df2f2b46dc0a1a399c82",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000019-48cbf97eda9b4e20a79483d2379cba6e.txt",
+      "weights_sha256": "13522878727fb09dd2f45917b0cbec1ec88956f25d0b51dd6a915741941f6dcf",
+      "metrics": {
+        "seed": 16000018,
+        "winner": 1,
+        "decisions": 44,
+        "simulations": 704,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 8.760000228881836,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.4754955768585205,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 19,
+      "seed": 16000019,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000019-49f5b725dcbb4c3484c022058004e8a0.jsonl",
+      "data_sha256": "4d1a582bcddb484e53474fe9f367cc08c3da5276b6913f8f7d2b4daf4059777e",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000020-49f5b725dcbb4c3484c022058004e8a0.txt",
+      "weights_sha256": "052fef16af18af94bf21cbd832eb9e41a4ccd4ca276bfeffa35346a1ad0f1254",
+      "metrics": {
+        "seed": 16000019,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 4,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.122424602508545,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 20,
+      "seed": 16000020,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000020-27bdf1ca17374b3b9f02bf6370f21a1c.jsonl",
+      "data_sha256": "d3e1f7b8f981a13ef9480843a3c67b12abe2494881bf222634c9b4cf8e523a97",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000021-27bdf1ca17374b3b9f02bf6370f21a1c.txt",
+      "weights_sha256": "fc093a05b287b6e430b1d47268b93be4e84bce3d9986c0c97d46716e9366d6ba",
+      "metrics": {
+        "seed": 16000020,
+        "winner": 1,
+        "decisions": 35,
+        "simulations": 560,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 6.899999618530273,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 21,
+      "seed": 16000021,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000021-85d12b9c44ab4d9b831369294398ab4c.jsonl",
+      "data_sha256": "75dc3270161e3419915a4b76de50354259a2d08fd28d27594488627cc9dde94d",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000022-85d12b9c44ab4d9b831369294398ab4c.txt",
+      "weights_sha256": "ad8fcd1255dae3b49bef47efc93709e56d4f66c836433c383b0266ef829efd42",
+      "metrics": {
+        "seed": 16000021,
+        "winner": 0,
+        "decisions": 24,
+        "simulations": 384,
+        "deepest": 2,
+        "observations": 24,
+        "seconds": 4.71999979019165,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7295033931732178,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 22,
+      "seed": 16000022,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000022-7ada167430b74c37b67ba3a870c1708a.jsonl",
+      "data_sha256": "982c1a9772c03bb365d29dbbe74da61798918f4349f9549e788c3e907a7b95f3",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000023-7ada167430b74c37b67ba3a870c1708a.txt",
+      "weights_sha256": "f89af6f459ae3fd9cfe968af8db830d8e49181ef3229ceae850951b41e6d7381",
+      "metrics": {
+        "seed": 16000022,
+        "winner": 1,
+        "decisions": 37,
+        "simulations": 592,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.21999979019165,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7965798377990723,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 23,
+      "seed": 16000023,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000023-93fb7ed887e14023a055dbc9379894b1.jsonl",
+      "data_sha256": "d39c1d5e6e285c15727c501220054615c859b5006df2de64f180521c38411c86",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000024-93fb7ed887e14023a055dbc9379894b1.txt",
+      "weights_sha256": "e9ef8882885e6d8dc71df9da944fe5e68fc8c72dca43cc1dfa879e3b52190225",
+      "metrics": {
+        "seed": 16000023,
+        "winner": 0,
+        "decisions": 91,
+        "simulations": 1456,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 18.18000030517578,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.4373586177825928,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 24,
+      "seed": 16000024,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000024-16012d1a66794961afc19470ad4e21cb.jsonl",
+      "data_sha256": "34447d3877ecc024c8c41d71cb538adaa318cdd440292cba1ced872ee394bde0",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000025-16012d1a66794961afc19470ad4e21cb.txt",
+      "weights_sha256": "65e9c10cb508b304e93a897a7e2d2dc3c5e2f048f36197b9ac8aad6d54918e5a",
+      "metrics": {
+        "seed": 16000024,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 6,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.563676357269287,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 25,
+      "seed": 16000025,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000025-d95b731432224839ae46ebdc30e442ab.jsonl",
+      "data_sha256": "e9d5f611d9db35c5946e02a9350b36e727f395db11712cc078cd180a649ba608",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000026-d95b731432224839ae46ebdc30e442ab.txt",
+      "weights_sha256": "92388267f4dfea19e4b0903b77568825d373f4f95e21129f58226c2a4208d204",
+      "metrics": {
+        "seed": 16000025,
+        "winner": 1,
+        "decisions": 18,
+        "simulations": 288,
+        "deepest": 3,
+        "observations": 18,
+        "seconds": 3.5799999237060547,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 26,
+      "seed": 16000026,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000026-7eede34794574c37babf39b7c4e03205.jsonl",
+      "data_sha256": "78b5dab7291af3804b34f18f60cfbc9c4548f44a1f7668926421df97eaa8aa67",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000027-7eede34794574c37babf39b7c4e03205.txt",
+      "weights_sha256": "22a15b7651e77547e0f03874a6d00a6930adece48659d28ca195a7b95ff52424",
+      "metrics": {
+        "seed": 16000026,
+        "winner": 0,
+        "decisions": 47,
+        "simulations": 752,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 9.359999656677246,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7699005603790283,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 27,
+      "seed": 16000027,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000027-72d2e8f367894790b8cb93dec7272ac0.jsonl",
+      "data_sha256": "f8a1551c0156ae4db80de967dc73871398c67cad2baf06f60ff20f435eb4cb5b",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000028-72d2e8f367894790b8cb93dec7272ac0.txt",
+      "weights_sha256": "6f98f5d26c93bf31c84d0015c374d12e82504186a0e85a70475a433947dde3a5",
+      "metrics": {
+        "seed": 16000027,
+        "winner": 0,
+        "decisions": 52,
+        "simulations": 832,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 10.260000228881836,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7060344219207764,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 28,
+      "seed": 16000028,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000028-bc93aab76ec044e09d0b2d8cd11dd868.jsonl",
+      "data_sha256": "1c69685a9b2fcf2f3efa15f38b603651299aaf5ac9806ebffdf313baef077658",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000029-bc93aab76ec044e09d0b2d8cd11dd868.txt",
+      "weights_sha256": "d0eb87694543227e40faf40c2b4a1a685b5f419d73b08bb6c04d31deb100ceb8",
+      "metrics": {
+        "seed": 16000028,
+        "winner": 0,
+        "decisions": 87,
+        "simulations": 1392,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 17.219999313354492,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.442758560180664,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 29,
+      "seed": 16000029,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000029-bff4424fbd16412c817946d2b30be5e6.jsonl",
+      "data_sha256": "03c90a78701f180bf5c3830ae38c60bb60c25cdafad05eaee03362ee8ab93467",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000030-bff4424fbd16412c817946d2b30be5e6.txt",
+      "weights_sha256": "b1ea645d596a0271e53be8a5107d82d2930364a33a2baefe191040fcb9f2adc0",
+      "metrics": {
+        "seed": 16000029,
+        "winner": 0,
+        "decisions": 45,
+        "simulations": 720,
+        "deepest": 5,
+        "observations": 32,
+        "seconds": 8.9399995803833,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.9985873699188232,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 30,
+      "seed": 16000030,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000030-68b08814084544f3b37cb36f9d8de8be.jsonl",
+      "data_sha256": "81a7883649fdd23f6f3bb4031d4c207b385f12a0b4edbc1752150fa42aace55c",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000031-68b08814084544f3b37cb36f9d8de8be.txt",
+      "weights_sha256": "968b87a8726c7ea127e2c98e58165c42e04ea4c7801d003d3b7420a62782ccfe",
+      "metrics": {
+        "seed": 16000030,
+        "winner": 1,
+        "decisions": 35,
+        "simulations": 560,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 6.980000019073486,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 31,
+      "seed": 16000031,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000031-baa95d57db81494d9ebbd125b438355d.jsonl",
+      "data_sha256": "5e4530a9f5f4a40cbedb8de00d5bdc89b64d7cd20dc07a0852c376d1ff3f7d4a",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000032-baa95d57db81494d9ebbd125b438355d.txt",
+      "weights_sha256": "b4760694bff9706522b166c70ca75128f21117166dbd88bc8a7018185ea0ea14",
+      "metrics": {
+        "seed": 16000031,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.765564441680908,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 32,
+      "seed": 16000032,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000032-18b022bed44e4138958169fcfb1db864.jsonl",
+      "data_sha256": "fca5782bf1f833570f8631f2aeeb69b3d755cc6ebd734f25524818f5620c17a1",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000033-18b022bed44e4138958169fcfb1db864.txt",
+      "weights_sha256": "310d38bc437b3b40e602bafd62bdfb4dfb4766bced5f7bebcc5308b6ffe8ceec",
+      "metrics": {
+        "seed": 16000032,
+        "winner": 0,
+        "decisions": 45,
+        "simulations": 720,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 8.84000015258789,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7488386631011963,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 33,
+      "seed": 16000033,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000033-7287d72c9e534da2b88164bcf7d6f367.jsonl",
+      "data_sha256": "314841a5fd34fa4d094cbab5024247d9383652650aaeaee9407789d8f6af3b1c",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000034-7287d72c9e534da2b88164bcf7d6f367.txt",
+      "weights_sha256": "fe5eb37d7cdace06b84ce5091f19854f7021690e7281cfd238120c689f63a00d",
+      "metrics": {
+        "seed": 16000033,
+        "winner": 0,
+        "decisions": 50,
+        "simulations": 800,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 9.960000038146973,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.4170305728912354,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 34,
+      "seed": 16000034,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000034-2ba8389d49174e2bbfb585ece2fbf0e0.jsonl",
+      "data_sha256": "1bf7893b4cb2f82d928f890d889ac9dd6ffbc2b486226798bcf95b16a5a67e4a",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000035-2ba8389d49174e2bbfb585ece2fbf0e0.txt",
+      "weights_sha256": "7986b3cc5f2e601c979fb7b268629b7ecf5853dc483030b0e561f3f8cae8cb1b",
+      "metrics": {
+        "seed": 16000034,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 5,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.0044314861297607,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 35,
+      "seed": 16000035,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000035-ae8b18ad9cef4373abf7f6a975d77727.jsonl",
+      "data_sha256": "e11613694b7fdd572e7c61532dc1e1cb9cfddb60c219a7bc885d4d9c5a374e14",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000036-ae8b18ad9cef4373abf7f6a975d77727.txt",
+      "weights_sha256": "6b42745f58ea9cf3fbcf148cd5dfa3baf1e3c9251922b9ad2546c3b2265e9a83",
+      "metrics": {
+        "seed": 16000035,
+        "winner": 0,
+        "decisions": 42,
+        "simulations": 672,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 8.399999618530273,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 36,
+      "seed": 16000036,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000036-18affc9f3b1e446c99618d74ebc612ec.jsonl",
+      "data_sha256": "d5bbe9ba2eeb18c6cfe7e698c90fb1de31a49137f968cae841af376d5527117a",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000037-18affc9f3b1e446c99618d74ebc612ec.txt",
+      "weights_sha256": "7a09f2428f3f3578a247d5c8b8052564b9d4abc0e7615a96c3efbad2898b64e3",
+      "metrics": {
+        "seed": 16000036,
+        "winner": 0,
+        "decisions": 37,
+        "simulations": 592,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.259999752044678,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.780775308609009,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 37,
+      "seed": 16000037,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000037-6d8416e1ac6743109782a77997da7a0f.jsonl",
+      "data_sha256": "a6b5ad3a77d2f7dc8a6147f26044b5ca995e3894944889f5f2c237b8914201db",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000038-6d8416e1ac6743109782a77997da7a0f.txt",
+      "weights_sha256": "bbe57120455c9be33fa406572f9d01520901a77a08c64349b40199907ebfce70",
+      "metrics": {
+        "seed": 16000037,
+        "winner": 0,
+        "decisions": 53,
+        "simulations": 848,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 10.59999942779541,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.805959939956665,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 38,
+      "seed": 16000038,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000038-09b14455336c4e618197428d18464955.jsonl",
+      "data_sha256": "754b1c8878f54ee195a13826a0f520bcaeaeaf85e5ac9a3b774407d9f4662eec",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000039-09b14455336c4e618197428d18464955.txt",
+      "weights_sha256": "4bedee11621c76911e617bf143b63fdb0986e44a98516b2d6112782c55189723",
+      "metrics": {
+        "seed": 16000038,
+        "winner": 1,
+        "decisions": 45,
+        "simulations": 720,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 8.9399995803833,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.332219362258911,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 39,
+      "seed": 16000039,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000039-73637bc12b6644baad4981db4b28b5ac.jsonl",
+      "data_sha256": "0b6fabad2ea9bc3b6d086d4d5164f7aea63ae4c29c3409f91136008b5b5f2846",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000040-73637bc12b6644baad4981db4b28b5ac.txt",
+      "weights_sha256": "4fc4a8f387d130a044622205865490f10b00514dc4075c66c6b1a6c725dd007b",
+      "metrics": {
+        "seed": 16000039,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 4,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.9675850868225098,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 40,
+      "seed": 16000040,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000040-cf1a3de0811c40cda07a880cd8b59af8.jsonl",
+      "data_sha256": "01c782d00ca8456cc0db50bf2edf36824c7a285b6ff479b5014aece03986f71d",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000041-cf1a3de0811c40cda07a880cd8b59af8.txt",
+      "weights_sha256": "a1bab601b662ae4ef616ee63ae841f287f8f7f454dc7ccf4202182120ebb5f7a",
+      "metrics": {
+        "seed": 16000040,
+        "winner": 0,
+        "decisions": 46,
+        "simulations": 736,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 9.119999885559082,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 41,
+      "seed": 16000041,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000041-c2d3828b185e4216b2a0762dd6443dd1.jsonl",
+      "data_sha256": "333c8138d1045b729092f9dc6f30bf590ed446ce01993a5b30a9af320691ec7b",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000042-c2d3828b185e4216b2a0762dd6443dd1.txt",
+      "weights_sha256": "c4df71022f68ebae80eb01b0aae46156745bfba35ba478b894fc96855b2bee9a",
+      "metrics": {
+        "seed": 16000041,
+        "winner": 0,
+        "decisions": 49,
+        "simulations": 784,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 9.699999809265137,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.751142740249634,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 42,
+      "seed": 16000042,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000042-e64e3698e83441bb8e69f7f1bc8a9b6a.jsonl",
+      "data_sha256": "69736d81a50a49a08bfdaa5b3659bf989b45abcf2c8357baa3e5206d7d8a713e",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000043-e64e3698e83441bb8e69f7f1bc8a9b6a.txt",
+      "weights_sha256": "c219f5210110d0d2fcb78e675b4becb276de1e934384dbfd3ae889fb3b150480",
+      "metrics": {
+        "seed": 16000042,
+        "winner": 1,
+        "decisions": 36,
+        "simulations": 576,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.159999847412109,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7282462120056152,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 43,
+      "seed": 16000043,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000043-d9d0f54312ab4a28bb2a8081c9264647.jsonl",
+      "data_sha256": "536b2c42eb8dfdd12b079cc793acc7fe5d3b26682b4cd4e5db130890d8b3969e",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000044-d9d0f54312ab4a28bb2a8081c9264647.txt",
+      "weights_sha256": "96b75a7ac2e2d74a89f0eb44ecf1d888cbaecf732abb4d9686ae0e11fc60b693",
+      "metrics": {
+        "seed": 16000043,
+        "winner": 0,
+        "decisions": 57,
+        "simulations": 912,
+        "deepest": 4,
+        "observations": 32,
+        "seconds": 11.300000190734863,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.389615774154663,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 44,
+      "seed": 16000044,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000044-e5abef71d9d6474f9a43f4382db65eef.jsonl",
+      "data_sha256": "49ee7b98403f8a203a4418ae5db89451df546547bfd43c825b20be0fd6edb5c7",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000045-e5abef71d9d6474f9a43f4382db65eef.txt",
+      "weights_sha256": "e5e09f6536095254156e316f9fbbda0dc14894491f4a815403410a1ee0dfa2ea",
+      "metrics": {
+        "seed": 16000044,
+        "winner": 1,
+        "decisions": 90,
+        "simulations": 1440,
+        "deepest": 5,
+        "observations": 32,
+        "seconds": 17.85999870300293,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.104893684387207,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 45,
+      "seed": 16000045,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000045-b95b7d32d0fd420cb92a0e5c58861ee6.jsonl",
+      "data_sha256": "e639d0c48a3410675383ab5fbe326b82c27c0f6e2b8e37fcb9737725f6b6b7f8",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000046-b95b7d32d0fd420cb92a0e5c58861ee6.txt",
+      "weights_sha256": "9873a84cf5be8c123b3cbf30e4fcaa121ef49aa3e4cd8bcbde33bf88aea04bb9",
+      "metrics": {
+        "seed": 16000045,
+        "winner": 0,
+        "decisions": 37,
+        "simulations": 592,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.359999656677246,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 46,
+      "seed": 16000046,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000046-06466a2623334bbda6f0a115f97ca1af.jsonl",
+      "data_sha256": "199ab29505054185815a4ac38d5a59e45e0dfa34b91fe9a35ca60244568021f3",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000047-06466a2623334bbda6f0a115f97ca1af.txt",
+      "weights_sha256": "33ca0c3a099935688ad8a47529258716715e9b1bd97c0038c8a187faffd82c6c",
+      "metrics": {
+        "seed": 16000046,
+        "winner": 1,
+        "decisions": 17,
+        "simulations": 272,
+        "deepest": 3,
+        "observations": 17,
+        "seconds": 3.3999998569488525,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.801297903060913,
+        "self_fall": true
+      }
+    },
+    {
+      "game": 47,
+      "seed": 16000047,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000047-57f1c75a7d1048ddb62b3d14b76d80d8.jsonl",
+      "data_sha256": "96855ed9fbee3906f24289cb402f3ad82c8e8aa25521810ea78298212d6ed987",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000048-57f1c75a7d1048ddb62b3d14b76d80d8.txt",
+      "weights_sha256": "b35824ee18f659b77f25beb98ace283af0914ab09e2ed0dd48caeccfaf6aeee8",
+      "metrics": {
+        "seed": 16000047,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.6638989448547363,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 48,
+      "seed": 16000048,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000048-4ee6b58e29554c0fb93d87294c4f6be6.jsonl",
+      "data_sha256": "da2f2e95661eec93ba3974ddcb92ea99ab3ae934f4ebe559bc1794d37bb5a1a4",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000049-4ee6b58e29554c0fb93d87294c4f6be6.txt",
+      "weights_sha256": "9f76e7e1169275d8a92fff1a1cbe8e845c057b287c74a0fd14211dd603350b73",
+      "metrics": {
+        "seed": 16000048,
+        "winner": 1,
+        "decisions": 48,
+        "simulations": 768,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 9.59999942779541,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.304692268371582,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 49,
+      "seed": 16000049,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000049-4cb047ec81b94b41855649566d1b0caa.jsonl",
+      "data_sha256": "db3efe2204d7d22d58769fa3cd43a0beeba74595744c833ec2d8847e6f36bac2",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000050-4cb047ec81b94b41855649566d1b0caa.txt",
+      "weights_sha256": "9e76f1d6dce48d6198d6aa8d28e916d2441a74abff973238586c6f592c93a46d",
+      "metrics": {
+        "seed": 16000049,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 6,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.6012225151062012,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 50,
+      "seed": 16000050,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000050-e58524b8d7cb48feaac277bf74194f2e.jsonl",
+      "data_sha256": "41c4fe74ff728e91248c970652d6fde52ac2474840ac8b8f9ab28ae49c1e6557",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000051-e58524b8d7cb48feaac277bf74194f2e.txt",
+      "weights_sha256": "531d612d28238229b21c300538948f129d6b5416d5e6d97306fe6c83b8c8c424",
+      "metrics": {
+        "seed": 16000050,
+        "winner": 0,
+        "decisions": 42,
+        "simulations": 672,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 8.260000228881836,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 51,
+      "seed": 16000051,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000051-e77900f58d2f4f8c80a2ce0d7cde8120.jsonl",
+      "data_sha256": "832c456a602cca45b0bbf4ae1f1daf7d9ceca1e07d0019b31423107293353c36",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000052-e77900f58d2f4f8c80a2ce0d7cde8120.txt",
+      "weights_sha256": "821be09aeb85a680e2907fe7ba4f2656d1b7e21cab3c1a4a19f71e997d7b7726",
+      "metrics": {
+        "seed": 16000051,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7525315284729004,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 52,
+      "seed": 16000052,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000052-9cf3e2161ea848e3bc2ba0e9df3f86ed.jsonl",
+      "data_sha256": "3fd642fe955be49c7b452c10b54eac172b98c10a57b6ce9d653a1a48d66b08a2",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000053-9cf3e2161ea848e3bc2ba0e9df3f86ed.txt",
+      "weights_sha256": "08d8afeefea6854a539a4eda026a679a331a11ef7b093adc170361520f64b35c",
+      "metrics": {
+        "seed": 16000052,
+        "winner": 0,
+        "decisions": 39,
+        "simulations": 624,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.699999809265137,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7301435470581055,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 53,
+      "seed": 16000053,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000053-deb8adefe22e4588a59b323ead9dc96c.jsonl",
+      "data_sha256": "fc4344350d5bfa2cebcac4b6adae2af409c295c37fd445de808bcd1e6bf20c48",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000054-deb8adefe22e4588a59b323ead9dc96c.txt",
+      "weights_sha256": "960d9bc825cd80321dfb7bdee442eb93e34b4c23a3277198dbee11b42aba3826",
+      "metrics": {
+        "seed": 16000053,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.493696689605713,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 54,
+      "seed": 16000054,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000054-b6ff32fec2084d619321889d4e66c2a3.jsonl",
+      "data_sha256": "1102e830cbdcedb706e109dd7ed7abd9617bf2cd4bbf7cd27093af1f23edf98c",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000055-b6ff32fec2084d619321889d4e66c2a3.txt",
+      "weights_sha256": "2dba7312f14b545ac9ea5db1a4cb71f5c0e6200f4ed809ace705b147255d32a0",
+      "metrics": {
+        "seed": 16000054,
+        "winner": 0,
+        "decisions": 55,
+        "simulations": 880,
+        "deepest": 5,
+        "observations": 32,
+        "seconds": 10.880000114440918,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.2690027952194214,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 55,
+      "seed": 16000055,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000055-483177835b6d48c8a1e9fdc7780e54e8.jsonl",
+      "data_sha256": "4d0e52193b8257c715c2de468bf04c933872a0f6b6ee0a9f034ee3efda2f0fec",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000056-483177835b6d48c8a1e9fdc7780e54e8.txt",
+      "weights_sha256": "071d85312e523ddc8fde9b3c996a880309031eeb1df8294f6bbb241e63b26c9d",
+      "metrics": {
+        "seed": 16000055,
+        "winner": 0,
+        "decisions": 46,
+        "simulations": 736,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 9.079999923706055,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 56,
+      "seed": 16000056,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000056-54160aef4a904698a86d4b08aac0be11.jsonl",
+      "data_sha256": "eee78d173adee93455cbbce71b58b51295de210f76504fb2cfe71c712a3875d4",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000057-54160aef4a904698a86d4b08aac0be11.txt",
+      "weights_sha256": "a057c2e1390a52d21b6350b9f42304098d42486a0d6210c5042a26cfcb659034",
+      "metrics": {
+        "seed": 16000056,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.777874708175659,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 57,
+      "seed": 16000057,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000057-35bfd75ff2a54135a0ca98d7edf029df.jsonl",
+      "data_sha256": "fa0998f5b0c0515311da12a9d8f45be20c0f3213e794b62c9a31b2e4590b9d1f",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000058-35bfd75ff2a54135a0ca98d7edf029df.txt",
+      "weights_sha256": "e8aecdc3991bdab2142a419f8e7c76f14f9555cbd4bd4be07bfa63c972fae64b",
+      "metrics": {
+        "seed": 16000057,
+        "winner": 0,
+        "decisions": 33,
+        "simulations": 528,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 6.460000038146973,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.6272547245025635,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 58,
+      "seed": 16000058,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000058-0c206a4578b34b5e8d565f3bc362135e.jsonl",
+      "data_sha256": "8917297399794c6346fb557ad23504ce28b8cf643a57fb65cd3f219c6bc679fb",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000059-0c206a4578b34b5e8d565f3bc362135e.txt",
+      "weights_sha256": "f6c27afd9a9839c624a45d3b84a17899deb1041ec19e31f3f651bd04a9c09b22",
+      "metrics": {
+        "seed": 16000058,
+        "winner": 0,
+        "decisions": 48,
+        "simulations": 768,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 9.519999504089355,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.660104274749756,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 59,
+      "seed": 16000059,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000059-7a9b582119024c7e88a5a95f23f44abf.jsonl",
+      "data_sha256": "25ac9baf1917ed942270a2e662622fb826aec317242752dadfae46bca856af70",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000060-7a9b582119024c7e88a5a95f23f44abf.txt",
+      "weights_sha256": "04a2c28c81389888e2d2015376125b77da64d56c9f88fb2f37029e0154e37e56",
+      "metrics": {
+        "seed": 16000059,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 4,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.13826847076416,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 60,
+      "seed": 16000060,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000060-e3db793171864233bd972381c4a6587d.jsonl",
+      "data_sha256": "94f4236c1d35fa1991e612f46f93c562d87b6491f6d30ca4c59acd99d33b4a28",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000061-e3db793171864233bd972381c4a6587d.txt",
+      "weights_sha256": "015d43563c15bc4bd780cf2be0d29a0b9dbdd32808ced955bb30eac4dfc4f6ef",
+      "metrics": {
+        "seed": 16000060,
+        "winner": 0,
+        "decisions": 46,
+        "simulations": 736,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 9.15999984741211,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 61,
+      "seed": 16000061,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000061-530618949b3a489da20fef07caafc514.jsonl",
+      "data_sha256": "da0198d02d8248a97d7dcb0ada59a872a9c475779721e439d559590abbaecad5",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000062-530618949b3a489da20fef07caafc514.txt",
+      "weights_sha256": "c768d5cdc351f93d3894c64f2fdbb723b9e4b54cd3554cf8e395ee4a2efef9d3",
+      "metrics": {
+        "seed": 16000061,
+        "winner": 0,
+        "decisions": 58,
+        "simulations": 928,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 11.420000076293945,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.764441967010498,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 62,
+      "seed": 16000062,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000062-535b54c4607c4e6db3912b9980a94eb4.jsonl",
+      "data_sha256": "af2d2a0f8cb55665cdde717deffb569b225fc04dda81b0087789935d0e14b7ce",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000063-535b54c4607c4e6db3912b9980a94eb4.txt",
+      "weights_sha256": "c718a0c6516ced469f90d4741a1b056fe172753c772eebb7bc8925fdbd550072",
+      "metrics": {
+        "seed": 16000062,
+        "winner": 1,
+        "decisions": 53,
+        "simulations": 848,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 10.5,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.5570757389068604,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 63,
+      "seed": 16000063,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000063-0ebb9d4cb4bc4859b6c9f1eac22d0662.jsonl",
+      "data_sha256": "5579b7576aaade2cc8821bbc919b29b87dbf3cf62fcdfeb4fa2c42a1f7a8b1df",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000064-0ebb9d4cb4bc4859b6c9f1eac22d0662.txt",
+      "weights_sha256": "5eeef8c32e2af57b0fdc9f4e7e10f7d8e6a284d597ecbb0965b6eb76d63a4a85",
+      "metrics": {
+        "seed": 16000063,
+        "winner": 0,
+        "decisions": 71,
+        "simulations": 1136,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 14.199999809265137,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.3486666679382324,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 64,
+      "seed": 16000064,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000064-c200bb74900e4d228e1c2d9aa2b9c3e7.jsonl",
+      "data_sha256": "b03b5733f69ac96b27cc55e171e6c5d53d6214e76bc91921997581d5e5c6ff59",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000065-c200bb74900e4d228e1c2d9aa2b9c3e7.txt",
+      "weights_sha256": "2ee03a358301ec248bb8cbce989e08be133a7a0137f0e73c7d2eec24dbf66a3f",
+      "metrics": {
+        "seed": 16000064,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 5,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.906268835067749,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 65,
+      "seed": 16000065,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000065-fc51fd49e0fa40a993afad34ffd33929.jsonl",
+      "data_sha256": "349f2ef16185901a5d3058ed68799e335800a7e53f083c1dd5611a6a3317d5a1",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000066-fc51fd49e0fa40a993afad34ffd33929.txt",
+      "weights_sha256": "bdde9944c9e4a74f8212b5943f4fc6d5e2088ef4f455d0d19730ea46220b26da",
+      "metrics": {
+        "seed": 16000065,
+        "winner": 1,
+        "decisions": 42,
+        "simulations": 672,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 8.359999656677246,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 66,
+      "seed": 16000066,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000066-76a6b89163ae42f2bed583b7f6352a6e.jsonl",
+      "data_sha256": "e3a949cb4ac51da7aa51967a9c98c499d11274abf298ee1383a2571bafc3cebf",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000067-76a6b89163ae42f2bed583b7f6352a6e.txt",
+      "weights_sha256": "d11e520dceeb28b7e0d2d6de7325fb4544dbeb19f23104785d981e74b7ace9db",
+      "metrics": {
+        "seed": 16000066,
+        "winner": 0,
+        "decisions": 64,
+        "simulations": 1024,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 12.639999389648438,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.776085376739502,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 67,
+      "seed": 16000067,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000067-77e3976f170e44738f4daf5fd439a289.jsonl",
+      "data_sha256": "a80a25ca922bde2181d941cb391b32828cae6720ad54a3cbc046b775cec09223",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000068-77e3976f170e44738f4daf5fd439a289.txt",
+      "weights_sha256": "30e726f0a57afde7f1c7255f3a5a7166ca585150c5c86c618f451fcfd887acc5",
+      "metrics": {
+        "seed": 16000067,
+        "winner": 0,
+        "decisions": 67,
+        "simulations": 1072,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 13.219999313354492,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7002995014190674,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 68,
+      "seed": 16000068,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000068-c2d485ebc8d247a2a0b58e72c1f95489.jsonl",
+      "data_sha256": "08b5c291757821b9c4f8319d358a6ade544b02282a41706089c0cd39f7dc8308",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000069-c2d485ebc8d247a2a0b58e72c1f95489.txt",
+      "weights_sha256": "17d316e8890b83f0a4af9d92cfd183213a514efabef6112ec2e39b7d9fb18831",
+      "metrics": {
+        "seed": 16000068,
+        "winner": 0,
+        "decisions": 44,
+        "simulations": 704,
+        "deepest": 4,
+        "observations": 32,
+        "seconds": 8.779999732971191,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.4838032722473145,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 69,
+      "seed": 16000069,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000069-a7e3838dd2cb429ebaf78f9e770484cd.jsonl",
+      "data_sha256": "19bc61055fcc754e0ccc3bb1caa78412436c8c34289f7c5d683501d7587e6a9f",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000070-a7e3838dd2cb429ebaf78f9e770484cd.txt",
+      "weights_sha256": "1bfbf4e602d5680ce5a3a991356690f53d8e7b5d69d1f77f214a7f122d8f7907",
+      "metrics": {
+        "seed": 16000069,
+        "winner": 0,
+        "decisions": 31,
+        "simulations": 496,
+        "deepest": 5,
+        "observations": 31,
+        "seconds": 6.059999942779541,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.5948477983474731,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 70,
+      "seed": 16000070,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000070-866223c9b0ad4ebeb022b240ef263872.jsonl",
+      "data_sha256": "2654f27e3fa91fb7ff5e358317ed768f8e84e56e095879a05aca791289c3e0aa",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000071-866223c9b0ad4ebeb022b240ef263872.txt",
+      "weights_sha256": "b92fc9a803a25fc6874f5e67444bb0d2fa1d8aa7cde6101f69dd09a14b12c277",
+      "metrics": {
+        "seed": 16000070,
+        "winner": -1,
+        "decisions": 29,
+        "simulations": 464,
+        "deepest": 2,
+        "observations": 29,
+        "seconds": 5.759999752044678,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 71,
+      "seed": 16000071,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000071-65dc9efc545a4dea898d5667c928af49.jsonl",
+      "data_sha256": "b2feef578ea26b3ad6d51fff5e26142b3bc2920f2ac501980810a58deb2cad96",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000072-65dc9efc545a4dea898d5667c928af49.txt",
+      "weights_sha256": "d9c563acc4d822bbb5156f486cd39b6724da3305b24980454bfb5a44ccae5984",
+      "metrics": {
+        "seed": 16000071,
+        "winner": 1,
+        "decisions": 27,
+        "simulations": 432,
+        "deepest": 2,
+        "observations": 27,
+        "seconds": 5.299999713897705,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.82737135887146,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 72,
+      "seed": 16000072,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000072-c40544088ba946a29814f822a7fa4745.jsonl",
+      "data_sha256": "1977794800f5519ac56d34ae966321bc6d39b87f42eca6d17060cbea53539f56",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000073-c40544088ba946a29814f822a7fa4745.txt",
+      "weights_sha256": "4ea6179bff349358d4cc4b4097c5702f4bd422523a6f135382c42067fda2b964",
+      "metrics": {
+        "seed": 16000072,
+        "winner": 0,
+        "decisions": 72,
+        "simulations": 1152,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 14.319999694824219,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.636599063873291,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 73,
+      "seed": 16000073,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000073-d8aa83aa6b374574ad8c44ae30a48127.jsonl",
+      "data_sha256": "0cb3597368dbe79fd8299f2e22eeedcb730d468504ecce486837eae28fae6e2b",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000074-d8aa83aa6b374574ad8c44ae30a48127.txt",
+      "weights_sha256": "d4e67662a63272d8cbb88821f88b9e927ed9687b4c4f47f2e699035cfd14b78b",
+      "metrics": {
+        "seed": 16000073,
+        "winner": 0,
+        "decisions": 39,
+        "simulations": 624,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.619999885559082,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.401069402694702,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 74,
+      "seed": 16000074,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000074-5b912e5a19784c99b81b5c434f1e9346.jsonl",
+      "data_sha256": "7cc6e886280a104a6418d63b76d6aeb2c138efd039bd687c1ead90eb0e4b7674",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000075-5b912e5a19784c99b81b5c434f1e9346.txt",
+      "weights_sha256": "d7caec9d27cd242d2b2effa5650860fa52ff63a4cfb78853ddecf2cb3421e429",
+      "metrics": {
+        "seed": 16000074,
+        "winner": 0,
+        "decisions": 51,
+        "simulations": 816,
+        "deepest": 5,
+        "observations": 32,
+        "seconds": 10.139999389648438,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.221114158630371,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 75,
+      "seed": 16000075,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000075-be1e3b4e3d3e4408ae029e7933e59366.jsonl",
+      "data_sha256": "573f05b97f1991582320292fd41d534fde648592fb492b342827f4c19d14bf67",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000076-be1e3b4e3d3e4408ae029e7933e59366.txt",
+      "weights_sha256": "c13bd50f8fda37cc5725edf6da6cffc0565d04cdae3fdde4078a7d175d340f5f",
+      "metrics": {
+        "seed": 16000075,
+        "winner": 0,
+        "decisions": 13,
+        "simulations": 208,
+        "deepest": 3,
+        "observations": 13,
+        "seconds": 2.440000057220459,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 76,
+      "seed": 16000076,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000076-a418e440c6964823b4027edb51b1dac5.jsonl",
+      "data_sha256": "40c98fbc96db9556f5a6d982a7197c00e268ec59544763b7a4f7124b2d45a9d1",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000077-a418e440c6964823b4027edb51b1dac5.txt",
+      "weights_sha256": "ea5e4efb1a67c8238c2b4fa4c52d30d56bb091d0560fb1d42fa71af76ab8364b",
+      "metrics": {
+        "seed": 16000076,
+        "winner": 1,
+        "decisions": 27,
+        "simulations": 432,
+        "deepest": 2,
+        "observations": 27,
+        "seconds": 5.279999732971191,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.802961826324463,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 77,
+      "seed": 16000077,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000077-b97daf0fc4cf4957ae65be71df82112a.jsonl",
+      "data_sha256": "b12331dd2868f6bb12cf25a17f01213a76936e4cf478b9baf7282d6236d0b50b",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000078-b97daf0fc4cf4957ae65be71df82112a.txt",
+      "weights_sha256": "60fea21df117d7918b199c1813b980ffae43d9e13b71308a9f53078093d684e0",
+      "metrics": {
+        "seed": 16000077,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7184998989105225,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 78,
+      "seed": 16000078,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000078-13fc0797a50c4ef38ee3bd198f29a72c.jsonl",
+      "data_sha256": "3619d98f1e599ef86864260da04a06a955c38abb21f03487615022d37fb8eabe",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000079-13fc0797a50c4ef38ee3bd198f29a72c.txt",
+      "weights_sha256": "ccadce8d53e4730aea011e4cdf3c54ab6b5d4760adaf0f2e9c9a926cabc444d7",
+      "metrics": {
+        "seed": 16000078,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.4457404613494873,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 79,
+      "seed": 16000079,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000079-6a695ab478594199ad9eca7ca7be6756.jsonl",
+      "data_sha256": "6292bca7d698e560cd802eeade251c65ebd694369339c3ca9faa7728f7d79005",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000080-6a695ab478594199ad9eca7ca7be6756.txt",
+      "weights_sha256": "8e5435b571b70d8f213e2bd5dbdbb4827438ef199a968fb13a6179cdbcc88ac7",
+      "metrics": {
+        "seed": 16000079,
+        "winner": 0,
+        "decisions": 33,
+        "simulations": 528,
+        "deepest": 4,
+        "observations": 32,
+        "seconds": 6.579999923706055,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.1946606636047363,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 80,
+      "seed": 16000080,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000080-032b43458f35429a9291e99cb409077e.jsonl",
+      "data_sha256": "515bda13fcf6e47be3fc6316b18109dd0aa6367b30c3a70963d9104b6d3e2497",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000081-032b43458f35429a9291e99cb409077e.txt",
+      "weights_sha256": "b450206a5cf110d17dffa08ab747a263d30ba393adf869f258241e23ca5a43b4",
+      "metrics": {
+        "seed": 16000080,
+        "winner": 0,
+        "decisions": 37,
+        "simulations": 592,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 7.339999675750732,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 81,
+      "seed": 16000081,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000081-11dea4dd47cf4622817070b45b00543c.jsonl",
+      "data_sha256": "6d6ad683020e10c8ef60a342adffe3dd67069e4150985ab36bd788292123ac5a",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000082-11dea4dd47cf4622817070b45b00543c.txt",
+      "weights_sha256": "a103a9ce893052c13fe5354c487e4ca918782b8f093db3ef7ee9e74a845abaf2",
+      "metrics": {
+        "seed": 16000081,
+        "winner": 1,
+        "decisions": 22,
+        "simulations": 352,
+        "deepest": 2,
+        "observations": 22,
+        "seconds": 4.400000095367432,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.784808874130249,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 82,
+      "seed": 16000082,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000082-0f23c0fe29ce4b0b833fb237dc977124.jsonl",
+      "data_sha256": "19bdf522ac7844388e2c6ccb46af3cac12ffbb76fbd66d1102aebb1c0bd8e3ed",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000083-0f23c0fe29ce4b0b833fb237dc977124.txt",
+      "weights_sha256": "f19009aa667a44735786f34c9ea49e7955478360e03ec6b4c62963363f9f590e",
+      "metrics": {
+        "seed": 16000082,
+        "winner": 0,
+        "decisions": 66,
+        "simulations": 1056,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 13.079999923706055,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.675445079803467,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 83,
+      "seed": 16000083,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000083-6d894f7efbe34e5b990531d5c573f7db.jsonl",
+      "data_sha256": "213a6296131a48bfbcb76bccba8ebb87d80a32d113f1160febce7f1639e2d1ef",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000084-6d894f7efbe34e5b990531d5c573f7db.txt",
+      "weights_sha256": "98698d449c6cdec8e8398d71db37b7abcaad7d75ecb3e950339958851a605ee0",
+      "metrics": {
+        "seed": 16000083,
+        "winner": 0,
+        "decisions": 98,
+        "simulations": 1568,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 19.579999923706055,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.4599051475524902,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 84,
+      "seed": 16000084,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000084-c2176b2111cf4e0e9e5ee82e2ee48ee7.jsonl",
+      "data_sha256": "919a16a05408900517e7c8cc329600be62c1385486e03b3e750337e806683c9b",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000085-c2176b2111cf4e0e9e5ee82e2ee48ee7.txt",
+      "weights_sha256": "d9acfa57a55a2b9fa1da1f4de707e215957fdde9e0f864fa0c9032a59e616fd5",
+      "metrics": {
+        "seed": 16000084,
+        "winner": 0,
+        "decisions": 42,
+        "simulations": 672,
+        "deepest": 6,
+        "observations": 32,
+        "seconds": 8.380000114440918,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.361467957496643,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 85,
+      "seed": 16000085,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000085-f755c5502715482aa0f159757450d50a.jsonl",
+      "data_sha256": "ef84aa811775a470253dc400ccbd383f8f770c70f91d4bc267fe5d5b428db57e",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000086-f755c5502715482aa0f159757450d50a.txt",
+      "weights_sha256": "71502fc89d9acc41665862f2d0c74ec871083ebd0c276938d1063f21d5ca243a",
+      "metrics": {
+        "seed": 16000085,
+        "winner": 0,
+        "decisions": 24,
+        "simulations": 384,
+        "deepest": 3,
+        "observations": 24,
+        "seconds": 4.619999885559082,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 86,
+      "seed": 16000086,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000086-fee714a6e156456aa290ce7a7de0ce38.jsonl",
+      "data_sha256": "5db884fd52ba5084794aefbf0117de803493a8eefa9dbaac55666ea4dbfe7b60",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000087-fee714a6e156456aa290ce7a7de0ce38.txt",
+      "weights_sha256": "6473a8f2380598cdbecd6bc72602e59e8780a9bb489b74f8ecdb7c6615a24388",
+      "metrics": {
+        "seed": 16000086,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.761441946029663,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 87,
+      "seed": 16000087,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000087-69ad2ed7724842389642f7799c5c0844.jsonl",
+      "data_sha256": "217c1ec8f4b53f1b5b22ddee379a62497963b3bb7d92162a80f561f401bcba28",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000088-69ad2ed7724842389642f7799c5c0844.txt",
+      "weights_sha256": "6c0d04740fbf4f571863678e8b1b078537d564cc6a1702053e43bffe6667016a",
+      "metrics": {
+        "seed": 16000087,
+        "winner": 0,
+        "decisions": 15,
+        "simulations": 240,
+        "deepest": 3,
+        "observations": 15,
+        "seconds": 3.0,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.86153244972229,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 88,
+      "seed": 16000088,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000088-a0415b27739a4f82bd03ce8978b1bbbf.jsonl",
+      "data_sha256": "c2d0d86e4db79259829e55b6ebd31e28282d6fde3d4eb5199b14d6333764b5d9",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000089-a0415b27739a4f82bd03ce8978b1bbbf.txt",
+      "weights_sha256": "2a15e78e695677f4d1ed818b8b3356e6ab9a1dd03bd2b09ac9ed4e8171e6ebc7",
+      "metrics": {
+        "seed": 16000088,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.455094575881958,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 89,
+      "seed": 16000089,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000089-0a4d607366344f2ca2512057be2a2c56.jsonl",
+      "data_sha256": "67d11af72e193973119d6725825f8d584811d52b82c4d4a52b56f96d0a08aef9",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000090-0a4d607366344f2ca2512057be2a2c56.txt",
+      "weights_sha256": "c69a05e71f29b644f8d857181feb89a01da5c7d0825198e73edbe1e29ec56768",
+      "metrics": {
+        "seed": 16000089,
+        "winner": -1,
+        "decisions": 100,
+        "simulations": 1600,
+        "deepest": 6,
+        "observations": 32,
+        "seconds": 20.0,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.4421601295471191,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 90,
+      "seed": 16000090,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000090-e6176a07f58449a6bc0162b04b382f6a.jsonl",
+      "data_sha256": "d1d288f63ddeef4396644a723d6c57a5d02daf2a9a596b46cec95cfa618149aa",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000091-e6176a07f58449a6bc0162b04b382f6a.txt",
+      "weights_sha256": "004c5651fbed56a40d3fda4fbd0cb692e9cead5dfa60c9acb841fedcf19a6411",
+      "metrics": {
+        "seed": 16000090,
+        "winner": 0,
+        "decisions": 35,
+        "simulations": 560,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.0,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 91,
+      "seed": 16000091,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000091-393bfee8ae41490080f36d53b1f5b1ea.jsonl",
+      "data_sha256": "8deedd20c7bd769717d54000c80add7561e743bfc7ef9d600ca8f7c649f2091b",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000092-393bfee8ae41490080f36d53b1f5b1ea.txt",
+      "weights_sha256": "f447c48591727db679ca041af5df3c042011df9c9652a86598c8bc60f4012fd5",
+      "metrics": {
+        "seed": 16000091,
+        "winner": 0,
+        "decisions": 41,
+        "simulations": 656,
+        "deepest": 2,
+        "observations": 32,
+        "seconds": 8.09999942779541,
+        "actual_temperature": 1.0,
+        "mean_estimate": 1.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.762619972229004,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 92,
+      "seed": 16000092,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000092-d26ec346a24c4c10bc44e0dbd7986c01.jsonl",
+      "data_sha256": "7bdf66eeaa985200b6e192919663e5cebfcf8d3632077d5f274ccb87024f3791",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000093-d26ec346a24c4c10bc44e0dbd7986c01.txt",
+      "weights_sha256": "d1c3a869d451d63e818c854dcf439f8f51ad626a276473830535bd912cb9fb42",
+      "metrics": {
+        "seed": 16000092,
+        "winner": 0,
+        "decisions": 45,
+        "simulations": 720,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 8.819999694824219,
+        "actual_temperature": 3.0,
+        "mean_estimate": 3.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.664890766143799,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 93,
+      "seed": 16000093,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000093-0257bf6709f44a1a94df3592768b37d9.jsonl",
+      "data_sha256": "1739fa1e2d1de5a00f3e0c3a31fc87994931302c0d9a86ba399304472d874576",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000094-0257bf6709f44a1a94df3592768b37d9.txt",
+      "weights_sha256": "0808192cf2faff6536bc82698a52901333e91ebd0baff2f7d01948861e5219d0",
+      "metrics": {
+        "seed": 16000093,
+        "winner": 0,
+        "decisions": 67,
+        "simulations": 1072,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 13.359999656677246,
+        "actual_temperature": 5.0,
+        "mean_estimate": 5.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.5951335430145264,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 94,
+      "seed": 16000094,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000094-07d450efb83541c1923ec6c284a78287.jsonl",
+      "data_sha256": "c200bce7dee021fe0886f1b6f4082a6d0bf3744f56508e31c64e44aee62f0129",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000095-07d450efb83541c1923ec6c284a78287.txt",
+      "weights_sha256": "6d04acccb56fe3a644c39abf50e59caee76dfb24e2106ae7b2bed4f783575dab",
+      "metrics": {
+        "seed": 16000094,
+        "winner": 1,
+        "decisions": 87,
+        "simulations": 1392,
+        "deepest": 6,
+        "observations": 32,
+        "seconds": 17.299999237060547,
+        "actual_temperature": 10.0,
+        "mean_estimate": 10.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 1.4193508625030518,
+        "self_fall": false
+      }
+    },
+    {
+      "game": 95,
+      "seed": 16000095,
+      "data": "results/alpha-adaptive-3h-v2/games/game-000095-1a09e479349e43ff980c92022fc2cc38.jsonl",
+      "data_sha256": "1d959a57a181a5e741d7534411a71c80fdadc38882c03660646457c75ef92d88",
+      "weights": "results/alpha-adaptive-3h-v2/checkpoints/game-000096-1a09e479349e43ff980c92022fc2cc38.txt",
+      "weights_sha256": "f387872f6279ac28d586509521fb8f7b80158d28408973b489debbe6db2b9109",
+      "metrics": {
+        "seed": 16000095,
+        "winner": 0,
+        "decisions": 38,
+        "simulations": 608,
+        "deepest": 3,
+        "observations": 32,
+        "seconds": 7.5,
+        "actual_temperature": 0.0,
+        "mean_estimate": 0.0,
+        "temperature_mae": 0.0,
+        "opponent_nll": 2.7725887298583984,
+        "self_fall": false
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "Assets/GangFight/Editor/AlphaAdaptiveTraining.cs",
+      "sha256": "7b1aec5427a70add4e1f718d939393d253f790636c5498083aed598bd8f4c177"
+    },
+    {
+      "path": "Assets/GangFight/Resources/Genomes/Duelo.json",
+      "sha256": "852742a9715bc0e2fbd38d31eec1032ba6012f0a3d7b983fc8c98b5e7223f05c"
+    },
+    {
+      "path": "Assets/GangFight/Resources/Policies/MiniZero/V3Selected.txt",
+      "sha256": "07b1b8b6598d327aca12900b25d2d524ddca514fb57aa7e4a5f3f7487d7e9975"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Arena.cs",
+      "sha256": "75d859cb61f3c35e251f1296f9a5db28edf817f7ac4d285eeb657f4d45ad6a84"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Atmosphere.cs",
+      "sha256": "b64f64fac6beb518a00d3fc9118562be9fb7555f3d445a32e8b2f90ac0e4072b"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/ArenaSounds.cs",
+      "sha256": "c5f1bca90373023cccc502695afd69abc7fac4be896c4cb9ed9ba539daa03915"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/Crowd.cs",
+      "sha256": "92900ffcb352a0d813934af1349d26292c4f8fd374ecc64b3fd0d9676756f8b7"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/Foley.cs",
+      "sha256": "0106ce76d4119c71820743731c149a09ca72620d205273fefc0a7807a567406a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/Jukebox.cs",
+      "sha256": "082c9906aacb95408095886b6db76ad20279055b5871d5e902f6536b0f0c9c99"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/MatchSounds.cs",
+      "sha256": "86eee31a8ee5a50ec03f93646a6acd6f09f6de8411802c459f1e1e65faedf28e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/Mix.cs",
+      "sha256": "49dab7c81b33778eb6051a20f0ac7b78f565e9285f5a4b86841e0e005302f2b6"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/SoundBank.cs",
+      "sha256": "185b8f6cb50f01a8a9878dfa39f3c4a61848c9e292c29d219a31ef1dbd3d3f7c"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/Surroundings.cs",
+      "sha256": "f6fdfbaef9c99f690ea7de800137b68a0683339671eed7fdef4f6829baa1e462"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Audio/Voices.cs",
+      "sha256": "ce696cb260c3d07c984d0884c078c8cc443661c9ddf90a6ac730c43f015db95a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/BrawlerBot.cs",
+      "sha256": "73c873716032bee9a179b82e367b3414c4892ad658cce3c427b55e7e54ef51f4"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/BrawlSmoke.cs",
+      "sha256": "dbcae2ef6c14c45c776be9b00718d757f174d3ec8a94baa627b43aab85fe3d70"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/CameraRig.cs",
+      "sha256": "ba09a0fbac8f21aa19f35db140a958cfc72a3655db61120ae49f16f17164b7fa"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Clay.cs",
+      "sha256": "df6755eb76ff6516cb9b55d7fb5c995ccb1cec70de195d51b1cd301af4c37915"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/CombatSmoke.cs",
+      "sha256": "d4f67bf7ff90fbf7a5f820bf2763944a94e9c7f2d424ed61bd43cc753b24df8f"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/CommandReplay.cs",
+      "sha256": "8be8f6434b85875c7c85a2e958984bb3f9497107ca39a8d6d8e4471a4ace61ec"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Dojo/DojoNetwork.cs",
+      "sha256": "71dae67074e4eb2fa27b219a88a38106c3f640f19dee4510701a50b8a7151930"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Dojo/DojoRunner.cs",
+      "sha256": "b425c7153406955baa0ffac7786f32663ca7a221f6359e3b2c016a4c21b58b17"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Dojo/Judge.cs",
+      "sha256": "9370f01bd99d13e683fb806ab441344920996bd973d7252759b46c6f596ad45f"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Dojo/SensesCheck.cs",
+      "sha256": "9acfd506ba598d2d743d5b4333f3c1bea3614e1cfeec8d853b1fc90d387d979b"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/DoughBody.cs",
+      "sha256": "2fde91a30a69c7f792d5396e84f93607a60c8042e3f1d6b6d0be2cc52265f645"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/DoughFigure.cs",
+      "sha256": "cc03832491e8ad211a2191c618681e4c0eb534aef38cfdbefed18f272839a8d4"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Effects.cs",
+      "sha256": "2266b2572074285210210c65673c5da551c5f54e4ad34e6bf34875d1f08b6c80"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/EvaluationFrames.cs",
+      "sha256": "e6f659ecd5b50b9ecf128f0a18892f87b3db5474aec6d180660125607c6f8f23"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Extrude.cs",
+      "sha256": "856000e7fb2cff585b4f4f23e44236a30458cca2b37a7580197d2ae8691a6213"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Fighter.cs",
+      "sha256": "7d8d56415d66a9e566af3e3c3975722ca9540a003ec20a3a278ce0e2b6f4d36b"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/FighterAgent.cs",
+      "sha256": "2863a2def0c0d73c567de823529af9f7455f929d91dc7ae2475d94192093bab9"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/FighterCommand.cs",
+      "sha256": "2e19cf960ed9022f4e99dff7c8f5b5c9da2e24e24d6773936b50fe7ea7b49638"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/FighterContact.cs",
+      "sha256": "07b9cbf6d77352b1bb1fc38c19ac2969c623eb6bbb12a89a3c247c057a3f7219"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/FighterKit.cs",
+      "sha256": "461cd6da0d17161f1921ed02d2dfe9880703c8061a77bbbcaa52209e85626137"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/FighterLook.cs",
+      "sha256": "f3155c9dcf52ff91350c489fe936eadeaf036cc97831f61985078a6880a36d1a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/GameHud.cs",
+      "sha256": "60cd0b62a5f4461cfca7e8e69a6168bfae85e5ba3e7f3bc9ed8555a131d383a2"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/GameHud.Net.cs",
+      "sha256": "b57f5c8a66a9c55eac6299528417390666c871fddd619e408c0ba0997b4b1305"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/GameHud.Pads.cs",
+      "sha256": "408dc68942684aeb7170883c8e1cc463cbb38a92d6e75348594e67c392949b52"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/GameHud.Style.cs",
+      "sha256": "56db074592b41660cdc331df3d120f6693d8e85ddf76ef4fcf84be4c94b4393d"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/GangFightGame.cs",
+      "sha256": "ef9f3d8e9bdb0ded25d738be2fc3542bd1cfc1cf28ba2ea5479a232cea69c6c5"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Genetic/GeneTable.cs",
+      "sha256": "2436ce0835b6c0c29903ded2072ebd478719928842d25bcc3d31b4ee4c39edaf"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Genetic/GeneticController.cs",
+      "sha256": "9f11357ee0d834667242b99219964f92e0df86f186991987bef06c5ca33d578e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Genetic/Genome.cs",
+      "sha256": "12ba5307da0ab64e877384a9b7e0048d35f01d33e366fca5a89ca6a4f53e5dc2"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Genetic/GenomeLibrary.cs",
+      "sha256": "bea4067adbffca5c94ca8d527e59385cb147518cb1f9b55dfbf195236912352f"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Genetic/Perception.cs",
+      "sha256": "d12fdc208e91c26de44c044907a865ccfdbbc058f0682a2647463613ae574e85"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/JaguarBrain.cs",
+      "sha256": "32b97562340074818bf7850c769a5b2dc30b4f808a4b7e5f87b3fea398c73f46"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/KeyboardCommands.cs",
+      "sha256": "836b21a83f20d3f558c071854000bf49676fb1177d5a5c65bbf54cc90a39174e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/LobbyPuppet.cs",
+      "sha256": "3dcfcb8e466d837e1838fd96349d76d195dc95329b930502331125fa9956a580"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MatchDirector.cs",
+      "sha256": "450f3b3e21496d840970461d6a52cf1790eb876857a41887701a1398e54e8156"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MatchDirector.Lobby.cs",
+      "sha256": "581df34d57f8aaf0279236a20209925236dc36e3bbe4a6625ad263e726ea8b69"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MatchDirector.Net.cs",
+      "sha256": "f3e7fb8c0a2ae0c0948bf8561a14873af6853680448c6222d4f04e2d214a5d2d"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MatchDirector.Pads.cs",
+      "sha256": "06ca01ddfee81c4d859ebfdfa33f9fc91de3dc94b15912640177e20d74e36ab7"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MatchRules.cs",
+      "sha256": "3ebfe423dfb498c0b964116443d11870a6557fbdda6bee14c87fe8d0989195f6"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MeshKit.cs",
+      "sha256": "4b7993c250d39b68e2c64fe2dbea3ce84680af2fdfed3d692079c104ccaacce0"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/AlbatrossModel.cs",
+      "sha256": "c048484a466cedd25452b68b2c72bd34b5b0d32845084af1c6140338843e4370"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/AlphaAdaptive.cs",
+      "sha256": "e55eecfbdb8710149f6f04a593b3794bfc3ec8f3d28cc7ff808e57ca8cce468a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/AlphaObservations.cs",
+      "sha256": "a8d071e0b0b48fe2c0874ea8d860bfc36ff06e3bc3534577e20e255916c6d189"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/DuelModel.cs",
+      "sha256": "5a8cb51c09af09cbee3f428b8c890f620c5a38eb1788b3756bda03b7bef8eab6"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/FinishingControl.cs",
+      "sha256": "69951b22ba9d6d1fccb0bac69711f53605865eef077a2de3a3e4f15dd7b2501a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/FinishingSafety.cs",
+      "sha256": "a746131fbcebadccb6e180c306c8ae9fb123db8124e2254b8c77d0e0c6b22db4"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/FinishingScenario.cs",
+      "sha256": "d1187bb5dac2a01ba14685f5e4e28515e4cbc00fb8857bced063a828a480b5b7"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/FinishingSearch.cs",
+      "sha256": "167f20d743e7731c0a6194ca98da60b50784a172cc06a3e5372c60cb2b81e53a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/JointActionSearch.cs",
+      "sha256": "5c765d74c14fe28953029a7813a4224fc03ec8ce0362908befdee06d41a2dab6"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/JointPuctTree.cs",
+      "sha256": "d12361fe8a18d279cddb62204f266fc7fab227562b5981c83314424c97302560"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/MiniZeroBot.cs",
+      "sha256": "803d3b3febc7a0dac741aa9007e261f96dc329e0beb8e9c3ab70b024c3a17bab"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/MiniZeroDiagnostics.cs",
+      "sha256": "2fde79ba17418e9b9f585a81ab0ef548021d5dd989d940aa406b0845b7e67014"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/NativeCommandPredictor.cs",
+      "sha256": "65d0ada3ffe4c8b0198d2392be51dd8e9c5daaffe1abb1b2c99a3b6a074b9c01"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/NativeControlSearch.cs",
+      "sha256": "dc706c2201b0f6c3f21a1646ce0cfe15a2050932db1e2fa4bcb5fa178a68e6ec"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/PhysicsAdaptiveResponse.cs",
+      "sha256": "15be9c1c552e52ffcc5049c1a510a5802f41f9d9e2f23adbf6dded0d40d296a7"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/PhysicsBenchmark.cs",
+      "sha256": "a1f001a5bea327f8c870a7b682a4ea16a882a7ba4341f00319da6bc2bc2d50b3"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/PhysicsCurriculum.cs",
+      "sha256": "c31eba03f93e2bc82ee973fe5d5bbebcc40506c8a40fc6bfb3905cf171ca6034"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/PhysicsLookahead.cs",
+      "sha256": "3f94fd8767fbc014a91b5708130c323cb576a511ebc4e11fdf67b6536c97a79d"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/PhysicsMctsSelfPlay.cs",
+      "sha256": "358b9fabc889af22662f1ce2a381debfc8230b05fd13c273effec087e8e59cb5"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/PlanningVisuals.cs",
+      "sha256": "fc11f564b9bd5930bca4cecfc33680287137597d3529859f8ef7962dba73c033"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/PolicyValueNetwork.cs",
+      "sha256": "7533b5ca0c50b2a724d4cdb7410c4b18842730c93f6a9a94fda1d3aa84035b28"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/SimultaneousSearch.cs",
+      "sha256": "19f80a10d4ce34205a9d71582da18b7632e735f160b2e7d5f89e007be496b3c0"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/MiniZero/TemperatureNetwork.cs",
+      "sha256": "3912813bb09a22b34f73287f25982969911a0732999337dead187f58fc286420"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/ModelRoles.cs",
+      "sha256": "4ad237428850a87f76376a4cc627df16fabd9a3b0cb949f54085c8942b47baaa"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Net/NetClient.cs",
+      "sha256": "2502474e05d15bdafe130deb09205b73b0b794bc581875b003f10a9a1a36a08e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Net/NetHost.cs",
+      "sha256": "5a7de2c4c896faa05b632b2379106ca923b9104c3bcbfa47f7beb7ae5cbfa9bc"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Net/NetLink.cs",
+      "sha256": "29099025d774f4e7d1d0a3a5fcbf374110130400f5b876a476eac85ea1303e1d"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Net/NetMatch.cs",
+      "sha256": "614af589d3ac7a3c4f3cd028012a3b05c3f1cfa654dae361c3dcddcd8ea42061"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Net/NetProtocol.cs",
+      "sha256": "865ee93d2c1393cdbf603937d1f47978cd6fe408b9e383f3228755fffa786b07"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Net/RemoteCommands.cs",
+      "sha256": "4c8d295de2f88a6038dd509c68352c403cc11888082ac15e6ff04f4f0ac9041c"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Outfits.cs",
+      "sha256": "9ad4d31e6b8d9da09d5ff26ecd82b6e74a475b79a2a4bb6ddd6c2128073ba533"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/PadMath.cs",
+      "sha256": "0f5da7ea0141e0e728c48d4aeb413e1df9da10a9f98cd8ab213ef6bea3fbb68e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Pads.cs",
+      "sha256": "be3a703f0f15c53694f780fa8a4661a1b6f697da3fc6da0f69370ec2cab51257"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/PadScript.cs",
+      "sha256": "c8a73766dae4a1c03af259d08f5809b6245cdc89cdd102a5fb62b9878780fa04"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Portraits.cs",
+      "sha256": "4455d00497f929e6fc7d33fafa0b46f500f9aa84878b2d47250a76ec973777f6"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/RunOptions.cs",
+      "sha256": "8bdcbb832330fb5241aa6f6d58cb3f5721b39152e4f26e76cefea881f978f67e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/RuntimeWork.cs",
+      "sha256": "b3e4aa4464e711a128a9afcd400bf13606fd61d2de5ae977fe7eda3cf98e80ff"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Senses.cs",
+      "sha256": "470d4a1bae7e06783ff604844bb41dafd1428c4067ccb0df4a30a2842d858389"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Sfx.cs",
+      "sha256": "c60975046656836af671962a60d6a9721253923ee4766f50d3372a191f873861"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/SignBob.cs",
+      "sha256": "d32113c0e92f7aeb913368b3a691ea39c80f42495ef686fc1996fafbbd3c3fd9"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/SignFollow.cs",
+      "sha256": "f214bfafffc16cd7989956bc676599c39e5e32ab4106424c3f9334b05a242bb2"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/SignSway.cs",
+      "sha256": "d9f745f2ca76329e721027b769101621632986540eab6e9627330857614a885c"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Smoothing.cs",
+      "sha256": "5adaccaa1ad497e71e0aa118153f63c8b0a99826cfbad0dd393d8676b14e028f"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stage.cs",
+      "sha256": "dd6c375c70f78f79bae0149d08f958b54811c4d7980157082d36463e8f4b620d"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/AzoteaCity.cs",
+      "sha256": "0de4ac4a2a1cb56d52199d55e4c54116b4e64737ac232221904cd21fb08c5a4b"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/AzoteaKit.cs",
+      "sha256": "6b6fd80840eceee9c2d5c2c9235e7932d67fade3df9ed99075b9674359b3eef3"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CanalKit.cs",
+      "sha256": "19498406ca05f9c55b56bd9cffaf862424c459635f3b1d38d2fa5c636bba6bb9"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CanalStage.cs",
+      "sha256": "d90f789e5a08bba6191556b32902da3fab84141422fcbc80d150f938dbe2c89f"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CanyonFlora.cs",
+      "sha256": "62ce0582c621d0a1b1e9fe552b60796d835637af97df47527c75d4db8b43abf6"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CanyonKit.cs",
+      "sha256": "0013f59f18a29fcf3b4a44b75bf4da08c95a84654310b08b6c6b753159a9ea02"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CanyonProps.cs",
+      "sha256": "c0c208bcf32990c1bf36be61cf2f5354a512c282425cf2c7d82e4a77ac54491d"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CanyonStage.cs",
+      "sha256": "79d1a42f038a8e362284fa3f9be2f880cf242572083260036b97eebc0b66cb8c"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CenoteKit.cs",
+      "sha256": "f98bcbe2d908f681069a3ff461defd3a8a707753a6d0d9e63f7d714a1611060a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/CenoteStage.cs",
+      "sha256": "3d6dcd4fc49b64e2f22d0c125f1db8b08267f6422dc44c3a0a517e7bee216f53"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/ColiseoKit.cs",
+      "sha256": "2d5febc72cd2a0b333d3a441836dc1f6d036477373ed75e7ffa2574ab3d63ba5"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/Decor.cs",
+      "sha256": "92fb42149ce28e0bc7548e0e2e011151470fedaa20caa923e6156fdf23ab2acb"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/ItamKit.cs",
+      "sha256": "4f3d913efae1a218db704ca32ce5f8a73154373a4273aa6a0ddc59a2ace68bc7"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/ItamStage.cs",
+      "sha256": "4563f9d22025c50ad2b8e57a5c663bbbd3919ea0281a7b91a5403903ffca9539"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/PlatformKit.cs",
+      "sha256": "a6b11d425178df3500f810f4a3e950bdd66a68147ba3d34af90156b61128cc50"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/PlatformStage.cs",
+      "sha256": "d37777550685ff059c78e6977a1d41c4c0219ff4c3958f4982bee0144ad8d26f"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/RingStage.cs",
+      "sha256": "d399d5593554ae947a99c1c70f3b06d8029b7b2ab8aa1fa734b985a783d119ed"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/RooftopStage.cs",
+      "sha256": "637c194eb03cf055322f7b36df404a4b0457260a1c726ebacabb3d3181b8a72a"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/StageEffects.cs",
+      "sha256": "693c7422ef3234ed793e6a6dda49fc4f270f6b27e11e7183b98a96ff9c0472bd"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/StageReel.cs",
+      "sha256": "c8df9ed47728375215286f07d2a877cac6be32c7530743b9df6e6a6ec5722f59"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/StrataKit.cs",
+      "sha256": "d7cf8133c8f3b4d1925099769b0f05f876766c4c6308f065e625446e89e7e52b"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/Surfaces.cs",
+      "sha256": "86ff2672581761a4078de67e81aff34c4425498525db9f0e3d60e348eb412f6e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/TempleKit.cs",
+      "sha256": "dd7cede8cd2c8f1ce09e9ac74aefeb29608df9d21bd1bbc1fadd8ab38556bfa4"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/TempleStage.cs",
+      "sha256": "79673f619bb833e7ffd4efa2fd665d42542719a57dd1035dcba0887bb1cf4044"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/VolcanoKit.cs",
+      "sha256": "e2c0f93d3afd3e6af42b2e85ee75bae4dd79a7d46daec3a04ad23a82a5290b8e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Stages/VolcanoStage.cs",
+      "sha256": "2e405aebfd488ba23fa115c79696332e95db5965b7666189dcb3fc602dd97e84"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/TextureKit.cs",
+      "sha256": "ab40f755da107437b02b6660b35b7819ccbfede5ca0661bb9edc0796e7538113"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/TitleSign.cs",
+      "sha256": "7470c46d049928e5b53f004bfeea988536209fc87d9c6914f0225c8b19f52b2e"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/TitleSigns.cs",
+      "sha256": "985f43221515e4a1f935dbb002a5fe40a852024417008e625b55c344205e0749"
+    },
+    {
+      "path": "Assets/GangFight/Runtime/Visuals.cs",
+      "sha256": "af5cefbbca80cc067165b05b9e0a9885246cb1db3292a5fe27015da317182a34"
+    },
+    {
+      "path": "training/minizero/adaptive-3h-protocol.json",
+      "sha256": "f66b78e0b7f17d7933f41cf5e0d632824e5a51ac9ea71a8c014330d99c91f0af"
+    }
+  ]
+}

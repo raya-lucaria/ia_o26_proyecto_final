@@ -1,0 +1,143 @@
+         primero            segundo   gana          95 % pierde   seg golpes    ko combos vuelos malab lanza remata  dist quieto limpias  solas
+          fase10             random  98.1%  97.0%–98.8%   1.8%   4.1    5.8  0.58   0.68   0.31  0.94  0.45   0.48   3.4     4%     92%   1.4%
+          fase10      genetic:Duelo  97.2%  95.9%–98.1%   2.6%   5.5   10.9  1.04   1.14   1.39  0.21  1.02   0.90   3.1     7%     95%   1.0%
+          fase10          brawler:1  98.6%  97.5%–99.2%   1.3%   5.2   11.1  1.06   1.11   1.48  0.18  1.07   0.93   3.2     5%     98%   0.6%
+          fase10          NN_V4_10M  95.6%  94.0%–96.7%   4.3%   5.1   11.3  1.05   1.17   0.71  0.44  1.01   0.86   3.1     4%     97%   1.2%
+          fase10          NN_V5_10M  93.7%  91.9%–95.1%   6.3%   5.2   11.4  1.05   1.14   0.73  0.56  0.99   0.86   3.0     4%     97%   1.1%
+          fase10 minizero-v3-policy  99.7%  99.0%–99.9%   0.3%   4.8   10.6  1.04   1.12   1.12  0.11  1.03   0.95   3.3     5%     98%   0.1%
+          fase10      genetic:Grupo  97.6%  96.3%–98.4%   2.3%   5.2   11.3  1.05   1.17   1.39  0.19  1.05   0.91   3.2     6%     99%   1.2%
+          fase10          brawler:3  97.4%  96.2%–98.3%   2.4%   5.4   12.1  1.08   1.17   1.22  1.29  1.03   0.92   3.1     6%     97%   1.6%
+          fase10         NN18860266  96.0%  94.5%–97.1%   3.7%   5.1   11.3  1.03   1.11   0.84  0.47  1.00   0.86   3.0     4%     95%   1.1%
+          fase10             OZY_NN  97.7%  96.5%–98.5%   2.3%   5.5   10.6  1.04   1.21   0.71  1.75  0.95   0.86   3.0     4%     95%   1.8%
+          fase10          brawler:2  97.9%  96.7%–98.6%   2.1%   5.4   11.7  1.08   1.13   1.19  1.25  1.06   0.92   3.2     6%     96%   1.7%
+          fase10               edge  98.6%  97.5%–99.2%   1.3%   4.9   10.4  1.04   1.07   1.40  0.17  1.06   0.95   3.2     6%     99%   1.0%
+          fase10              chase  98.9%  98.0%–99.4%   0.9%   5.0   10.7  1.04   1.08   1.38  0.16  1.10   0.95   3.2     7%     98%   0.8%
+          fase10            passive  98.0%  96.9%–98.7%   1.7%  10.5    9.9  1.06   1.05   0.98  0.23  1.00   0.93   3.5    37%     97%   1.7%
+
+Por escenario (victorias del primero):
+          fase10         NN18860266       azotea  97.3% de 73
+          fase10         NN18860266     barranca  96.2% de 79
+          fase10         NN18860266       cenote  93.9% de 99
+          fase10         NN18860266      coliseo 100.0% de 118
+          fase10         NN18860266         itam  95.2% de 147
+          fase10         NN18860266   plataforma  95.7% de 116
+          fase10         NN18860266       templo  94.6% de 93
+          fase10         NN18860266   trajineras  96.1% de 77
+          fase10         NN18860266       volcan  94.9% de 98
+          fase10          NN_V4_10M       azotea  97.9% de 97
+          fase10          NN_V4_10M     barranca  98.8% de 83
+          fase10          NN_V4_10M       cenote  96.7% de 92
+          fase10          NN_V4_10M      coliseo  99.0% de 105
+          fase10          NN_V4_10M         itam  90.7% de 118
+          fase10          NN_V4_10M   plataforma  92.2% de 116
+          fase10          NN_V4_10M       templo  97.6% de 85
+          fase10          NN_V4_10M   trajineras  92.7% de 82
+          fase10          NN_V4_10M       volcan  95.9% de 122
+          fase10          NN_V5_10M       azotea  95.7% de 93
+          fase10          NN_V5_10M     barranca  96.2% de 78
+          fase10          NN_V5_10M       cenote  85.4% de 82
+          fase10          NN_V5_10M      coliseo  94.1% de 102
+          fase10          NN_V5_10M         itam  98.3% de 115
+          fase10          NN_V5_10M   plataforma  93.4% de 122
+          fase10          NN_V5_10M       templo  93.1% de 102
+          fase10          NN_V5_10M   trajineras  90.0% de 80
+          fase10          NN_V5_10M       volcan  94.4% de 126
+          fase10             OZY_NN       azotea  98.8% de 86
+          fase10             OZY_NN     barranca 100.0% de 80
+          fase10             OZY_NN       cenote  96.6% de 89
+          fase10             OZY_NN      coliseo  99.2% de 130
+          fase10             OZY_NN         itam  96.5% de 114
+          fase10             OZY_NN   plataforma  99.2% de 121
+          fase10             OZY_NN       templo 100.0% de 112
+          fase10             OZY_NN   trajineras  90.6% de 64
+          fase10             OZY_NN       volcan  95.2% de 104
+          fase10          brawler:1       azotea 100.0% de 91
+          fase10          brawler:1     barranca  96.2% de 79
+          fase10          brawler:1       cenote  97.8% de 89
+          fase10          brawler:1      coliseo  99.2% de 122
+          fase10          brawler:1         itam  98.1% de 106
+          fase10          brawler:1   plataforma  99.1% de 116
+          fase10          brawler:1       templo 100.0% de 98
+          fase10          brawler:1   trajineras  98.8% de 86
+          fase10          brawler:1       volcan  97.3% de 113
+          fase10          brawler:2       azotea  98.7% de 76
+          fase10          brawler:2     barranca  91.2% de 80
+          fase10          brawler:2       cenote  96.1% de 77
+          fase10          brawler:2      coliseo  99.2% de 131
+          fase10          brawler:2         itam  99.2% de 125
+          fase10          brawler:2   plataforma  98.9% de 93
+          fase10          brawler:2       templo  98.9% de 94
+          fase10          brawler:2   trajineras  97.8% de 92
+          fase10          brawler:2       volcan  98.5% de 132
+          fase10          brawler:3       azotea  98.9% de 94
+          fase10          brawler:3     barranca  93.7% de 79
+          fase10          brawler:3       cenote  97.6% de 84
+          fase10          brawler:3      coliseo 100.0% de 108
+          fase10          brawler:3         itam 100.0% de 117
+          fase10          brawler:3   plataforma 100.0% de 112
+          fase10          brawler:3       templo  98.9% de 89
+          fase10          brawler:3   trajineras  92.7% de 82
+          fase10          brawler:3       volcan  94.1% de 135
+          fase10              chase       azotea  98.7% de 78
+          fase10              chase     barranca  98.6% de 74
+          fase10              chase       cenote  99.0% de 99
+          fase10              chase      coliseo 100.0% de 114
+          fase10              chase         itam  99.2% de 128
+          fase10              chase   plataforma  99.2% de 126
+          fase10              chase       templo  98.9% de 87
+          fase10              chase   trajineras  94.9% de 78
+          fase10              chase       volcan 100.0% de 116
+          fase10               edge       azotea 100.0% de 77
+          fase10               edge     barranca  98.8% de 86
+          fase10               edge       cenote  98.9% de 88
+          fase10               edge      coliseo 100.0% de 107
+          fase10               edge         itam  96.5% de 113
+          fase10               edge   plataforma  99.2% de 121
+          fase10               edge       templo 100.0% de 86
+          fase10               edge   trajineras  93.2% de 88
+          fase10               edge       volcan 100.0% de 134
+          fase10      genetic:Duelo       azotea 100.0% de 89
+          fase10      genetic:Duelo     barranca  93.3% de 75
+          fase10      genetic:Duelo       cenote  97.9% de 94
+          fase10      genetic:Duelo      coliseo 100.0% de 123
+          fase10      genetic:Duelo         itam 100.0% de 119
+          fase10      genetic:Duelo   plataforma  95.7% de 94
+          fase10      genetic:Duelo       templo  94.2% de 103
+          fase10      genetic:Duelo   trajineras  95.2% de 84
+          fase10      genetic:Duelo       volcan  96.6% de 119
+          fase10      genetic:Grupo       azotea 100.0% de 80
+          fase10      genetic:Grupo     barranca  97.8% de 92
+          fase10      genetic:Grupo       cenote  95.9% de 97
+          fase10      genetic:Grupo      coliseo 100.0% de 106
+          fase10      genetic:Grupo         itam 100.0% de 110
+          fase10      genetic:Grupo   plataforma  99.2% de 128
+          fase10      genetic:Grupo       templo  96.8% de 93
+          fase10      genetic:Grupo   trajineras  91.7% de 84
+          fase10      genetic:Grupo       volcan  95.5% de 110
+          fase10 minizero-v3-policy       azotea 100.0% de 81
+          fase10 minizero-v3-policy     barranca 100.0% de 57
+          fase10 minizero-v3-policy       cenote 100.0% de 77
+          fase10 minizero-v3-policy      coliseo 100.0% de 114
+          fase10 minizero-v3-policy         itam  99.3% de 135
+          fase10 minizero-v3-policy   plataforma 100.0% de 153
+          fase10 minizero-v3-policy       templo 100.0% de 92
+          fase10 minizero-v3-policy   trajineras 100.0% de 69
+          fase10 minizero-v3-policy       volcan  98.4% de 122
+          fase10            passive       azotea  97.9% de 94
+          fase10            passive     barranca  96.4% de 83
+          fase10            passive       cenote  95.8% de 96
+          fase10            passive      coliseo 100.0% de 104
+          fase10            passive         itam  99.2% de 128
+          fase10            passive   plataforma  99.1% de 116
+          fase10            passive       templo  98.9% de 91
+          fase10            passive   trajineras  91.8% de 73
+          fase10            passive       volcan 100.0% de 115
+          fase10             random       azotea  98.6% de 72
+          fase10             random     barranca 100.0% de 85
+          fase10             random       cenote  91.2% de 102
+          fase10             random      coliseo 100.0% de 110
+          fase10             random         itam  98.5% de 136
+          fase10             random   plataforma  99.0% de 104
+          fase10             random       templo 100.0% de 91
+          fase10             random   trajineras  98.8% de 82
+          fase10             random       volcan  97.5% de 118

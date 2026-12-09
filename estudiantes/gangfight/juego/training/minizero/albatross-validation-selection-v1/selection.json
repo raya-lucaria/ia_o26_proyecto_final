@@ -1,0 +1,71 @@
+{
+    "criterion": "max validation points, then minimum updates",
+    "validation_sha256": "cb87da894107e0ea99472dd7fc4c8f60d16e3af8f0c3676bf5845b22b829ac22",
+    "selected_sha256": "e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882",
+    "selected_updates": 0,
+    "candidates": [
+        {
+            "updates": 0,
+            "rounds": 48,
+            "wins": 19,
+            "losses": 10,
+            "draws": 19,
+            "points": 57,
+            "sha256": "e1163dd8c17401a5da933d6887b5f8b9ba6a6740dc59b60daf64a8ed4c683882"
+        },
+        {
+            "updates": 512,
+            "rounds": 48,
+            "wins": 14,
+            "losses": 18,
+            "draws": 16,
+            "points": 44,
+            "sha256": "ce7d4df5f183a3c454093ce164dc3aec2533b72d973e3e792ad027c864ca2d8c"
+        },
+        {
+            "updates": 1024,
+            "rounds": 48,
+            "wins": 19,
+            "losses": 14,
+            "draws": 15,
+            "points": 53,
+            "sha256": "5804df068638755aefd4892a4ed6871ba7b70fb3bbea67f590641da52418bd3e"
+        },
+        {
+            "updates": 2048,
+            "rounds": 48,
+            "wins": 14,
+            "losses": 15,
+            "draws": 19,
+            "points": 47,
+            "sha256": "5ec6bdc79edca4376062937e2dc552c244bae04794c1c0cfa4c485d180cf18ee"
+        },
+        {
+            "updates": 4096,
+            "rounds": 48,
+            "wins": 17,
+            "losses": 13,
+            "draws": 18,
+            "points": 52,
+            "sha256": "b8fe74917b778c13f8426b4d5a4cc0dd525b388ec0c246e404f2c1fd93676af2"
+        },
+        {
+            "updates": 6144,
+            "rounds": 48,
+            "wins": 17,
+            "losses": 15,
+            "draws": 16,
+            "points": 50,
+            "sha256": "bc27d6037c6b88f011d472792cd08c8ac227a71606b44f322580ec965e7c228f"
+        },
+        {
+            "updates": 8192,
+            "rounds": 48,
+            "wins": 13,
+            "losses": 18,
+            "draws": 17,
+            "points": 43,
+            "sha256": "da2188d25194d5f9278e404320425901fd090c4ebd1537bba6731d5caf9b3582"
+        }
+    ]
+}
