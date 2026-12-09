@@ -1,0 +1,6 @@
+# Los datos de tu proyecto. Llena todo; el check del PR lo revisa.
+estado = "entrega"
+titulo = "GangFight: luchadores con aprendizaje por refuerzo y algoritmo genético"
+tema = "Juego de combate físico en Unity con bots de PPO (ML-Agents), redes con LSTM y un bot evolucionado con algoritmo genético"
+equipo = ["Samirsigno", "israSanchezFal", "ozycepeda", "parisschool"]
+demo = "https://israsanchezfal.github.io/gangfight-web/"

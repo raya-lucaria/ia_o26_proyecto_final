@@ -1,0 +1,6 @@
+# `docker compose up --build` levanta el juego en http://localhost:8000.
+services:
+  juego:
+    build: .
+    ports:
+      - "8000:8000"
