@@ -1,0 +1,147 @@
+{
+ "que_es": "Importancia por permutación del modelo de la página en el dataset propio (webcam, nunca visto).",
+ "modelo": {
+  "archivo": "modelos/palabras.json",
+  "huella": "70eae6361b4dde1a"
+ },
+ "datos": "datos/secuencias_propias.npz",
+ "nota": "top1_solo_sus_glosas elige solo entre las glosas que grabó la persona (27 y 23); top1, entre todas.",
+ "repeticiones": 5,
+ "partes": {
+  "lugar": "posición media de la muñeca, de otra seña (el recorrido se queda)",
+  "movimiento": "recorrido de la muñeca alrededor de su posición media, de otra seña",
+  "trayectoria": "lugar y movimiento juntos: la posición de la muñeca en cada cuadro, de otra seña",
+  "orientacion": "giro de la mano, de otra seña (la forma se queda)",
+  "forma": "forma de la mano sin giro, de otra seña (el giro se queda)",
+  "otra_mano": "todo el bloque de la mano no dominante, de otra seña",
+  "todo": "toda la entrada, de otra seña (control)"
+ },
+ "por_persona": {
+  "propio-p1": {
+   "senas": 270,
+   "top1": 0.2037037037037037,
+   "top1_solo_sus_glosas": 0.3925925925925926,
+   "lugar": {
+    "top1": 0.18666666666666665,
+    "caida_top1": 0.017037037037037045,
+    "desv_top1": 0.0029629629629629576,
+    "top1_solo_sus_glosas": 0.39185185185185184,
+    "caida_top1_solo_sus_glosas": 0.000740740740740764,
+    "desv_top1_solo_sus_glosas": 0.007554102983100433
+   },
+   "movimiento": {
+    "top1": 0.20370370370370366,
+    "caida_top1": 2.7755575615628914e-17,
+    "desv_top1": 2.7755575615628914e-17,
+    "top1_solo_sus_glosas": 0.3911111111111111,
+    "caida_top1_solo_sus_glosas": 0.001481481481481528,
+    "desv_top1_solo_sus_glosas": 0.002962962962962967
+   },
+   "trayectoria": {
+    "top1": 0.1844444444444444,
+    "caida_top1": 0.01925925925925928,
+    "desv_top1": 0.005443310539518171,
+    "top1_solo_sus_glosas": 0.39555555555555555,
+    "caida_top1_solo_sus_glosas": -0.002962962962962945,
+    "desv_top1_solo_sus_glosas": 0.00431922362581134
+   },
+   "orientacion": {
+    "top1": 0.14814814814814814,
+    "caida_top1": 0.05555555555555555,
+    "desv_top1": 0.006197481678030191,
+    "top1_solo_sus_glosas": 0.337037037037037,
+    "caida_top1_solo_sus_glosas": 0.05555555555555558,
+    "desv_top1_solo_sus_glosas": 0.010734353145325498
+   },
+   "forma": {
+    "top1": 0.06666666666666665,
+    "caida_top1": 0.13703703703703704,
+    "desv_top1": 0.005237828008789241,
+    "top1_solo_sus_glosas": 0.2096296296296296,
+    "caida_top1_solo_sus_glosas": 0.182962962962963,
+    "desv_top1_solo_sus_glosas": 0.01436349587382616
+   },
+   "otra_mano": {
+    "top1": 0.13777777777777778,
+    "caida_top1": 0.06592592592592592,
+    "desv_top1": 0.014132432613584378,
+    "top1_solo_sus_glosas": 0.2992592592592593,
+    "caida_top1_solo_sus_glosas": 0.09333333333333332,
+    "desv_top1_solo_sus_glosas": 0.006372092790401955
+   },
+   "todo": {
+    "top1": 0.007407407407407406,
+    "caida_top1": 0.19629629629629627,
+    "desv_top1": 0.005737753105492469,
+    "top1_solo_sus_glosas": 0.02888888888888889,
+    "caida_top1_solo_sus_glosas": 0.3637037037037037,
+    "desv_top1_solo_sus_glosas": 0.010047896271296692
+   }
+  },
+  "propio-p2": {
+   "senas": 230,
+   "top1": 0.21739130434782608,
+   "top1_solo_sus_glosas": 0.4260869565217391,
+   "lugar": {
+    "top1": 0.21391304347826087,
+    "caida_top1": 0.0034782608695652084,
+    "desv_top1": 0.005070392952039385,
+    "top1_solo_sus_glosas": 0.42000000000000004,
+    "caida_top1_solo_sus_glosas": 0.006086956521739073,
+    "desv_top1_solo_sus_glosas": 0.008519964322724102
+   },
+   "movimiento": {
+    "top1": 0.21652173913043476,
+    "caida_top1": 0.000869565217391316,
+    "desv_top1": 0.003253615118933864,
+    "top1_solo_sus_glosas": 0.4234782608695652,
+    "caida_top1_solo_sus_glosas": 0.00260869565217392,
+    "desv_top1_solo_sus_glosas": 0.0034782608695652167
+   },
+   "trayectoria": {
+    "top1": 0.21217391304347827,
+    "caida_top1": 0.005217391304347813,
+    "desv_top1": 0.0050703929520393865,
+    "top1_solo_sus_glosas": 0.41999999999999993,
+    "caida_top1_solo_sus_glosas": 0.006086956521739184,
+    "desv_top1_solo_sus_glosas": 0.009760845356801585
+   },
+   "orientacion": {
+    "top1": 0.1373913043478261,
+    "caida_top1": 0.07999999999999999,
+    "desv_top1": 0.01708424582990304,
+    "top1_solo_sus_glosas": 0.30869565217391304,
+    "caida_top1_solo_sus_glosas": 0.11739130434782608,
+    "desv_top1_solo_sus_glosas": 0.015555255495650708
+   },
+   "forma": {
+    "top1": 0.05652173913043479,
+    "caida_top1": 0.1608695652173913,
+    "desv_top1": 0.006148754619013456,
+    "top1_solo_sus_glosas": 0.14956521739130435,
+    "caida_top1_solo_sus_glosas": 0.27652173913043476,
+    "desv_top1_solo_sus_glosas": 0.023267979409147217
+   },
+   "otra_mano": {
+    "top1": 0.21565217391304348,
+    "caida_top1": 0.0017391304347826042,
+    "desv_top1": 0.008952721861727823,
+    "top1_solo_sus_glosas": 0.3852173913043478,
+    "caida_top1_solo_sus_glosas": 0.040869565217391324,
+    "desv_top1_solo_sus_glosas": 0.01663576214757304
+   },
+   "todo": {
+    "top1": 0.019999999999999997,
+    "caida_top1": 0.1973913043478261,
+    "desv_top1": 0.007580693814853346,
+    "top1_solo_sus_glosas": 0.0408695652173913,
+    "caida_top1_solo_sus_glosas": 0.3852173913043478,
+    "desv_top1_solo_sus_glosas": 0.011536086227323132
+   }
+  }
+ },
+ "entorno": {
+  "python": "3.13.9",
+  "numpy": "2.5.5"
+ }
+}

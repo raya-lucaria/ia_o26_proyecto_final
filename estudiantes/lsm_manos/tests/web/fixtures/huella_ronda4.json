@@ -1,0 +1,46 @@
+{
+ "AYUDAR": {
+  "cuadros": 138,
+  "huella": "ec834e3218ae6efcb9de8558c2d1cfa638ce9f501b4ca212a20728e41ff220e1"
+ },
+ "CORTAR": {
+  "cuadros": 138,
+  "huella": "0516a1ee74428ca3cd8886a47db3f200051c5bdad3baac81244aa7cb72256a09"
+ },
+ "ROCE": {
+  "cuadros": 138,
+  "huella": "6cabddbf60c484b011bfe56c50391288d2a50c0c1c8f25cb8c88326f86942004"
+ },
+ "METRO": {
+  "cuadros": 146,
+  "huella": "620800fc6f6c8df174a34cced5d2d90d833b33d09b5d4bc9832e4a51d83ee028"
+ },
+ "QUIETA": {
+  "cuadros": 122,
+  "huella": "a81310f64f8a57135b61ec15ffa947451016d3015c03baed8fd5093707b15c71"
+ },
+ "LIMPIAR": {
+  "cuadros": 138,
+  "huella": "ec6f0cc1519303099e5f752bccb077f1988f3a0faced699ac15c402d93bb19af"
+ },
+ "INTENTO": {
+  "cuadros": 162,
+  "huella": "2c4e06ae64e6aa68803f757b2a33fd8c1a1a47d1dc02036c0fa537e7be800c5b"
+ },
+ "CAMBIO": {
+  "cuadros": 170,
+  "huella": "863b95ee9361bf2360d70a1cd4006fe43e0f2f721e597439d83090452a848958"
+ },
+ "FEMENINO": {
+  "cuadros": 166,
+  "huella": "b3c020b7ccf63264a93ea124d6eb41824e54b6f55511729d9c6384f97b79dacf"
+ },
+ "RACHA": {
+  "cuadros": 154,
+  "huella": "cea514d43dfe177a126d9b15ae21cd7ab3fa9e8f974b365e4c99cc30a31fd2da"
+ },
+ "frase": {
+  "cuadros": 285,
+  "huella": "46c7fb7ab34a00e960928384203378007b79d369d41440d0263ec1b33f7c6a58"
+ }
+}

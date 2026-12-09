@@ -1,0 +1,169 @@
+{
+  "que_es": "N12: el avatar con el código de main y con el de la rama nadia/n12-avatar, con los mismos datos de esta compu.",
+  "datos": "secuencias_uaemex.npz, secuencias_iteso.npz y secuencias_propias.npz de esta compu (27 glosas propias; faltan las sesiones de p4). NO es el animaciones.json publicado: hay que regenerarlo con todas las sesiones.",
+  "como_reproducir": "Generar animaciones.json con el animaciones.py de cada versión y las mismas --secuencias; correr python -m lsm.palabras.revisar_animaciones sobre cada uno y node herramientas/medir_avatar.mjs <carpeta lsm_manos de esa versión> <animaciones.json> salida.json.",
+  "como_se_dibuja": {
+    "web_main_datos_main": {
+      "glosas": 263,
+      "frac_doblez70_media": 0.08961606384799811,
+      "glosas_con_doblez70_mas_10pct": 78,
+      "seg_rot_450_total": 132.26666666666668,
+      "rot_vel_max_p50": 789.0353014370086,
+      "rot_vel_max_p95": 6167.128484088762,
+      "brazos_codo_mas_3ms": 72,
+      "codo_vel_max_p95": 6.783140779359647,
+      "brazos_muneca_mas_3ms": 23,
+      "brazos_muneca_mas_5ms": 2,
+      "muneca_vel_max_p95": 2.9446635161815484
+    },
+    "web_main_datos_n12": {
+      "glosas": 263,
+      "frac_doblez70_media": 0.048400951904166156,
+      "glosas_con_doblez70_mas_10pct": 43,
+      "seg_rot_450_total": 71.81666666666663,
+      "rot_vel_max_p50": 486.4166455740358,
+      "rot_vel_max_p95": 1836.6078754883745,
+      "brazos_codo_mas_3ms": 21,
+      "codo_vel_max_p95": 2.7658088082183006,
+      "brazos_muneca_mas_3ms": 20,
+      "brazos_muneca_mas_5ms": 2,
+      "muneca_vel_max_p95": 2.5758293273485995
+    },
+    "web_n12_datos_main": {
+      "glosas": 263,
+      "frac_doblez70_media": 0.09403799202022964,
+      "glosas_con_doblez70_mas_10pct": 78,
+      "seg_rot_450_total": 143.56666666666663,
+      "rot_vel_max_p50": 666.2532711673679,
+      "rot_vel_max_p95": 2773.513083174552,
+      "brazos_codo_mas_3ms": 0,
+      "codo_vel_max_p95": 1.9681244286757265,
+      "brazos_muneca_mas_3ms": 29,
+      "brazos_muneca_mas_5ms": 3,
+      "muneca_vel_max_p95": 3.1147908891334026
+    },
+    "web_n12_datos_n12": {
+      "glosas": 263,
+      "frac_doblez70_media": 0.04834473191239039,
+      "glosas_con_doblez70_mas_10pct": 42,
+      "seg_rot_450_total": 77.25000000000007,
+      "rot_vel_max_p50": 431.4906150893415,
+      "rot_vel_max_p95": 1038.7885127967318,
+      "brazos_codo_mas_3ms": 1,
+      "codo_vel_max_p95": 1.7428021351534697,
+      "brazos_muneca_mas_3ms": 21,
+      "brazos_muneca_mas_5ms": 0,
+      "muneca_vel_max_p95": 2.899942521049808
+    },
+    "HACER": {
+      "main": {
+        "izq": {
+          "rot_vel_max": 7782.67906253369,
+          "seg_rot_450": 0.6,
+          "codo_vel_max": 21.338054543310392,
+          "muneca_vel_max": 1.2993553209188005
+        },
+        "der": {
+          "rot_vel_max": 1197.453559183497,
+          "seg_rot_450": 0.8666666666666667,
+          "codo_vel_max": 6.849319586184207,
+          "muneca_vel_max": 1.2363139771109917
+        },
+        "frac_doblez70": 0.24382716049382716
+      },
+      "n12": {
+        "izq": {
+          "rot_vel_max": 420.5023651795412,
+          "seg_rot_450": 0,
+          "codo_vel_max": 0.5122034250544923,
+          "muneca_vel_max": 0.7812336398287044
+        },
+        "der": {
+          "rot_vel_max": 289.53618500222507,
+          "seg_rot_450": 0,
+          "codo_vel_max": 0.46934822896754336,
+          "muneca_vel_max": 0.8011421534284654
+        },
+        "frac_doblez70": 0
+      }
+    },
+    "nota": "frac_doblez70: fracción de cuadros en que hubo que limitar la muñeca porque los datos la doblaban más de 70° (medida antes de limitarla, promedio por glosa, todas las fases): la «mano caída». seg_rot_450: segundos con la mano dibujada girando a más de 450 °/s. brazos_codo_mas_3ms / brazos_muneca_mas_5ms: brazos con saltos. Lectura del 2×2: casi toda la mejora de la muñeca caída y del tiempo girando viene de los datos (animaciones.py: reflejo por el plano de la palma, volteos, huecos y elección en UAEMex); el código web quita los saltos del codo (21 → 1) y los giros más rápidos (p95 1837 → 1039 °/s), pero sube un poco el tiempo girando (71.8 → 77.3 s, porque la mano gira de verdad en vez de aplastarse) y la velocidad de la muñeca (p95 2.58 → 2.90 m/s, por el empuje fuera del antebrazo ajeno)."
+  },
+  "datos_main": {
+    "cuadros_mano": 11809,
+    "cuadros_espejados": 0,
+    "cuadros_encogidos": 648,
+    "cuadros_en_reposo": 5048,
+    "reposo_palma_al_cuerpo": 4395,
+    "n12": {
+      "giros_bruscos": 722,
+      "volteos": 37,
+      "cuadros_volteados": 169,
+      "cuadros_sin_mano": 4623,
+      "cuadros_en_huecos_cortos": 1009
+    },
+    "n12_por_origen": {
+      "giros_bruscos": {
+        "iteso": 183,
+        "propio": 58,
+        "uaemex": 481
+      },
+      "volteos": {
+        "iteso": 13,
+        "propio": 12,
+        "uaemex": 12
+      },
+      "cuadros_en_huecos_cortos": {
+        "iteso": 240,
+        "propio": 12,
+        "uaemex": 757
+      }
+    },
+    "clips_con": {
+      "sobre_la_coronilla": 7,
+      "mano_en_la_cabeza": 0,
+      "mano_casi_no_vista": 45,
+      "mano_espejada": 0
+    }
+  },
+  "datos_n12": {
+    "cuadros_mano": 13604,
+    "cuadros_espejados": 0,
+    "cuadros_encogidos": 666,
+    "cuadros_en_reposo": 5807,
+    "reposo_palma_al_cuerpo": 4907,
+    "n12": {
+      "giros_bruscos": 407,
+      "volteos": 2,
+      "cuadros_volteados": 23,
+      "cuadros_sin_mano": 2828,
+      "cuadros_en_huecos_cortos": 3
+    },
+    "n12_por_origen": {
+      "giros_bruscos": {
+        "iteso": 122,
+        "propio": 37,
+        "uaemex": 248
+      },
+      "volteos": {
+        "iteso": 1,
+        "propio": 1,
+        "uaemex": 0
+      },
+      "cuadros_en_huecos_cortos": {
+        "iteso": 0,
+        "propio": 3,
+        "uaemex": 0
+      }
+    },
+    "clips_con": {
+      "sobre_la_coronilla": 7,
+      "mano_en_la_cabeza": 0,
+      "mano_casi_no_vista": 38,
+      "mano_espejada": 0
+    }
+  },
+  "nota_datos": "cuadros_en_huecos_cortos baja por construcción: los huecos cortos se rellenan y cuentan como vistos. cuadros_volteados usa la definición de sin_volteos (volteos de hasta 3 cuadros).",
+  "elegidas_distintas": "En UAEMex, entre el medoide y las repeticiones casi igual de típicas que sí se mueven, se elige la de menor costo (giros rápidos, muñeca imposible, mano ausente). HACER pasa de uaemex-06/06201 a uaemex-01/01201 y GRACIAS de uaemex-09/09004 a uaemex-01/01004.",
+  "choques_entre_manos_sin_verificar": "Medidos con la simulación de mallas del diagnóstico, que NO está en el repo y no se verificó de forma independiente: mano dentro del antebrazo ajeno >5 mm de 1439 a 440 cuadros; palmas encimadas >2 mm de 192 a 107; saltos de la separación >1 m/s de 122 a 102; dedos largos cruzados >8 mm de 16 077 (±25° sin tope relativo) a 6 511."
+}

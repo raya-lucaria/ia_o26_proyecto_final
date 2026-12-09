@@ -1,0 +1,270 @@
+{
+  "protocolo": "Puntos UAEMex; 01–04 para elegir, 05–06 para comprobación exploratoria (05–06 ya se usaron antes); 15 copias de reposo; marco de hombros fijo. No incluye MediaPipe en Chrome ni la red.",
+  "criterio": "maximizar cobertura - 0.15 × eventos extra / señas en 01–04; las mismas reglas se comparan sin reajuste en 05–06.",
+  "regla_seleccionada": "subida_menos_alta",
+  "candidatas": [
+    {
+      "nombre": "actual",
+      "regla": {
+        "subirEnUnCuadro": 0.3
+      },
+      "seleccion": {
+        "senas": 981,
+        "cortadas": 782,
+        "cobertura": 0.7971457696228338,
+        "eventos_extra": 18,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "01": {
+            "senas": 244,
+            "cortadas": 224
+          },
+          "02": {
+            "senas": 248,
+            "cortadas": 195
+          },
+          "03": {
+            "senas": 244,
+            "cortadas": 170
+          },
+          "04": {
+            "senas": 245,
+            "cortadas": 193
+          }
+        }
+      },
+      "validacion": {
+        "senas": 486,
+        "cortadas": 373,
+        "cobertura": 0.7674897119341564,
+        "eventos_extra": 20,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "05": {
+            "senas": 243,
+            "cortadas": 180
+          },
+          "06": {
+            "senas": 243,
+            "cortadas": 193
+          }
+        }
+      }
+    },
+    {
+      "nombre": "dos_fuertes",
+      "regla": {
+        "subirEnUnCuadro": 0.3,
+        "cuadrosFuertes": 2
+      },
+      "seleccion": {
+        "senas": 981,
+        "cortadas": 700,
+        "cobertura": 0.7135575942915392,
+        "eventos_extra": 6,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "01": {
+            "senas": 244,
+            "cortadas": 215
+          },
+          "02": {
+            "senas": 248,
+            "cortadas": 183
+          },
+          "03": {
+            "senas": 244,
+            "cortadas": 139
+          },
+          "04": {
+            "senas": 245,
+            "cortadas": 163
+          }
+        }
+      },
+      "validacion": {
+        "senas": 486,
+        "cortadas": 308,
+        "cobertura": 0.6337448559670782,
+        "eventos_extra": 1,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "05": {
+            "senas": 243,
+            "cortadas": 139
+          },
+          "06": {
+            "senas": 243,
+            "cortadas": 169
+          }
+        }
+      }
+    },
+    {
+      "nombre": "subida_menos_alta",
+      "regla": {
+        "subirEnUnCuadro": 0.5
+      },
+      "seleccion": {
+        "senas": 981,
+        "cortadas": 795,
+        "cobertura": 0.8103975535168195,
+        "eventos_extra": 24,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "01": {
+            "senas": 244,
+            "cortadas": 224
+          },
+          "02": {
+            "senas": 248,
+            "cortadas": 195
+          },
+          "03": {
+            "senas": 244,
+            "cortadas": 173
+          },
+          "04": {
+            "senas": 245,
+            "cortadas": 203
+          }
+        }
+      },
+      "validacion": {
+        "senas": 486,
+        "cortadas": 380,
+        "cobertura": 0.7818930041152263,
+        "eventos_extra": 23,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "05": {
+            "senas": 243,
+            "cortadas": 186
+          },
+          "06": {
+            "senas": 243,
+            "cortadas": 194
+          }
+        }
+      }
+    },
+    {
+      "nombre": "dos_fuertes_y_menos_alta",
+      "regla": {
+        "subirEnUnCuadro": 0.5,
+        "cuadrosFuertes": 2
+      },
+      "seleccion": {
+        "senas": 981,
+        "cortadas": 700,
+        "cobertura": 0.7135575942915392,
+        "eventos_extra": 6,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "01": {
+            "senas": 244,
+            "cortadas": 215
+          },
+          "02": {
+            "senas": 248,
+            "cortadas": 183
+          },
+          "03": {
+            "senas": 244,
+            "cortadas": 139
+          },
+          "04": {
+            "senas": 245,
+            "cortadas": 163
+          }
+        }
+      },
+      "validacion": {
+        "senas": 486,
+        "cortadas": 308,
+        "cobertura": 0.6337448559670782,
+        "eventos_extra": 1,
+        "error_mediano_de_bordes_en_cuadros": 3,
+        "por_persona": {
+          "05": {
+            "senas": 243,
+            "cortadas": 139
+          },
+          "06": {
+            "senas": 243,
+            "cortadas": 169
+          }
+        }
+      }
+    }
+  ],
+  "regla": {
+    "subirEnUnCuadro": 0.5
+  },
+  "anterior": {
+    "senas": 1467,
+    "cortadas": 1008,
+    "cobertura": 0.6871165644171779,
+    "eventos_extra": 7,
+    "error_mediano_de_bordes_en_cuadros": 3,
+    "por_persona": {
+      "01": {
+        "senas": 244,
+        "cortadas": 215
+      },
+      "02": {
+        "senas": 248,
+        "cortadas": 183
+      },
+      "03": {
+        "senas": 244,
+        "cortadas": 139
+      },
+      "04": {
+        "senas": 245,
+        "cortadas": 163
+      },
+      "05": {
+        "senas": 243,
+        "cortadas": 139
+      },
+      "06": {
+        "senas": 243,
+        "cortadas": 169
+      }
+    }
+  },
+  "nuevo": {
+    "senas": 1467,
+    "cortadas": 1175,
+    "cobertura": 0.8009543285616906,
+    "eventos_extra": 47,
+    "error_mediano_de_bordes_en_cuadros": 3,
+    "por_persona": {
+      "01": {
+        "senas": 244,
+        "cortadas": 224
+      },
+      "02": {
+        "senas": 248,
+        "cortadas": 195
+      },
+      "03": {
+        "senas": 244,
+        "cortadas": 173
+      },
+      "04": {
+        "senas": 245,
+        "cortadas": 203
+      },
+      "05": {
+        "senas": 243,
+        "cortadas": 186
+      },
+      "06": {
+        "senas": 243,
+        "cortadas": 194
+      }
+    }
+  }
+}

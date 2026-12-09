@@ -1,0 +1,27 @@
+{
+  "modelo_reconstruido": {
+    "sha256": "a8ba0aec917c61d078e1d014e36aed3addaff80f0f9471f6554c2368c56fefb5",
+    "bytes": 6371783,
+    "glosas": 280,
+    "temperatura": 1.2210612700120647,
+    "umbral_archivo": 0.0,
+    "umbral_efectivo_pagina": 0.3
+  },
+  "referencia_n16": {
+    "sha256": "82e90217ee2b7b3ceb8d7e471e899d34e492fa8c11fd7fda841b67fd08de92b8",
+    "bytes": 6371828
+  },
+  "coincide_artefacto_n16": false,
+  "nota": "Misma receta exportada localmente; no se ha determinado la causa de la diferencia ni demostrado equivalencia numérica con el artefacto N16. No publicar ni sustituir las huellas esperadas.",
+  "datos_sha256": {
+    "datos/secuencias_uaemex.npz": "e949f728b2862a7ed5f883de4e374401145bf85bb8fd0ad1d5250d2219b4a2f2",
+    "datos/secuencias_uaemex_recortes.npz": "bc670ba68a7fea79fc9ea7ffbc189b917d7f19709e50b67c5b6298834c0f3001",
+    "datos/secuencias_iteso.npz": "834c8fbe137e88835c3cf29ae0fb3e596a808c44959c8a53e316ccb1e5d3d145",
+    "datos/secuencias_cicese.npz": "9d7d7ec7a9f5949dbb34dd8f9b8e3442534a9407c9bfe4068410097b1c3c601b"
+  },
+  "calibracion_sha256": "f9d6edbd3224952bbef1a9c9a83027f1f37aa1e685a895a486747069316833cd",
+  "python": "3.14.2",
+  "numpy": "2.5.5",
+  "base_codigo": "0ffd746",
+  "comando": "PYTHONPATH=src .venv/bin/python -m lsm.palabras.exportar modelo datos/b6_receta_cicese/palabras.json --uaemex datos/secuencias_uaemex.npz --recortes datos/secuencias_uaemex_recortes.npz --iteso datos/secuencias_iteso.npz --cicese datos/secuencias_cicese.npz --no-se resultados/p5_no_se_pagina_cicese.json"
+}

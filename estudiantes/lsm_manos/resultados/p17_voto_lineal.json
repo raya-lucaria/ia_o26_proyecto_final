@@ -1,0 +1,244 @@
+{
+  "decision": {
+    "protocolo": "(fijado el 2026-12-07 antes de ver ningún número y aprobado por Nadia; no se cambia después):\n- Dos experimentos, cada uno contra «actual» por separado: (1) sin lineal y (2) la lineal con la mitad\n  del voto.\n- Modelo: la receta de la página entrenada con el CICESE (UAEMex 01–09 con 3 extracciones, ITESO y\n  CICESE), que es la que se va a publicar. Pesos (bloque GRU, bloque TCN, lineal), iguales dentro de\n  cada bloque:\n      actual       1/3    1/3    1/3\n      sin_lineal   1/2    1/2    0\n      mitad        5/12   5/12   1/6\n  No se reentrena: el ensamble es softmax(Σ w log P) (modelos.combinar), así que las variantes vuelven\n  a pesar los mismos miembros entrenados.\n- Validación, 7 personas: T5 de p1 y p2 (220 señas) y el corpus c22_01 a c22_05 (687 señas). Medida:\n  top-1 entre todas las glosas de cada persona, y luego el promedio simple de las 7 personas (cada\n  persona pesa lo mismo).\n- Una variante PASA solo si se cumplen las 4:\n  (1) el promedio de las 7 personas sube al menos MEJORA (0.02) contra actual;\n  (2) ninguna persona baja más de CAIDA_MAXIMA_PERSONA (0.03);\n  (3) la prueba de signos permutados sobre las celdas persona × glosa (comun.prueba_por_celdas) da\n      p < P_MAXIMA (0.025 = 0.05 / 2 variantes);\n  (4) guarda de UAEMex: en los pliegues uaemex-01 a 06, entrenados exactamente como la guarda «cicese»\n      de P14 (_pliegue / datos_guarda: cada uno con las otras personas de UAEMex 01–09 y el CICESE),\n      el top-1 medio no baja más de TOLERANCIA_UAEMEX (0.01).\n- Si pasan las dos: la de mayor promedio de las 7 personas; si difieren en menos de EMPATE (0.005),\n  sin_lineal (es más simple). Si ninguna pasa: el modelo se queda como está y se reporta «no se\n  demostró que ayude».\n- La prueba final no se toca: ni la sesión p4 ni uaemex-10 y 11.",
+    "validacion": "T5 de p1 y p2 (220 señas) y el corpus de 22 señas c22_01 a c22_05 (687 señas): 7 personas",
+    "reservado_para_la_prueba_final": [
+      "sesión p4 (2026-12-03)",
+      "uaemex-10",
+      "uaemex-11"
+    ],
+    "pesos": {
+      "actual": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "sin_lineal": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "mitad": [
+        0.4166666666666667,
+        0.4166666666666667,
+        0.16666666666666666
+      ]
+    },
+    "reproduccion_de_p14": {
+      "t5": {
+        "misma_glosa_elegida": 1.0,
+        "max_diferencia_probabilidad": 4.0531977163471566e-08
+      },
+      "guarda": {
+        "uaemex-01": {
+          "misma_glosa_elegida": 1.0,
+          "max_diferencia_probabilidad": 3.8758295572982604e-08
+        },
+        "uaemex-02": {
+          "misma_glosa_elegida": 1.0,
+          "max_diferencia_probabilidad": 5.505885058987303e-08
+        },
+        "uaemex-03": {
+          "misma_glosa_elegida": 1.0,
+          "max_diferencia_probabilidad": 3.577048990344167e-08
+        },
+        "uaemex-04": {
+          "misma_glosa_elegida": 1.0,
+          "max_diferencia_probabilidad": 3.882144705702473e-08
+        },
+        "uaemex-05": {
+          "misma_glosa_elegida": 1.0,
+          "max_diferencia_probabilidad": 1.1666211929828307e-07
+        },
+        "uaemex-06": {
+          "misma_glosa_elegida": 1.0,
+          "max_diferencia_probabilidad": 3.954968630370814e-08
+        }
+      }
+    },
+    "senas_por_persona": {
+      "corpus22-c22_01": 360,
+      "corpus22-c22_02": 63,
+      "corpus22-c22_03": 69,
+      "corpus22-c22_04": 46,
+      "corpus22-c22_05": 149,
+      "propio-p1": 110,
+      "propio-p2": 110
+    },
+    "top1_por_persona": {
+      "actual": {
+        "corpus22-c22_01": 0.375,
+        "corpus22-c22_02": 0.4126984126984127,
+        "corpus22-c22_03": 0.6811594202898551,
+        "corpus22-c22_04": 0.5869565217391305,
+        "corpus22-c22_05": 0.5838926174496645,
+        "propio-p1": 0.33636363636363636,
+        "propio-p2": 0.5181818181818182
+      },
+      "sin_lineal": {
+        "corpus22-c22_01": 0.3472222222222222,
+        "corpus22-c22_02": 0.4126984126984127,
+        "corpus22-c22_03": 0.5507246376811594,
+        "corpus22-c22_04": 0.5217391304347826,
+        "corpus22-c22_05": 0.5771812080536913,
+        "propio-p1": 0.3181818181818182,
+        "propio-p2": 0.5
+      },
+      "mitad": {
+        "corpus22-c22_01": 0.35555555555555557,
+        "corpus22-c22_02": 0.4444444444444444,
+        "corpus22-c22_03": 0.6231884057971014,
+        "corpus22-c22_04": 0.5434782608695652,
+        "corpus22-c22_05": 0.5838926174496645,
+        "propio-p1": 0.33636363636363636,
+        "propio-p2": 0.5
+      }
+    },
+    "promedio_de_7_personas": {
+      "actual": 0.49917891810321674,
+      "sin_lineal": 0.46110677561029806,
+      "mitad": 0.48384613149713823
+    },
+    "guarda_uaemex": {
+      "por_pliegue": {
+        "actual": {
+          "uaemex-01": 0.4385245901639344,
+          "uaemex-02": 0.23790322580645162,
+          "uaemex-03": 0.4139344262295082,
+          "uaemex-04": 0.3877551020408163,
+          "uaemex-05": 0.46502057613168724,
+          "uaemex-06": 0.42386831275720166
+        },
+        "sin_lineal": {
+          "uaemex-01": 0.45901639344262296,
+          "uaemex-02": 0.25,
+          "uaemex-03": 0.39344262295081966,
+          "uaemex-04": 0.39183673469387753,
+          "uaemex-05": 0.43209876543209874,
+          "uaemex-06": 0.4403292181069959
+        },
+        "mitad": {
+          "uaemex-01": 0.44672131147540983,
+          "uaemex-02": 0.25,
+          "uaemex-03": 0.3975409836065574,
+          "uaemex-04": 0.39183673469387753,
+          "uaemex-05": 0.4444444444444444,
+          "uaemex-06": 0.41975308641975306
+        }
+      },
+      "media": {
+        "actual": 0.39450103885493326,
+        "sin_lineal": 0.3944539557710691,
+        "mitad": 0.391716093440007
+      }
+    },
+    "comparaciones": {
+      "sin_lineal": {
+        "sube_promedio": -0.03807214249291868,
+        "cambio_por_persona": {
+          "corpus22-c22_01": -0.02777777777777779,
+          "corpus22-c22_02": 0.0,
+          "corpus22-c22_03": -0.13043478260869568,
+          "corpus22-c22_04": -0.0652173913043479,
+          "corpus22-c22_05": -0.006711409395973145,
+          "propio-p1": -0.018181818181818188,
+          "propio-p2": -0.018181818181818188
+        },
+        "cambio_guarda": -4.708308386414117e-05,
+        "reglas": {
+          "1_promedio_de_7_sube_al_menos_0.02": false,
+          "2_ninguna_persona_baja_mas_de_0.03": false,
+          "3_p_menor_a_0.025": false,
+          "4_guarda_uaemex_no_baja_mas_de_0.01": true
+        },
+        "pasa": false,
+        "prueba_por_celdas": {
+          "celdas": 65,
+          "celdas_que_mejoran": 7,
+          "celdas_que_empeoran": 14,
+          "diferencia_media": -0.038104702315228625,
+          "p": 0.02904970950290497
+        }
+      },
+      "mitad": {
+        "sube_promedio": -0.015332786606078508,
+        "cambio_por_persona": {
+          "corpus22-c22_01": -0.01944444444444443,
+          "corpus22-c22_02": 0.031746031746031744,
+          "corpus22-c22_03": -0.05797101449275366,
+          "corpus22-c22_04": -0.0434782608695653,
+          "corpus22-c22_05": 0.0,
+          "propio-p1": 0.0,
+          "propio-p2": -0.018181818181818188
+        },
+        "cambio_guarda": -0.002784945414926243,
+        "reglas": {
+          "1_promedio_de_7_sube_al_menos_0.02": false,
+          "2_ninguna_persona_baja_mas_de_0.03": false,
+          "3_p_menor_a_0.025": false,
+          "4_guarda_uaemex_no_baja_mas_de_0.01": true
+        },
+        "pasa": false,
+        "prueba_por_celdas": {
+          "celdas": 65,
+          "celdas_que_mejoran": 7,
+          "celdas_que_empeoran": 9,
+          "diferencia_media": -0.016214399635452268,
+          "p": 0.14015859841401587
+        }
+      }
+    },
+    "pasan": [],
+    "elegida": "actual",
+    "veredicto": "no se demostró que ayude: el modelo se queda como está",
+    "diagnostico_no_decide": {
+      "top1_macro_t5_y_corpus22_por_variante": {
+        "actual": {
+          "t5": 0.42727272727272725,
+          "corpus22": 0.5279413944354125
+        },
+        "sin_lineal": {
+          "t5": 0.40909090909090906,
+          "corpus22": 0.4819131222180536
+        },
+        "mitad": {
+          "t5": 0.4181818181818182,
+          "corpus22": 0.5101118568232662
+        }
+      },
+      "top1_por_persona_de_cada_bloque_solo": {
+        "gru": {
+          "corpus22-c22_01": 0.3638888888888889,
+          "corpus22-c22_02": 0.36507936507936506,
+          "corpus22-c22_03": 0.5362318840579711,
+          "corpus22-c22_04": 0.5,
+          "corpus22-c22_05": 0.5167785234899329,
+          "propio-p1": 0.2636363636363636,
+          "propio-p2": 0.5
+        },
+        "tcn": {
+          "corpus22-c22_01": 0.3333333333333333,
+          "corpus22-c22_02": 0.4126984126984127,
+          "corpus22-c22_03": 0.5797101449275363,
+          "corpus22-c22_04": 0.5217391304347826,
+          "corpus22-c22_05": 0.5503355704697986,
+          "propio-p1": 0.36363636363636365,
+          "propio-p2": 0.4818181818181818
+        },
+        "lineal": {
+          "corpus22-c22_01": 0.2611111111111111,
+          "corpus22-c22_02": 0.2698412698412698,
+          "corpus22-c22_03": 0.36231884057971014,
+          "corpus22-c22_04": 0.5,
+          "corpus22-c22_05": 0.28187919463087246,
+          "propio-p1": 0.19090909090909092,
+          "propio-p2": 0.3
+        }
+      }
+    }
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

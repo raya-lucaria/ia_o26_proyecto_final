@@ -1,0 +1,71 @@
+{
+  "protocolo": "Puntos de UAEMex 01–06; 15 copias del primer y último cuadro como reposo; marco fijo por persona estimado de hombros. No incluye MediaPipe en Chrome ni la red.",
+  "seleccion": "Exploratoria en 01–06; no se miraron 07–11 para escoger el umbral 0.3 de inicio rápido.",
+  "regla_nueva": "Inicia tras dos cuadros sobre 1.1 anchos bajo hombros, o uno sobre 0.3; termina tras cuatro cuadros bajo 1.25.",
+  "anterior": {
+    "senas": 1467,
+    "cortadas": 1008,
+    "cobertura": 0.6871165644171779,
+    "eventos_extra": 7,
+    "error_mediano_de_bordes_en_cuadros": 3,
+    "por_persona": {
+      "01": {
+        "senas": 244,
+        "cortadas": 215
+      },
+      "02": {
+        "senas": 248,
+        "cortadas": 183
+      },
+      "03": {
+        "senas": 244,
+        "cortadas": 139
+      },
+      "04": {
+        "senas": 245,
+        "cortadas": 163
+      },
+      "05": {
+        "senas": 243,
+        "cortadas": 139
+      },
+      "06": {
+        "senas": 243,
+        "cortadas": 169
+      }
+    }
+  },
+  "nuevo": {
+    "senas": 1467,
+    "cortadas": 1155,
+    "cobertura": 0.787321063394683,
+    "eventos_extra": 38,
+    "error_mediano_de_bordes_en_cuadros": 3,
+    "por_persona": {
+      "01": {
+        "senas": 244,
+        "cortadas": 224
+      },
+      "02": {
+        "senas": 248,
+        "cortadas": 195
+      },
+      "03": {
+        "senas": 244,
+        "cortadas": 170
+      },
+      "04": {
+        "senas": 245,
+        "cortadas": 193
+      },
+      "05": {
+        "senas": 243,
+        "cortadas": 180
+      },
+      "06": {
+        "senas": 243,
+        "cortadas": 193
+      }
+    }
+  }
+}

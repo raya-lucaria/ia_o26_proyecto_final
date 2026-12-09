@@ -1,0 +1,125 @@
+{
+  "decision": {
+    "protocolo": "(fijado el 2026-12-07 antes de entrenar y aprobado por el equipo; no se cambia después):\n- Receta: la de la página (modelos.MODELO_PAGINA), sin cambios. base es la variante «cicese» de P14\n  (UAEMex 01–09 con 3 extracciones, ITESO y CICESE), ya entrenada: se leen sus resultados guardados\n  (datos/p14_cache/cicese) y se comprueba que la lista de glosas y las etiquetas sean idénticas.\n  canal entrena con lo mismo más las señas del canal cuya glosa ya está en la red (todas menos ESTAR,\n  que sería una clase nueva, como en P14).\n- Webcam (decide): top-1 entre todas las glosas en la validación. canal PASA si (a) sube al menos\n  MEJORA_WEBCAM (0.02), (b) ninguna de las dos personas baja y (c) la prueba de signos permutados sobre\n  las celdas persona × glosa (comun.prueba_por_celdas) da p < P_MAXIMA (0.05); y además\n- UAEMex (guarda): en los pliegues 01–06 (cada uno entrenado con las otras personas de 01–09), canal\n  entrena también con el CICESE y con las señas del canal de glosas de UAEMex, y su top-1 medio no baja\n  más de TOLERANCIA_UAEMEX (0.012, ~2 desviaciones del ruido entre entrenamientos, como P14) contra la\n  variante «cicese» de P14 en los mismos pliegues.\n- Con dos personas la prueba tiene poca potencia: si canal no pasa, se reporta como «no se demostró\n  que ayude», no como «no ayuda».\n- Si pasa, el modelo de la página se reentrena con el canal; la prueba final se corre una sola vez al\n  final, con el modelo congelado.\n- DIAGNÓSTICO (no decide): top-1 en las glosas de la validación con 3 o más señas del canal (NOS-VEMOS\n  y GRACIAS) y en las otras 9; top-1 en el dataset propio anterior (ya usado en P12 y P13); y la caída\n  al revolver el movimiento, la trayectoria, la forma y la orientación (importancia_entradas), con las\n  mismas permutaciones fijas de P14.",
+    "validacion": "sesiones de T5 de p1 (2026-12-05) y p2 (2026-12-06), 220 señas (ya decidieron P14)",
+    "reservado_para_la_prueba_final": [
+      "todas las sesiones p4",
+      "uaemex-10",
+      "uaemex-11"
+    ],
+    "mejora_webcam": 0.02,
+    "p_maxima": 0.05,
+    "tolerancia_uaemex": 0.012,
+    "senas_del_canal_que_entrenan": 267,
+    "glosas_del_canal_fuera": [
+      "ESTAR"
+    ],
+    "senas_del_canal_por_glosa_de_la_validacion": {
+      "ALTO": 2,
+      "BONITO": 1,
+      "BUENAS-NOCHES": 1,
+      "BUENAS-TARDES": 1,
+      "BUENOS-DIAS": 1,
+      "DELGADO": 2,
+      "GORDO": 2,
+      "GRACIAS": 6,
+      "NOS-VEMOS": 8,
+      "POR-FAVOR": 1,
+      "SORDO": 2
+    },
+    "glosas_con_muchas_del_canal": [
+      "GRACIAS",
+      "NOS-VEMOS"
+    ],
+    "webcam": {
+      "base": {
+        "top1": 0.42727272727272725,
+        "diferencia": 0.0,
+        "diferencia_por_persona": {
+          "propio-p1": 0.0,
+          "propio-p2": 0.0
+        },
+        "prueba_por_celdas": {
+          "celdas": 22,
+          "celdas_que_mejoran": 0,
+          "celdas_que_empeoran": 0,
+          "diferencia_media": 0.0,
+          "p": 1.0
+        },
+        "top1_glosas_con_muchas_del_canal": 0.75,
+        "top1_otras_glosas": 0.35555555555555557,
+        "top1_dataset_propio_anterior": 0.186,
+        "caida_al_revolver": {
+          "propio-p1": {
+            "movimiento": 0.006060606060606044,
+            "trayectoria": 0.018181818181818188,
+            "forma": 0.20303030303030303,
+            "orientacion": 0.07272727272727275
+          },
+          "propio-p2": {
+            "movimiento": 0.00303030303030305,
+            "trayectoria": 0.05151515151515157,
+            "forma": 0.30000000000000004,
+            "orientacion": 0.14545454545454545
+          }
+        }
+      },
+      "canal": {
+        "top1": 0.4681818181818182,
+        "diferencia": 0.04090909090909095,
+        "diferencia_por_persona": {
+          "propio-p1": 0.06363636363636366,
+          "propio-p2": 0.018181818181818188
+        },
+        "prueba_por_celdas": {
+          "celdas": 22,
+          "celdas_que_mejoran": 4,
+          "celdas_que_empeoran": 2,
+          "diferencia_media": 0.040909090909090916,
+          "p": 0.43844561554384454
+        },
+        "top1_glosas_con_muchas_del_canal": 0.825,
+        "top1_otras_glosas": 0.3888888888888889,
+        "top1_dataset_propio_anterior": 0.348,
+        "caida_al_revolver": {
+          "propio-p1": {
+            "movimiento": 0.009090909090909094,
+            "trayectoria": 0.048484848484848464,
+            "forma": 0.2545454545454546,
+            "orientacion": 0.07575757575757575
+          },
+          "propio-p2": {
+            "movimiento": 0.0060606060606061,
+            "trayectoria": 0.04848484848484852,
+            "forma": 0.32121212121212117,
+            "orientacion": 0.15151515151515144
+          }
+        }
+      }
+    },
+    "uaemex": {
+      "base": {
+        "uaemex-01": 0.4385245901639344,
+        "uaemex-02": 0.23790322580645162,
+        "uaemex-03": 0.4139344262295082,
+        "uaemex-04": 0.3877551020408163,
+        "uaemex-05": 0.46502057613168724,
+        "uaemex-06": 0.42386831275720166
+      },
+      "canal": {
+        "uaemex-01": 0.4672131147540984,
+        "uaemex-02": 0.23790322580645162,
+        "uaemex-03": 0.4057377049180328,
+        "uaemex-04": 0.4,
+        "uaemex-05": 0.4444444444444444,
+        "uaemex-06": 0.43621399176954734
+      },
+      "diferencia": 0.004084374760495779
+    },
+    "canal_pasa": false
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

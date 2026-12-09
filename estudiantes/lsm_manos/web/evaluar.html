@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar prueba en vivo</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    main { max-width: 880px; }
+    fieldset { border: 1px solid var(--borde); border-radius: 10px; margin: 12px 0; padding: 16px; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    input, select, textarea { width: 100%; max-width: 520px; padding: 10px; border: 1px solid var(--borde); border-radius: 6px; background: var(--tarjeta); color: var(--tinta); font: inherit; }
+    input[type="checkbox"] { width: auto; margin-right: 8px; }
+    button { margin: 8px 8px 8px 0; padding: 10px 16px; border: 0; border-radius: 6px; background: var(--acento); color: white; font: inherit; cursor: pointer; }
+    button.secundario { background: var(--suave); }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--borde); text-align: left; }
+    .desborde { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Páginas de la demo">
+      <a href="index.html">Señas → texto</a> · <a href="grabar.html">Grabar datos</a> ·
+      <a href="evaluar.html" aria-current="page">Registrar prueba</a> ·
+      <a href="evaluar_avatar.html">Evaluar avatar</a>
+    </nav>
+    <h1>Registrar una prueba en vivo</h1>
+    <p>Abre <a href="index.html" target="_blank" rel="noopener">señas → texto en otra pestaña</a>.
+      Anota aquí cada intento. Este formulario no usa cámara ni guarda video; los registros quedan
+      en esta pestaña hasta que descargues el JSON. Usa un alias, no un nombre real.</p>
+  </header>
+  <main>
+    <form id="registro">
+      <fieldset>
+        <legend>Sesión</legend>
+        <label for="alias">Alias de participante</label>
+        <input id="alias" required pattern="[a-zA-Z0-9_-]+" placeholder="p3">
+        <label for="fase">Fase</label>
+        <select id="fase"><option value="antes">Antes de corregir</option><option value="despues">Después de corregir</option></select>
+        <label for="adaptacion-previa">¿La red ya había aprendido de ti en esta sesión?</label>
+        <select id="adaptacion-previa"><option value="">No lo sé</option><option value="no">No</option><option value="si">Sí</option></select>
+        <details>
+          <summary>Identificar la versión evaluada (opcional)</summary>
+          <p>Copia estos datos del modelo usado en la pestaña de cámara. Si no los conoces, déjalos vacíos.</p>
+          <label for="modelo-sha">SHA-256 del archivo del modelo</label>
+          <input id="modelo-sha" pattern="[0-9a-fA-F]{64}" maxlength="64">
+          <label for="modelo-umbral">Umbral efectivo de «no sé»</label>
+          <input id="modelo-umbral" type="number" min="0" max="1" step="any">
+        </details>
+        <label for="luz">Luz</label>
+        <select id="luz"><option value="buena">Buena</option><option value="baja">Baja</option><option value="contraluz">Contraluz</option></select>
+        <label for="encuadre">Encuadre</label>
+        <select id="encuadre"><option value="manos_y_torso">Manos y torso visibles</option><option value="parcial">Manos o torso fuera de cuadro</option></select>
+      </fieldset>
+      <fieldset>
+        <legend>Intento</legend>
+        <label for="esperada">Glosa que se intentó</label>
+        <input id="esperada" required placeholder="COMER">
+        <label for="predicha">Primera predicción que mostró la página</label>
+        <input id="predicha" placeholder="DORMIR; vacío si dijo «no sé»">
+        <label><input id="no-se" type="checkbox"> La página dijo «no sé»</label>
+        <label for="opciones">Hasta tres opciones mostradas, separadas por comas (opcional)</label>
+        <input id="opciones" placeholder="COMER, DORMIR, AYUDAR">
+        <label for="latencia">Latencia desde que acabó la seña hasta el resultado, en ms (opcional)</label>
+        <input id="latencia" type="number" min="0" step="1" placeholder="350">
+        <label for="nota">Nota breve, sin datos personales (opcional)</label>
+        <textarea id="nota" rows="2"></textarea>
+      </fieldset>
+      <button type="submit">Añadir intento</button>
+      <button id="descargar" type="button" disabled>Descargar registros (.json)</button>
+      <button id="deshacer" class="secundario" type="button" disabled>Quitar último intento</button>
+    </form>
+    <p id="estado" role="status">Aún no hay intentos registrados.</p>
+    <div class="desborde"><table><thead><tr><th>#</th><th>Fase</th><th>Esperada</th><th>Predicción</th><th>Top-1</th></tr></thead><tbody id="filas"></tbody></table></div>
+    <p class="nota">El resumen es descriptivo. Para medir adaptación, registra primero la lista
+      sin correcciones y luego repítela en la fase «Después de corregir», como indica
+      <a href="../docs/EVALUACION_HUMANA.md">el protocolo</a>.</p>
+  </main>
+  <script type="module" src="evaluar.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+  "que_es": "Shorts públicos del canal de YouTube de CONADIS (@ConadisGobMx) usados con autorización por escrito de CONADIS, con la condición de que en el repo no haya caras ni video: solo estas anotaciones y, fuera del repo, los puntos de MediaPipe.",
+  "como_se_anoto": "De los 43 shorts del canal se tomaron los 9 cuyo título es una sola palabra del vocabulario (el título nombra la seña). Cada video lo anotó un agente (hoja de contacto a 15 fps, recorte que deja solo a la intérprete sin logos ni franjas, tramo de reposo a reposo, prueba de MediaPipe en el recorte) y lo revisó otro agente por separado; se usan los valores revisados. Los demás shorts son frases o palabras fuera del vocabulario.",
+  "interpretes": {
+    "A": "parece la misma intérprete en los 9 videos (misma ropa y fondo); se identifica solo por alias, nunca por nombre"
+  },
+  "videos": [
+    {
+      "id": "xuiXiwjaYxs",
+      "url": "https://www.youtube.com/shorts/xuiXiwjaYxs",
+      "glosa": "BUENAS-TARDES",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.15,
+        "y0": 0.14,
+        "x1": 0.85,
+        "y1": 0.79
+      },
+      "t_inicio": 0.4,
+      "t_fin": 3.4,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 43.0,
+        "frac_dos_manos": 0.233,
+        "frac_alguna_mano": 0.907,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.884
+      },
+      "revision_de_acuerdo": true
+    },
+    {
+      "id": "wn_es6SVV40",
+      "url": "https://www.youtube.com/shorts/wn_es6SVV40",
+      "glosa": "POR-FAVOR",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.15,
+        "y0": 0.14,
+        "x1": 0.85,
+        "y1": 0.78
+      },
+      "t_inicio": 0.53,
+      "t_fin": 2.54,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 25.0,
+        "frac_dos_manos": 0.76,
+        "frac_alguna_mano": 0.8,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.8
+      },
+      "revision_de_acuerdo": false
+    },
+    {
+      "id": "XpYXcc2p6F4",
+      "url": "https://www.youtube.com/shorts/XpYXcc2p6F4",
+      "glosa": "NOS-VEMOS",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.175,
+        "y0": 0.141,
+        "x1": 0.825,
+        "y1": 0.79
+      },
+      "t_inicio": 0.53,
+      "t_fin": 2.14,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 25.0,
+        "frac_dos_manos": 0.52,
+        "frac_alguna_mano": 0.72,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.72
+      },
+      "revision_de_acuerdo": true
+    },
+    {
+      "id": "REA_OswY_rI",
+      "url": "https://www.youtube.com/shorts/REA_OswY_rI",
+      "glosa": "BUENAS-NOCHES",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.12,
+        "y0": 0.13,
+        "x1": 0.88,
+        "y1": 0.76
+      },
+      "t_inicio": 0.6,
+      "t_fin": 2.8,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 33.0,
+        "frac_dos_manos": 0.152,
+        "frac_alguna_mano": 0.818,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.818
+      },
+      "revision_de_acuerdo": true
+    },
+    {
+      "id": "Fk4c9AECOL0",
+      "url": "https://www.youtube.com/shorts/Fk4c9AECOL0",
+      "glosa": "BUENOS-DIAS",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.18,
+        "y0": 0.145,
+        "x1": 0.82,
+        "y1": 0.74
+      },
+      "t_inicio": 0.334,
+      "t_fin": 2.936,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 38.0,
+        "frac_dos_manos": 0.526,
+        "frac_alguna_mano": 0.842,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.842
+      },
+      "revision_de_acuerdo": true
+    },
+    {
+      "id": "29l0oSJ5DtQ",
+      "url": "https://www.youtube.com/shorts/29l0oSJ5DtQ",
+      "glosa": "GRACIAS",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.12,
+        "y0": 0.14,
+        "x1": 0.88,
+        "y1": 0.78
+      },
+      "t_inicio": 0.53,
+      "t_fin": 2.07,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 22.0,
+        "frac_dos_manos": 0.5,
+        "frac_alguna_mano": 0.773,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.773
+      },
+      "revision_de_acuerdo": false
+    },
+    {
+      "id": "XQ-MrPcEMwQ",
+      "url": "https://www.youtube.com/shorts/XQ-MrPcEMwQ",
+      "glosa": "GRACIAS",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.18,
+        "y0": 0.14,
+        "x1": 0.82,
+        "y1": 0.76
+      },
+      "t_inicio": 0.6,
+      "t_fin": 2.81,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 34.0,
+        "frac_dos_manos": 0.676,
+        "frac_alguna_mano": 0.765,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.765
+      },
+      "revision_de_acuerdo": true
+    },
+    {
+      "id": "CTGA_cejjZs",
+      "url": "https://www.youtube.com/shorts/CTGA_cejjZs",
+      "glosa": "POLICIA",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.14,
+        "y0": 0.145,
+        "x1": 0.86,
+        "y1": 0.78
+      },
+      "t_inicio": 0.93,
+      "t_fin": 3.14,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 32.0,
+        "frac_dos_manos": 0.0,
+        "frac_alguna_mano": 0.875,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.875
+      },
+      "revision_de_acuerdo": false
+    },
+    {
+      "id": "VF7A3jmFGUc",
+      "url": "https://www.youtube.com/shorts/VF7A3jmFGUc",
+      "glosa": "BOMBERO",
+      "interprete": "A",
+      "usable": true,
+      "recorte": {
+        "x0": 0.1,
+        "y0": 0.13,
+        "x1": 0.8,
+        "y1": 0.77
+      },
+      "t_inicio": 1.0,
+      "t_fin": 3.47,
+      "empieza_en_reposo": true,
+      "termina_en_reposo": true,
+      "mediapipe_anotacion": {
+        "cuadros": 38.0,
+        "frac_dos_manos": 0.026,
+        "frac_alguna_mano": 0.737,
+        "frac_hombros": 1.0,
+        "frac_alguna_mano_sin_recorte": 0.684
+      },
+      "revision_de_acuerdo": true
+    }
+  ]
+}

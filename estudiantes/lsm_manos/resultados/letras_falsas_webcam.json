@@ -1,0 +1,59 @@
+{
+  "que_mide": "señas de palabra de webcam que dispararían letras con la regla de deletreo de web/en_vivo.js",
+  "sesiones": [
+    "sesion_p1_2026-11-27-20-39.json",
+    "sesion_p2_2026-11-29-08-15.json",
+    "sesion_p2_2026-12-02-22-49.json",
+    "sesion_p2_2026-12-02-23-04.json",
+    "sesion_p2_2026-12-03-20-53.json",
+    "sesion_p2_2026-12-03-21-51.json",
+    "sesion_p2_2026-12-06-19-31.json",
+    "sesion_p3t1_2026-12-01-23-21.json",
+    "sesion_p3t2_2026-12-02-00-06.json",
+    "sesion_p3t3_2026-12-02-00-26.json",
+    "sesion_p3t4_2026-12-02-00-35.json"
+  ],
+  "senas": 650,
+  "reglas": [
+    {
+      "quieta": 0.03,
+      "cuadros": 8,
+      "probabilidad": 0.8,
+      "senas_con_letras": 374,
+      "fraccion": 0.575,
+      "letras_falsas": 648
+    },
+    {
+      "quieta": 0.03,
+      "cuadros": 15,
+      "probabilidad": 0.8,
+      "senas_con_letras": 209,
+      "fraccion": 0.322,
+      "letras_falsas": 256
+    },
+    {
+      "quieta": 0.03,
+      "cuadros": 8,
+      "probabilidad": 0.95,
+      "senas_con_letras": 273,
+      "fraccion": 0.42,
+      "letras_falsas": 453
+    },
+    {
+      "quieta": 0.02,
+      "cuadros": 15,
+      "probabilidad": 0.95,
+      "senas_con_letras": 113,
+      "fraccion": 0.174,
+      "letras_falsas": 141
+    },
+    {
+      "quieta": 0.015,
+      "cuadros": 20,
+      "probabilidad": 0.97,
+      "senas_con_letras": 43,
+      "fraccion": 0.066,
+      "letras_falsas": 49
+    }
+  ]
+}

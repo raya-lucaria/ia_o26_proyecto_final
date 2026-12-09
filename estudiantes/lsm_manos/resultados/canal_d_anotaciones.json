@@ -1,0 +1,26 @@
+{
+  "que_es": "Un solo video público de un canal de YouTube con un diccionario de señas, alias D, usado con autorización por escrito de su dueña, con la misma condición que el canal B, el canal C y CONADIS: en el repo no hay caras, video, títulos ni nombres, solo estas anotaciones y, fuera del repo, los puntos de MediaPipe. Las señas del canal son venezolanas y pueden cambiar respecto a la LSM, así que solo se usa este video, elegido por la integrante para CARPINTERO (el clip del canal B se veía mal).",
+  "como_se_anoto": "La integrante dio el tramo: la seña empieza al inicio del video y termina en el segundo 3. Se revisó mirando cuadros con la detección dibujada encima.",
+  "carpeta_videos": "datos/crudos/canal_d",
+  "interpretes": {
+    "D": "intérprete del video (alias); diestro: la mano derecha cepilla sobre la izquierda."
+  },
+  "videos": [
+    {
+      "id": "bDt77K_llS8",
+      "url": "https://www.youtube.com/watch?v=bDt77K_llS8",
+      "tema": "profesiones",
+      "interprete": "D",
+      "resolucion": "1280x720, 30 fps",
+      "senas": [
+        {
+          "glosa": "CARPINTERO",
+          "texto": "Carpintero",
+          "t_inicio": 0.0,
+          "t_fin": 3.0,
+          "nota": "De 0 a 1.2 s está en reposo con las manos entrelazadas (MediaPipe ve una sola). La seña: la mano derecha cepilla sobre la palma izquierda y al final abre las dos manos hacia arriba; a los 3 s bajan. El dibujo del carpintero a la izquierda no se detecta como mano (probado tapándolo: sale igual), así que no se tapa. Sin acercamiento (solo agregaba una mano en un cuadro); la limpieza de confusiones no cambia ningún cuadro."
+        }
+      ]
+    }
+  ]
+}

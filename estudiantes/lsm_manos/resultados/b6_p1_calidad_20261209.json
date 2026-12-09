@@ -1,0 +1,847 @@
+{
+  "captura_sha256": "780d5da2b68c8b941710c8df0aba4aa403e199c9c82871fc9aceb814c10c5f3d",
+  "fuentes_sha256": {
+    "revisor": "4d7f819835423a65fdffbd1b96d9cad2645a4930d9358677f76fcfa44e5a787d",
+    "inspector": "33cc2fdd535645c786b0b9c8a25d6e49bcfd424981961870d2beb4f3df2c5f69",
+    "observacion_b6.js": "6df040f594ddaf94b6e8d8dc33c566ac2b76ab465775fda657db370985fadc93",
+    "segmentador.js": "d7c0c869928f2d6a941785ce6bceed736bdf5833af261a1096843bda54bce41d",
+    "segmentador_ausencia.js": "0b0b0713e0ea7dca147ec4281dc25cc4a8bf31679d844855a7ef740a01722100",
+    "secuencias.js": "5122c4e179958a5122a0d4bdbf53104ccf0f171aedd63d02e5a022e3065b527c"
+  },
+  "nota": "No se descartan intentos. Los márgenes son tiempos, no prueba de reposo físico; las marcas son declaraciones humanas con latencia. Los huecos de 250 ms son avisos, no un criterio de B6. No se mide reconocimiento ni se cierra B6.",
+  "errores_captura": [],
+  "intentos": [
+    {
+      "intento": 1,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 422,
+      "duracion_ms": 10169,
+      "intervalo_maximo_ms": 148,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 342,
+          "t_ms": 8574,
+          "cuadros_con_mano_consecutivos_desde_inicio": 11
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1274
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 315,
+          "t_ms": 7984,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1274
+      }
+    },
+    {
+      "intento": 2,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 404,
+      "duracion_ms": 9633,
+      "intervalo_maximo_ms": 139,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 280,
+          "t_ms": 6947,
+          "cuadros_con_mano_consecutivos_desde_inicio": 42
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1488
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 107,
+          "t_ms": 2421,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1488
+      }
+    },
+    {
+      "intento": 3,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 398,
+      "duracion_ms": 9910,
+      "intervalo_maximo_ms": 148,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 74,
+          "t_ms": 1567,
+          "cuadros_con_mano_consecutivos_desde_inicio": 245
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1953
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 74,
+          "t_ms": 1567,
+          "cuadros_con_mano_consecutivos_desde_inicio": 245
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1953
+      }
+    },
+    {
+      "intento": 4,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 352,
+      "duracion_ms": 8707,
+      "intervalo_maximo_ms": 139,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 297,
+          "t_ms": 7574,
+          "cuadros_con_mano_consecutivos_desde_inicio": 2
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 875
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 297,
+          "t_ms": 7574,
+          "cuadros_con_mano_consecutivos_desde_inicio": 2
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 875
+      }
+    },
+    {
+      "intento": 5,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 305,
+      "duracion_ms": 7726,
+      "intervalo_maximo_ms": 140,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 267,
+          "t_ms": 6759,
+          "cuadros_con_mano_consecutivos_desde_inicio": 4
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 843
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 267,
+          "t_ms": 6759,
+          "cuadros_con_mano_consecutivos_desde_inicio": 4
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 843
+      }
+    },
+    {
+      "intento": 6,
+      "esperadas": [
+        "GORDO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 159,
+      "duracion_ms": 4572,
+      "intervalo_maximo_ms": 149,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 110,
+          "t_ms": 3324,
+          "cuadros_con_mano_consecutivos_desde_inicio": 2
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1200
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 60,
+          "t_ms": 1623,
+          "cuadros_con_mano_consecutivos_desde_inicio": 38
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1200
+      }
+    },
+    {
+      "intento": 7,
+      "esperadas": [
+        "GORDO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados",
+        "segmento_abierto_produccion",
+        "segmento_abierto_candidato_200ms"
+      ],
+      "cuadros": 172,
+      "duracion_ms": 4745,
+      "intervalo_maximo_ms": 139,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": true,
+        "ultimo_inicio": {
+          "cuadro": 135,
+          "t_ms": 3682,
+          "cuadros_con_mano_consecutivos_desde_inicio": 2
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 5,
+        "ausencia_consecutiva_ms": null
+      },
+      "candidato_200ms": {
+        "pendiente": true,
+        "ultimo_inicio": {
+          "cuadro": 135,
+          "t_ms": 3682,
+          "cuadros_con_mano_consecutivos_desde_inicio": 2
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 5,
+        "ausencia_consecutiva_ms": null
+      }
+    },
+    {
+      "intento": 8,
+      "esperadas": [
+        "GORDO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 164,
+      "duracion_ms": 4803,
+      "intervalo_maximo_ms": 164,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 45,
+          "t_ms": 1217,
+          "cuadros_con_mano_consecutivos_desde_inicio": 69
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1417
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 45,
+          "t_ms": 1217,
+          "cuadros_con_mano_consecutivos_desde_inicio": 69
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1417
+      }
+    },
+    {
+      "intento": 9,
+      "esperadas": [
+        "GORDO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 222,
+      "duracion_ms": 5343,
+      "intervalo_maximo_ms": 140,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 31,
+          "t_ms": 615,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1656
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 31,
+          "t_ms": 615,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1656
+      }
+    },
+    {
+      "intento": 10,
+      "esperadas": [
+        "GORDO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 329,
+      "duracion_ms": 8614,
+      "intervalo_maximo_ms": 148,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 146,
+          "t_ms": 3747,
+          "cuadros_con_mano_consecutivos_desde_inicio": 115
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1631
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 68,
+          "t_ms": 1385,
+          "cuadros_con_mano_consecutivos_desde_inicio": 44
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1631
+      }
+    },
+    {
+      "intento": 11,
+      "esperadas": [
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 358,
+      "duracion_ms": 8897,
+      "intervalo_maximo_ms": 146,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 219,
+          "t_ms": 5163,
+          "cuadros_con_mano_consecutivos_desde_inicio": 98
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1243
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 219,
+          "t_ms": 5163,
+          "cuadros_con_mano_consecutivos_desde_inicio": 98
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1243
+      }
+    },
+    {
+      "intento": 12,
+      "esperadas": [
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 213,
+      "duracion_ms": 5477,
+      "intervalo_maximo_ms": 148,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 49,
+          "t_ms": 1163,
+          "cuadros_con_mano_consecutivos_desde_inicio": 135
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 951
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 49,
+          "t_ms": 1163,
+          "cuadros_con_mano_consecutivos_desde_inicio": 135
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 951
+      }
+    },
+    {
+      "intento": 13,
+      "esperadas": [
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados",
+        "segmento_abierto_produccion",
+        "segmento_abierto_candidato_200ms"
+      ],
+      "cuadros": 180,
+      "duracion_ms": 4572,
+      "intervalo_maximo_ms": 161,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": true,
+        "ultimo_inicio": {
+          "cuadro": 178,
+          "t_ms": 4524,
+          "cuadros_con_mano_consecutivos_desde_inicio": 2
+        },
+        "reposo_contado": 1,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 4,
+        "ausencia_consecutiva_ms": 0
+      },
+      "candidato_200ms": {
+        "pendiente": true,
+        "ultimo_inicio": {
+          "cuadro": 170,
+          "t_ms": 4327,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 5,
+        "ausencia_consecutiva_ms": 0
+      }
+    },
+    {
+      "intento": 14,
+      "esperadas": [
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 199,
+      "duracion_ms": 4925,
+      "intervalo_maximo_ms": 154,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 37,
+          "t_ms": 853,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 959
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 26,
+          "t_ms": 551,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 959
+      }
+    },
+    {
+      "intento": 15,
+      "esperadas": [
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 122,
+      "duracion_ms": 4183,
+      "intervalo_maximo_ms": 154,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 13,
+          "t_ms": 294,
+          "cuadros_con_mano_consecutivos_desde_inicio": 2
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 961
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 4,
+          "t_ms": 65,
+          "cuadros_con_mano_consecutivos_desde_inicio": 3
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 961
+      }
+    },
+    {
+      "intento": 16,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 379,
+      "duracion_ms": 10475,
+      "intervalo_maximo_ms": 154,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 297,
+          "t_ms": 7993,
+          "cuadros_con_mano_consecutivos_desde_inicio": 48
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1107
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 297,
+          "t_ms": 7993,
+          "cuadros_con_mano_consecutivos_desde_inicio": 48
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1107
+      }
+    },
+    {
+      "intento": 17,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 258,
+      "duracion_ms": 8038,
+      "intervalo_maximo_ms": 148,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 166,
+          "t_ms": 5303,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1059
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 166,
+          "t_ms": 5303,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 1059
+      }
+    },
+    {
+      "intento": 18,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados"
+      ],
+      "cuadros": 300,
+      "duracion_ms": 9339,
+      "intervalo_maximo_ms": 158,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 186,
+          "t_ms": 6452,
+          "cuadros_con_mano_consecutivos_desde_inicio": 79
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 980
+      },
+      "candidato_200ms": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 186,
+          "t_ms": 6452,
+          "cuadros_con_mano_consecutivos_desde_inicio": 79
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 980
+      }
+    },
+    {
+      "intento": 19,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados",
+        "segmento_abierto_produccion",
+        "segmento_abierto_candidato_200ms"
+      ],
+      "cuadros": 274,
+      "duracion_ms": 7958,
+      "intervalo_maximo_ms": 148,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": true,
+        "ultimo_inicio": {
+          "cuadro": 274,
+          "t_ms": 7958,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 5,
+        "ausencia_consecutiva_ms": null
+      },
+      "candidato_200ms": {
+        "pendiente": true,
+        "ultimo_inicio": {
+          "cuadro": 274,
+          "t_ms": 7958,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 5,
+        "ausencia_consecutiva_ms": null
+      }
+    },
+    {
+      "intento": 20,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "reproducible": true,
+      "errores": [],
+      "avisos": [
+        "sin_limites_observados",
+        "segmento_abierto_candidato_200ms"
+      ],
+      "cuadros": 322,
+      "duracion_ms": 9136,
+      "intervalo_maximo_ms": 155,
+      "huecos_mayores_250ms": 0,
+      "marcas_completas_declaradas": false,
+      "margenes_observados": null,
+      "produccion": {
+        "pendiente": false,
+        "ultimo_inicio": {
+          "cuadro": 311,
+          "t_ms": 8864,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 0,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 0,
+        "ausencia_consecutiva_ms": 247
+      },
+      "candidato_200ms": {
+        "pendiente": true,
+        "ultimo_inicio": {
+          "cuadro": 311,
+          "t_ms": 8864,
+          "cuadros_con_mano_consecutivos_desde_inicio": 1
+        },
+        "reposo_contado": 2,
+        "reposo_requerido": 5,
+        "cuadros_de_reposo_faltantes_si_continua": 3,
+        "ausencia_consecutiva_ms": 247
+      }
+    }
+  ]
+}

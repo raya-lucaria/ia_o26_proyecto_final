@@ -1,0 +1,6 @@
+# Lo que necesita P18 para correr en una computadora nueva (sin torch). Se instala con
+#   .venv/bin/pip install -r requirements-p18.txt
+-r requirements.txt
+scipy==1.18.1
+scikit-learn==1.9.1
+mediapipe==1.2.3

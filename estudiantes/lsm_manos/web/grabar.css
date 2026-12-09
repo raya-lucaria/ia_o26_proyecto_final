@@ -1,0 +1,71 @@
+/* Página de grabación. Usa los colores de estilos.css. */
+
+.indicacion {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.indicacion:empty { display: none; }
+.indicacion[data-fase="activa"] { background: color-mix(in srgb, var(--acento) 85%, transparent); }
+
+.aviso {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(180, 30, 30, 0.9);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.aviso:empty, .error:empty { display: none; }
+
+.error {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #c62828;
+  color: #c62828;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .error { border-color: #ff8a80; color: #ff8a80; }
+}
+
+.resultado input, .resultado textarea {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.resultado label { display: block; margin-top: 8px; font-size: 0.9rem; color: var(--suave); }
+
+.resumen-glosas {
+  white-space: pre-line;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}

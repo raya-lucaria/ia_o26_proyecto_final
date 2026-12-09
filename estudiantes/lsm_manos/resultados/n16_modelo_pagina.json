@@ -1,0 +1,88 @@
+{
+ "que_es": "N16: el modelo de la página entrenado también con el CICESE, armado y revisado solo con validación.",
+ "validacion": "T5 de p1 y p2 (datos/secuencias_t5_validacion.npz); nada de la prueba final",
+ "senas": 220,
+ "nuevo": {
+  "archivo": "palabras.json",
+  "sha256": "82e90217ee2b7b3ceb8d7e471e899d34e492fa8c11fd7fda841b67fd08de92b8",
+  "bytes": 6371828,
+  "temperatura": 1.2210612700120647,
+  "umbral": 0.0,
+  "umbral_efectivo": 0.3,
+  "top1": 0.42727272727272725,
+  "responde": 0.8545454545454545,
+  "acierta_al_responder": 0.46808510638297873,
+  "no_se_cuando_fallaria": 0.20634920634920634,
+  "top1_por_persona": {
+   "propio-p1": 0.33636363636363636,
+   "propio-p2": 0.5181818181818182
+  },
+  "paridad_js": {
+   "misma_glosa": 1.0,
+   "max_diferencia": 7.058464763787242e-07
+  }
+ },
+ "nuevo_con_p5_anterior": {
+  "archivo": "palabras_con_p5_sin_cicese.json",
+  "sha256": "26e80bdb414cd0d00eac14eab317909ed4904536e687f6cda5dd7cc5e00bd29e",
+  "bytes": 6371828,
+  "temperatura": 1.2210612700120647,
+  "umbral": 0.3,
+  "umbral_efectivo": 0.3,
+  "top1": 0.42727272727272725,
+  "responde": 0.8545454545454545,
+  "acierta_al_responder": 0.46808510638297873,
+  "no_se_cuando_fallaria": 0.20634920634920634,
+  "top1_por_persona": {
+   "propio-p1": 0.33636363636363636,
+   "propio-p2": 0.5181818181818182
+  }
+ },
+ "anterior": {
+  "archivo": "palabras_sin_cicese.json",
+  "sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1",
+  "bytes": 6371766,
+  "temperatura": 1.2210612700120647,
+  "umbral": 0.3,
+  "umbral_efectivo": 0.3,
+  "top1": 0.17727272727272728,
+  "responde": 0.6909090909090909,
+  "acierta_al_responder": 0.18421052631578946,
+  "no_se_cuando_fallaria": 0.3149171270718232,
+  "top1_por_persona": {
+   "propio-p1": 0.12727272727272726,
+   "propio-p2": 0.22727272727272727
+  }
+ },
+ "armado": {
+  "miembros": {
+   "gru0": "e744a7c26362250b",
+   "gru1": "da9b968d60d69166",
+   "gru2": "a8bf7845529e5b4b",
+   "gru3": "e5a4178ea46316f5",
+   "gru4": "b7c0eed62d966d32",
+   "gru5": "292be7c70400564f",
+   "tcn0": "d4e0f3bf27cae1f2",
+   "tcn1": "edf5eedac702f6a2",
+   "tcn2": "a269c26295061ba6",
+   "lineal0": "161b4fc0ebee7f19"
+  },
+  "mismos_datos_que_entrenar_final": {
+   "glosas": true,
+   "X": true,
+   "y": true,
+   "persona": true,
+   "ident": true
+  },
+  "senas_de_entrenamiento": 4596,
+  "por_dataset": {
+   "cicese": 239,
+   "iteso": 2159,
+   "uaemex": 2198
+  },
+  "objeto_contra_p14_cicese": {
+   "misma_glosa": 1.0,
+   "max_diferencia": 2.978874402703724e-08
+  }
+ }
+}

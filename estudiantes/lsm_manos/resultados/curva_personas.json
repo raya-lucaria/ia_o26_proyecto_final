@@ -1,0 +1,472 @@
+{
+  "protocolo": "B13 · seis personas excluidas, entrenamiento cíclico anidado, GRU P9 pequeña, extracción normal",
+  "archivo": "datos/secuencias_uaemex.npz",
+  "sha256": "e949f728b2862a7ed5f883de4e374401145bf85bb8fd0ad1d5250d2219b4a2f2",
+  "configuracion": {
+    "oculta": 32,
+    "epocas": 8,
+    "lote": 32,
+    "eta": 0.002,
+    "mu": 1e-05,
+    "aumentar": true,
+    "columnas_fuera": [],
+    "geometria": true,
+    "apagar": 0.15,
+    "intensidad": 1.0,
+    "invertir": false,
+    "coseno": false,
+    "eta_final": 0.02,
+    "reemplazo": 0.0,
+    "abandono": 0.0,
+    "corrimiento": 0.0,
+    "cara_movimiento": false,
+    "tapar": 0.0,
+    "semilla": 0
+  },
+  "tamanos": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "personas": [
+    "uaemex-01",
+    "uaemex-02",
+    "uaemex-03",
+    "uaemex-04",
+    "uaemex-05",
+    "uaemex-06"
+  ],
+  "glosas": 249,
+  "pliegues": [
+    {
+      "prueba": "uaemex-01",
+      "personas_entrenamiento": [
+        "uaemex-02"
+      ],
+      "n_personas": 1,
+      "n_entrenamiento": 248,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 248,
+      "cobertura_glosas_prueba": 0.9959,
+      "top1": 0.0205,
+      "top1_glosas_cubiertas": 0.0206,
+      "top5": 0.0656
+    },
+    {
+      "prueba": "uaemex-01",
+      "personas_entrenamiento": [
+        "uaemex-02",
+        "uaemex-03"
+      ],
+      "n_personas": 2,
+      "n_entrenamiento": 492,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0328,
+      "top1_glosas_cubiertas": 0.0328,
+      "top5": 0.123
+    },
+    {
+      "prueba": "uaemex-01",
+      "personas_entrenamiento": [
+        "uaemex-02",
+        "uaemex-03",
+        "uaemex-04"
+      ],
+      "n_personas": 3,
+      "n_entrenamiento": 737,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0533,
+      "top1_glosas_cubiertas": 0.0533,
+      "top5": 0.1311
+    },
+    {
+      "prueba": "uaemex-01",
+      "personas_entrenamiento": [
+        "uaemex-02",
+        "uaemex-03",
+        "uaemex-04",
+        "uaemex-05",
+        "uaemex-06"
+      ],
+      "n_personas": 5,
+      "n_entrenamiento": 1223,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.082,
+      "top1_glosas_cubiertas": 0.082,
+      "top5": 0.2295
+    },
+    {
+      "prueba": "uaemex-02",
+      "personas_entrenamiento": [
+        "uaemex-03"
+      ],
+      "n_personas": 1,
+      "n_entrenamiento": 244,
+      "n_prueba": 248,
+      "glosas_entrenamiento": 244,
+      "cobertura_glosas_prueba": 0.9798,
+      "top1": 0.0081,
+      "top1_glosas_cubiertas": 0.0082,
+      "top5": 0.0363
+    },
+    {
+      "prueba": "uaemex-02",
+      "personas_entrenamiento": [
+        "uaemex-03",
+        "uaemex-04"
+      ],
+      "n_personas": 2,
+      "n_entrenamiento": 489,
+      "n_prueba": 248,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0323,
+      "top1_glosas_cubiertas": 0.0323,
+      "top5": 0.0685
+    },
+    {
+      "prueba": "uaemex-02",
+      "personas_entrenamiento": [
+        "uaemex-03",
+        "uaemex-04",
+        "uaemex-05"
+      ],
+      "n_personas": 3,
+      "n_entrenamiento": 732,
+      "n_prueba": 248,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0363,
+      "top1_glosas_cubiertas": 0.0363,
+      "top5": 0.121
+    },
+    {
+      "prueba": "uaemex-02",
+      "personas_entrenamiento": [
+        "uaemex-03",
+        "uaemex-04",
+        "uaemex-05",
+        "uaemex-06",
+        "uaemex-01"
+      ],
+      "n_personas": 5,
+      "n_entrenamiento": 1219,
+      "n_prueba": 248,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0444,
+      "top1_glosas_cubiertas": 0.0444,
+      "top5": 0.1452
+    },
+    {
+      "prueba": "uaemex-03",
+      "personas_entrenamiento": [
+        "uaemex-04"
+      ],
+      "n_personas": 1,
+      "n_entrenamiento": 245,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 245,
+      "cobertura_glosas_prueba": 0.9836,
+      "top1": 0.0287,
+      "top1_glosas_cubiertas": 0.0292,
+      "top5": 0.0902
+    },
+    {
+      "prueba": "uaemex-03",
+      "personas_entrenamiento": [
+        "uaemex-04",
+        "uaemex-05"
+      ],
+      "n_personas": 2,
+      "n_entrenamiento": 488,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.041,
+      "top1_glosas_cubiertas": 0.041,
+      "top5": 0.1311
+    },
+    {
+      "prueba": "uaemex-03",
+      "personas_entrenamiento": [
+        "uaemex-04",
+        "uaemex-05",
+        "uaemex-06"
+      ],
+      "n_personas": 3,
+      "n_entrenamiento": 731,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0533,
+      "top1_glosas_cubiertas": 0.0533,
+      "top5": 0.1762
+    },
+    {
+      "prueba": "uaemex-03",
+      "personas_entrenamiento": [
+        "uaemex-04",
+        "uaemex-05",
+        "uaemex-06",
+        "uaemex-01",
+        "uaemex-02"
+      ],
+      "n_personas": 5,
+      "n_entrenamiento": 1223,
+      "n_prueba": 244,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.1025,
+      "top1_glosas_cubiertas": 0.1025,
+      "top5": 0.2582
+    },
+    {
+      "prueba": "uaemex-04",
+      "personas_entrenamiento": [
+        "uaemex-05"
+      ],
+      "n_personas": 1,
+      "n_entrenamiento": 243,
+      "n_prueba": 245,
+      "glosas_entrenamiento": 243,
+      "cobertura_glosas_prueba": 0.9755,
+      "top1": 0.0122,
+      "top1_glosas_cubiertas": 0.0126,
+      "top5": 0.0653
+    },
+    {
+      "prueba": "uaemex-04",
+      "personas_entrenamiento": [
+        "uaemex-05",
+        "uaemex-06"
+      ],
+      "n_personas": 2,
+      "n_entrenamiento": 486,
+      "n_prueba": 245,
+      "glosas_entrenamiento": 248,
+      "cobertura_glosas_prueba": 0.9959,
+      "top1": 0.0367,
+      "top1_glosas_cubiertas": 0.0369,
+      "top5": 0.1265
+    },
+    {
+      "prueba": "uaemex-04",
+      "personas_entrenamiento": [
+        "uaemex-05",
+        "uaemex-06",
+        "uaemex-01"
+      ],
+      "n_personas": 3,
+      "n_entrenamiento": 730,
+      "n_prueba": 245,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0367,
+      "top1_glosas_cubiertas": 0.0367,
+      "top5": 0.1551
+    },
+    {
+      "prueba": "uaemex-04",
+      "personas_entrenamiento": [
+        "uaemex-05",
+        "uaemex-06",
+        "uaemex-01",
+        "uaemex-02",
+        "uaemex-03"
+      ],
+      "n_personas": 5,
+      "n_entrenamiento": 1222,
+      "n_prueba": 245,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0776,
+      "top1_glosas_cubiertas": 0.0776,
+      "top5": 0.1755
+    },
+    {
+      "prueba": "uaemex-05",
+      "personas_entrenamiento": [
+        "uaemex-06"
+      ],
+      "n_personas": 1,
+      "n_entrenamiento": 243,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 243,
+      "cobertura_glosas_prueba": 0.9794,
+      "top1": 0.0329,
+      "top1_glosas_cubiertas": 0.0336,
+      "top5": 0.0782
+    },
+    {
+      "prueba": "uaemex-05",
+      "personas_entrenamiento": [
+        "uaemex-06",
+        "uaemex-01"
+      ],
+      "n_personas": 2,
+      "n_entrenamiento": 487,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.037,
+      "top1_glosas_cubiertas": 0.037,
+      "top5": 0.144
+    },
+    {
+      "prueba": "uaemex-05",
+      "personas_entrenamiento": [
+        "uaemex-06",
+        "uaemex-01",
+        "uaemex-02"
+      ],
+      "n_personas": 3,
+      "n_entrenamiento": 735,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0576,
+      "top1_glosas_cubiertas": 0.0576,
+      "top5": 0.1893
+    },
+    {
+      "prueba": "uaemex-05",
+      "personas_entrenamiento": [
+        "uaemex-06",
+        "uaemex-01",
+        "uaemex-02",
+        "uaemex-03",
+        "uaemex-04"
+      ],
+      "n_personas": 5,
+      "n_entrenamiento": 1224,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0988,
+      "top1_glosas_cubiertas": 0.0988,
+      "top5": 0.284
+    },
+    {
+      "prueba": "uaemex-06",
+      "personas_entrenamiento": [
+        "uaemex-01"
+      ],
+      "n_personas": 1,
+      "n_entrenamiento": 244,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 244,
+      "cobertura_glosas_prueba": 0.9794,
+      "top1": 0.0123,
+      "top1_glosas_cubiertas": 0.0126,
+      "top5": 0.0988
+    },
+    {
+      "prueba": "uaemex-06",
+      "personas_entrenamiento": [
+        "uaemex-01",
+        "uaemex-02"
+      ],
+      "n_personas": 2,
+      "n_entrenamiento": 492,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0412,
+      "top1_glosas_cubiertas": 0.0412,
+      "top5": 0.107
+    },
+    {
+      "prueba": "uaemex-06",
+      "personas_entrenamiento": [
+        "uaemex-01",
+        "uaemex-02",
+        "uaemex-03"
+      ],
+      "n_personas": 3,
+      "n_entrenamiento": 736,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0412,
+      "top1_glosas_cubiertas": 0.0412,
+      "top5": 0.1564
+    },
+    {
+      "prueba": "uaemex-06",
+      "personas_entrenamiento": [
+        "uaemex-01",
+        "uaemex-02",
+        "uaemex-03",
+        "uaemex-04",
+        "uaemex-05"
+      ],
+      "n_personas": 5,
+      "n_entrenamiento": 1224,
+      "n_prueba": 243,
+      "glosas_entrenamiento": 249,
+      "cobertura_glosas_prueba": 1.0,
+      "top1": 0.0947,
+      "top1_glosas_cubiertas": 0.0947,
+      "top5": 0.2716
+    }
+  ],
+  "resumen": {
+    "1": {
+      "top1_medio": 0.0191,
+      "top1_por_persona": {
+        "uaemex-01": 0.0205,
+        "uaemex-02": 0.0081,
+        "uaemex-03": 0.0287,
+        "uaemex-04": 0.0122,
+        "uaemex-05": 0.0329,
+        "uaemex-06": 0.0123
+      },
+      "cobertura_media": 0.9823
+    },
+    "2": {
+      "top1_medio": 0.0368,
+      "top1_por_persona": {
+        "uaemex-01": 0.0328,
+        "uaemex-02": 0.0323,
+        "uaemex-03": 0.041,
+        "uaemex-04": 0.0367,
+        "uaemex-05": 0.037,
+        "uaemex-06": 0.0412
+      },
+      "cobertura_media": 0.9993
+    },
+    "3": {
+      "top1_medio": 0.0464,
+      "top1_por_persona": {
+        "uaemex-01": 0.0533,
+        "uaemex-02": 0.0363,
+        "uaemex-03": 0.0533,
+        "uaemex-04": 0.0367,
+        "uaemex-05": 0.0576,
+        "uaemex-06": 0.0412
+      },
+      "cobertura_media": 1.0
+    },
+    "5": {
+      "top1_medio": 0.0833,
+      "top1_por_persona": {
+        "uaemex-01": 0.082,
+        "uaemex-02": 0.0444,
+        "uaemex-03": 0.1025,
+        "uaemex-04": 0.0776,
+        "uaemex-05": 0.0988,
+        "uaemex-06": 0.0947
+      },
+      "cobertura_media": 1.0
+    }
+  },
+  "limitacion": "Selección cíclica única por persona; 6 personas y 8 épocas. Descriptivo, no prueba final."
+}

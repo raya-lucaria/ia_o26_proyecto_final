@@ -1,0 +1,61 @@
+{
+  "fecha_utc": "2026-12-04T01:47:47.016909+00:00",
+  "url": "https://alexiscuevasheras.github.io/lsm-manos-demo/",
+  "archivos": [
+    {
+      "ruta": "index.html",
+      "bytes": 414,
+      "sha256": "f12d25cd81dc02d8ed9e178857fd7e5ea2a276d4019d8f19f71a496a10deef05"
+    },
+    {
+      "ruta": "web/evaluar.html",
+      "bytes": 4292,
+      "sha256": "d70ab083f1efd3b4f9ea8f2b53fd0c08e6931d27ac6b9e3dcc96073b02af4f4b"
+    },
+    {
+      "ruta": "web/evaluar_avatar.html",
+      "bytes": 3559,
+      "sha256": "ab2c949dccf30ace19adad79d908da7d5c4b76f268403f6bfee0b0325cb60c2c"
+    },
+    {
+      "ruta": "web/grabar.html",
+      "bytes": 3198,
+      "sha256": "6ec2806253656d1e2a8e2d6d1374440a295fa1c6a1eef7afd2e1a5b007ddc7b5"
+    },
+    {
+      "ruta": "web/index.html",
+      "bytes": 6934,
+      "sha256": "3a672362ed7e57f99ce2de6c9c7edb5ecd0df90a99e2b80ffbf9d4b31feb31d8"
+    },
+    {
+      "ruta": "web/voz.html",
+      "bytes": 3288,
+      "sha256": "10a111de56fae1f504b0f3d23d01479714852d0f165fed694b936e616b6ffdcd"
+    },
+    {
+      "ruta": "modelos/palabras.json",
+      "bytes": 6371766,
+      "sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1"
+    },
+    {
+      "ruta": "modelos/pesos.json",
+      "bytes": 1045360,
+      "sha256": "b04b3006304726b005908456105bba61bc8c59287a15000a70eed450716a932c"
+    },
+    {
+      "ruta": "modelos/animaciones.json",
+      "bytes": 8655669,
+      "sha256": "d081e13767e4d78ec0137beb797882a2901571cf10958946512d200ff869f177"
+    },
+    {
+      "ruta": "modelos/hand_landmarker.task",
+      "bytes": 7819105,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+    },
+    {
+      "ruta": "modelos/pose_landmarker_full.task",
+      "bytes": 9398198,
+      "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"
+    }
+  ]
+}

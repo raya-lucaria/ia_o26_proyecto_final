@@ -1,0 +1,258 @@
+{
+ "que_es": "Revisión del corpus22 antes de usarlo como validación (descriptiva: no decide nada).",
+ "fuente": {
+  "titulo": "22 señas del vocabulario conversacional cotidiano de la LSM",
+  "institucion": "Universidad de Guadalajara",
+  "doi": "10.5281/zenodo.23744039",
+  "licencia": "CC BY 4.0",
+  "publicado": "2026-10-28",
+  "archivos_md5": {
+   "DataSet_5_SIGNERS.zip": "03ddbec46c180f9dfb65c85159b48c40",
+   "Supplementary_Materials.zip": "c9e74ba5d68df530d945948470406972"
+  },
+  "articulo": "doi:10.3390/app162211248 (README: 96.1 % con división aleatoria contra 63.1 % dejando fuera a la persona)"
+ },
+ "uso": "solo validación (experimentos/validacion.py): nunca entrena ni sirve de examen",
+ "datos_sha256": "afd868fcc122d2e7878624ed664053311711a38ad180ba36ee8e607b6b2a4c20",
+ "senas": 687,
+ "duplicados_exactos": 0,
+ "glosas": [
+  "AYUDAR",
+  "BIEN",
+  "CASA",
+  "COMER",
+  "COMO-PREGUNTA",
+  "EL",
+  "GRACIAS",
+  "TU",
+  "YO"
+ ],
+ "carpetas_del_corpus": {
+  "ayudar": "AYUDAR",
+  "bien": "BIEN",
+  "casa": "CASA",
+  "comer": "COMER",
+  "el": "EL",
+  "gracias": "GRACIAS",
+  "tu": "TU",
+  "yo": "YO",
+  "como": "COMO-PREGUNTA"
+ },
+ "glosas_que_el_cicese_entrena": [
+  "AYUDAR",
+  "CASA",
+  "EL",
+  "GRACIAS",
+  "YO"
+ ],
+ "glosas_solo_de_iteso": [
+  "BIEN",
+  "COMO-PREGUNTA"
+ ],
+ "aspecto_usado": 1.7777777777777777,
+ "por_persona": {
+  "c22_01": {
+   "senas": 360,
+   "por_glosa": {
+    "AYUDAR": 40,
+    "BIEN": 40,
+    "CASA": 40,
+    "COMER": 40,
+    "COMO-PREGUNTA": 40,
+    "EL": 40,
+    "GRACIAS": 40,
+    "TU": 40,
+    "YO": 40
+   },
+   "cuadros_por_sena": {
+    "mediana": 69,
+    "min": 4,
+    "max": 149
+   },
+   "fraccion_de_cuadros_con_mano": 0.946,
+   "fraccion_de_cuadros_con_hombros": 1.0,
+   "senas_sin_hombros_plausibles": 18,
+   "desviacion_del_centro_entre_senas": [
+    0.578,
+    0.257
+   ],
+   "mano_dominante": "izquierda",
+   "aspecto": {
+    "estimado": 1.81,
+    "variacion": 0.2285,
+    "variacion_16_9": 0.2286,
+    "variacion_4_3": 0.2501
+   }
+  },
+  "c22_02": {
+   "senas": 63,
+   "por_glosa": {
+    "AYUDAR": 6,
+    "BIEN": 7,
+    "CASA": 6,
+    "COMER": 6,
+    "COMO-PREGUNTA": 6,
+    "EL": 6,
+    "GRACIAS": 6,
+    "TU": 10,
+    "YO": 10
+   },
+   "cuadros_por_sena": {
+    "mediana": 60,
+    "min": 32,
+    "max": 145
+   },
+   "fraccion_de_cuadros_con_mano": 0.642,
+   "fraccion_de_cuadros_con_hombros": 1.0,
+   "senas_sin_hombros_plausibles": 5,
+   "desviacion_del_centro_entre_senas": [
+    0.727,
+    0.346
+   ],
+   "mano_dominante": "derecha",
+   "aspecto": {
+    "estimado": 2.0,
+    "variacion": 0.3466,
+    "variacion_16_9": 0.3534,
+    "variacion_4_3": 0.388
+   }
+  },
+  "c22_03": {
+   "senas": 69,
+   "por_glosa": {
+    "AYUDAR": 7,
+    "BIEN": 6,
+    "CASA": 7,
+    "COMER": 8,
+    "COMO-PREGUNTA": 6,
+    "EL": 7,
+    "GRACIAS": 8,
+    "TU": 10,
+    "YO": 10
+   },
+   "cuadros_por_sena": {
+    "mediana": 63,
+    "min": 35,
+    "max": 150
+   },
+   "fraccion_de_cuadros_con_mano": 0.623,
+   "fraccion_de_cuadros_con_hombros": 1.0,
+   "senas_sin_hombros_plausibles": 2,
+   "desviacion_del_centro_entre_senas": [
+    0.762,
+    0.294
+   ],
+   "mano_dominante": "derecha",
+   "aspecto": {
+    "estimado": 1.95,
+    "variacion": 0.364,
+    "variacion_16_9": 0.3656,
+    "variacion_4_3": 0.3889
+   }
+  },
+  "c22_04": {
+   "senas": 46,
+   "por_glosa": {
+    "AYUDAR": 7,
+    "BIEN": 7,
+    "CASA": 6,
+    "COMER": 6,
+    "COMO-PREGUNTA": 7,
+    "EL": 7,
+    "GRACIAS": 6
+   },
+   "cuadros_por_sena": {
+    "mediana": 60,
+    "min": 32,
+    "max": 112
+   },
+   "fraccion_de_cuadros_con_mano": 0.777,
+   "fraccion_de_cuadros_con_hombros": 1.0,
+   "senas_sin_hombros_plausibles": 0,
+   "desviacion_del_centro_entre_senas": [
+    0.849,
+    0.358
+   ],
+   "mano_dominante": "derecha",
+   "aspecto": {
+    "estimado": 1.81,
+    "variacion": 0.2975,
+    "variacion_16_9": 0.2976,
+    "variacion_4_3": 0.3153
+   }
+  },
+  "c22_05": {
+   "senas": 149,
+   "por_glosa": {
+    "AYUDAR": 19,
+    "BIEN": 19,
+    "CASA": 19,
+    "COMER": 11,
+    "COMO-PREGUNTA": 19,
+    "EL": 14,
+    "GRACIAS": 19,
+    "TU": 11,
+    "YO": 18
+   },
+   "cuadros_por_sena": {
+    "mediana": 73,
+    "min": 10,
+    "max": 150
+   },
+   "fraccion_de_cuadros_con_mano": 0.622,
+   "fraccion_de_cuadros_con_hombros": 0.998,
+   "senas_sin_hombros_plausibles": 17,
+   "desviacion_del_centro_entre_senas": [
+    0.581,
+    0.379
+   ],
+   "mano_dominante": "derecha",
+   "aspecto": {
+    "estimado": 1.78,
+    "variacion": 0.3055,
+    "variacion_16_9": 0.3055,
+    "variacion_4_3": 0.3225
+   }
+  }
+ },
+ "modelo_publicado": {
+  "modelo": "palabras.json",
+  "modelo_sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1",
+  "como": "herramientas/adaptacion_propios.mjs, k = 0: la tubería de la página (web/secuencias.js y web/gru.js) con las sesiones de importar_corpus22, top-1 entre las 280 glosas",
+  "top1_por_persona": {
+   "c22_01": 0.239,
+   "c22_02": 0.349,
+   "c22_03": 0.406,
+   "c22_04": 0.413,
+   "c22_05": 0.282
+  },
+  "senas_por_persona": {
+   "c22_01": 360,
+   "c22_02": 63,
+   "c22_03": 69,
+   "c22_04": 46,
+   "c22_05": 149
+  },
+  "top1_macro": 0.338
+ },
+ "modelo_publicado_con_aspecto_estimado": {
+  "modelo": "palabras.json",
+  "modelo_sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1",
+  "como": "herramientas/adaptacion_propios.mjs, k = 0: la tubería de la página (web/secuencias.js y web/gru.js) con las sesiones de importar_corpus22, top-1 entre las 280 glosas",
+  "top1_por_persona": {
+   "c22_01": 0.233,
+   "c22_02": 0.333,
+   "c22_03": 0.406,
+   "c22_04": 0.435,
+   "c22_05": 0.282
+  },
+  "senas_por_persona": {
+   "c22_01": 360,
+   "c22_02": 63,
+   "c22_03": 69,
+   "c22_04": 46,
+   "c22_05": 149
+  },
+  "top1_macro": 0.338
+ }
+}

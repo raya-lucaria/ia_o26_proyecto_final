@@ -1,0 +1,37 @@
+{
+  "animaciones": "modelos/animaciones.json (versión del 2026-11-25)",
+  "sha256": "1cdf7ba07813f49c",
+  "clips": 263,
+  "clips_con": {
+    "sobre_la_coronilla": 8,
+    "mano_en_la_cabeza": 0,
+    "mano_casi_no_vista": 26,
+    "mano_espejada": 216
+  },
+  "cuadros_mano": 12172,
+  "cuadros_espejados": 1807,
+  "cuadros_en_reposo": 5847,
+  "reposo_palma_al_cuerpo": 5045,
+  "letras": 21,
+  "letras_izquierdas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "I",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W"
+  ]
+}

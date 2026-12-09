@@ -1,0 +1,342 @@
+{
+  "experimento": "P5 «no sé» con la receta A de P18 (N25): cobertura contra exactitud, calibración y señas desconocidas",
+  "datos": [
+    "datos/secuencias_uaemex.npz",
+    "datos/secuencias_iteso.npz",
+    "datos/secuencias_cicese.npz",
+    "datos/secuencias_p1p2_entrenamiento.npz",
+    "datos/secuencias_conadis.npz",
+    "datos/secuencias_canal.npz",
+    "datos/secuencias_canal_c.npz",
+    "datos/secuencias_p5p9_validacion.npz",
+    "recortes: datos/secuencias_uaemex_recortes.npz"
+  ],
+  "modelo": "pagina",
+  "receta": "A de P18 más p5–p9 en el entrenamiento de cada pliegue; el corpus22 no entra",
+  "sin_calibrar": {
+    "ece": 0.07113103734024519,
+    "curva": [
+      {
+        "umbral": 0.0,
+        "cobertura": 1.0,
+        "exactitud": 0.3662420382165605
+      },
+      {
+        "umbral": 0.05,
+        "cobertura": 0.9763421292083713,
+        "exactitud": 0.37325256290773534
+      },
+      {
+        "umbral": 0.1,
+        "cobertura": 0.8653321201091901,
+        "exactitud": 0.41114616193480547
+      },
+      {
+        "umbral": 0.15,
+        "cobertura": 0.7634212920837125,
+        "exactitud": 0.4535160905840286
+      },
+      {
+        "umbral": 0.2,
+        "cobertura": 0.6765241128298453,
+        "exactitud": 0.49226630800269
+      },
+      {
+        "umbral": 0.25,
+        "cobertura": 0.597361237488626,
+        "exactitud": 0.5140898705255141
+      },
+      {
+        "umbral": 0.3,
+        "cobertura": 0.5277525022747953,
+        "exactitud": 0.5439655172413793
+      },
+      {
+        "umbral": 0.35,
+        "cobertura": 0.46451319381255685,
+        "exactitud": 0.5631733594515181
+      },
+      {
+        "umbral": 0.4,
+        "cobertura": 0.41310282074613286,
+        "exactitud": 0.5781938325991189
+      },
+      {
+        "umbral": 0.45,
+        "cobertura": 0.3635122838944495,
+        "exactitud": 0.5919899874843555
+      },
+      {
+        "umbral": 0.5,
+        "cobertura": 0.32302092811646954,
+        "exactitud": 0.6126760563380281
+      },
+      {
+        "umbral": 0.55,
+        "cobertura": 0.28343949044585987,
+        "exactitud": 0.6276083467094703
+      },
+      {
+        "umbral": 0.6,
+        "cobertura": 0.24977252047315743,
+        "exactitud": 0.6539162112932605
+      },
+      {
+        "umbral": 0.65,
+        "cobertura": 0.2124658780709736,
+        "exactitud": 0.683083511777302
+      },
+      {
+        "umbral": 0.7,
+        "cobertura": 0.1869881710646042,
+        "exactitud": 0.683698296836983
+      },
+      {
+        "umbral": 0.75,
+        "cobertura": 0.1624203821656051,
+        "exactitud": 0.6834733893557423
+      },
+      {
+        "umbral": 0.8,
+        "cobertura": 0.13876251137397635,
+        "exactitud": 0.7049180327868853
+      },
+      {
+        "umbral": 0.85,
+        "cobertura": 0.11191992720655142,
+        "exactitud": 0.7357723577235772
+      },
+      {
+        "umbral": 0.9,
+        "cobertura": 0.0832575068243858,
+        "exactitud": 0.7595628415300546
+      },
+      {
+        "umbral": 0.95,
+        "cobertura": 0.05595996360327571,
+        "exactitud": 0.7886178861788617
+      }
+    ],
+    "umbral_objetivo": null,
+    "umbral_exactitud_por_cobertura": {
+      "umbral": 0.0,
+      "cobertura": 1.0,
+      "exactitud": 0.3662420382165605
+    }
+  },
+  "calibrado": {
+    "ece": 0.08763329919704128,
+    "curva": [
+      {
+        "umbral": 0.0,
+        "cobertura": 1.0,
+        "exactitud": 0.3662420382165605
+      },
+      {
+        "umbral": 0.05,
+        "cobertura": 0.9399454049135578,
+        "exactitud": 0.3848015488867377
+      },
+      {
+        "umbral": 0.1,
+        "cobertura": 0.7939035486806187,
+        "exactitud": 0.44011461318051576
+      },
+      {
+        "umbral": 0.15,
+        "cobertura": 0.6719745222929936,
+        "exactitud": 0.4895057549085985
+      },
+      {
+        "umbral": 0.2,
+        "cobertura": 0.5727934485896269,
+        "exactitud": 0.5202541699761716
+      },
+      {
+        "umbral": 0.25,
+        "cobertura": 0.49044585987261147,
+        "exactitud": 0.5463821892393321
+      },
+      {
+        "umbral": 0.3,
+        "cobertura": 0.41628753412192904,
+        "exactitud": 0.5672131147540984
+      },
+      {
+        "umbral": 0.35,
+        "cobertura": 0.364877161055505,
+        "exactitud": 0.5860349127182045
+      },
+      {
+        "umbral": 0.4,
+        "cobertura": 0.31255686988171066,
+        "exactitud": 0.6098981077147017
+      },
+      {
+        "umbral": 0.45,
+        "cobertura": 0.27434030937215653,
+        "exactitud": 0.6218905472636815
+      },
+      {
+        "umbral": 0.5,
+        "cobertura": 0.2370336669699727,
+        "exactitud": 0.6429942418426103
+      },
+      {
+        "umbral": 0.55,
+        "cobertura": 0.2024567788898999,
+        "exactitud": 0.6584269662921348
+      },
+      {
+        "umbral": 0.6,
+        "cobertura": 0.17652411282984531,
+        "exactitud": 0.6855670103092784
+      },
+      {
+        "umbral": 0.65,
+        "cobertura": 0.15605095541401273,
+        "exactitud": 0.685131195335277
+      },
+      {
+        "umbral": 0.7,
+        "cobertura": 0.13284804367606914,
+        "exactitud": 0.678082191780822
+      },
+      {
+        "umbral": 0.75,
+        "cobertura": 0.11010009099181074,
+        "exactitud": 0.7148760330578512
+      },
+      {
+        "umbral": 0.8,
+        "cobertura": 0.0905368516833485,
+        "exactitud": 0.7386934673366834
+      },
+      {
+        "umbral": 0.85,
+        "cobertura": 0.07370336669699727,
+        "exactitud": 0.7530864197530864
+      },
+      {
+        "umbral": 0.9,
+        "cobertura": 0.05368516833484986,
+        "exactitud": 0.7796610169491526
+      },
+      {
+        "umbral": 0.95,
+        "cobertura": 0.03366696997270246,
+        "exactitud": 0.7837837837837838
+      }
+    ],
+    "umbral_objetivo": null,
+    "umbral_exactitud_por_cobertura": {
+      "umbral": 0.0,
+      "cobertura": 1.0,
+      "exactitud": 0.3662420382165605
+    },
+    "temperatura_por_persona": {
+      "uaemex-01": 1.2210612700120647,
+      "uaemex-02": 1.1514005691509106,
+      "uaemex-03": 1.1514005691509106,
+      "uaemex-04": 1.2210612700120647,
+      "uaemex-05": 1.2210612700120647,
+      "uaemex-06": 1.2210612700120647,
+      "uaemex-07": 1.085713963090437,
+      "uaemex-08": 1.2210612700120647,
+      "uaemex-09": 1.2210612700120647
+    }
+  },
+  "temperatura_final": 1.1514005691509106,
+  "umbral_elegido": {
+    "umbral": 0.0,
+    "cobertura": 1.0,
+    "exactitud": 0.3662420382165605
+  },
+  "umbral_operacion": {
+    "umbral": 0.3,
+    "cobertura": 0.41628753412192904,
+    "exactitud": 0.5672131147540984,
+    "origen": "curva calibrada de P5; punto operativo exploratorio (no es la regla original de P5)",
+    "criterio": "primer umbral de la rejilla con exactitud >= 0.55 y cobertura >= 0.40"
+  },
+  "criterio": "menor umbral con exactitud de lo respondido >= 0.9 y cobertura >= 0.2; si ninguno, el que maximiza exactitud × cobertura (curva calibrada)",
+  "senas_desconocidas": {
+    "glosas_desconocidas": [
+      "ABRAZAR",
+      "ABRIL",
+      "ABRIR",
+      "ABUELA",
+      "ACTOR",
+      "ADULTO",
+      "AEROPUERTO",
+      "AGOSTO",
+      "APRENDER",
+      "ARREGLAR",
+      "AUTOBUS",
+      "BANDERA",
+      "BICICLETA",
+      "BLUSA",
+      "CAFETERIA",
+      "CAMIONETA",
+      "CANSADO",
+      "CHIHUAHUA",
+      "CORRER",
+      "CUCHILLO",
+      "CUNA",
+      "DERECHA",
+      "DOCTOR",
+      "DURANGO",
+      "ELLOS",
+      "ENERO",
+      "ESCUCHAR",
+      "EXAMEN",
+      "FEBRERO",
+      "FEO",
+      "GOMA",
+      "GORDO",
+      "GRACIAS",
+      "HERMANO",
+      "JUNIO",
+      "LEER",
+      "MAMA",
+      "MARTES",
+      "MENTIR",
+      "METRO",
+      "MORELOS",
+      "MOTO",
+      "MUJER",
+      "NOS-VEMOS",
+      "OJOS",
+      "PANTALON",
+      "PAPA",
+      "PLATO",
+      "POR-FAVOR",
+      "PUEBLA",
+      "QUINTANA-ROO",
+      "SACAPUNTAS",
+      "SUPERMERCADO",
+      "VESTIDO",
+      "VIERNES",
+      "ZACATECAS"
+    ],
+    "auroc_conocidas_vs_desconocidas": 0.5206317969297654,
+    "umbral": 0.0,
+    "rechazo_desconocidas": 0.0,
+    "rechazo_conocidas": 0.0
+  },
+  "personas_validadas": [
+    "uaemex-01",
+    "uaemex-02",
+    "uaemex-03",
+    "uaemex-04",
+    "uaemex-05",
+    "uaemex-06",
+    "uaemex-07",
+    "uaemex-08",
+    "uaemex-09"
+  ],
+  "entorno": {
+    "python": "3.13.18",
+    "numpy": "2.5.5"
+  }
+}

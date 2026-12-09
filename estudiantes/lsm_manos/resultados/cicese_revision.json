@@ -1,0 +1,126 @@
+{
+ "que_es": "Revisión del dataset del CICESE antes de usarlo: calidad de los puntos, qué tal lo reconoce el\nmodelo de la página (12 personas que nunca vio) y si las glosas «probable» son nuestra seña.",
+ "fuente": "Mexican Sign Language Glosses (Dynamic Signs), CICESE, Zenodo 10.5281/zenodo.18330565, CC BY 4.0",
+ "calidad": {
+  "senas": 1384,
+  "cuadros_mediana": 30.0,
+  "cuadros_min_max": [
+   7,
+   138
+  ],
+  "cuadros_con_alguna_mano": 0.8986738373158956,
+  "cuadros_con_cuerpo": 1.0,
+  "saltados": "TEMPERATURA/ trae 10 copias exactas de FIEBRE_*.mp4: no se extraen"
+ },
+ "modelo": {
+  "archivo": "modelos/palabras.json",
+  "huella": "70eae6361b4dde1a"
+ },
+ "glosas_exactas": {
+  "glosas": [
+   "BAÑO",
+   "BONITO",
+   "BRAZO",
+   "CABEZA",
+   "CASA",
+   "COMIDA",
+   "DIA",
+   "DOCTOR",
+   "EDIFICIO",
+   "EL",
+   "GRACIAS",
+   "HOSPITAL",
+   "NOS-VEMOS",
+   "POLICIA",
+   "POR-FAVOR",
+   "SORDO",
+   "YO"
+  ],
+  "senas": 203,
+  "top1": 0.12315270935960591,
+  "top5": 0.4729064039408867,
+  "top1_solo_entre_ellas": 0.5763546798029556,
+  "por_sujeto": {
+   "intérprete (0)": {
+    "senas": 17,
+    "top1": 0.058823529411764705
+   },
+   "persona sorda (11)": {
+    "senas": 16,
+    "top1": 0.25
+   },
+   "10 personas que no señan": {
+    "senas": 170,
+    "top1": 0.11764705882352941
+   }
+  },
+  "por_glosa": {
+   "BAÑO": 0.08333333333333333,
+   "BONITO": 0.08333333333333333,
+   "BRAZO": 0.0,
+   "CABEZA": 0.0,
+   "CASA": 0.3333333333333333,
+   "COMIDA": 0.0,
+   "DIA": 0.0,
+   "DOCTOR": 0.08333333333333333,
+   "EDIFICIO": 0.0,
+   "EL": 0.0,
+   "GRACIAS": 0.5,
+   "HOSPITAL": 0.0,
+   "NOS-VEMOS": 0.4166666666666667,
+   "POLICIA": 0.0,
+   "POR-FAVOR": 0.5,
+   "SORDO": 0.08333333333333333,
+   "YO": 0.0
+  }
+ },
+ "probables": {
+  "AYUDA": {
+   "candidata": "AYUDAR",
+   "videos": 12,
+   "top1": 0.5833333333333334,
+   "top5": 1.0,
+   "comprobada": true
+  },
+  "BOMBEROS": {
+   "candidata": "BOMBERO",
+   "videos": 12,
+   "top1": 0.0,
+   "top5": 0.0,
+   "comprobada": false
+  },
+  "BRAZOS": {
+   "candidata": "BRAZO",
+   "videos": 12,
+   "top1": 0.0,
+   "top5": 0.9166666666666666,
+   "comprobada": true
+  },
+  "CARRO": {
+   "candidata": "COCHE",
+   "videos": 12,
+   "top1": 0.75,
+   "top5": 1.0,
+   "comprobada": true
+  },
+  "COMO": {
+   "candidata": "COMO-PREGUNTA",
+   "videos": 12,
+   "top1": 0.0,
+   "top5": 0.08333333333333333,
+   "comprobada": false
+  },
+  "ROSTRO": {
+   "candidata": "CARA",
+   "videos": 11,
+   "top1": 0.0,
+   "top5": 0.0,
+   "comprobada": false
+  }
+ },
+ "umbral_comprobada": 0.75,
+ "entorno": {
+  "python": "3.13.9",
+  "numpy": "2.5.5"
+ }
+}

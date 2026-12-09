@@ -1,0 +1,103 @@
+{
+  "que_es": "P4 sobre el ensamble de la página: top-1 con sesiones propias antes y después de adaptar la capa de salida con k repeticiones por glosa (web/adaptar.js), evaluado en las demás repeticiones.",
+  "modelo": "palabras.json",
+  "sesiones": [
+    "sesion_p1_2026-11-27-20-39.json",
+    "sesion_p2_2026-11-29-08-15.json",
+    "sesion_p2_2026-12-02-22-49.json",
+    "sesion_p2_2026-12-02-23-04.json",
+    "sesion_p3t1_2026-12-01-23-21.json",
+    "sesion_p3t2_2026-12-02-00-06.json",
+    "sesion_p3t3_2026-12-02-00-26.json",
+    "sesion_p3t4_2026-12-02-00-35.json"
+  ],
+  "glosas_fuera_del_modelo": [],
+  "por_persona": {
+    "p1": {
+      "muestras": 270,
+      "glosas": 27,
+      "curva": {
+        "0": {
+          "top1": 0.2037037037037037,
+          "top5": 0.35185185185185186,
+          "top1_solo_sus_glosas": 0.3925925925925926,
+          "senas_evaluadas": 270,
+          "semillas": 1
+        },
+        "1": {
+          "top1": 0.6699588477366256,
+          "top5": 0.8880658436213992,
+          "top1_solo_sus_glosas": 0.6831275720164609,
+          "senas_evaluadas": 243,
+          "semillas": 5
+        },
+        "2": {
+          "top1": 0.7685185185185185,
+          "top5": 0.95,
+          "top1_solo_sus_glosas": 0.7694444444444445,
+          "senas_evaluadas": 216,
+          "semillas": 5
+        },
+        "5": {
+          "top1": 0.8400000000000001,
+          "top5": 0.9733333333333333,
+          "top1_solo_sus_glosas": 0.8400000000000001,
+          "senas_evaluadas": 135,
+          "semillas": 5
+        }
+      }
+    },
+    "p2": {
+      "muestras": 160,
+      "glosas": 16,
+      "curva": {
+        "0": {
+          "top1": 0.1,
+          "top5": 0.2875,
+          "top1_solo_sus_glosas": 0.325,
+          "senas_evaluadas": 160,
+          "semillas": 1
+        },
+        "1": {
+          "top1": 0.8916666666666666,
+          "top5": 0.951388888888889,
+          "top1_solo_sus_glosas": 0.8916666666666666,
+          "senas_evaluadas": 144,
+          "semillas": 5
+        },
+        "2": {
+          "top1": 0.975,
+          "top5": 0.9984375,
+          "top1_solo_sus_glosas": 0.975,
+          "senas_evaluadas": 128,
+          "semillas": 5
+        },
+        "5": {
+          "top1": 0.9949999999999999,
+          "top5": 1,
+          "top1_solo_sus_glosas": 0.9949999999999999,
+          "senas_evaluadas": 80,
+          "semillas": 5
+        }
+      }
+    }
+  },
+  "entre_personas": {
+    "p1->p2": {
+      "glosas_comunes": 16,
+      "senas_evaluadas": 160,
+      "top1_sin_adaptar": 0.1,
+      "top1_adaptado": 0.775,
+      "top1_sin_adaptar_solo_glosas_adaptadas": 0.275,
+      "top1_adaptado_solo_glosas_adaptadas": 0.775
+    },
+    "p2->p1": {
+      "glosas_comunes": 16,
+      "senas_evaluadas": 160,
+      "top1_sin_adaptar": 0.1125,
+      "top1_adaptado": 0.75,
+      "top1_sin_adaptar_solo_glosas_adaptadas": 0.3375,
+      "top1_adaptado_solo_glosas_adaptadas": 0.7625
+    }
+  }
+}

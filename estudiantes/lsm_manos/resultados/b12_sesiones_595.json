@@ -1,0 +1,85 @@
+{
+  "protocolo": "Sesiones locales usadas para importar datos/secuencias_propias.npz y generar modelos/animaciones.json; los JSON de puntos no se publican.",
+  "sesiones": [
+    {
+      "archivo": "sesion_p1_2026-11-27-20-39.json",
+      "alias": "p1",
+      "repeticiones": 40,
+      "glosas": 4,
+      "sha256_16": "378d63f2187152da"
+    },
+    {
+      "archivo": "sesion_p2_2026-11-29-08-15.json",
+      "alias": "p2",
+      "repeticiones": 40,
+      "glosas": 4,
+      "sha256_16": "dcb31afc2d002c9f"
+    },
+    {
+      "archivo": "sesion_p2_2026-12-02-22-49.json",
+      "alias": "p2",
+      "repeticiones": 60,
+      "glosas": 6,
+      "sha256_16": "ba6262ef49818425"
+    },
+    {
+      "archivo": "sesion_p2_2026-12-02-23-04.json",
+      "alias": "p2",
+      "repeticiones": 60,
+      "glosas": 6,
+      "sha256_16": "943a23651a4354a0"
+    },
+    {
+      "archivo": "sesion_p2_2026-12-03-20-53.json",
+      "alias": "p2",
+      "repeticiones": 70,
+      "glosas": 7,
+      "sha256_16": "6ba14c6a90c54893"
+    },
+    {
+      "archivo": "sesion_p2_2026-12-03-21-51.json",
+      "alias": "p2",
+      "repeticiones": 40,
+      "glosas": 4,
+      "sha256_16": "ef65117cdbcc6a34"
+    },
+    {
+      "archivo": "sesion_p3t1_2026-12-01-23-21.json",
+      "alias": "p3t1",
+      "repeticiones": 60,
+      "glosas": 6,
+      "sha256_16": "6122ead3397d0ea8"
+    },
+    {
+      "archivo": "sesion_p3t2_2026-12-02-00-06.json",
+      "alias": "p3t2",
+      "repeticiones": 60,
+      "glosas": 6,
+      "sha256_16": "af64e6845e1c97eb"
+    },
+    {
+      "archivo": "sesion_p3t3_2026-12-02-00-26.json",
+      "alias": "p3t3",
+      "repeticiones": 50,
+      "glosas": 5,
+      "sha256_16": "7ca2be97ce3f34df"
+    },
+    {
+      "archivo": "sesion_p3t4_2026-12-02-00-35.json",
+      "alias": "p3t4",
+      "repeticiones": 60,
+      "glosas": 6,
+      "sha256_16": "f663c97b97a33508"
+    },
+    {
+      "archivo": "sesion_p4_2026-12-03-19-02.json",
+      "alias": "p4",
+      "repeticiones": 55,
+      "glosas": 11,
+      "sha256_16": "47c2ca9192ceb6c2"
+    }
+  ],
+  "total_sesiones": 11,
+  "total_repeticiones": 595,
+  "animaciones_sha256_16": "9056b0d56920f681"
+}

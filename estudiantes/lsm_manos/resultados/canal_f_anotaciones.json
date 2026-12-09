@@ -1,0 +1,27 @@
+{
+  "que_es": "Un solo video público de un canal de YouTube de enseñanza de LSM, alias F, usado con autorización de sus dueños (confirmada por la integrante el 2026-12-08), con la misma condición que los canales B, C y D y que CONADIS: en el repo no hay caras, video, títulos ni nombres, solo estas anotaciones y, fuera del repo, los puntos de MediaPipe. Del video (vocabulario de deportes) solo se usa DEPORTE, elegido por la integrante.",
+  "como_se_anoto": "La integrante dio el tramo: de 24 a 27 s. La seña es un movimiento que se repite sin pausa (de 21 a 29.5 s), así que no hay un inicio ni un final que el tramo corte; se dejó como lo dio ella. Se revisó con hojas de contacto y dibujando las manos sobre los cuadros.",
+  "carpeta_videos": "datos/crudos/canal_f",
+  "interpretes": {
+    "F": "intérprete del video (alias); diestra: saluda, se despide y hace TENIS con la mano derecha. Sin espejo: esa mano sale del lado izquierdo de la imagen. En DEPORTE las dos manos hacen lo mismo, alternadas."
+  },
+  "videos": [
+    {
+      "id": "K_bdRepc4dA",
+      "url": "https://www.youtube.com/watch?v=K_bdRepc4dA",
+      "tema": "deportes",
+      "interprete": "F",
+      "resolucion": "1280x720, 30 fps",
+      "senas": [
+        {
+          "glosa": "DEPORTE",
+          "texto": "Deporte",
+          "t_inicio": 24.0,
+          "t_fin": 27.0,
+          "manos_juntas": true,
+          "nota": "Los dos índices extendidos dan vueltas alternadas frente al pecho y se cruzan: cuando una mano sube a la barbilla la otra baja. La misma posición (derecha arriba, izquierda abajo) vuelve en 24.0, 25.45 y 26.7 s; el tramo trae dos vueltas y un poco más. El letrero de la palabra (arriba a la derecha), el logo (arriba a la izquierda), el letrero de abajo a la izquierda y el botón animado de suscribirse (abajo a la derecha, desde 23.5 s) no se detectan como manos: no se tapa nada, y el filtro de piel no quita ninguna detección. «manos_juntas»: en los cruces (25.07, 25.13, 26.33 y 26.40 s) la mano izquierda pasa por delante de la derecha y la regla de las encimadas quitaba la izquierda, que era la bien detectada; con «manos_juntas» se queda (izquierda en 46 de 46 cuadros). En esos cuadros la derecha, que queda detrás, sale deforme (igual sin la marca), y falta en 25.20 y 26.47 s. Sin acercamiento (da exactamente lo mismo). La limpieza de confusiones no cambiaba ningún cuadro sin la marca (con «manos_juntas» no se aplica)."
+        }
+      ]
+    }
+  ]
+}

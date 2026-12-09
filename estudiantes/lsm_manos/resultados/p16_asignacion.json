@@ -1,0 +1,108 @@
+{
+  "decision": {
+    "protocolo": "(actualizado el 2026-12-07 ANTES de reentrenar y aprobado por el equipo; no se cambia después).\nCambios contra el paso B escrito el 2026-12-04 en p12_asignacion_manos.py, del que nadie había visto\nresultados, y por qué:\n  1. Receta: la de hoy, con el CICESE (P14 lo aprobó). Sin el canal (P15 no pasó).\n  2. Decide la validación de T5 y no el dataset propio anterior: el paso A ya miró el propio anterior, y el\n     equipo acordó el 2026-12-06 decidir con las sesiones de T5. El propio anterior queda como diagnóstico.\n  3. Prueba de signos por celdas persona × glosa (comun.prueba_por_celdas) en vez de McNemar: las\n     repeticiones de una glosa grabadas seguidas no son independientes (revisión de P13, como P14 y P15).\n  4. Guarda de UAEMex 0.012 y no 0.005: tolerancia fija, elegida antes de entrenar, la misma de P14 y P15.\n     (Corrección del texto, sin tocar el número, tras la revisión del 2026-12-07 antes de ver resultados: P14\n     la justificó con el ruido entre dos entrenamientos con barajas distintas, ~0.006; aquí las dos variantes\n     comparten semillas, barajas y aumentos, así que el ruido de este par no está medido y probablemente es\n     menor. Por eso se reporta el top-1 de cada pliegue junto a la media.)\n  5. La mano dominante de cada persona se decide UNA vez juntando los votos de las tres extracciones\n     (conjunto.dominancia_de_extracciones). Cambio del 2026-12-07, tras la revisión independiente y ANTES de\n     ver resultados (el entrenamiento se detuvo y se borró lo poco que había): votando cada extracción por\n     separado, con la asignación híbrida uaemex-02 salía zurda en «recortes» y diestra en las otras dos, y esa\n     extracción entraba espejada al entrenamiento y a la guarda. Con la continuidad las tres ya coincidían en\n     las 11 personas: sus entradas quedan idénticas bit por bit y la base de P14 sigue valiendo.\n\n- Receta: modelos.MODELO_PAGINA sin cambios, con UAEMex 01–09 (3 extracciones), ITESO y CICESE. La única\n  diferencia entre las variantes es la asignación con que se arman TODAS las entradas (entrenamiento,\n  validación y pliegues): \"continuidad\" o \"hibrida\".\n- continuidad es la variante «cicese» de P14, ya entrenada con la receta de hoy (datos/p14_cache/cicese):\n  se comprueba que sus etiquetas sean las de hoy. hibrida se entrena.\n- Webcam (decide): top-1 entre todas las glosas en la validación (sesiones de T5 de p1, 2026-12-05, y p2,\n  2026-12-06: 220 señas; ya decidieron P14 y P15, así que cada decisión la gasta un poco). hibrida PASA si\n  (a) sube al menos MEJORA_WEBCAM (0.02), (b) ninguna de las dos personas baja, (c) la prueba por celdas da\n  p < P_MAXIMA (0.05), y (d) en los pliegues UAEMex 01–06 su top-1 medio no baja más de TOLERANCIA_UAEMEX\n  (0.012) contra continuidad.\n- Si pasa: confirmación UNA vez en UAEMex 07–09 (cada pliegue entrenado con las otras personas de 01–09 y el\n  CICESE, con las dos asignaciones): se confirma si el top-1 medio de hibrida no baja más de 0.012 contra\n  continuidad. Si no se confirma, no se adopta.\n- Con dos personas la prueba tiene poca potencia: si no pasa, «no se demostró que ayude».\n- Prueba final (NO se usa aquí): todas las sesiones p4 y uaemex-10 y 11, hasta el modelo congelado.\n- Si se adopta: exportar con \"asignacion\": \"hibrida\" en palabras.json para que la página use la misma\n  (paso 4 de N14) y, como se acordó al cerrar P15, volver a probar el canal con la receta nueva, de\n  preferencia con validación nueva.\n- DIAGNÓSTICO (no decide): top-1 en el dataset propio anterior; cuántas señas cambian de entrada con la\n  asignación híbrida en cada conjunto; y la caída al revolver movimiento, trayectoria, forma y orientación.",
+    "validacion": "sesiones de T5 de p1 (2026-12-05) y p2 (2026-12-06), 220 señas (ya decidieron P14 y P15)",
+    "reservado_para_la_prueba_final": [
+      "todas las sesiones p4",
+      "uaemex-10",
+      "uaemex-11"
+    ],
+    "mejora_webcam": 0.02,
+    "p_maxima": 0.05,
+    "tolerancia_uaemex": 0.012,
+    "senas_cuya_entrada_cambia": {
+      "validacion_t5": 0.45,
+      "propio_anterior": 0.458,
+      "uaemex": 0.4208371246587807,
+      "iteso": 0.5340435386753126,
+      "cicese": 0.5355648535564853
+    },
+    "webcam": {
+      "continuidad": {
+        "top1": 0.42727272727272725,
+        "diferencia": 0.0,
+        "diferencia_por_persona": {
+          "propio-p1": 0.0,
+          "propio-p2": 0.0
+        },
+        "prueba_por_celdas": {
+          "celdas": 22,
+          "celdas_que_mejoran": 0,
+          "celdas_que_empeoran": 0,
+          "diferencia_media": 0.0,
+          "p": 1.0
+        },
+        "top1_dataset_propio_anterior": 0.186,
+        "caida_al_revolver": {
+          "propio-p1": {
+            "movimiento": 0.006060606060606044,
+            "trayectoria": 0.018181818181818188,
+            "forma": 0.20303030303030303,
+            "orientacion": 0.07272727272727275
+          },
+          "propio-p2": {
+            "movimiento": 0.00303030303030305,
+            "trayectoria": 0.05151515151515157,
+            "forma": 0.30000000000000004,
+            "orientacion": 0.14545454545454545
+          }
+        }
+      },
+      "hibrida": {
+        "top1": 0.45454545454545453,
+        "diferencia": 0.027272727272727282,
+        "diferencia_por_persona": {
+          "propio-p1": 0.027272727272727282,
+          "propio-p2": 0.027272727272727226
+        },
+        "prueba_por_celdas": {
+          "celdas": 22,
+          "celdas_que_mejoran": 3,
+          "celdas_que_empeoran": 1,
+          "diferencia_media": 0.02727272727272728,
+          "p": 0.3739962600373996
+        },
+        "top1_dataset_propio_anterior": 0.21,
+        "caida_al_revolver": {
+          "propio-p1": {
+            "movimiento": 5.551115123125783e-17,
+            "trayectoria": 0.024242424242424288,
+            "forma": 0.2363636363636364,
+            "orientacion": 0.06363636363636366
+          },
+          "propio-p2": {
+            "movimiento": 0.006060606060605989,
+            "trayectoria": 0.09393939393939393,
+            "forma": 0.36363636363636365,
+            "orientacion": 0.16363636363636358
+          }
+        }
+      }
+    },
+    "uaemex_01_06": {
+      "continuidad": {
+        "uaemex-01": 0.4385245901639344,
+        "uaemex-02": 0.23790322580645162,
+        "uaemex-03": 0.4139344262295082,
+        "uaemex-04": 0.3877551020408163,
+        "uaemex-05": 0.46502057613168724,
+        "uaemex-06": 0.42386831275720166
+      },
+      "hibrida": {
+        "uaemex-01": 0.44672131147540983,
+        "uaemex-02": 0.23387096774193547,
+        "uaemex-03": 0.3360655737704918,
+        "uaemex-04": 0.37551020408163266,
+        "uaemex-05": 0.448559670781893,
+        "uaemex-06": 0.40329218106995884
+      },
+      "diferencia": -0.020497720701379618
+    },
+    "hibrida_pasa": false,
+    "falta_confirmar_en_07_09": false
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

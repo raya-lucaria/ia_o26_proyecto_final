@@ -1,0 +1,1873 @@
+{
+  "que_es": "Shorts públicos (videos verticales cortos) de un segundo canal de YouTube de enseñanza de LSM, alias C, usados con autorización por escrito de su dueña, con la misma condición que el canal B y CONADIS: en el repo no hay caras, video, títulos ni nombres, solo estas anotaciones y, fuera del repo, los puntos de MediaPipe. La intérprete se identifica solo por alias.",
+  "como_se_anoto": "El canal solo enseña señas en sus shorts. De la lista de 460 shorts se buscaron los que traen glosas del vocabulario (si el mismo short estaba en español y en inglés, el de español). 22 de esos shorts no se pudieron bajar al principio porque YouTube pidió iniciar sesión (entre ellos AYUDAR, GRACIAS completa, NOS-VEMOS, LUNES y BUENAS-NOCHES); se bajaron después y se anotaron aparte (ver al final). De los primeros, cinco agentes cortaron 93 señas con la regla del canal B: la primera vez que se hace la seña, desde que sube la mano hasta justo antes de repetirla o de bajar las manos; en las señas quietas, la subida más ~1 s; fuera quedan las letras, números y deletreos que se muestran antes. Cada corte se ubicó con hojas de contacto (cada 0.25 s, y 0.1 s en las dudosas) y la trayectoria de la mano en MediaPipe. Una revisión (2026-12-08) igualó las repeticiones con B: cuando la seña repite su movimiento sin pausa (toques, giros, rozadas, mecidas), el corte lleva los mismos ciclos que la misma seña en el canal B (dos toques en TIO, PRIMO y SOBRINO; un giro en los meses; un trayecto en MUJER y en HIJO; dos cierres en APRENDER y ANARANJADO; dos veces en ADIOS) y, si B no la tiene, los dos primeros ciclos (BEBE); la nota dice hasta dónde iría con todas las vueltas. En esa revisión se descartaron 3 cortes (GRACIAS de ropa, incompleta; ARREGLAR y ESCRIBIR, donde MediaPipe no sigue la mano que se mueve y no sirven para el avatar): quedan 90 señas de 71 glosas en 62 shorts. «confianza» es la del agente que cortó. La integrante revisó los cortes con la detección final (2026-12-08) y se corrigieron con la regla del proyecto: la seña va desde que empieza su movimiento (no mientras solo enseña la configuración de la mano, la letra o la seña anterior) hasta que acaba el movimiento completo; si el movimiento se hace dos o tres veces seguidas (los giros de los meses, las pasadas de BLANCO, las vueltas de ABUELO) es la misma seña, no una repetición, y va entero. Eso reemplaza, en las señas que corrigió, la regla de igualar los ciclos con B. Se corrigieron 25 cortes (cada nota dice qué cambió) y se descartaron BUENAS-TARDES y «Señor» (no es HOMBRE): quedan 88 señas de 69 glosas. Los 22 shorts que faltaban se bajaron el 2026-12-08 y dos agentes los cortaron directamente con esa regla, con hojas de contacto y la trayectoria de la mano en MediaPipe: 20 señas de 20 glosas, una por short (el espejo, como en los demás: si la mano que hace la seña sale del lado derecho de la imagen; en los cuatro simétricos, CLARO, DAR, CORRER y CERRAR, por la serie, que tiene el mismo fondo y logo que los demás volteados). No se cortaron dos shorts (en «descartadas»): «Hasta luego», que es HASTA (no está en el vocabulario; la integrante decidió que no es NOS-VEMOS, como en B), y uno de comidas que es una canción con baile, sin ninguna seña clara del vocabulario. Dentro de los cortados tampoco se cortaron CIELO (no está en el vocabulario), la segunda forma de ESCUCHAR (la mano ahuecada detrás de la oreja) ni las otras dos formas de ABRIR (la nota dice dónde están). Hay dudas, anotadas en cada nota, en el final de ORDENAR, en CORRER (distinto del de B), en cuál forma de ESCUCHAR usar y en BUENAS-NOCHES (trae la espera con la mano abajo y la G quieta con su letrero, como la BUENAS-TARDES que se descartó). CLARO y BORRAR, que B no tiene, quedan con huecos de mano (CLARO con las dos manos en 8 de 14 cuadros; BORRAR sin la palma en 6 de 27): hay que verlas antes de regenerar el avatar. Quedan 108 señas de 86 glosas en 80 shorts.",
+  "carpeta_videos": "datos/crudos/canal_c",
+  "sin_bajar": {
+    "motivo": "Ninguno. Los 22 shorts que YouTube no dejó bajar el 2026-12-06 (pidió iniciar sesión) se bajaron el 2026-12-08 y ya están en «videos».",
+    "shorts": []
+  },
+  "interpretes": {
+    "C": "dueña del canal (alias); diestra. En dos shorts (xIKfIFwDONM y cQSCYjpOmFQ) la intérprete tiene el pelo claro y otro fondo; la integrante confirmó (2026-12-08) que es la misma persona, así que también son de la alias C."
+  },
+  "limpieza": {
+    "espejo": "En 50 shorts (34 de la primera tanda y 16 de los 22 que se bajaron después) la mano que hace la seña sale del lado derecho de la imagen (en los demás, del izquierdo, como diestra sin espejo): los grabados con cierto fondo y logo parecen guardados en espejo (por ejemplo, de enero a marzo firma con la mano de la izquierda de la imagen y de abril a diciembre con la de la derecha). Esos videos llevan «espejo» y cada cuadro se voltea antes de MediaPipe: así la mano dominante queda en la ranura derecha, como supone la limpieza del canal (DOMINANTE_CANAL) y como el avatar elige la mano dominante por persona. Medido con los 93 cortes de antes de la revisión: sin voltearlos, la limpieza cambiaba 143 manos de lugar contra 53, y en las señas de una mano la dominante quedaba en la ranura izquierda. La integrante confirmó el volteo (2026-12-08). En cuatro de los nuevos, de seña simétrica (CLARO, DAR, CORRER y CERRAR), no se ve qué mano firma; llevan «espejo» porque son de la misma serie (mismo fondo y logo) que los demás volteados.",
+    "piel": "El filtro de piel del canal B (rango fijo más el color de las mejillas de cada video) funciona aquí sin cambios: quita 50 detecciones (con los cortes de la revisión del 2026-12-08), casi todas falsas, como el emoji junto a la palabra (NOVIO, 22 cuadros), con 0 a 0.49 de piel. Pierde unos pocos cuadros de manos reales con luz de color (BIEN, pared turquesa, 2 cuadros con 0.40; AZUL de ropa, la palma sobre la blusa azul, 3 con 0.38–0.49). No se bajó el umbral: con 0.3 entrarían textos con 0.31–0.41 (NIÑO, HORA). En los 20 cortes de los shorts que se bajaron después quita 15 más y solo 2 son falsas (en la blusa, en LUNES y en BAILAR, con 0.05–0.10). Las otras 13 son manos reales que se pierden: la palma de abajo de canto o tapada por la otra mano (BORRAR, 6 cuadros, y LIMPIAR, 3, con 0.39–0.50) y manos borrosas al moverse (BAILAR 2, AZUL de azul cielo 1 y GRACIAS 1, con 0.33–0.38). Tampoco ahí se bajó el umbral.",
+    "acomodo": "acomodar_manos igual que en B (quita lo lejos de las dos muñecas, junta dos manos encimadas y, si la pose no ve la muñeca izquierda, deja solo la dominante), con una regla nueva (PEDAZO): si de las dos manos una es un pedazo de la otra (4 o más veces más chica y dentro de ella), se queda la entera cuando su tamaño sigue al de la mano anterior. En C arregla 3 cuadros, el final de BIEN, donde quedaba una manita en la punta de los dedos (antes de la revisión también uno de BUENAS-TARDES, ya descartada); en las 268 señas de B cambiaría 15 de 7601 cuadros (BIEN, PAPA, ANARANJADO, OREJAS), todos hacia la mano entera. En los 20 cortes nuevos quita 13 manos. Siete son la misma mano dos veces cuando la pose no ve la otra muñeca (LUNES, en la orilla del cuadro, 5; BUENAS-NOCHES, 2): bien quitadas. Las otras seis son manos reales en la orilla, al final de CLARO y de ABRIR (3 y 3): la pose pone esa muñeca apenas fuera del cuadro y la regla de la muñeca que no se ve deja solo la dominante. Con las herramientas del manifiesto no se arregla.",
+    "tapar": "Tres casos, verificados mirando los cuadros: el dibujo del pantalón en PANTALON (daba una mano falsa en la ranura del otro brazo); en los siete días del short de días de la semana, la esquina de abajo a la derecha, donde asoma el antebrazo que descansa y MediaPipe lo tomaba por mano izquierda (hasta en 82 % de los cuadros); y en PAPA, MAMA y HERMANA del short de familia, la panza descubierta, donde MediaPipe veía una mano chica junto al ombligo y la ponía como la otra mano (en PAPA y MAMA, en la mitad de los cuadros; con una caja solo sobre el ombligo aparecía en la orilla de la caja, así que la caja cubre toda la panza). No se tapa en BEBE, que mece los brazos a esa altura. Se probaron los emojis de ADULTO y ABUELO, como proponían los cortes: con la detección final no hacían falta y en ADULTO la caja gris empeoraba (agregaba una mano falsa junto a ella). En los 20 cortes nuevos no hizo falta: ningún letrero, logo, palabra ni emoji dio manos falsas (las dos detecciones falsas, en la blusa, las quita el filtro de piel). En BAILAR la palabra roza la mano, pero taparla taparía también la mano.",
+    "acercamiento": "Solo en dos videos, donde la intérprete sale lejos y las manos chicas: ESPOSO (sin él, al juntarse las manos MediaPipe veía una sola; con él se ve también la que agarra la muñeca) y el de ropa (PANTALON: se ven las dos manos en la cadera). Mirado en los cuadros, con el acercamiento cada color sigue a la misma mano y no aparecen copias. En los de cámara cerca agrega copias de la misma mano (ARREGLAR) y en el de familia casi no cambia. En los nuevos se probó en BAILAR, AYUDAR, ABRIR, CLARO, BORRAR, LIMPIAR y GRACIAS: solo cambia BAILAR (las dos manos de 49 % a 59 % de los cuadros) y ahí agrega cambios de lado y copias (siete arreglos de la limpieza en vez de dos), así que no se usa en ninguno.",
+    "manos_juntas": "AMAR (las manos cruzadas sobre el pecho) y AZUL del short de azul cielo (la A se desliza apoyada sobre la palma; sin la marca, la limpieza quitaba la palma, que es real, en los dos últimos cuadros).",
+    "limpieza_de_confusiones": "Encendida, como en B: con los cortes de la revisión cambia 48 manos en 16 señas (28 cambios de lado de tramos cortos, 17 copias de la misma mano, 2 pedazos que estorbaban y 1 aparición aislada). Al final queda 1 cuadro con señales de confusión (BEBE en cuna). Con los 20 cortes nuevos cambia 5 manos más en 3 señas (dos copias en BAILAR, una en DORMIR y, en CLARO, el cuadro donde las manos se cruzan, en el que regresa cada una a su lado): 53 manos en 19 señas. Queda además 1 cuadro con señal en AZUL de azul cielo (la pose duda de qué brazo es la palma; mirado en el cuadro, está bien)."
+  },
+  "videos": [
+    {
+      "id": "xIKfIFwDONM",
+      "url": "https://www.youtube.com/shorts/xIKfIFwDONM",
+      "tema": "frase: mujer bonita",
+      "interprete": "C",
+      "resolucion": "540x960, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "BONITO",
+          "texto": "Bonito",
+          "t_inicio": 3.73,
+          "t_fin": 5.47,
+          "nota": "Intérprete de pelo claro y otro fondo (la misma intérprete, alias C: lo confirmó la integrante). La marca de agua de TikTok cambia de lugar: a la izquierda hasta ~3.5 s y después abajo a la derecha. Subtítulos a la altura del pecho. La mano activa sale del lado derecho de la imagen: el video está en espejo y se voltea. La mano sale de los dos puños de «seña de» (3.1–3.7, fuera), pasa abierta por la cara y se cierra en puño frente al pecho (4.7). Lo sostiene hasta 5.47 y en 5.5 la repite (segunda vez, fuera).",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "MUJER",
+          "texto": "Mujer",
+          "t_inicio": 10.6,
+          "t_fin": 12.03,
+          "nota": "El índice va de junto al hombro a la barbilla, roza dos veces (11.1 y 11.6 s) y se queda en la barbilla hasta 12.0. En 12.1 sube para BONITA. De 9.85 a 10.6 levanta el índice y lo sostiene junto al hombro mientras sale «agregamos la seña»; si eso es el inicio de MUJER, empezar en 9.85. Es otra variante que la del short de «Mujer»: aquí no baja al pecho. Dentro de «bonita» vuelve a hacer MUJER (13.7–14.8 y 15.8–17.3); eso queda fuera.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos",
+          "t_inicio": 17.4,
+          "t_fin": 18.65,
+          "nota": "Despedida. La mano deja la barbilla (fin de «bonita») y las dos suben en puño a los hombros. Se abren en V hacia arriba (17.9–18.45) y bajan rápido hacia el centro. Desde 18.65 salen por abajo del cuadro, así que el final queda borroso. Una mano queda pegada a la orilla izquierda del cuadro.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "YD205uuHP5M",
+      "url": "https://www.youtube.com/shorts/YD205uuHP5M",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "TIO",
+          "texto": "Tío",
+          "t_inicio": 1.7,
+          "t_fin": 2.43,
+          "nota": "Sube las dos manos en T junto a la cabeza (0.37 s) y las sostiene mientras sale el letrero «T» (0.8–1.7). Eso queda fuera, como en el video de familia del canal B. El corte empieza cuando dejan la letra y bajan al centro: junta los puños cuatro veces seguidas (1.9, 2.35, 2.8 y 3.2 s) y en 3.7 baja. Como el TIO de B (dos toques), se cortan la bajada y los dos primeros toques, hasta antes de que los puños se separen por segunda vez (2.47 s). Con los cuatro toques sería 1.7–3.68. Para incluir la subida y la letra, empezar en 0.37. Los letreros y el logo no tapan las manos.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "dW5kmufbTuo",
+      "url": "https://www.youtube.com/shorts/dW5kmufbTuo",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "SOBRINO",
+          "texto": "Sobrino",
+          "t_inicio": 1.07,
+          "t_fin": 1.83,
+          "nota": "Muestra la letra S con los dos puños junto a los hombros (sube en 0.33, quieta 0.67–1.07, letrero «S» arriba a la izquierda); eso queda fuera. Junta los puños cuatro veces seguidas (1.33, 1.75, 2.2 y 2.6 s) y en 3.07 baja. Como el SOBRINO de B (dos toques), se cortan los dos primeros, hasta antes de que los puños se separen otra vez (1.87 s). Con los cuatro sería 1.07–3.05. Para incluir la subida, empezar en 0.33.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "SqNSspH8dxI",
+      "url": "https://www.youtube.com/shorts/SqNSspH8dxI",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [],
+      "descartadas": [
+        {
+          "glosa": "HOMBRE",
+          "texto": "Señor",
+          "motivo": "0.63–2.35 s. «Señor» no es HOMBRE (la integrante, 2026-12-08): la mano a la frente como saludo militar es otra seña."
+        }
+      ]
+    },
+    {
+      "id": "NAEZNYNu11E",
+      "url": "https://www.youtube.com/shorts/NAEZNYNu11E",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "PRIMO",
+          "texto": "Primo",
+          "t_inicio": 1.27,
+          "t_fin": 3.03,
+          "nota": "Muestra la letra P con las dos manos junto a los hombros (sube en 0.35, quietas 0.75–1.27, letrero «P»); eso queda fuera. Gira las manos hacia arriba y las acerca (1.3–1.8), hace una pausa y las junta tres veces (2.5, 3.0 y 3.4 s); en 3.93 baja. Como el PRIMO de B (dos toques), se corta hasta el segundo, antes de que las manos se separen otra vez (3.07 s). Con los tres sería 1.27–3.9.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "Zav7eyTr6po",
+      "url": "https://www.youtube.com/shorts/Zav7eyTr6po",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "PAPA",
+          "texto": "Papá",
+          "t_inicio": 0.2,
+          "t_fin": 1.65,
+          "nota": "Lleva la mano en P directo a la barbilla, sin mostrar la letra aparte. El letrero «P» sale de 0 a 1.1 s arriba a la izquierda y no tapa. Llega a la barbilla en 0.65 y la deja quieta hasta 2.0; corté a 1 s quieta, la regla de B para PAPÁ. No repite.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "axaWTUlvVj0",
+      "url": "https://www.youtube.com/shorts/axaWTUlvVj0",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "NOVIO",
+          "texto": "Novio",
+          "t_inicio": 2.26,
+          "t_fin": 4.2,
+          "nota": "Índice doblado en gancho, como en el canal B. De 0.5 a 2.2 s solo enseña cómo se pone la mano (junto al hombro y luego junto a la cabeza); eso no va. Revisión de la integrante (2026-12-08): la seña empieza en el cuadro 32 de la página (2.27 s), cuando el gancho llega a la barbilla; antes el corte empezaba en 0.15 s. Ahí se mueve de lado a lado unas cuatro veces (2.4–3.9 s) y en 4.27 s baja; el fin no cambia.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "EC1_RG0nH04",
+      "url": "https://www.youtube.com/shorts/EC1_RG0nH04",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "NIÑO",
+          "texto": "Niñas y niños",
+          "t_inicio": 0.33,
+          "t_fin": 1.95,
+          "nota": "Sube la mano a la barbilla y deja los dedos apoyados moviéndolos un poco (0.75–1.95), como en el canal B. En 1.97 la aleja hacia un lado para el barrido del plural (2.0–3.5); eso queda fuera. Hay una franja negra arriba del cuadro y el texto con emojis va abajo; no tapan.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "R3Zu7jiQrv4",
+      "url": "https://www.youtube.com/shorts/R3Zu7jiQrv4",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "MUJER",
+          "texto": "Mujer",
+          "t_inicio": 1.1,
+          "t_fin": 1.85,
+          "nota": "Muestra la mano en D junto a la cara (sube en 0.43, quieta 0.8–1.1, letrero «D» hasta 1.75); eso queda fuera. El índice pasa por la mejilla (1.4) y baja al pecho (1.8). Va y viene entre mejilla y pecho tres veces seguidas (en el pecho a 1.8, 2.35 y 3.0 s) y en 3.3 baja. Como el MUJER de B (un solo trayecto de la mejilla a la barbilla), se corta el primer trayecto, hasta antes de que el índice vuelva a subir (1.9 s). Con las tres idas sería 1.1–3.27. Es otra variante que la de B: aquí baja hasta el pecho.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "BEeZVMqdcaQ",
+      "url": "https://www.youtube.com/shorts/BEeZVMqdcaQ",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "MAMA",
+          "texto": "Mamá",
+          "t_inicio": 1.05,
+          "t_fin": 2.5,
+          "nota": "Muestra la mano en M junto al hombro (sube en 0.13, quieta 0.47–1.05, letrero «M»); eso queda fuera. La lleva bajo la barbilla, llega en 1.5 y la deja quieta hasta 3.25. Corté a 1 s quieta, la regla de B para MAMÁ. No repite.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "PETmcifeAgY",
+      "url": "https://www.youtube.com/shorts/PETmcifeAgY",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "JOVEN",
+          "texto": "Joven",
+          "t_inicio": 1.08,
+          "t_fin": 2.55,
+          "nota": "El short trae dos formas y corté la primera. Manos en I junto al pecho (suben en 0.35, quietas 0.65–1.08, letrero «I»); luego las voltea y las sube rozando el pecho tres veces seguidas (1.8, 2.35 y 2.85 s). Como el JOVEN de B, se cortan las dos primeras rozadas, hasta antes de que las manos vuelvan a bajar para la tercera (2.6 s). Con las tres sería 1.08–3.3. Después hace una seña con una mano junto al hombro (3.6–4.5) y la segunda forma, con las manos en Y (letrero «Y», 4.6–7.4); eso queda fuera. No es toma abierta: el encuadre es como el de los demás.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "mn7IN-OKg6I",
+      "url": "https://www.youtube.com/shorts/mn7IN-OKg6I",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "HIJO",
+          "texto": "Hijo",
+          "t_inicio": 0.23,
+          "t_fin": 1.1,
+          "nota": "La mano abierta llega al pecho (0.7 s) y baja cerrándose en puño (1.05 s). Lo repite enseguida sin bajar la mano (puño otra vez en 1.8 s) y en 2.07 baja. Como el HIJO de B (un solo movimiento), se corta el primero, hasta antes de que la mano vuelva a subir abierta (1.13 s). Con los dos sería 0.23–2.05. No es toma abierta.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "v3s3bsZQVOs",
+      "url": "https://www.youtube.com/shorts/v3s3bsZQVOs",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "HERMANO",
+          "texto": "Hermano",
+          "t_inicio": 1.6,
+          "t_fin": 4.88,
+          "nota": "Sube los dos índices junto a los hombros (0.7) y los sostiene (1.05–1.6); eso queda fuera, como en el canal B. El corte empieza cuando los voltea hacia abajo. Los junta frente al pecho (2.7) y los deja ahí moviéndolos un poquito hasta 4.88; en 4.9 baja. Ese movimiento es parte de la seña y no la repite.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "5HyxfYkmYZI",
+      "url": "https://www.youtube.com/shorts/5HyxfYkmYZI",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "acercamiento": true,
+      "senas": [
+        {
+          "glosa": "ESPOSO",
+          "texto": "Esposo",
+          "t_inicio": 0.65,
+          "t_fin": 2.58,
+          "nota": "La mano izquierda sube con la palma hacia arriba. La derecha sube abierta (1.0–1.45) y baja a agarrar la muñeca izquierda, como unas esposas (1.6). Se quedan así hasta 2.55 y en 2.6 bajan. No repite. No es toma abierta. Lleva acercamiento: sin él, al juntarse las manos MediaPipe veía una sola; con él se ve también la que agarra la muñeca y cada color sigue a la misma mano, sin copias.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "yFuzyrkrSBs",
+      "url": "https://www.youtube.com/shorts/yFuzyrkrSBs",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "BEBE",
+          "texto": "Bebé",
+          "t_inicio": 4.2,
+          "t_fin": 5.75,
+          "nota": "Antes de la seña deletrea B-E-B-E con una mano (0.5–2.2), traza el acento (2.2–2.7), baja la mano a la barbilla (2.7–3.3) y sube las dos manos abiertas (3.7–4.2); todo eso queda fuera. La seña: brazos en cuna que se mecen de lado a lado cuatro veces (4.9, 5.45, 6.0 y 6.5 s); en 6.87 bajan. B no tiene BEBE; como en las demás señas con un movimiento repetido sin pausa, se cortan las dos primeras mecidas (a un lado y al otro), hasta antes de que los brazos vuelvan al primer lado (5.8 s). Con las cuatro sería 4.2–6.87. Ojo: en los puntos de UAEMex, BEBE es una sola mano que sube a la cara y no las dos en cuna, así que podría ser otra variante.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "UsYTzx1AIY4",
+      "url": "https://www.youtube.com/shorts/UsYTzx1AIY4",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "ADULTO",
+          "texto": "Adulto",
+          "t_inicio": 0.23,
+          "t_fin": 1.85,
+          "nota": "Usa la mano derecha. La mano abierta sube junto a la cabeza y se va hacia afuera a esa altura. No repite; baja en 1.85 s. MediaPipe toma por mano el emoji que está junto a la palabra (en 1.67–1.9 s): hay que tapar [0.72, 0.75, 0.88, 0.86]. Tapado, solo queda la mano izquierda real, que descansa abajo. Se probó tapar el emoji [0.72, 0.75, 0.88, 0.86]: con la detección final (piel y acomodo) no hace falta y la caja gris hacía que MediaPipe viera una mano falsa junto a ella, así que no se tapa: el filtro de piel quita las detecciones del emoji y la palabra.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "CnzV_YhY2Hg",
+      "url": "https://www.youtube.com/shorts/CnzV_YhY2Hg",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "ABUELO",
+          "texto": "Abuelo",
+          "t_inicio": 4.33,
+          "t_fin": 5.81,
+          "nota": "Antes, de 0.3 a 3.3 s, enseña las letras por separado con letreros: la S con la mano izquierda (que luego deja en el pecho) y la A con la derecha junto a la cabeza; luego baja la A a la barbilla y la deja quieta (3.7–4.3 s). Eso no va. Revisión de la integrante (2026-12-08): el corte empezaba antes (3.35 s, con la A bajando) y no dejaba terminar el movimiento (acababa en 4.85 s, en la primera vuelta). La seña: con el pulgar de la A en la barbilla, la mano sube por la mejilla y regresa a la barbilla tres veces seguidas (4.4–4.8, 4.87–5.2 y 5.27–5.73 s); es la misma seña con el movimiento repetido, no una repetición. Ahora va de 4.33 s (justo antes de que se mueva) a 5.8 s, cuando se queda quieta en la barbilla (hasta 6.4 s; luego baja). Con la detección final el emoji de la palabra (abajo a la derecha) no se toma por mano, así que no se tapa.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "VDulhDu51aM",
+      "url": "https://www.youtube.com/shorts/VDulhDu51aM",
+      "tema": "familia y personas",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "FAMILIA",
+          "texto": "Familia",
+          "t_inicio": 2.9,
+          "t_fin": 4.75,
+          "nota": "Antes pone el brazo izquierdo de lado (1.0–1.3 s) y enseña la F junto a la cabeza, con letrero F (2.0–2.9 s); eso no va. El corte empieza cuando deja la F: la mano va al codo y se desliza por el antebrazo hasta pasar la mano (4.7 s), igual que el FAMILIA del canal B. Se queda quieta hasta 5.35 s y baja; no repite. El emoji de familia sale como mano solo en 5.7–6.4 s, fuera del corte; se puede tapar [0.70, 0.71, 0.88, 0.82] por si acaso. No se tapa: dentro del corte el emoji no da manos.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "dISDN8dGsgY",
+      "url": "https://www.youtube.com/shorts/dISDN8dGsgY",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1054, 30 fps",
+      "espejo": true,
+      "senas": [],
+      "descartadas": [
+        {
+          "glosa": "ARREGLAR",
+          "texto": "Arreglar",
+          "motivo": "0.65–1.78 s. No sirve para el avatar: la cámara está tan cerca que la mano de abajo queda fuera del cuadro y la que frota sale borrosa; MediaPipe salta de la mano que frota al antebrazo (1.33 s), la pone del otro lado (1.47 s) o la duplica (1.6 s)."
+        }
+      ]
+    },
+    {
+      "id": "nkmQKDYqi_U",
+      "url": "https://www.youtube.com/shorts/nkmQKDYqi_U",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1086, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "LLORAR",
+          "texto": "Llorar",
+          "t_inicio": 0.2,
+          "t_fin": 1.5,
+          "nota": "El título está en inglés, pero en pantalla dice «Llorar». La cámara está muy cerca: las manos entran desde abajo. Los dos índices empiezan bajo los ojos y bajan por las mejillas, una mano y luego la otra, sin pausa hasta 2.1 s. Corté la subida y la primera bajada de cada mano, hasta que la derecha vuelve a bajar.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "cCho18lMp3U",
+      "url": "https://www.youtube.com/shorts/cCho18lMp3U",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1114, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "LEER",
+          "texto": "Leer",
+          "t_inicio": 0.12,
+          "t_fin": 1.55,
+          "nota": "La cámara está muy cerca. La mano que se mueve es la izquierda (parece en espejo). La derecha queda abierta con la palma arriba, como el libro, y la izquierda en V baja por ella en zigzag: cuatro pasadas seguidas sin parar, hasta 2.3 s. Como en el LEER del canal B, corté la subida y las dos primeras pasadas.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "-6P8rEcbu4I",
+      "url": "https://www.youtube.com/shorts/-6P8rEcbu4I",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1018, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "HACER",
+          "texto": "Hacer",
+          "t_inicio": 0.27,
+          "t_fin": 1.5,
+          "nota": "La cámara está muy cerca: las manos entran desde abajo y los dedos de la izquierda se salen por la orilla derecha. Las dos manos abiertas, con las palmas arriba, se juntan y se separan tres veces sin parar; luego se quedan quietas (1.9–2.25 s) y bajan. Corté la subida y las dos primeras veces. Si se quiere completa, terminar en 2.25.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "gK0NDvCKjSU",
+      "url": "https://www.youtube.com/shorts/gK0NDvCKjSU",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1138, 30 fps",
+      "espejo": true,
+      "senas": [],
+      "descartadas": [
+        {
+          "glosa": "ESCRIBIR",
+          "texto": "Escribir",
+          "motivo": "0.28–1.72 s. No sirve para el avatar: la mano que escribe sale borrosa y MediaPipe casi no la ve (la mano dominante, en 24 % de los cuadros; la que escribe, solo en los últimos cuadros)."
+        }
+      ]
+    },
+    {
+      "id": "x3I-w0_Iuo8",
+      "url": "https://www.youtube.com/shorts/x3I-w0_Iuo8",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "ANARANJADO",
+          "texto": "Naranja",
+          "t_inicio": 0.28,
+          "t_fin": 1.37,
+          "nota": "Es el color, no la fruta. Usa la mano izquierda (el video está en espejo), junto a la mejilla: la abre y la cierra tres veces, como exprimiendo (cerrada en 0.85, 1.3 y 1.7 s), y se queda cerrada hasta 2.13 s. Como el ANARANJADO de B (cierra, abre y vuelve a cerrar), se corta hasta el segundo cierre, antes de que la mano se abra otra vez (1.4 s). Con los tres sería 0.28–2.13. La integrante confirmó (2026-12-08) que «Naranja» va como ANARANJADO.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "VnBDkz0rzDk",
+      "url": "https://www.youtube.com/shorts/VnBDkz0rzDk",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "CAFE",
+          "texto": "Café",
+          "t_inicio": 0.99,
+          "t_fin": 2.77,
+          "nota": "Es el color café; sale el letrero «C+C». Primero enseña la C con las dos manos (0.1–0.6 s); luego la izquierda de la imagen baja con la palma arriba mientras la C se queda arriba, junto al hombro (0.6–1.0 s). Eso no va. Revisión de la integrante (2026-12-08): el corte empezaba un poco antes (0.6 s) y el avatar haría raro esa bajada. Ahora empieza en 1.0 s, con la mano de abajo ya en su lugar, cuando la C baja hacia ella; muele unas dos vueltas y media, se detiene en 2.5 s y baja en 2.8 s (fin sin cambio, 2.77 s).",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "nj1psVHIo9U",
+      "url": "https://www.youtube.com/shorts/nj1psVHIo9U",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "BLANCO",
+          "texto": "Blanco",
+          "t_inicio": 1.75,
+          "t_fin": 3.54,
+          "nota": "Sale el letrero «B+B». La derecha se pone de lado con la palma abajo (0.33 s) y la izquierda sube en B vertical y espera (1.1–1.75 s); eso no va, igual que en el BLANCO del canal B. El corte empieza cuando la B baja sobre el dorso de la otra mano; se desliza hasta la punta de los dedos, vuelve a quedar vertical (2.6 s) y hace el mismo movimiento otra vez (2.8–3.4 s). Revisión de la integrante (2026-12-08): no es una repetición, es una misma seña con el movimiento dos veces; antes el corte acababa en 2.7 s, después de la primera pasada. Ahora acaba en 3.53 s, cuando la B vertical se queda quieta (baja en 3.9 s).",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "4Zrrc7zzpck",
+      "url": "https://www.youtube.com/shorts/4Zrrc7zzpck",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "AZUL",
+          "texto": "Azul rey",
+          "t_inicio": 1.2,
+          "t_fin": 2.35,
+          "nota": "Es la opción preferida para AZUL. Sale el letrero «A». La derecha se pone con la palma arriba (0.4 s) y la izquierda enseña la A junto al hombro (0.8–1.2 s); eso no va. El corte empieza cuando la A baja a la palma: se desliza hacia afuera, regresa y se queda. Termina antes de pasar a REY (R en la frente, desde 2.4 s, con letrero R), que no se corta.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "_HKD6lmfepU",
+      "url": "https://www.youtube.com/shorts/_HKD6lmfepU",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "AZUL",
+          "texto": "Azul marino",
+          "t_inicio": 1.22,
+          "t_fin": 2.43,
+          "nota": "Es la alternativa a la de «Azul rey»: la misma seña, así que solo hace falta una. Sale el letrero «A». El corte empieza cuando la A deja la letra y baja a la palma derecha: una ida y vuelta, y se queda. Después viene MARINO (M, con letrero M, desde 2.5 s), que no se corta.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "PWUXhvJ3GhQ",
+      "url": "https://www.youtube.com/shorts/PWUXhvJ3GhQ",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "COMER",
+          "texto": "Comer",
+          "t_inicio": 0.73,
+          "t_fin": 1.43,
+          "nota": "Usa la mano izquierda (parece en espejo). Los dedos juntos tocan la boca cuatro veces seguidas y la última vez se queda. Como en el COMER del canal B, corté la subida y los dos primeros toques, antes de que la mano se aparte por segunda vez. En el primer cuadro todavía no sale el logo.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "mcgu1zpBHi0",
+      "url": "https://www.youtube.com/shorts/mcgu1zpBHi0",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "BUSCAR",
+          "texto": "Buscar",
+          "t_inicio": 0.35,
+          "t_fin": 2.92,
+          "nota": "Usa la mano izquierda (parece en espejo), en garra y con la palma abajo: gira la muñeca en círculos frente al pecho, unas cuatro vueltas. Luego se queda quieta (2.5–2.9 s) y baja. Como en el BUSCAR del canal B, va todo hasta antes de bajar. Frunce el ceño mientras busca.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "ywJT0ilKxHQ",
+      "url": "https://www.youtube.com/shorts/ywJT0ilKxHQ",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "APRENDER",
+          "texto": "APRENDER",
+          "t_inicio": 0.33,
+          "t_fin": 2,
+          "nota": "Mano abierta frente a la frente que se cierra al tocarla. Hace ese movimiento dos veces seguidas sin bajar la mano (cierra en 1.1 s y otra vez en 1.7 s). Se dejan los dos, como el APRENDER aprobado en B («se abre y se cierra dos veces»). Si se quiere solo el primero, t_fin 1.25. Se queda quieta hasta 2.15 s; se recortó la pausa. La mano real pasa por la zona del logo (arriba a la derecha), así que aquí no se debe tapar el logo.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "johHjbUzTyE",
+      "url": "https://www.youtube.com/shorts/johHjbUzTyE",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "AMAR",
+          "texto": "AMAR",
+          "t_inicio": 0.43,
+          "t_fin": 1.95,
+          "nota": "Seña quieta: las dos manos se cruzan sobre el pecho (llegan en 0.93 s), así que se tomó la subida más 1 s quieta. Las baja en 2.17 s. Necesita manos_juntas: los centros de las manos quedan a 0.07–0.19 palmas y la regla de las encimadas quitaría una mano en todos los cuadros.",
+          "confianza": "alta",
+          "manos_juntas": true
+        }
+      ]
+    },
+    {
+      "id": "DaFe4c9wshU",
+      "url": "https://www.youtube.com/shorts/DaFe4c9wshU",
+      "tema": "tiempo",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "SEGUNDO",
+          "texto": "SEGUNDOS",
+          "t_inicio": 0.62,
+          "t_fin": 2.1,
+          "nota": "Seña quieta: puño en S en la barbilla (llega en 1.2 s), sin movimiento visible. Se tomó hasta justo antes de bajarla (2.17 s). Letra «S» encima, arriba a la izquierda, de 0 a 1.0 s.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "kNdBzlhoYpE",
+      "url": "https://www.youtube.com/shorts/kNdBzlhoYpE",
+      "tema": "tiempo",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "MINUTO",
+          "texto": "MINUTO",
+          "t_inicio": 0.27,
+          "t_fin": 2.05,
+          "nota": "Mano de lado bajo la barbilla. El índice sube a la barbilla entre 0.8 y 1.1 s y luego se queda quieta. La baja en 2.1 s.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "cE4v8wRJW6g",
+      "url": "https://www.youtube.com/shorts/cE4v8wRJW6g",
+      "tema": "tiempo",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "HORA",
+          "texto": "HORA",
+          "t_inicio": 0.4,
+          "t_fin": 2.5,
+          "nota": "Levanta el índice junto al hombro y da una vuelta completa alrededor de la cara (arriba, baja por un lado, sube por el otro). Termina en la sien en 2.25 s y se queda quieta hasta 2.55 s; se recortó la pausa. La mano real pasa por la zona del logo: no se debe tapar.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "rIfBNXMlG9I",
+      "url": "https://www.youtube.com/shorts/rIfBNXMlG9I",
+      "tema": "clima",
+      "interprete": "C",
+      "resolucion": "720x1248, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "CALOR",
+          "texto": "CALOR/CALIENTE",
+          "t_inicio": 0.62,
+          "t_fin": 2.75,
+          "nota": "Una sola seña para las dos palabras. Mano en C que sube despacio junto a la cara, va a la boca (1.3–1.75 s) y se cierra en puño bajando. Se queda quieta de 2.5 a 3.05 s; se recortó la pausa. Letra «C» encima, arriba a la izquierda, de 0.7 a 1.7 s.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "35w8zg1FHk0",
+      "url": "https://www.youtube.com/shorts/35w8zg1FHk0",
+      "tema": "tiempo",
+      "interprete": "C",
+      "resolucion": "714x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "SEMANA",
+          "texto": "SEMANA",
+          "t_inicio": 0.62,
+          "t_fin": 1.9,
+          "nota": "Un brazo queda horizontal de base y el puño de la otra mano baja sobre él dos veces (1.0 s y 1.6 s) sin bajar las manos. Va completo: en la primera bajada el brazo base todavía está llegando y el puño cae junto al codo; en la segunda el puño se apoya sobre el antebrazo y se queda, que es el SEMANA de B. Cortar en la primera (t_fin 1.15) dejaría el clip con el puño subiendo. Se queda quieta hasta 2.2 s; se recortó la pausa. No hace falta manos_juntas: las manos quedan a 1.6 palmas o más.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "2ouFCz4j_RM",
+      "url": "https://www.youtube.com/shorts/2ouFCz4j_RM",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "714x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "DICIEMBRE",
+          "texto": "DICIEMBRE",
+          "t_inicio": 0.99,
+          "t_fin": 2.21,
+          "nota": "Sube la D (0.27–0.47 s) y la muestra quieta (0.5–1.0 s), con la letra «D» encima, arriba a la izquierda, de 0 a 0.8 s; eso no va. Luego gira la muñeca tres veces seguidas (1.07, 1.53 y 2.07 s) y se queda girada. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 1.0–2.2 s (antes 0.22–1.5). Baja en 2.6 s.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "hs1h9Kp6Ldw",
+      "url": "https://www.youtube.com/shorts/hs1h9Kp6Ldw",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "714x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "NOVIEMBRE",
+          "texto": "NOVIEMBRE",
+          "t_inicio": 0.59,
+          "t_fin": 2.14,
+          "nota": "El título está en inglés, pero el letrero del video dice «Noviembre». Sube la mano en N con el dorso al frente (0.27–0.55 s) y gira la muñeca de lado tres veces seguidas (0.67, 1.27 y 1.67 s), regresando cada vez; queda con el dorso al frente hasta 2.4 s y baja. Revisión de la integrante (2026-12-08): como en BLANCO, no la repite: los tres giros son la misma seña (antes se cortaba en 1.23 s, en el primer giro). Ahora acaba en 2.13 s, cuando termina el último giro. El inicio también se movió a 0.6 s, justo antes del primer giro, con la misma regla de los otros meses (antes 0.2 s, con la mano todavía subiendo). No tiene letra encima. La integrante revisó el inicio nuevo: está bien.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "yOQj_cRKcYs",
+      "url": "https://www.youtube.com/shorts/yOQj_cRKcYs",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "720x1254, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "OCTUBRE",
+          "texto": "OCTUBRE",
+          "t_inicio": 1.59,
+          "t_fin": 2.67,
+          "nota": "El título está en inglés, pero el letrero del video dice «Octubre». Muestra la O quieta (0.87–1.3 s) y la acerca un poco al pecho (1.33–1.6 s); letra «O» encima, arriba a la izquierda, de 0 a 1.0 s. Luego gira la muñeca tres veces seguidas (1.67, 2.13 y 2.6 s) y se queda girada hasta 3.13 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 1.6–2.67 s (antes 0.58–2.03). La integrante confirmó dejar fuera el acomodo de la mano antes del primer giro.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "js2DqQHpJ18",
+      "url": "https://www.youtube.com/shorts/js2DqQHpJ18",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "714x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "SEPTIEMBRE",
+          "texto": "SEPTIEMBRE",
+          "t_inicio": 1.19,
+          "t_fin": 2.34,
+          "nota": "Muestra la S quieta bastante tiempo (0.5–1.2 s), con la letra «S» encima, arriba a la izquierda, de 0 a 0.7 s. Luego gira la muñeca tres veces seguidas (1.27, 1.73 y 2.2 s) y se queda girada hasta 2.73 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 1.2–2.33 s (antes 0.22–1.7).",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "f_UbWCFD7AM",
+      "url": "https://www.youtube.com/shorts/f_UbWCFD7AM",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "714x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "AGOSTO",
+          "texto": "AGOSTO",
+          "t_inicio": 0.86,
+          "t_fin": 2.01,
+          "nota": "Mano en A, quieta con el pulgar de lado (0.4–0.87 s), con la letra «A» encima, arriba a la izquierda, de 0 a 0.7 s. Gira tres veces seguidas hasta el pulgar arriba (0.93, 1.4 y 1.8 s), regresando cada vez, y se queda con el pulgar arriba hasta 2.33 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 0.87–2.0 s (antes 0.22–1.37).",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "izGsD36Pi4w",
+      "url": "https://www.youtube.com/shorts/izGsD36Pi4w",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "720x1250, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "JULIO",
+          "texto": "JULIO",
+          "t_inicio": 1.46,
+          "t_fin": 2.67,
+          "nota": "Muestra la configuración quieta bastante tiempo (0.67–1.47 s). Luego gira la muñeca tres veces seguidas (1.6, 2.07 y 2.53 s) y se queda girada hasta 3.0 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 1.47–2.67 s (antes 0.35–2.03). No tiene letra encima.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "XFgeT4qDc6o",
+      "url": "https://www.youtube.com/shorts/XFgeT4qDc6o",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "714x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "JUNIO",
+          "texto": "JUNIO",
+          "t_inicio": 1.53,
+          "t_fin": 2.67,
+          "nota": "Mano con el meñique arriba, quieta de 0.8 a 1.2 s y luego se mueve un poco hacia afuera (1.27–1.53 s); letra encima, arriba a la izquierda, de 0 a 1.0 s. Luego gira tres veces seguidas (1.6, 2.07 y 2.53 s) y se queda girada hasta 3.0 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 1.53–2.67 s (antes 0.46–2.03). La integrante confirmó dejar fuera el acomodo de la mano antes del primer giro.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "dkLoFfU4uio",
+      "url": "https://www.youtube.com/shorts/dkLoFfU4uio",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "720x1212, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "MAYO",
+          "texto": "MAYO",
+          "t_inicio": 1.06,
+          "t_fin": 2.07,
+          "nota": "Mano con los dedos arriba, quieta con el dorso al frente (0.47–1.07 s). Gira la muñeca y enseña la palma (1.13–1.4 s), regresa (1.47–1.6 s), gira una vez más (1.67–1.8 s) y regresa al dorso (2.0 s), donde se queda hasta 2.4 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 1.07–2.07 s (antes 0.25–1.63). No tiene letra encima. La integrante pidió que esta MAYO gane a la del canal B (que es otra forma: cambia del índice a la M).",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "32s3zBctaJQ",
+      "url": "https://www.youtube.com/shorts/32s3zBctaJQ",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "720x1170, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "ABRIL",
+          "texto": "Abril",
+          "t_inicio": 0.99,
+          "t_fin": 3.21,
+          "nota": "Sube la A al hombro y la deja quieta (0.5–1.0 s). Luego hace tres vueltas chicas seguidas hacia arriba y atrás (1.07–1.73, 1.8–2.47 y 2.53–3.13 s) y se queda quieta hasta 3.53 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración, y acababa en la primera vuelta (0.2–1.75 s); las tres vueltas son la misma seña. Ahora va de 1.0 s, justo antes de la primera vuelta, a 3.2 s, cuando acaba la última. Firma con la mano del lado derecho del cuadro (el video está en espejo), pegada a la orilla derecha. Letrero abajo, etiqueta arriba a la derecha (x 0.7–1, y 0–0.1) y la letra A arriba a la izquierda hasta 0.75 s. Ninguno tapa la mano.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "IF6rbf1YFjo",
+      "url": "https://www.youtube.com/shorts/IF6rbf1YFjo",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "718x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "MARZO",
+          "texto": "Marzo",
+          "t_inicio": 1.13,
+          "t_fin": 3.07,
+          "nota": "Muestra la M frente al hombro (quieta 0.8–1.13 s), la lleva a la sien (1.2–1.53 s) y da tres golpecitos seguidos (se separa y regresa: 1.67–2.13, 2.2–2.73 y 2.87–3.0 s); se queda junto a la sien hasta 3.27 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración, y acababa en el primer golpecito (0.3–1.8 s); los tres son la misma seña. Ahora va de 1.13 s, justo antes de que suba a la sien, a 3.07 s, cuando acaba el último. Es la variante en la sien (en el canal B, MARZO va al pecho). La muñeca queda casi en la orilla izquierda. Letrero abajo, etiqueta arriba a la derecha y la letra M arriba a la izquierda hasta 0.75 s. No tapan la mano.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "5RoVyH4FX4w",
+      "url": "https://www.youtube.com/shorts/5RoVyH4FX4w",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "720x970, 30 fps",
+      "senas": [
+        {
+          "glosa": "FEBRERO",
+          "texto": "Febrero",
+          "t_inicio": 1.13,
+          "t_fin": 2.07,
+          "nota": "Sube la F al hombro y la deja quieta (0.47–1.13 s). Luego gira la muñeca tres veces seguidas (1.2, 1.6 y 2.0 s), chicas y rápidas, y se queda girada hasta 2.33 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 1.13–2.07 s (antes 0.2–1.3). Letrero abajo, etiqueta arriba a la derecha y la letra F arriba a la izquierda hasta 0.75 s.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "LCs8UNtz_fo",
+      "url": "https://www.youtube.com/shorts/LCs8UNtz_fo",
+      "tema": "meses",
+      "interprete": "C",
+      "resolucion": "720x1044, 30 fps",
+      "senas": [
+        {
+          "glosa": "ENERO",
+          "texto": "Enero",
+          "t_inicio": 2.13,
+          "t_fin": 3.07,
+          "nota": "Sube la E al hombro y la deja quieta (1.4–1.87 s); luego la levanta un poco inclinada hacia atrás (1.93–2.13 s). Gira la muñeca tres veces seguidas (2.27, 2.6 y 2.93 s) y se queda girada hasta 3.27 s. Revisión de la integrante (2026-12-08): el corte empezaba antes, cuando solo enseña la configuración de la mano, y no dejaba acabar el movimiento completo (los giros seguidos son la misma seña, no repeticiones; antes se cortaba en el primer giro, como en B). Ahora empieza justo antes del primer giro y acaba cuando termina el último: 2.13–3.07 s (antes 1.0–2.35). Letrero abajo, etiqueta arriba a la derecha y la letra E arriba a la izquierda hasta 1.25 s. La integrante confirmó dejar fuera el acomodo de la mano antes del primer giro.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "SdO0Lwrpff8",
+      "url": "https://www.youtube.com/shorts/SdO0Lwrpff8",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1130, 30 fps",
+      "senas": [
+        {
+          "glosa": "DOMINGO",
+          "texto": "Domingo",
+          "t_inicio": 0,
+          "t_fin": 2.05,
+          "nota": "El short empieza con la mano ya subiendo. Deja la D quieta junto al hombro (0.3–0.9 s), hace un círculo y termina frente al pecho. Corto cuando se queda quieta, antes de bajar (2.3). Letra D arriba a la izquierda hasta 0.75 s; letrero abajo y etiqueta arriba a la derecha. No tapan.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "xlid_sJe1Ho",
+      "url": "https://www.youtube.com/shorts/xlid_sJe1Ho",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1134, 30 fps",
+      "senas": [
+        {
+          "glosa": "SABADO",
+          "texto": "Sábado",
+          "t_inicio": 0.7,
+          "t_fin": 2.65,
+          "nota": "Deja la S (puño) quieta junto al hombro (1.0–1.4 s), hace un círculo y termina frente al pecho. Corto cuando se queda quieta, antes de bajar (2.9). Letra S arriba a la izquierda hasta 1.25 s; letrero abajo y etiqueta arriba a la derecha.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "unrqCOX9iq0",
+      "url": "https://www.youtube.com/shorts/unrqCOX9iq0",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1086, 30 fps",
+      "senas": [
+        {
+          "glosa": "VIERNES",
+          "texto": "Viernes",
+          "t_inicio": 0.1,
+          "t_fin": 2.15,
+          "nota": "Deja la V quieta junto al hombro (0.4–0.8 s), hace un círculo y termina frente al pecho. Corto cuando se queda quieta; sigue ahí hasta 2.5 s y luego baja. Letra V arriba a la izquierda hasta 0.75 s; letrero abajo y etiqueta arriba a la derecha.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "A7gbgVLFoL0",
+      "url": "https://www.youtube.com/shorts/A7gbgVLFoL0",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1038, 30 fps",
+      "senas": [
+        {
+          "glosa": "JUEVES",
+          "texto": "Jueves",
+          "t_inicio": 0.65,
+          "t_fin": 2.75,
+          "nota": "Deja el meñique arriba (J) quieto junto al hombro (1.0–1.4 s), hace un círculo y termina frente al pecho. Corto cuando se queda quieta; sigue quieta hasta 3.3 s. Letra arriba a la izquierda hasta 0.75 s; el letrero de abajo desaparece en 3.0 s.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "QM5pQNNn3R8",
+      "url": "https://www.youtube.com/shorts/QM5pQNNn3R8",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1020, 30 fps",
+      "senas": [
+        {
+          "glosa": "MIERCOLES",
+          "texto": "Miércoles",
+          "t_inicio": 0.35,
+          "t_fin": 2.4,
+          "nota": "Solo hay título en inglés, pero el letrero del video está en español. Deja tres dedos arriba quietos junto al hombro (0.6–1.1 s), hace un círculo y termina frente al pecho. Corto cuando se queda quieta, antes de bajar (2.9). En 1.5 s MediaPipe pierde la mano un cuadro (va rápido y abajo). Letrero abajo y etiqueta arriba a la derecha.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "dsWQvrO-KMo",
+      "url": "https://www.youtube.com/shorts/dsWQvrO-KMo",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1008, 30 fps",
+      "senas": [
+        {
+          "glosa": "MARTES",
+          "texto": "Martes",
+          "t_inicio": 1.66,
+          "t_fin": 3.41,
+          "nota": "Deja el índice y el pulgar extendidos quietos junto al hombro (1.1–1.67 s), hace un círculo (1.73–2.8 s) y sigue media vuelta más hacia abajo hasta quedar quieta frente al pecho, más abajo que donde empezó (3.4–4.1 s); luego baja. Revisión de la integrante (2026-12-08): faltaba un pedacito de la seña: el corte acababa en 3.0 s, antes de esa media vuelta. Ahora acaba en 3.4 s, cuando la mano se queda quieta. El inicio también se movió a 1.67 s, justo antes del círculo, con la regla de la revisión (antes 0.75 s, con la mano subiendo y la configuración quieta). Letrero abajo y etiqueta arriba a la derecha. La integrante revisó el inicio nuevo: está bien.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "zqdf7xApAGw",
+      "url": "https://www.youtube.com/shorts/zqdf7xApAGw",
+      "tema": "preguntas",
+      "interprete": "C",
+      "resolucion": "720x1192, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "COMO-PREGUNTA",
+          "texto": "¿Cómo?",
+          "t_inicio": 0.65,
+          "t_fin": 3.05,
+          "nota": "La mano del lado derecho del cuadro sube primero en C (0.9 s) y espera; la otra sube en 1.45 s. Con las dos en C las voltea hacia abajo y quedan con las palmas arriba y los dedos doblados (2.4–3.0 s), moviéndolos un poco. Corto antes de bajar (3.1). Es otra variante que la del canal B (dedos hacia abajo). Con las palmas arriba, MediaPipe a veces voltea o pierde la mano del lado derecho del cuadro (2.1–2.4 s). Letra C arriba a la izquierda (1.0–1.5 s), letrero abajo y etiqueta arriba a la derecha; pared turquesa.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "jtP5Tt_sY_o",
+      "url": "https://www.youtube.com/shorts/jtP5Tt_sY_o",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x1204, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "BIEN",
+          "texto": "Bien",
+          "t_inicio": 1.13,
+          "t_fin": 2.3,
+          "nota": "Sube la mano y la deja quieta junto al hombro en forma de B (0.7–1.2 s), como la letra que enseñan antes los demás shorts: no va (además, en la subida MediaPipe veía un pedazo de mano en el antebrazo). El corte empieza cuando deja la B: la lleva a la boca (1.4–1.8 s) y la baja al pecho con la palma al frente. Corto con la mano quieta, antes de que baje (2.6). Firma con la mano del lado derecho del cuadro (video en espejo). Letrero abajo y etiqueta arriba a la derecha; pared turquesa. Al bajar la mano al pecho (2.0–2.3 s) MediaPipe ve además una manita en la punta de los dedos; acomodar_manos se queda con la mano entera (PEDAZO).",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "UClL8_YjsKU",
+      "url": "https://www.youtube.com/shorts/UClL8_YjsKU",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x894, 30 fps",
+      "senas": [
+        {
+          "glosa": "BUENOS-DIAS",
+          "texto": "Buenos días",
+          "t_inicio": 0,
+          "t_fin": 4.2,
+          "nota": "Frase completa, hecha una vez; el short empieza con la B ya arriba. BUENOS: mano plana al pecho (0.4–1.1). Luego baja la mano a un lado y espera (1.3–1.9), sube la D y la deja quieta (2.3–3.0). DÍAS: el índice pasa por arriba de la cabeza y baja hasta quedar parado con el codo sobre la otra mano (3.1–3.9). Corto antes de bajar (4.5). Las dos pausas de en medio no son de la seña y pueden verse trabadas. Letras B (0–1.0 s) y D (1.75–3.0 s) arriba a la izquierda; letrero abajo.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "eaHb-ahklDM",
+      "url": "https://www.youtube.com/shorts/eaHb-ahklDM",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x1006, 30 fps",
+      "senas": [],
+      "descartadas": [
+        {
+          "glosa": "BUENAS-TARDES",
+          "texto": "Buenas tardes",
+          "motivo": "0.9–7.1 s. La integrante la descartó (2026-12-08). Era la frase completa, larga y con pausas (una F en la boca que no se sabía de qué parte era)."
+        }
+      ]
+    },
+    {
+      "id": "jQ2L0K0FoGY",
+      "url": "https://www.youtube.com/shorts/jQ2L0K0FoGY",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x866, 30 fps",
+      "senas": [
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 1.75,
+          "t_fin": 2.77,
+          "nota": "Firma con la derecha. Sube la mano en 0.25 s y la deja quieta en forma de A de 0.8 a 1.75 s (mientras sale una «a» arriba a la izquierda; como la letra D o F del canal B, no va). El corte empieza cuando abre y cierra la mano: tres veces seguidas (abierta en 2.05, 2.5 y 2.95 s). En 3.2 s la deja cerrada hasta el final y no la baja. Como en la mayoría de los ADIOS de B («corto después de dos veces»), se corta hasta el segundo cierre, antes de que se abra la tercera vez (2.8 s). Con las tres sería 1.75–3.25. Si se quiere con la subida, empezar en 0.25. Letreros: «a» (x 0.02–0.20, y 0–0.18, hasta 1.5 s), logo arriba a la derecha (x 0.87–1, y 0–0.13) y «Adiós» abajo (x 0.02–0.30, y 0.88–0.97). En el corte ninguno toca la mano.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "cQSCYjpOmFQ",
+      "url": "https://www.youtube.com/shorts/cQSCYjpOmFQ",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "senas": [
+        {
+          "glosa": "APRENDER",
+          "texto": "aprender",
+          "t_inicio": 1.13,
+          "t_fin": 2.05,
+          "nota": "Intérprete de pelo claro, firma con la derecha. Viene de HOLA con la mano arriba: la lleva a la frente, abre y cierra los dedos una vez sobre ella (1.4–1.6 s) y la quita en 2.1 s para hacer la letra D. No repite. Hay subtítulos tipo karaoke abajo (y 0.70–0.84) y franjas negras arriba (y<0.11) y abajo (y>0.875); no tocan la mano.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "DIA",
+          "texto": "días",
+          "t_inicio": 2.5,
+          "t_fin": 3.3,
+          "nota": "Antes sostiene la letra D junto a la cara (2.2–2.5 s): eso no va. Pone el brazo izquierdo de lado, el índice derecho se para sobre él (2.8–3.0 s) y se inclina en arco hacia el codo. Termino antes de que suba el puño para SEMANA (3.33 s). No repite. El arco es corto.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "SEMANA",
+          "texto": "semana",
+          "t_inicio": 3.3,
+          "t_fin": 4.15,
+          "nota": "El brazo izquierdo sigue de lado desde DÍA. El puño derecho sube a la barbilla y baja hasta apoyarse sobre ese brazo (3.65 s), donde se queda quieto. En 4.17 s se va para hacer OKAY. No repite. El puño izquierdo, que apunta hacia abajo, llega a y 0.72, pegado a los subtítulos (y 0.70–0.84).",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "LUNES",
+          "texto": "LUNES",
+          "t_inicio": 7.26,
+          "t_fin": 8.4,
+          "nota": "Viene de ¡EMPEZAMOS! (otra seña, con las dos manos), sube la mano en L y la deja quieta (6.4–7.2 s); eso no va. Revisión de la integrante (2026-12-08): la seña empieza en el cuadro 17 de la página (7.27 s), cuando la mano arranca hacia la cara; antes el corte empezaba en 6.15 s y traía parte de la otra seña. Hace un círculo grande: del hombro hacia la cara, abajo y de vuelta; corto cuando la mano regresa al inicio (8.4 s, sin cambio). La repite en 12.25–13.1 s. El letrero «LUNES» (x 0.2–0.8, y 0.70–0.78) roza la muñeca en lo más bajo del círculo (7.9 s). Se tapa la esquina de abajo a la derecha [0.74, 0.78, 1.0, 1.0]: ahí asoma el antebrazo izquierdo, que descansa (la mano queda fuera del cuadro), y MediaPipe lo tomaba por mano izquierda (en MARTES a DOMINGO, en 48–82 % de los cuadros); el filtro de piel solo lo quitaba a veces (0.41–0.50). En los días esa mano no se mueve. La integrante confirmó que su número de cuadro era de este video de la semana.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.74,
+              0.78,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "glosa": "MARTES",
+          "texto": "MARTES",
+          "t_inicio": 13.9,
+          "t_fin": 16,
+          "nota": "La mano ya estaba arriba (LUNES). Empiezo cuando cambia la L por la forma de MARTES (índice y medio arriba, pulgar afuera). La deja quieta (14.2–14.7 s), hace un círculo y corto cuando regresa al inicio. Una sola vez. El letrero del día roza la muñeca abajo del círculo. Se tapa la esquina de abajo a la derecha [0.74, 0.78, 1.0, 1.0]: ahí asoma el antebrazo izquierdo, que descansa (la mano queda fuera del cuadro), y MediaPipe lo tomaba por mano izquierda (en MARTES a DOMINGO, en 48–82 % de los cuadros); el filtro de piel solo lo quitaba a veces (0.41–0.50). En los días esa mano no se mueve.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.74,
+              0.78,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "glosa": "MIERCOLES",
+          "texto": "MIÉRCOLES",
+          "t_inicio": 17.66,
+          "t_fin": 19.05,
+          "nota": "Viene de MARTES: cambia a tres dedos arriba y los deja quietos. Revisión de la integrante (2026-12-08): la seña empieza en el cuadro 12 de la página (17.67 s); antes el corte empezaba en 16.9 s, con el cambio de la forma de MARTES. Hace un círculo y corto cuando regresa al inicio (19.05 s, sin cambio). Una sola vez. El letrero roza la muñeca en lo más bajo (18.45 s). Se tapa la esquina de abajo a la derecha [0.74, 0.78, 1.0, 1.0]: ahí asoma el antebrazo izquierdo, que descansa (la mano queda fuera del cuadro), y MediaPipe lo tomaba por mano izquierda (en MARTES a DOMINGO, en 48–82 % de los cuadros); el filtro de piel solo lo quitaba a veces (0.41–0.50). En los días esa mano no se mueve. La integrante confirmó que su número de cuadro era de este video de la semana.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.74,
+              0.78,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "glosa": "JUEVES",
+          "texto": "JUEVES",
+          "t_inicio": 19.75,
+          "t_fin": 21.65,
+          "nota": "Empieza cuando cierra la mano y levanta el meñique (J). La deja quieta (20.2–20.4 s), hace un círculo y corto cuando regresa al inicio. Una sola vez. Se tapa la esquina de abajo a la derecha [0.74, 0.78, 1.0, 1.0]: ahí asoma el antebrazo izquierdo, que descansa (la mano queda fuera del cuadro), y MediaPipe lo tomaba por mano izquierda (en MARTES a DOMINGO, en 48–82 % de los cuadros); el filtro de piel solo lo quitaba a veces (0.41–0.50). En los días esa mano no se mueve.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.74,
+              0.78,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "glosa": "VIERNES",
+          "texto": "VIERNES",
+          "t_inicio": 22.59,
+          "t_fin": 24.25,
+          "nota": "Viene de JUEVES: abre los dedos en V y los deja quietos. Revisión de la integrante (2026-12-08): la seña empieza en el cuadro 6 de la página (22.6 s); antes el corte empezaba en 22.25 s, con el cambio de la forma de JUEVES. Hace un círculo y corto cuando regresa al inicio (24.25 s, sin cambio). Una sola vez. Es el círculo que más baja: la muñeca llega a y 0.70, sobre el letrero. Se tapa la esquina de abajo a la derecha [0.74, 0.78, 1.0, 1.0]: ahí asoma el antebrazo izquierdo, que descansa (la mano queda fuera del cuadro), y MediaPipe lo tomaba por mano izquierda (en MARTES a DOMINGO, en 48–82 % de los cuadros); el filtro de piel solo lo quitaba a veces (0.41–0.50). En los días esa mano no se mueve. La integrante confirmó que su número de cuadro era de este video de la semana.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.74,
+              0.78,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "glosa": "SABADO",
+          "texto": "SÁBADO",
+          "t_inicio": 25.59,
+          "t_fin": 26.9,
+          "nota": "Viene de VIERNES: cierra la V en puño (S) y lo deja quieto. Revisión de la integrante (2026-12-08): la seña empieza en el cuadro 10 de la página (25.6 s); antes el corte empezaba en 24.95 s, con el cambio de la forma de VIERNES. Hace un círculo y corto cuando regresa al inicio (26.9 s, sin cambio). Una sola vez. Se tapa la esquina de abajo a la derecha [0.74, 0.78, 1.0, 1.0]: ahí asoma el antebrazo izquierdo, que descansa (la mano queda fuera del cuadro), y MediaPipe lo tomaba por mano izquierda (en MARTES a DOMINGO, en 48–82 % de los cuadros); el filtro de piel solo lo quitaba a veces (0.41–0.50). En los días esa mano no se mueve. La integrante confirmó que su número de cuadro era de este video de la semana.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.74,
+              0.78,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "glosa": "DOMINGO",
+          "texto": "DOMINGO",
+          "t_inicio": 28.26,
+          "t_fin": 29.5,
+          "nota": "Viene de SÁBADO: del puño levanta el índice (D) y lo deja quieto. Revisión de la integrante (2026-12-08): la seña empieza en el cuadro 10 de la página (28.27 s); antes el corte empezaba en 27.65 s, con el cambio de la forma de SÁBADO. Hace un círculo y corto cuando regresa al inicio (29.5 s, sin cambio). Se queda quieta hasta 30.1 s y luego sale «Sígueme…». Se tapa la esquina de abajo a la derecha [0.74, 0.78, 1.0, 1.0]: ahí asoma el antebrazo izquierdo, que descansa (la mano queda fuera del cuadro), y MediaPipe lo tomaba por mano izquierda (en MARTES a DOMINGO, en 48–82 % de los cuadros); el filtro de piel solo lo quitaba a veces (0.41–0.50). En los días esa mano no se mueve. La integrante confirmó que su número de cuadro era de este video de la semana.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.74,
+              0.78,
+              1.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5z9sla0NaA4",
+      "url": "https://www.youtube.com/shorts/5z9sla0NaA4",
+      "tema": "pronombres",
+      "interprete": "C",
+      "resolucion": "720x1090, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "YO",
+          "texto": "Yo",
+          "t_inicio": 0.43,
+          "t_fin": 1.45,
+          "nota": "Firma con la mano de la derecha de la imagen, su izquierda (el video puede estar en espejo; en el short de adiós usa la derecha). Sube la mano en forma de Y (pulgar y meñique) y la apoya quieta en el pecho; en 1.45 s baja. Es otra forma de YO: no señala con el índice. Arriba a la izquierda sale una «Y» (x 0.05–0.15, y 0.05–0.15) y arriba a la derecha el logo (x 0.63–1, y 0–0.13); la palabra va abajo (y 0.86–0.98). En 2.15 s hay un corte de edición.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "TU",
+          "texto": "Tú",
+          "t_inicio": 2.83,
+          "t_fin": 3.78,
+          "nota": "Sube la mano y señala al frente, a la cámara, con el índice (3.0–3.75 s); luego baja. Una sola vez. El índice queda de frente a la cámara (escorzo).",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "EL",
+          "texto": "Él",
+          "t_inicio": 4.93,
+          "t_fin": 5.87,
+          "nota": "El letrero dice «Él o Ella», pero son tres señas: ÉL, «o» y ELLA. Sube el índice y señala a un lado, hacia su izquierda (5.3–5.85 s). Corto antes de la «o» (mano en O junto a la barbilla, 5.9–6.85 s).",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "ELLA",
+          "texto": "Ella",
+          "t_inicio": 6.99,
+          "t_fin": 8.55,
+          "nota": "Viene de la «o» (6.85–6.95 s). Revisión de la integrante (2026-12-08): la seña empieza en el cuadro 3 de la página (7.0 s), cuando sube el índice; antes el corte empezaba en 6.85 s, con el final de la «o». Señala a un lado (7.3–7.5 s), lleva el índice a la mejilla y lo baja a la barbilla (marca de mujer, 7.6–8.5 s). Corto antes de bajar (8.55 s, sin cambio). Desde 7.75 s sale una «D» arriba a la izquierda.",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "ELLOS",
+          "texto": "Ellos",
+          "t_inicio": 9.68,
+          "t_fin": 11.34,
+          "nota": "El letrero dice «Ellos o Ellas». Señala cruzando el pecho y barre hacia su izquierda; la mano sale del cuadro por la orilla derecha (10.33–10.6 s), regresa señalando hacia abajo y barre dos veces igual, de un lado a otro (la punta del índice va y viene en 10.63–10.93 s y en 11.03–11.33 s). Desde 11.37 s la mano solo se desliza despacio y en 11.8 s empieza la «o» (11.8–12.45 s). Revisión de la integrante (2026-12-08): el corte acababa un poquitín antes de que terminara la seña (10.65 s, con la mano fuera del cuadro). Ahora acaba en 11.33 s, cuando termina el segundo barrido: con la regla del proyecto, el movimiento que se hace dos veces es la misma seña. (Una primera corrección acababa en 10.87 s, a la mitad del primer barrido.) Si los barridos hacia abajo no fueran parte de ELLOS, el corte acabaría en 10.6 s. La integrante confirmó que los dos barridos hacia abajo son parte de la seña.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "ELLAS",
+          "texto": "Ellas",
+          "t_inicio": 12.59,
+          "t_fin": 14.75,
+          "nota": "Viene de la «o». Revisión de la integrante (2026-12-08): el corte empieza en el cuadro 2 de la página (12.6 s); antes, en 12.47 s. Barre señalando de un lado a otro dos veces (la mano sale del cuadro por la derecha en 13.1 y 13.6 s). Luego el índice baja por la mejilla hasta la barbilla (marca de mujer, 13.9–14.75 s). No se puede cortar un solo barrido porque la marca va al final. Corto antes de bajar (14.75 s, sin cambio).",
+          "confianza": "media"
+        },
+        {
+          "glosa": "NOSOTROS",
+          "texto": "Nosotros",
+          "t_inicio": 15.85,
+          "t_fin": 17.1,
+          "nota": "Sube la mano y señala hacia abajo frente al pecho. Va hacia su izquierda (16.2–16.45 s) y regresa en arco hasta el otro lado (16.6–17.1 s); luego baja. Arriba a la izquierda sale una «N». Hay cortes de edición en 15.35 y 17.9 s.",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "USTEDES",
+          "texto": "Ustedes",
+          "t_inicio": 18.2,
+          "t_fin": 19.4,
+          "nota": "Mano plana con la palma arriba que barre de un lado a otro a la altura de la cintura y se cierra (18.95 s). Se queda cerrada y en 19.65 s baja. Es otra forma de USTEDES: no señala con el índice. Arriba a la izquierda sale una «U».",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "tz4EH6uNSxY",
+      "url": "https://www.youtube.com/shorts/tz4EH6uNSxY",
+      "tema": "frases: mi familia",
+      "interprete": "C",
+      "resolucion": "1080x1080, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "FAMILIA",
+          "texto": "familia",
+          "t_inicio": 11.13,
+          "t_fin": 12.1,
+          "nota": "Firma sobre todo con la mano de la derecha de la imagen (posible espejo). A los lados hay copias borrosas del video (x<0.2 y x>0.78) con brazos borrosos: pueden dar manos falsas. Los letreros van abajo (y 0.88–0.98). Aquí el letrero es «Mi familia». Antes hay una letra en el pecho (10.1–11.1 s, F o MI) que no va. Cruza los brazos frente al pecho y cada mano se desliza por el antebrazo de la otra (11.77–12.05 s). Se queda quieta hasta 12.65 s y baja. El video parece de 15 cuadros/s (cuadros repetidos).",
+          "confianza": "media"
+        },
+        {
+          "glosa": "PAPA",
+          "texto": "papá",
+          "t_inicio": 15.75,
+          "t_fin": 17.1,
+          "nota": "Letrero «Tengo PAPÁ». Viene de TENGO (mano en el pecho, 14.1–15.7 s). Pone el índice parado sobre los labios y lo corre un poco hacia el centro (16.0–17.1 s); luego baja. No repite. Se tapa la panza descubierta [0.38, 0.74, 0.68, 0.93]: MediaPipe veía ahí una mano chica (junto al ombligo; con una caja solo sobre el ombligo, en la orilla de la caja) y la ponía como la otra mano (en PAPA y MAMA, en la mitad de los cuadros), mientras la mano de verdad cuelga al lado del cuerpo. No se tapa en BEBE, que mece los brazos a esa altura.",
+          "confianza": "media",
+          "tapar": [
+            [
+              0.38,
+              0.74,
+              0.68,
+              0.93
+            ]
+          ]
+        },
+        {
+          "glosa": "MAMA",
+          "texto": "mamá",
+          "t_inicio": 18.6,
+          "t_fin": 19.9,
+          "nota": "Sube la mano plana bajo la barbilla (18.9 s) y la deja quieta; no da golpecitos. Corto 1 s después de llegar; la mano se queda ahí hasta 20.0 s. Se tapa la panza descubierta [0.38, 0.74, 0.68, 0.93]: MediaPipe veía ahí una mano chica (junto al ombligo; con una caja solo sobre el ombligo, en la orilla de la caja) y la ponía como la otra mano (en PAPA y MAMA, en la mitad de los cuadros), mientras la mano de verdad cuelga al lado del cuerpo. No se tapa en BEBE, que mece los brazos a esa altura.",
+          "confianza": "media",
+          "tapar": [
+            [
+              0.38,
+              0.74,
+              0.68,
+              0.93
+            ]
+          ]
+        },
+        {
+          "glosa": "HERMANO",
+          "texto": "hermanos",
+          "t_inicio": 23.15,
+          "t_fin": 24.65,
+          "nota": "Letrero «Tengo 3 HERMANOS». Antes hace el 3 (22.3–23.1 s), que no va. Junta los dos índices hacia abajo frente al pecho, con un movimiento alternado pequeño. Corto antes de bajar. Es el plural. Los codos llegan cerca de las copias borrosas.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "HERMANA",
+          "texto": "hermanas",
+          "t_inicio": 27.13,
+          "t_fin": 29.75,
+          "nota": "Letrero «3 HERMANAS». Antes hace el 3 (26.2–27.1 s), que no va. Primero los índices juntos hacia abajo (27.3–28.3 s, como HERMANO); luego el índice va a la mejilla y baja a la barbilla (marca de mujer, 28.5–29.0 s) y se queda quieto hasta 29.8 s. La otra mano se queda a media altura. Hay otra vez «1 HERMANA» en 34.1–37.6 s (singular), por si se prefiere. Se tapa la panza descubierta [0.38, 0.74, 0.68, 0.93]: MediaPipe veía ahí una mano chica (junto al ombligo; con una caja solo sobre el ombligo, en la orilla de la caja) y la ponía como la otra mano (en PAPA y MAMA, en la mitad de los cuadros), mientras la mano de verdad cuelga al lado del cuerpo. No se tapa en BEBE, que mece los brazos a esa altura.",
+          "confianza": "alta",
+          "tapar": [
+            [
+              0.38,
+              0.74,
+              0.68,
+              0.93
+            ]
+          ]
+        },
+        {
+          "glosa": "YO",
+          "texto": "yo",
+          "t_inicio": 30.45,
+          "t_fin": 31.5,
+          "nota": "Letrero «Yo vivo con…». La mano ya estaba arriba (de HERMANAS). La pone plana en el pecho (30.5 s) y la deja quieta; corto 1 s después (sigue ahí hasta 31.75 s y luego hace VIVIR). Es otra forma de YO: la palma en el pecho.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "NIÑO",
+          "texto": "niños",
+          "t_inicio": 43.85,
+          "t_fin": 45.1,
+          "nota": "Letrero «2 NIÑOS». Antes hace el 2 junto a la cara (42.9–43.8 s), que no va. Se toma la barbilla con el pulgar y el índice y se queda quieta hasta 45.9 s; corto 1 s después de llegar. No se parece a la forma de NIÑO que conozco (la mano a la altura de un niño): revisar si es una variante.",
+          "confianza": "baja"
+        },
+        {
+          "glosa": "BEBE",
+          "texto": "bebé",
+          "t_inicio": 46.95,
+          "t_fin": 49,
+          "nota": "Letrero «1 BEBÉ». Antes hace el 1 (46.3–46.9 s), que no va. Cruza los brazos a la altura de la cintura, como cargando, y los mece de un lado a otro. Corto antes de que suba la mano para la «Y» (49.1 s).",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "ESPOSO",
+          "texto": "esposo",
+          "t_inicio": 49.9,
+          "t_fin": 51.45,
+          "nota": "Letrero «Y ESPOSO». Antes hace la letra Y junto al hombro (49.2–49.85 s), que no va. Lleva la mano a la sien (marca de hombre, 50.0–50.2 s) y junta las manos frente al pecho, una agarrando los dedos de la otra (50.4 s), quietas. Corto 1 s después; bajan en 51.6 s.",
+          "confianza": "media"
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "ELLA",
+          "texto": "Ella tiene",
+          "motivo": "39.2–40.9 s: señala con una mano el índice levantado de la otra (la «1 hermana») junto a la boca; apunta a alguien ya nombrado y no es la forma normal de ELLA (la del short de pronombres sí sirve)."
+        },
+        {
+          "glosa": "GRACIAS",
+          "texto": "Gracias",
+          "motivo": "52.2–53.3 s: mientras la imagen se acerca abre la mano en «te quiero» y se despide; no se ve la seña de GRACIAS."
+        }
+      ]
+    },
+    {
+      "id": "_cxw20l5pz0",
+      "url": "https://www.youtube.com/shorts/_cxw20l5pz0",
+      "tema": "ropa y colores",
+      "interprete": "C",
+      "resolucion": "720x720, 30 fps",
+      "espejo": true,
+      "acercamiento": true,
+      "senas": [
+        {
+          "glosa": "BLUSA",
+          "texto": "Blusa",
+          "t_inicio": 14.3,
+          "t_fin": 16,
+          "nota": "Parece la misma intérprete que en Familia; firma con la mano de la derecha de la imagen. Copias borrosas a los lados (x<0.2 y x>0.78): en 14.5–15.3 s se ve un brazo borroso arriba a la derecha (y 0.25–0.45), posible mano falsa. Dibujo de blusa abajo a la derecha (x 0.69–0.95, y 0.65–0.98) y palabra abajo a la izquierda (x 0.08–0.5, y 0.83–0.97); no tocan la mano. Pone el puño con el pulgar en el pecho (14.7–15.6 s) y lo baja hasta la cintura (15.85 s), donde se queda hasta 16.9 s; corto al llegar.",
+          "confianza": "media"
+        },
+        {
+          "glosa": "AZUL",
+          "texto": "Azul",
+          "t_inicio": 17.03,
+          "t_fin": 18.8,
+          "nota": "Empieza en 17.03: el cuadro de 17.0 todavía es de antes del corte de edición (otro encuadre y el letrero de la blusa). Pone el puño con el pulgar arriba sobre la palma de la otra mano y lo mueve de un lado a otro, unas tres veces (17.4–18.4 s). Para y baja en 18.9 s. Es la misma forma que en el canal B.",
+          "confianza": "alta"
+        },
+        {
+          "glosa": "PANTALON",
+          "texto": "Pantalón",
+          "t_inicio": 19.8,
+          "t_fin": 21.05,
+          "nota": "Sube las dos manos a la cadera con los índices hacia abajo y las baja por los lados de las piernas (20.3–20.9 s). Luego las sube otra vez y señala hacia abajo al frente (21.3–21.95 s); parece repetición y no va (si se quiere todo: 19.8–21.95). El dibujo del pantalón (x 0.77–0.93, y 0.57–0.98) es negro y queda junto a la mano izquierda (x 0.75). Se tapa el dibujo del pantalón [0.76, 0.56, 1.0, 1.0]: daba una mano falsa (11 cuadros) pegada a la mano real, en la ranura del otro brazo, y la otra mano real (la de la izquierda de la imagen) no se veía. Con el dibujo tapado y el acercamiento de este video se ven las dos manos en la cadera, cada una de su lado.",
+          "confianza": "media",
+          "tapar": [
+            [
+              0.76,
+              0.56,
+              1.0,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "GRACIAS",
+          "texto": "¡Gracias!",
+          "motivo": "28.65–29.2 s. Incompleta: en 29.2 s la imagen empieza a acercarse (edición) y la seña sigue; la mano hacia el frente queda fuera y el corte dura 0.55 s."
+        }
+      ]
+    },
+    {
+      "id": "4OdOg3EauV8",
+      "url": "https://www.youtube.com/shorts/4OdOg3EauV8",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x1130, 30 fps",
+      "senas": [],
+      "descartadas": [
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Hasta pronto",
+          "motivo": "No es NOS-VEMOS: las dos manos en H, una baja sobre la otra frente al pecho (HASTA, con la inicial H) y luego PRONTO. El NOS-VEMOS del canal B son los puños que suben a los hombros y bajan abiertos en V. Como en B, «Hasta luego» es HASTA."
+        }
+      ]
+    },
+    {
+      "id": "OpQU41SuVCM",
+      "url": "https://www.youtube.com/shorts/OpQU41SuVCM",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1200, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "LIMPIAR",
+          "texto": "Limpiar",
+          "t_inicio": 1.83,
+          "t_fin": 3.73,
+          "nota": "La L sale del lado derecho de la imagen, así que el video va en espejo. Letrero «L» arriba a la izquierda (0–2.8 s). La palma de abajo está puesta desde 0.6 s y la L se enseña quieta junto al hombro (1.4–1.8 s); eso queda fuera. El corte empieza cuando la L baja a la palma (1.83 s) y se desliza hacia afuera tres veces (2.47, 3.0 y 3.55 s): es una sola seña. Acaba quieta, antes de levantar la mano (3.77 s). El letrero, el logo y el subtítulo no tapan las manos ni dan manos falsas. Detección: MediaPipe ve las dos manos en todos los cuadros, pero el filtro de piel quita la palma de abajo en 3 cuadros (11, 20 y 25 de 28), tapada por la L (0.46–0.49 de piel).",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "xFUl61K70xQ",
+      "url": "https://www.youtube.com/shorts/xFUl61K70xQ",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1122, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "ESCUCHAR",
+          "texto": "Escuchar",
+          "t_inicio": 0.57,
+          "t_fin": 1.83,
+          "nota": "Sin letrero. La mano sale del lado derecho de la imagen, así que va en espejo. Enseña dos formas y entre ellas hace una O (2.0–2.9 s, y la boca dice «o»). Se corta la primera: la mano llega a la oreja con el índice y el pulgar abiertos y los cierra junto a ella dos veces (0.85 y 1.35 s). Es el mismo movimiento dos veces, una sola seña, parecida al ESCUCHAR de B (la mano abierta en la oreja se cierra). Acaba antes de que la mano se abra y baje (1.87 s). La segunda forma, la mano ahuecada detrás de la oreja sin cerrarse (3.0–4.85 s), no se corta. Va hablando mientras hace las señas. La integrante confirmó la primera forma.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "h3HU-LUF7P0",
+      "url": "https://www.youtube.com/shorts/h3HU-LUF7P0",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1218, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "ORDENAR",
+          "texto": "Ordenar",
+          "t_inicio": 1.63,
+          "t_fin": 3,
+          "nota": "Letrero «D+O» arriba a la izquierda (0–2.9 s). La D (índice arriba) queda quieta del lado izquierdo de la imagen desde 0.4 s. La O sale del lado derecho, así que va en espejo. La O llega a la mejilla y espera ahí (1.1–1.6 s); eso queda fuera. El corte empieza cuando la O baja hasta la punta del índice (2.1–2.5 s) y luego se aparta hacia el lado (llega en 3.0 s). Al final la O queda en la orilla del cuadro (2.95–3.45 s). Si apartarla no es parte de la seña, terminar en 2.5. No se distingue si es «ordenar» en el sentido de mandar o de acomodar. La integrante confirmó el corte (termina en 3.0 s).",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "Z4ERwkoJA9k",
+      "url": "https://www.youtube.com/shorts/Z4ERwkoJA9k",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "CLARO",
+          "texto": "Claro",
+          "t_inicio": 1.13,
+          "t_fin": 2.03,
+          "nota": "Es el color claro. Letrero «O+O» (0–1.9 s). Las dos O se cruzan frente al pecho y esperan (0.4–1.1 s); eso queda fuera. El corte va desde que suben cruzadas frente a la cara hasta que se abren a los lados de la cabeza (2.0 s); quedan quietas hasta 2.45 s. Es una seña simétrica, así que no se ve qué mano firma: el espejo se puso por la serie (mismo fondo y logo que los demás de esta tanda, todos en espejo). Una mano queda en la orilla del cuadro (1.75–2.45 s). Al cruzarse frente a la cara (1.40–1.53 s, cuadros 5–7 de 14), MediaPipe ve una sola mano: falta la de la ranura derecha. Detección: en los tres últimos cuadros la mano del lado izquierdo de la imagen está en la orilla y la pose pone su muñeca apenas fuera del cuadro, así que acomodar_manos la quita (MediaPipe sí la ve). En el cuadro 4, donde se cruzan, la limpieza regresa cada mano a su lado. Quedan las dos manos en 8 de los 14 cuadros: B no tiene CLARO, así que el avatar la tomaría de aquí; verla antes de regenerarlo. La integrante la revisó: se ve bien. Espejo confirmado por la integrante.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "uDO4POs9cAE",
+      "url": "https://www.youtube.com/shorts/uDO4POs9cAE",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "AZUL",
+          "texto": "Azul cielo",
+          "t_inicio": 1.33,
+          "t_fin": 2.8,
+          "nota": "Primero viene AZUL (letrero «A») y luego CIELO (letrero «C», 3.6–6.6 s). CIELO no está en el vocabulario y no se corta. La A sale del lado derecho, así que va en espejo. La palma de abajo se pone en 0.2 s y la A se enseña junto al hombro (0.8–1.3 s); eso queda fuera. El corte empieza cuando la A baja a la palma y se desliza de un lado a otro dos veces (regresa en 2.03 y 2.5 s). Queda quieta de 2.8 a 3.35 s y luego pasa a CIELO. Detección: la A va apoyada sobre la palma y, en los dos últimos cuadros, la limpieza de confusiones quitaba la palma, que es real (la tomaba por copia de la A); con «manos_juntas» se queda.",
+          "confianza": "alta",
+          "manos_juntas": true
+        }
+      ]
+    },
+    {
+      "id": "5uVavrXVcz4",
+      "url": "https://www.youtube.com/shorts/5uVavrXVcz4",
+      "tema": "colores",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "COLORES",
+          "texto": "Colores",
+          "t_inicio": 0.93,
+          "t_fin": 2.1,
+          "nota": "En pantalla dice «Colores». Sin letrero. El puño de abajo se pone en 0.6 s. El índice doblado llega del lado derecho de la imagen, así que va en espejo. Roza el puño tres veces (baja en 1.1, 1.6 y 2.0 s): es una sola seña. Se queda apoyado hasta 2.57 s y luego baja.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "9Lqn4WZqNx0",
+      "url": "https://www.youtube.com/shorts/9Lqn4WZqNx0",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "DORMIR",
+          "texto": "Dormir",
+          "t_inicio": 1.07,
+          "t_fin": 2.15,
+          "nota": "Letrero «D» (0–1.7 s). La mano sale del lado derecho de la imagen (en espejo) y enseña la D quieta (0.8–1.05 s); eso queda fuera. El corte va desde que la mano sube al ojo (1.3 s) hasta que baja por la cara a la quijada (2.05 s), con la cabeza inclinada y los ojos cerrados, como el DORMIR de B. Queda quieta hasta 2.57 s y luego baja.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "MNCx7pWxamU",
+      "url": "https://www.youtube.com/shorts/MNCx7pWxamU",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "DAR",
+          "texto": "Dar",
+          "t_inicio": 1.6,
+          "t_fin": 2.4,
+          "nota": "Letrero «D+D» (0–1.9 s). Enseña las dos D (0.45–1.0 s), las baja al pecho con el índice doblado y las deja quietas (1.2–1.6 s); eso queda fuera. Para incluir la bajada, empezar en 1.0 s. El corte va desde que las manos suben en D frente a los hombros (2.0 s) hasta que se inclinan hacia adelante, como entregando algo (2.35 s); quedan quietas hasta 2.7 s. Se parece al DAR de B. Es una seña simétrica: el espejo se puso por la serie. Espejo confirmado por la integrante.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "SDySXhAhJTA",
+      "url": "https://www.youtube.com/shorts/SDySXhAhJTA",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "CORRER",
+          "texto": "Correr",
+          "t_inicio": 0.7,
+          "t_fin": 2.15,
+          "nota": "Letrero «O+O» en todo el video. Las dos O junto a los hombros van hacia el centro y regresan a la vez, cinco veces (llegan al centro en 0.87, 1.17, 1.47, 1.77 y 2.1 s): es una sola seña. Quedan quietas hasta 2.53 s. Es distinta del CORRER de B (allí los puños suben y bajan alternados): revisar si sirve. Al empezar, las manos están en las orillas del cuadro (0.55–0.75 s): suben por las orillas hasta la altura de los hombros (llegan en 0.70 s; la subida queda fuera) y desde ahí la primera ida al centro sale sin pausa desde la orilla, más afuera que las siguientes (con 0.83 s se perdería esa primera ida). Es una seña simétrica: el espejo se puso por la serie. La integrante eligió esta en lugar de la del canal B (CLIP_FIJO). Espejo confirmado por la integrante.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "TcUSOXyiQv8",
+      "url": "https://www.youtube.com/shorts/TcUSOXyiQv8",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "CERRAR",
+          "texto": "Cerrar",
+          "t_inicio": 1.03,
+          "t_fin": 1.6,
+          "nota": "Sin letrero. Sube las manos abiertas a los lados y espera (0.6–1.0 s); eso queda fuera. Para incluirlo, empezar en 0.6 s. El corte va desde que las manos se cierran hacia el centro hasta que las puntas se juntan frente al pecho (1.5 s); quedan quietas hasta 2.07 s. Es como el CERRAR de B. Una mano empieza en la orilla del cuadro (0.7–1.13 s). Es una seña simétrica: el espejo se puso por la serie. Espejo confirmado por la integrante.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "-S_Vr4WFpi4",
+      "url": "https://www.youtube.com/shorts/-S_Vr4WFpi4",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "CALLAR",
+          "texto": "Callar",
+          "t_inicio": 0.67,
+          "t_fin": 1.95,
+          "nota": "Seña quieta: el índice sube a los labios (llega en 0.95 s). Se tomó la subida más 1 s quieta. La mano sale del lado derecho de la imagen, así que va en espejo. Se queda en los labios hasta 2.6 s y luego baja. En el primer cuadro todavía no sale el logo.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "_Lxw3x_OLqA",
+      "url": "https://www.youtube.com/shorts/_Lxw3x_OLqA",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "BORRAR",
+          "texto": "Borrar",
+          "t_inicio": 0.9,
+          "t_fin": 2.73,
+          "nota": "La mano que borra sale del lado derecho de la imagen, así que el video va con espejo. La otra mano sube con la palma arriba (0.2–0.45 s) y espera. La que borra sube desde abajo del cuadro (0.67 s). El corte empieza cuando llega a la palma (0.9 s). El canto se desliza hacia los dedos (1.1–1.3 s), frota en su lugar y regresa hacia la muñeca (2.07–2.4 s). Queda quieta de 2.73 a 3.0 s y luego bajan las manos. Para incluir la subida, empezar en 0.67. La palabra (abajo) y el logo (arriba a la derecha) no tocan las manos. MediaPipe ve las dos manos en todos los cuadros. No hace falta manos_juntas (centros a 0.68 palmas o más). Detección: el filtro de piel quita la palma de abajo en 6 cuadros (9–10, 13–14 y 17–18 de 27), cuando la otra mano la tapa y queda de canto (0.39–0.50 de piel); no hay dibujo que tapar. B no tiene BORRAR, así que el avatar la tomaría de aquí; verla antes de regenerarlo. La integrante la revisó: se ve bien.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "4AiHaR0uXFg",
+      "url": "https://www.youtube.com/shorts/4AiHaR0uXFg",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "BAILAR",
+          "texto": "Bailar",
+          "t_inicio": 0.8,
+          "t_fin": 3.37,
+          "nota": "Las dos manos hacen el mismo movimiento, así que el lado no se lee en la seña. El espejo sale de la grabación: mismo fondo, logo y ropa que BORRAR, AYUDAR, ABRIR y AYER, donde la mano activa sale a la derecha. Antes enseña las dos manos en B quietas junto a los hombros (0.3–0.77 s, letrero «B+B» arriba a la izquierda hasta ~0.9 s); eso no va. El corte empieza cuando las B bajan a la cintura. Con las palmas arriba, sube una y baja la otra, alternando, hasta 3.37 s. Quedan quietas hasta 3.85 s y bajan. Las manos van muy abajo y en las orillas. La de la derecha de la imagen se sale por la orilla derecha y roza la palabra «Bailar» (abajo a la derecha). MediaPipe pierde una mano en 30 de 78 cuadros y a veces la dibuja dos veces. Detección: con la limpieza queda la mano derecha en 62 % de los cuadros y las dos en 49 %. Con el acercamiento sube a 67 % y 59 %, pero agrega cambios de lado y copias (siete arreglos de la limpieza en vez de dos), así que no se usa. La palabra no se tapa porque taparía la mano.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "mjzVw-jU1hU",
+      "url": "https://www.youtube.com/shorts/mjzVw-jU1hU",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "AYUDAR",
+          "texto": "Ayudar",
+          "t_inicio": 2.13,
+          "t_fin": 2.73,
+          "nota": "La A (puño con el pulgar arriba) sale del lado derecho de la imagen, así que va con espejo. La otra mano se pone con la palma arriba (0.6 s) y la A llega a ella (1.17–1.45 s). Se quedan quietas hasta 2.13 s, con el letrero «A» arriba a la izquierda hasta ~1.9 s; eso no va. La seña: las dos manos juntas suben y avanzan un poco (2.15–2.6 s) y se asientan. Quedan quietas de 2.73 a 3.0 s y bajan. Para incluir la A llegando a la palma, empezar en 1.17. Letreros y logo no tocan las manos. No hace falta manos_juntas (centros a 1 palma). Detección: en los tres primeros cuadros (2.13–2.27 s) MediaPipe solo ve la A, no la palma de abajo, aunque se ve en la imagen (pasa igual sin el filtro de piel ni la limpieza, y el acercamiento tampoco la encuentra); desde el cuarto cuadro ve las dos.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "Y9wXaUIoEI4",
+      "url": "https://www.youtube.com/shorts/Y9wXaUIoEI4",
+      "tema": "verbos",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "ABRIR",
+          "texto": "Abrir",
+          "t_inicio": 5.87,
+          "t_fin": 6.5,
+          "nota": "El short trae tres formas. Corté la tercera, dos manos que se abren, que es la forma del ABRIR del canal B. En las otras dos formas la mano activa sale a la derecha de la imagen, así que va con espejo. Forma 1, puerta: una mano en L vertical y la otra, con el índice horizontal tocándola, gira hacia afuera (1.83–2.4 s). MediaPipe ve ahí las dos manos en todos los cuadros: sirve de alternativa. Forma 2: una pinza junto al hombro que gira como llave (3.8–4.6 s). Forma 3: manos planas, palmas abajo y puntas juntas frente al pecho, quietas de 4.9 a 5.87 s (no va). Se abren hacia arriba y a los lados hasta quedar paradas (6.5 s); quietas hasta 6.9 s. La mano del lado izquierdo de la imagen queda en la orilla. Palabra abajo, logo arriba a la derecha: no tocan las manos. Detección: MediaPipe sí ve la mano de la orilla hasta el final, pero desde 6.33 s la pose pone su muñeca fuera del cuadro y acomodar_manos la quita (3 cuadros).",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "UkinCOXwbd0",
+      "url": "https://www.youtube.com/shorts/UkinCOXwbd0",
+      "tema": "tiempo",
+      "interprete": "C",
+      "resolucion": "720x1280, 30 fps",
+      "espejo": true,
+      "senas": [
+        {
+          "glosa": "AYER",
+          "texto": "Ayer",
+          "t_inicio": 0.8,
+          "t_fin": 1.37,
+          "nota": "La mano sale del lado derecho de la imagen, así que va con espejo. Sube con el pulgar extendido directo a la mejilla (0.43–0.77 s). Desde ahí lo lleva hacia atrás, al hombro (1.0–1.33 s), lo sostiene hasta 2.05 s y baja. Una sola vez. Para incluir la subida, empezar en 0.43. El letrero «A» (arriba a la izquierda, hasta ~1.3 s) queda lejos de la mano. Cámara cerca: el codo se sale por la orilla derecha, la mano no.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "6_sFUpwDwjc",
+      "url": "https://www.youtube.com/shorts/6_sFUpwDwjc",
+      "tema": "días de la semana",
+      "interprete": "C",
+      "resolucion": "720x1014, 30 fps",
+      "senas": [
+        {
+          "glosa": "LUNES",
+          "texto": "Lunes",
+          "t_inicio": 1.07,
+          "t_fin": 2.3,
+          "nota": "Toma abierta con cortina de fondo. Firma con la mano del lado izquierdo de la imagen, así que va sin espejo. Sube la L y la deja quieta junto al hombro (0.6–1.07 s); eso no va. Hace un círculo grande: sube, pasa junto a la cara, baja, sale hacia el lado y regresa (1.1–2.0 s). Sigue hacia el centro hasta quedar quieta frente al pecho, más abajo que donde empezó (2.3 s), como en el MARTES corregido. Baja en 2.83 s. Una sola vez. En 1.8–2.13 s la mano llega a la orilla izquierda (la muñeca sale del cuadro) y MediaPipe la dibuja dos veces en cinco cuadros (1.87–2.13 s); acomodar_manos quita la copia. En 1.67 s ve además una mano falsa en la blusa, que quita el filtro de piel. La palabra de abajo no tapa.",
+          "confianza": "alta"
+        }
+      ]
+    },
+    {
+      "id": "VZggrzI0n4I",
+      "url": "https://www.youtube.com/shorts/VZggrzI0n4I",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x982, 30 fps",
+      "senas": [
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos",
+          "t_inicio": 0.63,
+          "t_fin": 2.07,
+          "nota": "Seña simétrica. Va sin espejo por la grabación: misma cortina y toma que LUNES, GRACIAS y BUENAS-NOCHES, donde firma con la mano del lado izquierdo de la imagen. Los puños suben a los hombros (0.07–0.4 s); eso no va. El corte empieza cuando los abre en V hacia arriba junto a las sienes (0.65–0.83 s). Las sostiene quietas casi 1 s (0.85–1.8 s); la pausa queda dentro. Luego las V giran apuntándose y bajan frente al pecho (1.83–2.07 s). De ahí siguen sin parar hasta abajo; eso queda fuera. Es la misma seña que el NOS-VEMOS de B. MediaPipe ve las dos manos en 21 de los 22 cuadros; en el último (2.07 s), con las manos borrosas al bajar, no ve ninguna. La palabra de abajo no tapa.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "qW5fSTsGSyc",
+      "url": "https://www.youtube.com/shorts/qW5fSTsGSyc",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x1058, 30 fps",
+      "senas": [],
+      "descartadas": [
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Hasta luego",
+          "motivo": "No es NOS-VEMOS: es HASTA y luego LUEGO. Con las dos manos en H, la del lado izquierdo de la imagen baja sobre la otra frente al pecho (2.4–3.4 s); después viene LUEGO (3.6–5.6 s). HASTA no está en el vocabulario y la integrante decidió (2026-12-08) que «hasta luego» es HASTA, como en el canal B, no NOS-VEMOS. El video va sin espejo."
+        }
+      ]
+    },
+    {
+      "id": "HAOZCVi96Z0",
+      "url": "https://www.youtube.com/shorts/HAOZCVi96Z0",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x966, 30 fps",
+      "senas": [
+        {
+          "glosa": "GRACIAS",
+          "texto": "Gracias",
+          "t_inicio": 0.97,
+          "t_fin": 1.8,
+          "nota": "Firma con la mano del lado izquierdo de la imagen, así que va sin espejo. Sube esa mano en F (pulgar e índice en círculo) junto al hombro y la deja quieta (0.4–0.97 s); eso no va. La otra sube con la palma arriba y la F baja a tocarla frente al pecho (1.3–1.45 s). Luego se separan: la F regresa junto al hombro y la palma baja y sale hacia afuera (1.5–1.8 s). Quedan quietas hasta 2.2 s; después junta las manos y baja. Parece el GRACIAS de B que toca la palma y sale a un lado, pero con la mano en F. Al bajar, la palma queda junto a la palabra «Gracias» (abajo), con los dedos en la orilla de abajo.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "Exg7h-8tBpI",
+      "url": "https://www.youtube.com/shorts/Exg7h-8tBpI",
+      "tema": "saludos",
+      "interprete": "C",
+      "resolucion": "720x918, 30 fps",
+      "senas": [
+        {
+          "glosa": "BUENAS-NOCHES",
+          "texto": "Buenas noches",
+          "t_inicio": 0.5,
+          "t_fin": 3.77,
+          "nota": "Frase completa, hecha una vez. Firma con la mano del lado izquierdo de la imagen, así que va sin espejo. El short empieza con la B arriba (0–0.47 s); eso no va. BUENAS: la mano plana va al pecho (0.53–0.85 s) y se queda hasta 1.33 s. Luego baja a un lado y espera (1.5–2.07 s). Después sube con el índice horizontal (la G, con el letrero «G» arriba a la izquierda de 2.3 a 2.9 s) y lo deja quieto frente al pecho (2.4–2.85 s). NOCHES: el índice sube a la frente, baja por la cara y vuelve a quedar horizontal frente al pecho (2.87–3.73 s), donde se queda hasta 4.25 s. Las dos pausas de en medio no son de la seña y pueden verse trabadas, como en BUENOS-DIAS. La mano tapa la cara en 3.0–3.4 s. La palabra (abajo a la izquierda) no toca la mano. Duda para la integrante: de los 3.27 s del corte, unos 1.4 s no son movimiento de la seña (la mano abajo esperando, 1.47–2.2 s, y la G quieta con su letrero, 2.27–2.87 s), lo que la regla deja fuera; BUENAS-TARDES se descartó por algo parecido. En el avatar no cambia nada: B tiene BUENAS-NOCHES y gana B. La integrante decidió dejarla (2026-12-08): las pausas no dañan el movimiento del avatar.",
+          "confianza": "media"
+        }
+      ]
+    },
+    {
+      "id": "D8r_vl03fq8",
+      "url": "https://www.youtube.com/shorts/D8r_vl03fq8",
+      "tema": "comida (canción)",
+      "interprete": "C",
+      "resolucion": "608x1080, 30 fps",
+      "senas": [],
+      "descartadas": [
+        {
+          "glosa": "COMER",
+          "texto": "Comer",
+          "motivo": "No es un short de enseñanza sino una canción con baile: no hay letreros de palabras, casi siempre está de perfil o de tres cuartos, con los ojos cerrados, y mezcla señas con pasos de baile. Ninguna seña se ve clara como una glosa del vocabulario. En 30.1–31.1 y 33.6–34.4 s la mano en pinza lleva comida de la palma a la boca: es comer de un plato con mímica, no el COMER del canal (dedos juntos que tocan la boca varias veces, de frente). En 42.4–46.9 s la mano abierta toca los labios y se va, con el otro brazo arriba (parece otra seña). En 10–15 y 55–57 s frota la panza (sería HAMBRE, que no está en el vocabulario), y las comidas de los emojis tampoco están. Si se quiere probar COMER, el mejor tramo es 30.0–31.2 s; ahí la mano que va a la boca es la del lado derecho de la imagen."
+        }
+      ]
+    }
+  ]
+}

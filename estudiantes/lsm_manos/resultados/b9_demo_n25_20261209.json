@@ -1,0 +1,79 @@
+{
+  "fecha_utc": "2026-12-09T13:59:21.228451+00:00",
+  "url": "https://alexiscuevasheras.github.io/lsm-manos-demo/",
+  "correcto": false,
+  "archivos": [
+    {
+      "ruta": "index.html",
+      "bytes": 414,
+      "sha256": "f12d25cd81dc02d8ed9e178857fd7e5ea2a276d4019d8f19f71a496a10deef05"
+    },
+    {
+      "ruta": "web/b6.html",
+      "bytes": 1207,
+      "sha256": "7718c54dda347c6e6d24fe493eb0301775696c5fdf6bc86a9779dc12e50d4581"
+    },
+    {
+      "ruta": "web/evaluar.html",
+      "bytes": 4292,
+      "sha256": "d70ab083f1efd3b4f9ea8f2b53fd0c08e6931d27ac6b9e3dcc96073b02af4f4b"
+    },
+    {
+      "ruta": "web/evaluar_avatar.html",
+      "bytes": 3559,
+      "sha256": "ab2c949dccf30ace19adad79d908da7d5c4b76f268403f6bfee0b0325cb60c2c"
+    },
+    {
+      "ruta": "web/grabar.html",
+      "bytes": 3198,
+      "sha256": "6ec2806253656d1e2a8e2d6d1374440a295fa1c6a1eef7afd2e1a5b007ddc7b5"
+    },
+    {
+      "ruta": "web/index.html",
+      "bytes": 7548,
+      "sha256": "147b2c9ddb597a2921566fb24db663e8039a6ab1312873d07bb1e16c3a64dbda"
+    },
+    {
+      "ruta": "web/revision_manos.html",
+      "bytes": 24828,
+      "sha256": "2946fcccce969cc952069c738fb69b64e269a441edb8594e67cc1f8c92de8043"
+    },
+    {
+      "ruta": "web/voz.html",
+      "bytes": 3288,
+      "sha256": "10a111de56fae1f504b0f3d23d01479714852d0f165fed694b936e616b6ffdcd"
+    },
+    {
+      "ruta": "modelos/pesos.json",
+      "bytes": 1045360,
+      "sha256": "b04b3006304726b005908456105bba61bc8c59287a15000a70eed450716a932c"
+    },
+    {
+      "ruta": "modelos/animaciones.json",
+      "bytes": 8483806,
+      "sha256": "c4a974f601c9e81d27f9dcd3c3db209d5d5a4bd5376da8cc1d6bac136f31853f"
+    },
+    {
+      "ruta": "modelos/hand_landmarker.task",
+      "bytes": 7819105,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+    },
+    {
+      "ruta": "modelos/pose_landmarker_full.task",
+      "bytes": 9398198,
+      "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"
+    }
+  ],
+  "errores": [
+    {
+      "ruta": "modelos/palabras.json",
+      "error": "tama\u00f1o/SHA-256 incorrectos: 6371766 bytes, 70eae6361b4dde1a",
+      "bytes": 6371766,
+      "sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1",
+      "esperado": [
+        6371969,
+        "63bfee09bb5b1e9c"
+      ]
+    }
+  ]
+}

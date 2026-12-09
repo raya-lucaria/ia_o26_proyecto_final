@@ -1,0 +1,98 @@
+{
+  "que_es": "B1: la prueba final del modelo de la página. Se corre UNA sola vez, con el modelo ya congelado y publicado.",
+  "modelo": {
+    "archivo": "palabras.json",
+    "sha256": "63bfee09bb5b1e9c54728525fb0df7a4297cdc6f779938a1adf963f88a6e90a2",
+    "temperatura": 1.1514005691509106,
+    "umbral": 0.3
+  },
+  "datos_sha256": {
+    "datos/secuencias_uaemex.npz": "e949f728b2862a7ed5f883de4e374401145bf85bb8fd0ad1d5250d2219b4a2f2",
+    "datos/secuencias_uaemex_recortes.npz": "bc670ba68a7fea79fc9ea7ffbc189b917d7f19709e50b67c5b6298834c0f3001",
+    "datos/secuencias_prueba_final.npz": "bb24d1dc1eac6d9a4ad2744480ff629a2a0633e6a15792b2bf2e3787b6cf8545"
+  },
+  "senas_p4_excluidas_por_no_ser_limpias": 300,
+  "nota_ic": "Wilson por seña es descriptivo: las señas de una persona pueden estar correlacionadas",
+  "palabras": {
+    "umbral_efectivo": 0.3,
+    "por_persona": {
+      "propio-p4": {
+        "n": 55,
+        "aciertos": 35,
+        "top1": 0.6363636363636364,
+        "top5": 0.8727272727272727,
+        "ic95_wilson_descriptivo": [
+          0.5042276149984125,
+          0.7506946846969275
+        ],
+        "no_se": {
+          "top1": 0.6363636363636364,
+          "responde": 0.9272727272727272,
+          "acierta_al_responder": 0.6862745098039216,
+          "no_se_cuando_fallaria": 0.2
+        }
+      },
+      "uaemex-10": {
+        "n": 163,
+        "aciertos": 74,
+        "top1": 0.4539877300613497,
+        "top5": 0.6809815950920245,
+        "ic95_wilson_descriptivo": [
+          0.3794923447970671,
+          0.5306019440803718
+        ],
+        "no_se": {
+          "top1": 0.4539877300613497,
+          "responde": 0.4785276073619632,
+          "acierta_al_responder": 0.6025641025641025,
+          "no_se_cuando_fallaria": 0.651685393258427
+        }
+      },
+      "uaemex-11": {
+        "n": 86,
+        "aciertos": 37,
+        "top1": 0.43023255813953487,
+        "top5": 0.7441860465116279,
+        "ic95_wilson_descriptivo": [
+          0.3307934101645158,
+          0.5356379662009366
+        ],
+        "no_se": {
+          "top1": 0.43023255813953487,
+          "responde": 0.5581395348837209,
+          "acierta_al_responder": 0.5833333333333334,
+          "no_se_cuando_fallaria": 0.5918367346938775
+        }
+      }
+    },
+    "top1_media_uaemex_10_11": 0.44211014410044225,
+    "top1_media_personas": 0.5068613081881735
+  },
+  "letras_d1": {
+    "entrenamiento_n": 248884,
+    "por_persona": {
+      "18": {
+        "f1_macro": 0.9548251264470389,
+        "mcc": 0.9524949635106357,
+        "exactitud": 0.9547003252284343,
+        "n": 12914,
+        "aciertos": 12329,
+        "ic95_wilson_descriptivo": [
+          0.9509763624859208,
+          0.9581538538460687
+        ]
+      },
+      "20": {
+        "f1_macro": 0.9313233692723295,
+        "mcc": 0.9288760278270816,
+        "exactitud": 0.9321244963179103,
+        "n": 14394,
+        "aciertos": 13417,
+        "ic95_wilson_descriptivo": [
+          0.927898993883336,
+          0.9361194102350645
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+ "que_es": "¿En qué se fija el modelo de la página? Importancia por permutación de cada parte de la entrada.",
+ "modelos": "datos/simulacion_vivo/<persona>/palabras.json (receta de la página sin la persona, sin ITESO)",
+ "repeticiones": 5,
+ "partes": {
+  "lugar": "posición media de la muñeca, de otra seña (el recorrido se queda)",
+  "movimiento": "recorrido de la muñeca alrededor de su posición media, de otra seña",
+  "trayectoria": "lugar y movimiento juntos: la posición de la muñeca en cada cuadro, de otra seña",
+  "orientacion": "giro de la mano, de otra seña (la forma se queda)",
+  "forma": "forma de la mano sin giro, de otra seña (el giro se queda)",
+  "otra_mano": "todo el bloque de la mano no dominante, de otra seña",
+  "todo": "toda la entrada, de otra seña (control)"
+ },
+ "caida_media_de_top1": {
+  "lugar": 0.06478298783950209,
+  "movimiento": 0.013885810048450223,
+  "trayectoria": 0.0870815542429002,
+  "orientacion": 0.20638072166544985,
+  "forma": 0.1926500519900002,
+  "otra_mano": 0.22229386517997388,
+  "todo": 0.30676520799687323
+ },
+ "por_persona": {
+  "uaemex-07": {
+   "senas": 240,
+   "top1": 0.15,
+   "lugar": {
+    "top1": 0.09916666666666667,
+    "caida_top1": 0.05083333333333333,
+    "desv_top1": 0.012747548783981964
+   },
+   "movimiento": {
+    "top1": 0.1425,
+    "caida_top1": 0.007500000000000007,
+    "desv_top1": 0.008079466429027213
+   },
+   "trayectoria": {
+    "top1": 0.09666666666666665,
+    "caida_top1": 0.053333333333333344,
+    "desv_top1": 0.0031180478223116217
+   },
+   "orientacion": {
+    "top1": 0.05499999999999999,
+    "caida_top1": 0.095,
+    "desv_top1": 0.0109924216318941
+   },
+   "forma": {
+    "top1": 0.075,
+    "caida_top1": 0.075,
+    "desv_top1": 0.004564354645876383
+   },
+   "otra_mano": {
+    "top1": 0.034999999999999996,
+    "caida_top1": 0.11499999999999999,
+    "desv_top1": 0.004249182927993986
+   },
+   "todo": {
+    "top1": 0.0008333333333333333,
+    "caida_top1": 0.14916666666666667,
+    "desv_top1": 0.0016666666666666666
+   },
+   "top1_de_python": 0.15
+  },
+  "uaemex-08": {
+   "senas": 244,
+   "top1": 0.4262295081967213,
+   "lugar": {
+    "top1": 0.3434426229508196,
+    "caida_top1": 0.08278688524590166,
+    "desv_top1": 0.009836065573770503
+   },
+   "movimiento": {
+    "top1": 0.41393442622950827,
+    "caida_top1": 0.012295081967213017,
+    "desv_top1": 0.005184061737980956
+   },
+   "trayectoria": {
+    "top1": 0.30819672131147546,
+    "caida_top1": 0.11803278688524582,
+    "desv_top1": 0.02531712329750901
+   },
+   "orientacion": {
+    "top1": 0.13852459016393442,
+    "caida_top1": 0.28770491803278686,
+    "desv_top1": 0.01997714361795728
+   },
+   "forma": {
+    "top1": 0.15,
+    "caida_top1": 0.2762295081967213,
+    "desv_top1": 0.009558937532533283
+   },
+   "otra_mano": {
+    "top1": 0.12131147540983607,
+    "caida_top1": 0.30491803278688523,
+    "desv_top1": 0.0187989261330815
+   },
+   "todo": {
+    "top1": 0.003278688524590164,
+    "caida_top1": 0.4229508196721311,
+    "desv_top1": 0.003066932284240936
+   },
+   "top1_de_python": 0.4262295081967213
+  },
+  "uaemex-09": {
+   "senas": 247,
+   "top1": 0.3522267206477733,
+   "lugar": {
+    "top1": 0.291497975708502,
+    "caida_top1": 0.06072874493927127,
+    "desv_top1": 0.024020076071564908
+   },
+   "movimiento": {
+    "top1": 0.3303643724696356,
+    "caida_top1": 0.021862348178137647,
+    "desv_top1": 0.010432468604635727
+   },
+   "trayectoria": {
+    "top1": 0.2623481781376518,
+    "caida_top1": 0.08987854251012145,
+    "desv_top1": 0.010680895512771613
+   },
+   "orientacion": {
+    "top1": 0.11578947368421053,
+    "caida_top1": 0.23643724696356275,
+    "desv_top1": 0.017100171726269535
+   },
+   "forma": {
+    "top1": 0.12550607287449395,
+    "caida_top1": 0.22672064777327933,
+    "desv_top1": 0.02648652183610709
+   },
+   "otra_mano": {
+    "top1": 0.10526315789473684,
+    "caida_top1": 0.24696356275303644,
+    "desv_top1": 0.009916962521389383
+   },
+   "todo": {
+    "top1": 0.004048582995951417,
+    "caida_top1": 0.3481781376518219,
+    "desv_top1": 0.0044350004656288754
+   },
+   "top1_de_python": 0.3522267206477733
+  }
+ },
+ "entorno": {
+  "python": "3.13.9",
+  "numpy": "2.5.5"
+ }
+}

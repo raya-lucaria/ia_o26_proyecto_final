@@ -1,0 +1,150 @@
+{
+  "que_es": "Para cada glosa de CONADIS, el avatar con el clip de UAEMex y con el de CONADIS (ya sin la mano duplicada), medido como lo dibuja la página (herramientas/medir_avatar.mjs, código de N12). Se usa CONADIS donde muneca_limitada_70 + seg_giro_450 es menor, o igual y más fiel a la seña (BUENAS-NOCHES: UAEMex no llega a la frente).",
+  "nota": "Antes de quitar la mano duplicada (sin_mano_ajena), BUENOS-DIAS cruzaba un brazo a través del otro, BOMBERO salía en espejo y BUENAS-NOCHES se veía peor. El costo de Python (costo_de_clip) no decide aquí: penaliza la mano ausente que provoca la franja de la plantilla, aunque al dibujar se rellena.",
+  "glosas": {
+    "BUENAS-TARDES": {
+      "uaemex": {
+        "origen": "uaemex-10/10002",
+        "muneca_limitada_70": 0.062,
+        "seg_giro_450": 0,
+        "giro_max_grados_s": 311.0,
+        "muneca_max_m_s": 0.41
+      },
+      "conadis": {
+        "origen": "conadis-A/xuiXiwjaYxs",
+        "muneca_limitada_70": 0.182,
+        "seg_giro_450": 0.467,
+        "giro_max_grados_s": 903.0,
+        "muneca_max_m_s": 1.39
+      },
+      "se_usa": "uaemex fijada: uaemex-06/06002 (REPETICION_FIJA)",
+      "uaemex_fijada": {
+        "origen": "uaemex-06/06002",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.067,
+        "giro_max_grados_s": 534.0,
+        "muneca_max_m_s": 2.19,
+        "por_que": "La regla automática eligió uaemex-10/10002, que casi no se mueve (MediaPipe no vio la mano en la barbilla ni la izquierda en TARDE): se ve fluido pero no se parece a la seña. 06002 es la repetición de UAEMex más parecida al video de CONADIS (DTW de las muñecas 0.47 contra 1.52, medido en el diagnóstico). Se mueve más (muñeca hasta 2.19 m/s) porque sí hace la seña."
+      }
+    },
+    "POR-FAVOR": {
+      "uaemex": {
+        "origen": "uaemex-01/01005",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.067,
+        "giro_max_grados_s": 490.0,
+        "muneca_max_m_s": 1.15
+      },
+      "conadis": {
+        "origen": "conadis-A/wn_es6SVV40",
+        "muneca_limitada_70": 0.022,
+        "seg_giro_450": 0,
+        "giro_max_grados_s": 226.0,
+        "muneca_max_m_s": 1.31
+      },
+      "se_usa": "conadis"
+    },
+    "NOS-VEMOS": {
+      "uaemex": {
+        "origen": "uaemex-01/01006",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0,
+        "giro_max_grados_s": 289.0,
+        "muneca_max_m_s": 1.17
+      },
+      "conadis": {
+        "origen": "conadis-A/XpYXcc2p6F4",
+        "muneca_limitada_70": 0.112,
+        "seg_giro_450": 0.133,
+        "giro_max_grados_s": 501.0,
+        "muneca_max_m_s": 1.55
+      },
+      "se_usa": "uaemex"
+    },
+    "BUENAS-NOCHES": {
+      "uaemex": {
+        "origen": "uaemex-01/01003",
+        "muneca_limitada_70": 0.133,
+        "seg_giro_450": 0,
+        "giro_max_grados_s": 305.0,
+        "muneca_max_m_s": 0.9
+      },
+      "conadis": {
+        "origen": "conadis-A/REA_OswY_rI",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.133,
+        "giro_max_grados_s": 492.0,
+        "muneca_max_m_s": 1.37
+      },
+      "se_usa": "conadis"
+    },
+    "BUENOS-DIAS": {
+      "uaemex": {
+        "origen": "uaemex-01/01001",
+        "muneca_limitada_70": 0.059,
+        "seg_giro_450": 0.667,
+        "giro_max_grados_s": 933.0,
+        "muneca_max_m_s": 1.88
+      },
+      "conadis": {
+        "origen": "conadis-A/Fk4c9AECOL0",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.267,
+        "giro_max_grados_s": 787.0,
+        "muneca_max_m_s": 1.18
+      },
+      "se_usa": "conadis"
+    },
+    "GRACIAS": {
+      "uaemex": {
+        "origen": "uaemex-01/01004",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.467,
+        "giro_max_grados_s": 650.0,
+        "muneca_max_m_s": 1.05
+      },
+      "conadis": {
+        "origen": "conadis-A/29l0oSJ5DtQ",
+        "muneca_limitada_70": 0.148,
+        "seg_giro_450": 0.267,
+        "giro_max_grados_s": 744.0,
+        "muneca_max_m_s": 1.44
+      },
+      "se_usa": "conadis"
+    },
+    "POLICIA": {
+      "uaemex": {
+        "origen": "uaemex-02/02211",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.4,
+        "giro_max_grados_s": 1010.0,
+        "muneca_max_m_s": 1.06
+      },
+      "conadis": {
+        "origen": "conadis-A/CTGA_cejjZs",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.133,
+        "giro_max_grados_s": 644.0,
+        "muneca_max_m_s": 2.3
+      },
+      "se_usa": "conadis"
+    },
+    "BOMBERO": {
+      "uaemex": {
+        "origen": "uaemex-03/03207",
+        "muneca_limitada_70": 0.139,
+        "seg_giro_450": 1.267,
+        "giro_max_grados_s": 5302.0,
+        "muneca_max_m_s": 2.81
+      },
+      "conadis": {
+        "origen": "conadis-A/VF7A3jmFGUc",
+        "muneca_limitada_70": 0,
+        "seg_giro_450": 0.267,
+        "giro_max_grados_s": 880.0,
+        "muneca_max_m_s": 2.5
+      },
+      "se_usa": "conadis"
+    }
+  }
+}

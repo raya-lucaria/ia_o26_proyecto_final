@@ -1,0 +1,392 @@
+{
+  "protocolo": "Comparación pareada en cámara falsa de Chrome. Mismas fotos y modelo público en ambas reglas; no mide generalización porque el modelo pudo ver a estas personas.",
+  "personas": [
+    "uaemex-07",
+    "uaemex-08",
+    "uaemex-09"
+  ],
+  "nunca_cargadas": [
+    "uaemex-10",
+    "uaemex-11"
+  ],
+  "por_persona": {
+    "uaemex-07": {
+      "camara_x2_anterior": {
+        "tuberia_completa": {
+          "top1": 0.2,
+          "top5": 0.375,
+          "top1_en_las_cortadas": 0.3333333333333333,
+          "senas": 40,
+          "cortadas": 24,
+          "con_mas_de_un_evento": 2,
+          "eventos": 26,
+          "eventos_sin_sena": 0,
+          "eventos_que_juntan_senas": 1,
+          "eventos_como_deletreo": 2
+        },
+        "rendimiento": {
+          "tarjeta_grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+          "cuadros_procesados": 1858,
+          "segundos": 115.21130000001192,
+          "cuadros_por_segundo": 16.12689033106829,
+          "ms_por_cuadro": {
+            "media": 61.81081808367253,
+            "mediana": 33.40000003576279,
+            "p90": 138.5
+          },
+          "busquedas_en_recortes_por_cuadro": 1.8826695371367062,
+          "regla_de_recortes": {
+            "cuadros_con_menos_de_dos_manos": 652,
+            "cuadros_en_que_se_busco": 583.0,
+            "cuadros_sin_cuerpo": 1320
+          },
+          "fotos_que_el_navegador_no_leyo": 0,
+          "cuadros_con_error": 0,
+          "ms_al_cerrar_una_sena": {
+            "media": 66.28461538599088,
+            "mediana": 66.5499999821186,
+            "p90": 87.99999997019768
+          },
+          "fotos_vistas": 0.6782608695652174,
+          "segundos_del_fin_de_la_sena_a_la_respuesta": {
+            "media": 0.20283902777976237,
+            "mediana": 0.18417516667857647,
+            "p90": 0.5015044333297571
+          }
+        }
+      },
+      "camara_x2_actual": {
+        "tuberia_completa": {
+          "top1": 0.275,
+          "top5": 0.4,
+          "top1_en_las_cortadas": 0.4230769230769231,
+          "senas": 40,
+          "cortadas": 26,
+          "con_mas_de_un_evento": 0,
+          "eventos": 26,
+          "eventos_sin_sena": 0,
+          "eventos_que_juntan_senas": 2,
+          "eventos_como_deletreo": 2
+        },
+        "rendimiento": {
+          "tarjeta_grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+          "cuadros_procesados": 1926,
+          "segundos": 115.19319999998808,
+          "cuadros_por_segundo": 16.719736928917673,
+          "ms_por_cuadro": {
+            "media": 59.57549325024723,
+            "mediana": 33.59999996423721,
+            "p90": 135.59999999403954
+          },
+          "busquedas_en_recortes_por_cuadro": 1.763239875389408,
+          "regla_de_recortes": {
+            "cuadros_con_menos_de_dos_manos": 707,
+            "cuadros_en_que_se_busco": 566.0,
+            "cuadros_sin_cuerpo": 1319
+          },
+          "fotos_que_el_navegador_no_leyo": 0,
+          "cuadros_con_error": 0,
+          "ms_al_cerrar_una_sena": {
+            "media": 63.74999999770751,
+            "mediana": 66.0,
+            "p90": 75.84999999403954
+          },
+          "fotos_vistas": 0.6898550724637681,
+          "segundos_del_fin_de_la_sena_a_la_respuesta": {
+            "media": 0.4284623846130907,
+            "mediana": 0.191632499988073,
+            "p90": 1.268368500017882
+          }
+        }
+      }
+    },
+    "uaemex-08": {
+      "camara_x2_anterior": {
+        "tuberia_completa": {
+          "top1": 0.45,
+          "top5": 0.6,
+          "top1_en_las_cortadas": 0.47368421052631576,
+          "senas": 40,
+          "cortadas": 38,
+          "con_mas_de_un_evento": 0,
+          "eventos": 38,
+          "eventos_sin_sena": 0,
+          "eventos_que_juntan_senas": 0,
+          "eventos_como_deletreo": 3
+        },
+        "rendimiento": {
+          "tarjeta_grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+          "cuadros_procesados": 2536,
+          "segundos": 112.94460000002384,
+          "cuadros_por_segundo": 22.453486045366176,
+          "ms_por_cuadro": {
+            "media": 44.33596214525143,
+            "mediana": 26.5,
+            "p90": 120.25
+          },
+          "busquedas_en_recortes_por_cuadro": 1.029179810725552,
+          "regla_de_recortes": {
+            "cuadros_con_menos_de_dos_manos": 447,
+            "cuadros_en_que_se_busco": 435.0,
+            "cuadros_sin_cuerpo": 1956
+          },
+          "fotos_que_el_navegador_no_leyo": 0,
+          "cuadros_con_error": 0,
+          "ms_al_cerrar_una_sena": {
+            "media": 60.82368420770294,
+            "mediana": 64.75,
+            "p90": 67.3199999690056
+          },
+          "fotos_vistas": 0.7823772915434654,
+          "segundos_del_fin_de_la_sena_a_la_respuesta": {
+            "media": 0.44886233333051007,
+            "mediana": 0.3441660000119259,
+            "p90": 1.218956499991656
+          }
+        }
+      },
+      "camara_x2_actual": {
+        "tuberia_completa": {
+          "top1": 0.35,
+          "top5": 0.4,
+          "top1_en_las_cortadas": 0.4827586206896552,
+          "senas": 40,
+          "cortadas": 29,
+          "con_mas_de_un_evento": 1,
+          "eventos": 30,
+          "eventos_sin_sena": 0,
+          "eventos_que_juntan_senas": 4,
+          "eventos_como_deletreo": 6
+        },
+        "rendimiento": {
+          "tarjeta_grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+          "cuadros_procesados": 2192,
+          "segundos": 112.95739999997616,
+          "cuadros_por_segundo": 19.405545807538616,
+          "ms_por_cuadro": {
+            "media": 51.34899635044654,
+            "mediana": 31.0,
+            "p90": 142.5800000190735
+          },
+          "busquedas_en_recortes_por_cuadro": 0.9990875912408759,
+          "regla_de_recortes": {
+            "cuadros_con_menos_de_dos_manos": 385,
+            "cuadros_en_que_se_busco": 365.0,
+            "cuadros_sin_cuerpo": 1726
+          },
+          "fotos_que_el_navegador_no_leyo": 0,
+          "cuadros_con_error": 0,
+          "ms_al_cerrar_una_sena": {
+            "media": 52.37666666309039,
+            "mediana": 61.70000001788139,
+            "p90": 69.78999996781351
+          },
+          "fotos_vistas": 0.726788882318155,
+          "segundos_del_fin_de_la_sena_a_la_respuesta": {
+            "media": 0.978820505741783,
+            "mediana": 0.4710736666666667,
+            "p90": 1.8088997999737733
+          }
+        }
+      }
+    },
+    "uaemex-09": {
+      "camara_x2_anterior": {
+        "tuberia_completa": {
+          "top1": 0.475,
+          "top5": 0.625,
+          "top1_en_las_cortadas": 0.5428571428571428,
+          "senas": 40,
+          "cortadas": 35,
+          "con_mas_de_un_evento": 0,
+          "eventos": 35,
+          "eventos_sin_sena": 0,
+          "eventos_que_juntan_senas": 0,
+          "eventos_como_deletreo": 2
+        },
+        "rendimiento": {
+          "tarjeta_grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+          "cuadros_procesados": 2847,
+          "segundos": 112.2145,
+          "cuadros_por_segundo": 25.371052760561245,
+          "ms_por_cuadro": {
+            "media": 39.2506498068435,
+            "mediana": 24.400000035762787,
+            "p90": 110.69999998807907
+          },
+          "busquedas_en_recortes_por_cuadro": 0.8872497365648051,
+          "regla_de_recortes": {
+            "cuadros_con_menos_de_dos_manos": 450,
+            "cuadros_en_que_se_busco": 421.0,
+            "cuadros_sin_cuerpo": 488
+          },
+          "fotos_que_el_navegador_no_leyo": 0,
+          "cuadros_con_error": 0,
+          "ms_al_cerrar_una_sena": {
+            "media": 67.38285713706698,
+            "mediana": 69.29999995231628,
+            "p90": 87.05999999046327
+          },
+          "fotos_vistas": 0.8029761904761905,
+          "segundos_del_fin_de_la_sena_a_la_respuesta": {
+            "media": 0.2805248380894474,
+            "mediana": 0.27939300002384126,
+            "p90": 0.46999780001906694
+          }
+        }
+      },
+      "camara_x2_actual": {
+        "tuberia_completa": {
+          "top1": 0.6,
+          "top5": 0.825,
+          "top1_en_las_cortadas": 0.631578947368421,
+          "senas": 40,
+          "cortadas": 38,
+          "con_mas_de_un_evento": 0,
+          "eventos": 38,
+          "eventos_sin_sena": 0,
+          "eventos_que_juntan_senas": 0,
+          "eventos_como_deletreo": 2
+        },
+        "rendimiento": {
+          "tarjeta_grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+          "cuadros_procesados": 3025,
+          "segundos": 112.20809999996423,
+          "cuadros_por_segundo": 26.958838087455042,
+          "ms_por_cuadro": {
+            "media": 36.925388430031866,
+            "mediana": 24.30000001192093,
+            "p90": 102.96000001430511
+          },
+          "busquedas_en_recortes_por_cuadro": 0.7219834710743802,
+          "regla_de_recortes": {
+            "cuadros_con_menos_de_dos_manos": 566,
+            "cuadros_en_que_se_busco": 364.0,
+            "cuadros_sin_cuerpo": 534
+          },
+          "fotos_que_el_navegador_no_leyo": 0,
+          "cuadros_con_error": 0,
+          "ms_al_cerrar_una_sena": {
+            "media": 67.09473684116413,
+            "mediana": 69.10000002384186,
+            "p90": 74.85999998450285
+          },
+          "fotos_vistas": 0.8297619047619048,
+          "segundos_del_fin_de_la_sena_a_la_respuesta": {
+            "media": 0.2266157105253744,
+            "mediana": 0.16515500001192474,
+            "p90": 0.4258989333249874
+          }
+        }
+      }
+    }
+  },
+  "media": {
+    "camara_x2_actual": {
+      "rendimiento": {
+        "busquedas_en_recortes_por_cuadro": 1.161436979234888,
+        "cuadros_con_error": 0.0,
+        "cuadros_por_segundo": 21.02804027463711,
+        "cuadros_procesados": 2381.0,
+        "fotos_que_el_navegador_no_leyo": 0.0,
+        "fotos_vistas": 0.748801953181276,
+        "ms_al_cerrar_una_sena": {
+          "media": 61.073801167320674,
+          "mediana": 65.60000001390775,
+          "p90": 73.49999998211864
+        },
+        "ms_por_cuadro": {
+          "media": 49.28329267690854,
+          "mediana": 29.633333325386047,
+          "p90": 127.04666667580607
+        },
+        "regla_de_recortes": {
+          "cuadros_con_menos_de_dos_manos": 552.6666666666666,
+          "cuadros_en_que_se_busco": 431.6666666666667,
+          "cuadros_sin_cuerpo": 1193.0
+        },
+        "segundos": 113.45289999997617,
+        "segundos_del_fin_de_la_sena_a_la_respuesta": {
+          "media": 0.5446328669600827,
+          "mediana": 0.2759537222222215,
+          "p90": 1.1677224111055475
+        },
+        "tarjeta_grafica": null
+      },
+      "tuberia_completa": {
+        "con_mas_de_un_evento": 0.3333333333333333,
+        "cortadas": 31.0,
+        "eventos": 31.333333333333332,
+        "eventos_como_deletreo": 3.3333333333333335,
+        "eventos_que_juntan_senas": 2.0,
+        "eventos_sin_sena": 0.0,
+        "senas": 40.0,
+        "top1": 0.4083333333333334,
+        "top1_en_las_cortadas": 0.5124714970449998,
+        "top5": 0.5416666666666666
+      }
+    },
+    "camara_x2_anterior": {
+      "rendimiento": {
+        "busquedas_en_recortes_por_cuadro": 1.266366361475688,
+        "cuadros_con_error": 0.0,
+        "cuadros_por_segundo": 21.317143045665237,
+        "cuadros_procesados": 2413.6666666666665,
+        "fotos_que_el_navegador_no_leyo": 0.0,
+        "fotos_vistas": 0.7545381171949578,
+        "ms_al_cerrar_una_sena": {
+          "media": 64.83038557692026,
+          "mediana": 66.86666664481163,
+          "p90": 80.79333330988885
+        },
+        "ms_por_cuadro": {
+          "media": 48.465810011922486,
+          "mediana": 28.100000023841858,
+          "p90": 123.14999999602635
+        },
+        "regla_de_recortes": {
+          "cuadros_con_menos_de_dos_manos": 516.3333333333334,
+          "cuadros_en_que_se_busco": 479.6666666666667,
+          "cuadros_sin_cuerpo": 1254.6666666666667
+        },
+        "segundos": 113.45680000001192,
+        "segundos_del_fin_de_la_sena_a_la_respuesta": {
+          "media": 0.3107420663999066,
+          "mediana": 0.2692447222381145,
+          "p90": 0.7301529111134933
+        },
+        "tarjeta_grafica": null
+      },
+      "tuberia_completa": {
+        "con_mas_de_un_evento": 0.6666666666666666,
+        "cortadas": 32.333333333333336,
+        "eventos": 33.0,
+        "eventos_como_deletreo": 2.3333333333333335,
+        "eventos_que_juntan_senas": 0.3333333333333333,
+        "eventos_sin_sena": 0.0,
+        "senas": 40.0,
+        "top1": 0.375,
+        "top1_en_las_cortadas": 0.4499582289055973,
+        "top5": 0.5333333333333333
+      }
+    }
+  },
+  "b7": {
+    "criterio": "Aceptar si FPS sube al menos 10 %, búsquedas bajan al menos 20 %, y top-1 y cobertura no caen más de un punto porcentual.",
+    "limites": {
+      "mejora_fps_minima": 0.1,
+      "reduccion_busquedas_minima": 0.2,
+      "caida_top1_maxima": 0.01,
+      "caida_cobertura_maxima": 0.01
+    },
+    "cambio_relativo_fps": -0.013561984849884245,
+    "cambio_relativo_busquedas_por_cuadro": -0.08285863035601049,
+    "cambio_absoluto_top1": 0.03333333333333338,
+    "cambio_absoluto_cobertura": -0.033333333333333326,
+    "aceptada": false
+  },
+  "entorno": {
+    "python": "3.14.2",
+    "numpy": "2.5.5"
+  }
+}

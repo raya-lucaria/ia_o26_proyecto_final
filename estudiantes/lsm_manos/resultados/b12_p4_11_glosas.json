@@ -1,0 +1,19 @@
+{
+  "sesion": "sesion_p4_2026-12-03-19-02.json",
+  "glosas_evaluadas": 11,
+  "glosas_con_clip_propio": 11,
+  "animaciones_sha256_16": "9056b0d56920f681",
+  "origen_por_glosa": {
+    "ADIOS": "propio-p2/sesion_p2_2026-11-29-08-15/0025",
+    "BUENAS-NOCHES": "propio-p4/sesion_p4_2026-12-03-19-02/0035",
+    "BUENAS-TARDES": "propio-p4/sesion_p4_2026-12-03-19-02/0012",
+    "BUENOS-DIAS": "propio-p4/sesion_p4_2026-12-03-19-02/0011",
+    "EL": "propio-p4/sesion_p4_2026-12-03-19-02/0020",
+    "ELLA": "propio-p4/sesion_p4_2026-12-03-19-02/0010",
+    "GRACIAS": "propio-p4/sesion_p4_2026-12-03-19-02/0047",
+    "NOS-VEMOS": "propio-p4/sesion_p4_2026-12-03-19-02/0027",
+    "POR-FAVOR": "propio-p4/sesion_p4_2026-12-03-19-02/0037",
+    "TU": "propio-p4/sesion_p4_2026-12-03-19-02/0052",
+    "YO": "propio-p2/sesion_p2_2026-11-29-08-15/0016"
+  }
+}

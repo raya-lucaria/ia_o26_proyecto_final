@@ -1,0 +1,786 @@
+{
+  "modelo_sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1",
+  "segmentador_sha256": "0b0b0713e0ea7dca147ec4281dc25cc4a8bf31679d844855a7ef740a01722100",
+  "errores_captura": [],
+  "captura_sha256": "780d5da2b68c8b941710c8df0aba4aa403e199c9c82871fc9aceb814c10c5f3d",
+  "fuentes_sha256": {
+    "en_vivo.js": "f6e0701c69eb5c260724fd484ea7ad60b70d1c5ba49a29c625e5abfdfe52dceb",
+    "secuencias.js": "5122c4e179958a5122a0d4bdbf53104ccf0f171aedd63d02e5a022e3065b527c",
+    "gru.js": "c77f44e17f3d15ecd1221449e81b47d5dda8e12c0dc032492f1643de0a94a964",
+    "segmentador.js": "d7c0c869928f2d6a941785ce6bceed736bdf5833af261a1096843bda54bce41d"
+  },
+  "nota": "Diferencias de cantidad no distinguen fusiones de omisiones. Revisar salidas y referencias antes de concluir.",
+  "resumen": {
+    "anterior": {
+      "intentos": 20,
+      "individuales": 15,
+      "parejas": 5,
+      "individuales_sin_salida": 0,
+      "extras_individuales": 12,
+      "parejas_cantidad_incorrecta": 3,
+      "abiertas": 4,
+      "costo_conteos": 19,
+      "secuencias_exactas": 0,
+      "salidas_totales": 40
+    },
+    "actual": {
+      "intentos": 20,
+      "individuales": 15,
+      "parejas": 5,
+      "individuales_sin_salida": 0,
+      "extras_individuales": 9,
+      "parejas_cantidad_incorrecta": 2,
+      "abiertas": 4,
+      "costo_conteos": 15,
+      "secuencias_exactas": 0,
+      "salidas_totales": 36
+    }
+  },
+  "intentos": [
+    {
+      "intento": 1,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 233256
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BORRAR",
+            "t": 237710
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 238792
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 240331
+          }
+        ],
+        "diferencia_cantidad": 3,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 233279
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BORRAR",
+            "t": 237710
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 238816
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 240348
+          }
+        ],
+        "diferencia_cantidad": 3,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 2,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 244023
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 245463
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 249302
+          }
+        ],
+        "diferencia_cantidad": 2,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 244047
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BORRAR",
+            "t": 248868
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 3,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "FAMILIA",
+            "t": 258906
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "FAMILIA",
+            "t": 258906
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 4,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 269705
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BONITO",
+            "t": 272347
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 269705
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BONITO",
+            "t": 272364
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 5,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 275099
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 275460
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 279712
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 281157
+          }
+        ],
+        "diferencia_cantidad": 3,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 275123
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 275483
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 279712
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 281181
+          }
+        ],
+        "diferencia_cantidad": 3,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 6,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "MOTO",
+            "t": 286474
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 286840
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "MOTO",
+            "t": 286863
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 7,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "MOTO",
+            "t": 291215
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 291722
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": true
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "MOTO",
+            "t": 291247
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "COMER",
+            "t": 291746
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": true
+      }
+    },
+    {
+      "intento": 8,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "SOBRINO",
+            "t": 298834
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "SOBRINO",
+            "t": 298858
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 9,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "MOTO",
+            "t": 304652
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "MOTO",
+            "t": 304676
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 10,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "CIRCO",
+            "t": 310553
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "MOTO",
+            "t": 314237
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "SOBRINO",
+            "t": 312693
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 11,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 324682
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 324706
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 12,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 331255
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 331279
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 13,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "TAXI",
+            "t": 336493
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": true
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "TAXI",
+            "t": 336517
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": true
+      }
+    },
+    {
+      "intento": 14,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 342573
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 342573
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 15,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 347854
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 347878
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 16,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 358324
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BORRAR",
+            "t": 363304
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 365869
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 358348
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BORRAR",
+            "t": 363327
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 365893
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 17,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BORRAR",
+            "t": 372092
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 372550
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 374646
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BORRAR",
+            "t": 372574
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 374670
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 18,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 378190
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 382717
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "PUERTA",
+            "t": 385736
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 378213
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 382741
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "PUERTA",
+            "t": 385760
+          }
+        ],
+        "diferencia_cantidad": 1,
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 19,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 392234
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 394777
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": true
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 392258
+          },
+          {
+            "tipo": "glosa",
+            "glosa": "AVION",
+            "t": 394801
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": true
+      }
+    },
+    {
+      "intento": 20,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 402368
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 405536
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": true
+      },
+      "actual": {
+        "salidas": [
+          {
+            "tipo": "glosa",
+            "glosa": "BUENOS-DIAS",
+            "t": 402368
+          },
+          {
+            "tipo": "no_se",
+            "glosa": null,
+            "t": 405559
+          }
+        ],
+        "diferencia_cantidad": 0,
+        "pendiente_al_terminar": true
+      }
+    }
+  ]
+}

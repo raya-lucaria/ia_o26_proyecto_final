@@ -1,0 +1,279 @@
+{
+ "experimento": "N9: voz → señas, cuántas palabras salen con seña y cuántas se deletrean",
+ "como": "node herramientas/cobertura_voz.mjs <animaciones.json> resultados/cobertura_voz.json",
+ "frases_fijadas": "tests/web/fixtures/frases_voz.json (commit 1bb7dc6) y lo esperado de las reservadas (frases_voz_reservadas_esperado.json, commit 4a9fecc), los dos antes de medir",
+ "antes": "texto_a_glosas.js con lematizar: false (idéntico a la página antes de N9 en las 60 frases)",
+ "despues": "con la lematización de N9: plurales, verbos conjugados y pronombre pegado al verbo",
+ "definiciones": {
+  "por_senar": "palabras menos las vacías que se quitan (artículos, «de», «y», «es»…)",
+  "con_glosa": "palabras que el vocabulario convierte en una glosa (las de una frase de varias palabras cuentan todas)",
+  "con_sena_en_el_avatar": "de esas, las que tienen animación; las demás el avatar las deletrea",
+  "con_sena_correcta": "las que salen con la glosa esperada (no cuenta SAL por «sales» ni AMAR por el «quiero» de desear). Se agregó después de la primera corrida, para no contar como seña las equivocadas; no cambia lo que se mide",
+  "acierto_por_token": "tokens iguales a lo esperado escrito a mano (glosa correcta o deletreo cuando no hay seña)"
+ },
+ "vocabulario": {
+  "sha256": "2399ee096d300e08627342ee3a2d4fd97e2ec1a5a3f8fa8cd3969544e3c3d7d3",
+  "glosas": 285
+ },
+ "animaciones": {
+  "sha256": "c4a974f601c9e81d27f9dcd3c3db209d5d5a4bd5376da8cc1d6bac136f31853f",
+  "glosas_con_animacion": 280
+ },
+ "limites": [
+  "transcripción perfecta: no mide los errores del reconocimiento de voz del navegador",
+  "palabra por palabra, sin gramática: no hay orden de la LSM, ni clasificadores, ni expresión de la cara",
+  "las frases las escribió una sola persona del equipo; 60 frases es poco y no representan toda el habla"
+ ],
+ "desarrollo": {
+  "antes": {
+   "frases": 40,
+   "palabras": 187,
+   "quitadas": 39,
+   "con_glosa": 70,
+   "con_sena_en_el_avatar": 70,
+   "con_sena_correcta": 68,
+   "frases_exactas": 33,
+   "tokens_correctos": 134,
+   "tokens_esperados": 143,
+   "por_senar": 148,
+   "deletreadas": 78,
+   "pct_con_glosa": 0.473,
+   "pct_con_sena_en_el_avatar": 0.473,
+   "pct_con_sena_correcta": 0.459,
+   "acierto_por_token": 0.937,
+   "errores": {
+    "deletreada_habiendo_sena": [
+     "Mis papás trabajan en una tienda. → «mis»: sale mis?, debía YO",
+     "Mis papás trabajan en una tienda. → «papás»: sale papás?, debía PAPA",
+     "Vivo con mi abuela y mis tíos. → «mis»: sale mis?, debía YO",
+     "Vivo con mi abuela y mis tíos. → «tíos»: sale tíos?, debía TIO",
+     "Ayer comimos tacos con mi familia. → «comimos»: sale comimos?, debía COMER",
+     "Los niños juegan en el parque. → «juegan»: sale juegan?, debía JUGAR",
+     "¿Tienes hermanos? → «hermanos»: sale hermanos?, debía HERMANO"
+    ],
+    "sena_equivocada": [],
+    "sena_donde_no_hay": [
+     "Estoy muy cansado, quiero dormir. → «quiero»: sale AMAR, debía quiero?",
+     "Hace mucho calor hoy. → «hace»: sale HACER, debía hace?"
+    ]
+   },
+   "salidas": {
+    "Hola, ¿cómo estás?": "hola? COMO-PREGUNTA ESTAR",
+    "Buenos días, maestra.": "BUENOS-DIAS MAESTRO",
+    "Me llamo Ana y soy sorda.": "me? llamo? ana? soy? SORDO",
+    "¿Cómo te llamas?": "COMO-PREGUNTA te? llamas?",
+    "Mucho gusto en conocerte.": "mucho? gusto? conocerte?",
+    "Mi hermano tiene diez años.": "YO HERMANO tiene? diez? AÑO",
+    "Mis papás trabajan en una tienda.": "mis? papás? trabajan? tienda?",
+    "Vivo con mi abuela y mis tíos.": "vivo? con? YO ABUELA mis? tíos?",
+    "¿Dónde está el baño?": "dónde? ESTAR BAÑO",
+    "Tengo hambre, vamos a comer.": "tengo? hambre? vamos? COMER",
+    "Ayer comimos tacos con mi familia.": "AYER comimos? tacos? con? YO FAMILIA",
+    "¿Quieres agua o café?": "quieres? AGUA CAFE",
+    "Hoy es lunes y mañana es martes.": "hoy? LUNES mañana? MARTES",
+    "El sábado vamos a la playa.": "SABADO vamos? playa?",
+    "Mi cumpleaños es en marzo.": "YO cumpleaños? MARZO",
+    "¿Qué hora es?": "qué? HORA",
+    "Llego tarde a la escuela.": "llego? tarde? ESCUELA",
+    "Estoy muy cansado, quiero dormir.": "ESTAR muy? CANSADO AMAR DORMIR",
+    "Gracias por tu ayuda.": "GRACIAS por? TU AYUDAR",
+    "Por favor, habla más despacio.": "POR-FAVOR habla? más? despacio?",
+    "No entiendo, ¿puedes repetir?": "no? entiendo? puedes? repetir?",
+    "Mi perro es grande y bonito.": "YO perro? grande? BONITO",
+    "Hace mucho calor hoy.": "HACER mucho? CALOR hoy?",
+    "Está lloviendo, lleva tu paraguas.": "ESTAR lloviendo? lleva? TU paraguas?",
+    "Me duele la cabeza.": "me? duele? CABEZA",
+    "Necesito ir al doctor.": "necesito? ir? DOCTOR",
+    "Mi mamá está en el hospital.": "YO MAMA ESTAR HOSPITAL",
+    "¿Cuánto cuesta el pan?": "cuánto? cuesta? pan?",
+    "Compramos fruta en el mercado.": "compramos? fruta? MERCADO",
+    "Los niños juegan en el parque.": "NIÑO juegan? parque?",
+    "Mi papá maneja un camión.": "YO PAPA maneja? AUTOBUS",
+    "Estudio inglés en la universidad.": "estudio? inglés? universidad?",
+    "Te quiero mucho, mamá.": "te? AMAR mucho? MAMA",
+    "Nos vemos el viernes.": "NOS-VEMOS VIERNES",
+    "Buenas noches, que descanses.": "BUENAS-NOCHES descanses?",
+    "¿Tienes hermanos?": "tienes? hermanos?",
+    "Mi casa es pequeña pero bonita.": "YO CASA pequeña? pero? BONITO",
+    "Ella es mi mejor amiga.": "ELLA YO mejor? amiga?",
+    "Estoy feliz porque es domingo.": "ESTAR feliz? porque? DOMINGO",
+    "Adiós, hasta luego.": "ADIOS NOS-VEMOS"
+   }
+  },
+  "despues": {
+   "frases": 40,
+   "palabras": 187,
+   "quitadas": 39,
+   "con_glosa": 77,
+   "con_sena_en_el_avatar": 77,
+   "con_sena_correcta": 75,
+   "frases_exactas": 38,
+   "tokens_correctos": 141,
+   "tokens_esperados": 143,
+   "por_senar": 148,
+   "deletreadas": 71,
+   "pct_con_glosa": 0.52,
+   "pct_con_sena_en_el_avatar": 0.52,
+   "pct_con_sena_correcta": 0.507,
+   "acierto_por_token": 0.986,
+   "errores": {
+    "deletreada_habiendo_sena": [],
+    "sena_equivocada": [],
+    "sena_donde_no_hay": [
+     "Estoy muy cansado, quiero dormir. → «quiero»: sale AMAR, debía quiero?",
+     "Hace mucho calor hoy. → «hace»: sale HACER, debía hace?"
+    ]
+   },
+   "salidas": {
+    "Hola, ¿cómo estás?": "hola? COMO-PREGUNTA ESTAR",
+    "Buenos días, maestra.": "BUENOS-DIAS MAESTRO",
+    "Me llamo Ana y soy sorda.": "me? llamo? ana? soy? SORDO",
+    "¿Cómo te llamas?": "COMO-PREGUNTA te? llamas?",
+    "Mucho gusto en conocerte.": "mucho? gusto? conocerte?",
+    "Mi hermano tiene diez años.": "YO HERMANO tiene? diez? AÑO",
+    "Mis papás trabajan en una tienda.": "YO PAPA trabajan? tienda?",
+    "Vivo con mi abuela y mis tíos.": "vivo? con? YO ABUELA YO TIO",
+    "¿Dónde está el baño?": "dónde? ESTAR BAÑO",
+    "Tengo hambre, vamos a comer.": "tengo? hambre? vamos? COMER",
+    "Ayer comimos tacos con mi familia.": "AYER COMER tacos? con? YO FAMILIA",
+    "¿Quieres agua o café?": "quieres? AGUA CAFE",
+    "Hoy es lunes y mañana es martes.": "hoy? LUNES mañana? MARTES",
+    "El sábado vamos a la playa.": "SABADO vamos? playa?",
+    "Mi cumpleaños es en marzo.": "YO cumpleaños? MARZO",
+    "¿Qué hora es?": "qué? HORA",
+    "Llego tarde a la escuela.": "llego? tarde? ESCUELA",
+    "Estoy muy cansado, quiero dormir.": "ESTAR muy? CANSADO AMAR DORMIR",
+    "Gracias por tu ayuda.": "GRACIAS por? TU AYUDAR",
+    "Por favor, habla más despacio.": "POR-FAVOR habla? más? despacio?",
+    "No entiendo, ¿puedes repetir?": "no? entiendo? puedes? repetir?",
+    "Mi perro es grande y bonito.": "YO perro? grande? BONITO",
+    "Hace mucho calor hoy.": "HACER mucho? CALOR hoy?",
+    "Está lloviendo, lleva tu paraguas.": "ESTAR lloviendo? lleva? TU paraguas?",
+    "Me duele la cabeza.": "me? duele? CABEZA",
+    "Necesito ir al doctor.": "necesito? ir? DOCTOR",
+    "Mi mamá está en el hospital.": "YO MAMA ESTAR HOSPITAL",
+    "¿Cuánto cuesta el pan?": "cuánto? cuesta? pan?",
+    "Compramos fruta en el mercado.": "compramos? fruta? MERCADO",
+    "Los niños juegan en el parque.": "NIÑO JUGAR parque?",
+    "Mi papá maneja un camión.": "YO PAPA maneja? AUTOBUS",
+    "Estudio inglés en la universidad.": "estudio? inglés? universidad?",
+    "Te quiero mucho, mamá.": "te? AMAR mucho? MAMA",
+    "Nos vemos el viernes.": "NOS-VEMOS VIERNES",
+    "Buenas noches, que descanses.": "BUENAS-NOCHES descanses?",
+    "¿Tienes hermanos?": "tienes? HERMANO",
+    "Mi casa es pequeña pero bonita.": "YO CASA pequeña? pero? BONITO",
+    "Ella es mi mejor amiga.": "ELLA YO mejor? amiga?",
+    "Estoy feliz porque es domingo.": "ESTAR feliz? porque? DOMINGO",
+    "Adiós, hasta luego.": "ADIOS NOS-VEMOS"
+   }
+  }
+ },
+ "reservadas": {
+  "antes": {
+   "frases": 20,
+   "palabras": 99,
+   "quitadas": 18,
+   "con_glosa": 39,
+   "con_sena_en_el_avatar": 39,
+   "con_sena_correcta": 36,
+   "frases_exactas": 13,
+   "tokens_correctos": 69,
+   "tokens_esperados": 78,
+   "por_senar": 81,
+   "deletreadas": 42,
+   "pct_con_glosa": 0.481,
+   "pct_con_sena_en_el_avatar": 0.481,
+   "pct_con_sena_correcta": 0.444,
+   "acierto_por_token": 0.885,
+   "errores": {
+    "deletreada_habiendo_sena": [
+     "Los domingos visitamos a mis primos. → «domingos»: sale domingos?, debía DOMINGO",
+     "Los domingos visitamos a mis primos. → «mis»: sale mis?, debía YO",
+     "Los domingos visitamos a mis primos. → «primos»: sale primos?, debía PRIMO",
+     "Hoy no fui a la escuela porque estaba enfermo. → «estaba»: sale estaba?, debía ESTAR",
+     "El niño está llorando. → «llorando»: sale llorando?, debía LLORAR",
+     "¿Ya comiste? → «comiste»: sale comiste?, debía COMER"
+    ],
+    "sena_equivocada": [
+     "Mi abuelo cocina muy rico. → «cocina»: sale COCINA, debía COCINAR"
+    ],
+    "sena_donde_no_hay": [
+     "En diciembre hace frío. → «hace»: sale HACER, debía hace?",
+     "Quiero un vaso de leche. → «quiero»: sale AMAR, debía quiero?"
+    ]
+   },
+   "salidas": {
+    "Buenas tardes, ¿cómo está usted?": "BUENAS-TARDES COMO-PREGUNTA ESTAR TU",
+    "Mi abuelo cocina muy rico.": "YO ABUELO COCINA muy? rico?",
+    "¿A qué hora sales del trabajo?": "qué? HORA sales? trabajo?",
+    "Los domingos visitamos a mis primos.": "domingos? visitamos? mis? primos?",
+    "Tengo frío, cierra la ventana.": "tengo? frío? CERRAR VENTANA",
+    "Mi hermana estudia para ser maestra.": "YO HERMANA estudia? para? ser? MAESTRO",
+    "¿Me prestas tu lápiz?": "me? prestas? TU LAPIZ",
+    "Hoy no fui a la escuela porque estaba enfermo.": "hoy? no? fui? ESCUELA porque? estaba? enfermo?",
+    "En diciembre hace frío.": "DICIEMBRE HACER frío?",
+    "Quiero un vaso de leche.": "AMAR VASO leche?",
+    "Mi tía vive en Guadalajara.": "YO TIA vive? guadalajara?",
+    "¿Dónde compraste esos zapatos?": "dónde? compraste? esos? ZAPATOS",
+    "El niño está llorando.": "NIÑO ESTAR llorando?",
+    "Vamos al cine el jueves.": "vamos? CINE JUEVES",
+    "Ellos son sordos y usan lengua de señas.": "ELLOS SORDO usan? LENGUA-DE-SEÑAS",
+    "Mi papá se levanta temprano.": "YO PAPA levanta? temprano?",
+    "¿Ya comiste?": "ya? comiste?",
+    "Me gusta mucho bailar.": "me? gusta? mucho? BAILAR",
+    "La comida está lista.": "COMIDA ESTAR lista?",
+    "Feliz año nuevo.": "feliz? AÑO nuevo?"
+   }
+  },
+  "despues": {
+   "frases": 20,
+   "palabras": 99,
+   "quitadas": 18,
+   "con_glosa": 46,
+   "con_sena_en_el_avatar": 46,
+   "con_sena_correcta": 42,
+   "frases_exactas": 16,
+   "tokens_correctos": 74,
+   "tokens_esperados": 78,
+   "por_senar": 81,
+   "deletreadas": 35,
+   "pct_con_glosa": 0.568,
+   "pct_con_sena_en_el_avatar": 0.568,
+   "pct_con_sena_correcta": 0.519,
+   "acierto_por_token": 0.949,
+   "errores": {
+    "deletreada_habiendo_sena": [],
+    "sena_equivocada": [
+     "Mi abuelo cocina muy rico. → «cocina»: sale COCINA, debía COCINAR"
+    ],
+    "sena_donde_no_hay": [
+     "¿A qué hora sales del trabajo? → «sales»: sale SAL, debía sales?",
+     "En diciembre hace frío. → «hace»: sale HACER, debía hace?",
+     "Quiero un vaso de leche. → «quiero»: sale AMAR, debía quiero?"
+    ]
+   },
+   "salidas": {
+    "Buenas tardes, ¿cómo está usted?": "BUENAS-TARDES COMO-PREGUNTA ESTAR TU",
+    "Mi abuelo cocina muy rico.": "YO ABUELO COCINA muy? rico?",
+    "¿A qué hora sales del trabajo?": "qué? HORA SAL trabajo?",
+    "Los domingos visitamos a mis primos.": "DOMINGO visitamos? YO PRIMO",
+    "Tengo frío, cierra la ventana.": "tengo? frío? CERRAR VENTANA",
+    "Mi hermana estudia para ser maestra.": "YO HERMANA estudia? para? ser? MAESTRO",
+    "¿Me prestas tu lápiz?": "me? prestas? TU LAPIZ",
+    "Hoy no fui a la escuela porque estaba enfermo.": "hoy? no? fui? ESCUELA porque? ESTAR enfermo?",
+    "En diciembre hace frío.": "DICIEMBRE HACER frío?",
+    "Quiero un vaso de leche.": "AMAR VASO leche?",
+    "Mi tía vive en Guadalajara.": "YO TIA vive? guadalajara?",
+    "¿Dónde compraste esos zapatos?": "dónde? compraste? esos? ZAPATOS",
+    "El niño está llorando.": "NIÑO ESTAR LLORAR",
+    "Vamos al cine el jueves.": "vamos? CINE JUEVES",
+    "Ellos son sordos y usan lengua de señas.": "ELLOS SORDO usan? LENGUA-DE-SEÑAS",
+    "Mi papá se levanta temprano.": "YO PAPA levanta? temprano?",
+    "¿Ya comiste?": "ya? COMER",
+    "Me gusta mucho bailar.": "me? gusta? mucho? BAILAR",
+    "La comida está lista.": "COMIDA ESTAR lista?",
+    "Feliz año nuevo.": "feliz? AÑO nuevo?"
+   }
+  }
+ }
+}

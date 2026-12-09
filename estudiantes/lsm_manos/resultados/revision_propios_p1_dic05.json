@@ -1,0 +1,85 @@
+{
+  "fecha": "2026-12-07",
+  "revision": "revisar_sesion: 12 sesiones p1/p2 aprobadas; p4 apartada para prueba final",
+  "sesiones_nuevas": [
+    {
+      "archivo": "sesion_p1_2026-12-05-16-41.json",
+      "drive": "https://drive.google.com/file/d/1JdN7R9nbQxRUDSFSHFPd9865XoOc6rsC/view?usp=drivesdk",
+      "sha256": "843c8eeb791d69d9e13d79ab05f90a13a49399fbb01a13345fca93cab1a257fa",
+      "alias": "p1",
+      "repeticiones": 50,
+      "glosas": 5,
+      "cortadas_por_tiempo": 0,
+      "cuadros_sin_mano": 0.059,
+      "por_glosa": {
+        "BUENAS-NOCHES": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "BUENAS-TARDES": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "BUENOS-DIAS": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "POR-FAVOR": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "SORDO": {
+          "grabadas": 10,
+          "validas": 10
+        }
+      }
+    },
+    {
+      "archivo": "sesion_p1_2026-12-05-16-52.json",
+      "drive": "https://drive.google.com/file/d/1ZHRAzKVL7tGDmixQ9vHOQwKdiQlRZCrU/view?usp=drivesdk",
+      "sha256": "4fa40defe06b0f35b8f9c473623fe1d1ee250431b4f1fd77b6e12d69ca4dfa7b",
+      "alias": "p1",
+      "repeticiones": 60,
+      "glosas": 6,
+      "cortadas_por_tiempo": 0,
+      "cuadros_sin_mano": 0.078,
+      "por_glosa": {
+        "ALTO": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "BONITO": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "DELGADO": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "GORDO": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "GRACIAS": {
+          "grabadas": 10,
+          "validas": 10
+        },
+        "NOS-VEMOS": {
+          "grabadas": 10,
+          "validas": 10
+        }
+      }
+    }
+  ],
+  "secuencias_propias": {
+    "repeticiones": 650,
+    "personas": {
+      "p1": 380,
+      "p2": 270
+    },
+    "glosas": 38,
+    "sha256": "d2481168d8cc8a8e70b4aa4bd5e845e2e95a7f9e55d39a5b1c83369bffcdb445",
+    "contiene_p4": false
+  },
+  "nota": "El NPZ se genera localmente y no se sube al repositorio; los JSON están en el Drive del equipo."
+}

@@ -1,0 +1,145 @@
+{
+  "familia": "comparaciones de variantes P8 contra su referencia inmediata; análisis exploratorio",
+  "metodo": "Holm, bilateral, alfa=0.05",
+  "numero_pruebas": 23,
+  "comparaciones": {
+    "base_semilla_1": {
+      "referencia": "base",
+      "p_cruda": 0.0078125,
+      "p_holm": 0.1484375,
+      "significativa_holm_005": false
+    },
+    "base_semilla_2": {
+      "referencia": "base",
+      "p_cruda": 0.484375,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "base_3_semillas": {
+      "referencia": "base",
+      "p_cruda": 0.0078125,
+      "p_holm": 0.1484375,
+      "significativa_holm_005": false
+    },
+    "geometria": {
+      "referencia": "base",
+      "p_cruda": 0.1640625,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "geometria_3_semillas": {
+      "referencia": "base_3_semillas",
+      "p_cruda": 0.015625,
+      "p_holm": 0.203125,
+      "significativa_holm_005": false
+    },
+    "geo_apagar": {
+      "referencia": "geometria",
+      "p_cruda": 0.0078125,
+      "p_holm": 0.1484375,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_3_semillas": {
+      "referencia": "geometria_3_semillas",
+      "p_cruda": 0.07421875,
+      "p_holm": 0.66796875,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_0.3": {
+      "referencia": "geo_apagar",
+      "p_cruda": 0.15625,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_aumento_fuerte": {
+      "referencia": "geo_apagar",
+      "p_cruda": 0.578125,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_100_epocas": {
+      "referencia": "geo_apagar",
+      "p_cruda": 0.9453125,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_invertida_3_semillas": {
+      "referencia": "geo_apagar_3_semillas",
+      "p_cruda": 0.7421875,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_6": {
+      "referencia": "geo_apagar_3_semillas",
+      "p_cruda": 0.0078125,
+      "p_holm": 0.1484375,
+      "significativa_holm_005": false
+    },
+    "lineal": {
+      "referencia": "lineal_sin_tramos",
+      "p_cruda": 0.00390625,
+      "p_holm": 0.08984375,
+      "significativa_holm_005": false
+    },
+    "lineal_sin_tramos": {
+      "referencia": "base",
+      "p_cruda": 0.734375,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "lineal_sin_geo": {
+      "referencia": "lineal",
+      "p_cruda": 0.00390625,
+      "p_holm": 0.08984375,
+      "significativa_holm_005": false
+    },
+    "lineal_aumento": {
+      "referencia": "lineal",
+      "p_cruda": 0.0390625,
+      "p_holm": 0.390625,
+      "significativa_holm_005": false
+    },
+    "base_3_semillas+lineal": {
+      "referencia": "base_3_semillas",
+      "p_cruda": 0.00390625,
+      "p_holm": 0.08984375,
+      "significativa_holm_005": false
+    },
+    "geometria_3_semillas+lineal": {
+      "referencia": "geometria_3_semillas",
+      "p_cruda": 0.01171875,
+      "p_holm": 0.1640625,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_3_semillas+lineal": {
+      "referencia": "geo_apagar_3_semillas",
+      "p_cruda": 0.00390625,
+      "p_holm": 0.08984375,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_3_semillas+lineal_sin_tramos": {
+      "referencia": "geo_apagar_3_semillas+lineal",
+      "p_cruda": 0.1484375,
+      "p_holm": 1.0,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_3_semillas+lineal_aumento": {
+      "referencia": "geo_apagar_3_semillas+lineal",
+      "p_cruda": 0.0234375,
+      "p_holm": 0.28125,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_6+lineal": {
+      "referencia": "geo_apagar_3_semillas+lineal",
+      "p_cruda": 0.02734375,
+      "p_holm": 0.30078125,
+      "significativa_holm_005": false
+    },
+    "geo_apagar_6+lineal_aumento": {
+      "referencia": "geo_apagar_6+lineal",
+      "p_cruda": 0.0078125,
+      "p_holm": 0.1484375,
+      "significativa_holm_005": false
+    }
+  }
+}

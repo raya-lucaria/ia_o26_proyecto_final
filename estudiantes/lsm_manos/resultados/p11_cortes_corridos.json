@@ -1,0 +1,309 @@
+{
+  "seleccion": {
+    "protocolo": {
+      "corrimiento": 0.16666666666666666,
+      "corrimiento_en_cuadros": "2 cuadros de una seña mediana de UAEMex (13 cuadros), en el inicio y en el fin",
+      "miembros": "los 10 de P9 con sus pesos y semillas; solo cambia el aumento",
+      "regla_seleccion": "pasa si el top-1 medio sube ≥ 0.005 y mejoran ≥ 4 de 6 (01–06)",
+      "regla_confirmacion": "se adopta si en 07–09 el top-1 medio sube y mejoran ≥ 2 de 3",
+      "nunca_cargadas": [
+        "uaemex-10",
+        "uaemex-11"
+      ]
+    },
+    "pliegues": [
+      "uaemex-01",
+      "uaemex-02",
+      "uaemex-03",
+      "uaemex-04",
+      "uaemex-05",
+      "uaemex-06"
+    ],
+    "p9_congelada": {
+      "resumen": {
+        "top1": 0.40543839032719803,
+        "top5": 0.652897606466272,
+        "f1_macro": 0.33477063060024265
+      },
+      "por_persona": {
+        "uaemex-01": {
+          "top1": 0.45901639344262296,
+          "top5": 0.7213114754098361,
+          "f1_macro": 0.383179457154867
+        },
+        "uaemex-02": {
+          "top1": 0.23387096774193547,
+          "top5": 0.4637096774193548,
+          "f1_macro": 0.17225422427035328
+        },
+        "uaemex-03": {
+          "top1": 0.4016393442622951,
+          "top5": 0.680327868852459,
+          "f1_macro": 0.3400488927236123
+        },
+        "uaemex-04": {
+          "top1": 0.4204081632653061,
+          "top5": 0.6775510204081633,
+          "f1_macro": 0.3319144800777453
+        },
+        "uaemex-05": {
+          "top1": 0.4732510288065844,
+          "top5": 0.6995884773662552,
+          "f1_macro": 0.3959043699784441
+        },
+        "uaemex-06": {
+          "top1": 0.4444444444444444,
+          "top5": 0.6748971193415638,
+          "f1_macro": 0.3853223593964335
+        }
+      }
+    },
+    "cortes_corridos": {
+      "resumen": {
+        "top1": 0.40622663370275286,
+        "top5": 0.6624797630324717,
+        "f1_macro": 0.3313052363185604
+      },
+      "por_persona": {
+        "uaemex-01": {
+          "top1": 0.45491803278688525,
+          "top5": 0.7418032786885246,
+          "f1_macro": 0.3727556596409055
+        },
+        "uaemex-02": {
+          "top1": 0.2056451612903226,
+          "top5": 0.45564516129032256,
+          "f1_macro": 0.1416410650281618
+        },
+        "uaemex-03": {
+          "top1": 0.4139344262295082,
+          "top5": 0.6967213114754098,
+          "f1_macro": 0.34736739389457244
+        },
+        "uaemex-04": {
+          "top1": 0.4122448979591837,
+          "top5": 0.6938775510204082,
+          "f1_macro": 0.32448979591836735
+        },
+        "uaemex-05": {
+          "top1": 0.48148148148148145,
+          "top5": 0.7037037037037037,
+          "f1_macro": 0.40082304526748963
+        },
+        "uaemex-06": {
+          "top1": 0.4691358024691358,
+          "top5": 0.6831275720164609,
+          "f1_macro": 0.40075445816186556
+        }
+      },
+      "contra_p9": {
+        "diferencia_top1_media": 0.0007882433755547572,
+        "personas_que_mejoran": 3,
+        "personas": 6,
+        "p_wilcoxon": 0.84375,
+        "p_signos": 1.0,
+        "diferencia_top5_media": 0.009582156566199596,
+        "diferencias_top1": {
+          "uaemex-01": -0.0041,
+          "uaemex-02": -0.0282,
+          "uaemex-03": 0.0123,
+          "uaemex-04": -0.0082,
+          "uaemex-05": 0.0082,
+          "uaemex-06": 0.0247
+        }
+      }
+    },
+    "pasa": false,
+    "candidato_congelado": null
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  },
+  "robustez_descartada": {
+    "por_que": "error de medición: recortar_sena redondeaba la presencia de cada mano a 0 o 1 al calificar, y las señas originales tienen presencia intermedia en el 4.3 % de los cuadros (por el remuestreo), así que cambiaba la entrada incluso con el corte exacto (control: P9 0.4061 contra 0.4054 del caché de P9). Se corrigió (se usa aumento.recortar, que con el corte exacto da la seña idéntica) y se volvió a correr con la misma regla. Estos números no se usan.",
+    "top1_por_corte": {
+      "p9": {
+        "exacto": 0.4061,
+        "inicio-2": 0.3809,
+        "inicio-1": 0.3857,
+        "inicio+1": 0.4007,
+        "inicio+2": 0.3979,
+        "fin-2": 0.387,
+        "fin-1": 0.3993,
+        "fin+1": 0.3925,
+        "fin+2": 0.3945
+      },
+      "cortes_corridos": {
+        "exacto": 0.4062,
+        "inicio-2": 0.3905,
+        "inicio-1": 0.3946,
+        "inicio+1": 0.4082,
+        "inicio+2": 0.4075,
+        "fin-2": 0.3926,
+        "fin-1": 0.4055,
+        "fin+1": 0.4035,
+        "fin+2": 0.3953
+      }
+    },
+    "contra_p9": {
+      "diferencia_top1_media": 0.007388069748598509,
+      "personas_que_mejoran": 5,
+      "personas": 6,
+      "p_wilcoxon": 0.15625,
+      "p_signos": 0.21875,
+      "diferencia_top5_media": 0.006744862862133068,
+      "diferencias_top1": {
+        "uaemex-01": 0.0026,
+        "uaemex-02": -0.0091,
+        "uaemex-03": 0.019,
+        "uaemex-04": 0.001,
+        "uaemex-05": 0.0113,
+        "uaemex-06": 0.0195
+      }
+    },
+    "mas_robusto": true
+  },
+  "robustez": {
+    "por_que": "la selección califica con cortes a mano y no puede mostrar si el aumento ayuda con los cortes de la página; esta medición se agregó después de ver la selección, con la regla fijada antes de correrla, y no cambia el resultado de la selección",
+    "cortes_de_prueba": [
+      "inicio-2",
+      "inicio-1",
+      "inicio+1",
+      "inicio+2",
+      "fin-2",
+      "fin-1",
+      "fin+1",
+      "fin+2"
+    ],
+    "regla": "más robusto si el top-1 medio de los 8 cortes sube ≥ 0.005 y mejoran ≥ 4 de 6 (01–06)",
+    "pliegues": [
+      "uaemex-01",
+      "uaemex-02",
+      "uaemex-03",
+      "uaemex-04",
+      "uaemex-05",
+      "uaemex-06"
+    ],
+    "top1_por_corte": {
+      "p9": {
+        "exacto": 0.4054,
+        "inicio-2": 0.3775,
+        "inicio-1": 0.3843,
+        "inicio+1": 0.4006,
+        "inicio+2": 0.3924,
+        "fin-2": 0.3843,
+        "fin-1": 0.4,
+        "fin+1": 0.3945,
+        "fin+2": 0.3932
+      },
+      "cortes_corridos": {
+        "exacto": 0.4062,
+        "inicio-2": 0.3898,
+        "inicio-1": 0.3946,
+        "inicio+1": 0.4069,
+        "inicio+2": 0.4061,
+        "fin-2": 0.396,
+        "fin-1": 0.4048,
+        "fin+1": 0.4034,
+        "fin+2": 0.3946
+      }
+    },
+    "p9_media_de_cortes": {
+      "resumen": {
+        "top1": 0.39085458388410493,
+        "top5": 0.6475303917354548,
+        "f1_macro": 0.320155672343854
+      },
+      "por_persona": {
+        "uaemex-01": {
+          "top1": 0.4400614754098361,
+          "top5": 0.7279713114754098,
+          "f1_macro": 0.3625243438255733
+        },
+        "uaemex-02": {
+          "top1": 0.2253024193548387,
+          "top5": 0.4571572580645161,
+          "f1_macro": 0.1634300595238095
+        },
+        "uaemex-03": {
+          "top1": 0.39856557377049184,
+          "top5": 0.6731557377049181,
+          "f1_macro": 0.3387321918989051
+        },
+        "uaemex-04": {
+          "top1": 0.39693877551020407,
+          "top5": 0.6693877551020408,
+          "f1_macro": 0.31424967606090054
+        },
+        "uaemex-05": {
+          "top1": 0.44907407407407407,
+          "top5": 0.6862139917695473,
+          "f1_macro": 0.36982902214383695
+        },
+        "uaemex-06": {
+          "top1": 0.43518518518518523,
+          "top5": 0.6712962962962963,
+          "f1_macro": 0.37216874061009864
+        }
+      }
+    },
+    "cortes_corridos_media_de_cortes": {
+      "resumen": {
+        "top1": 0.3995299938014085,
+        "top5": 0.654529682237825,
+        "f1_macro": 0.326586961476883
+      },
+      "por_persona": {
+        "uaemex-01": {
+          "top1": 0.44313524590163933,
+          "top5": 0.7336065573770492,
+          "f1_macro": 0.362219879988827
+        },
+        "uaemex-02": {
+          "top1": 0.21471774193548387,
+          "top5": 0.4556451612903226,
+          "f1_macro": 0.15095239941510102
+        },
+        "uaemex-03": {
+          "top1": 0.41854508196721313,
+          "top5": 0.6782786885245902,
+          "f1_macro": 0.3568100440852211
+        },
+        "uaemex-04": {
+          "top1": 0.4,
+          "top5": 0.6903061224489796,
+          "f1_macro": 0.3119837220602526
+        },
+        "uaemex-05": {
+          "top1": 0.46141975308641975,
+          "top5": 0.6934156378600824,
+          "f1_macro": 0.38201099026716306
+        },
+        "uaemex-06": {
+          "top1": 0.4593621399176955,
+          "top5": 0.6759259259259259,
+          "f1_macro": 0.39554473304473303
+        }
+      },
+      "contra_p9": {
+        "diferencia_top1_media": 0.008675409917303598,
+        "personas_que_mejoran": 5,
+        "personas": 6,
+        "p_wilcoxon": 0.15625,
+        "p_signos": 0.21875,
+        "diferencia_top5_media": 0.00699929050237023,
+        "diferencias_top1": {
+          "uaemex-01": 0.0031,
+          "uaemex-02": -0.0106,
+          "uaemex-03": 0.02,
+          "uaemex-04": 0.0031,
+          "uaemex-05": 0.0123,
+          "uaemex-06": 0.0242
+        }
+      }
+    },
+    "mas_robusto": true,
+    "nota_reproduccion": "P9 y P9 con cortes corridos se entrenaron los dos en la misma compu (cada miembro da lo mismo al repetirse). Contra el caché de P9 (otra compu) la lineal y las TCN coinciden hasta la precisión de float16, pero algunas GRU difieren (hasta ~1.6 % de predicciones por miembro), por el orden de las operaciones en cada máquina. Por eso esta comparación es pareada dentro de una misma máquina; la de la selección mezcla las dos."
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "tipo": "resumen_evaluacion_en_vivo",
+  "fuentes": [
+    "datos/evaluaciones/evaluacion_p1_2026-12-08.json"
+  ],
+  "procedencia": [
+    {
+      "archivo": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+      "sha256": "07125db46ed92dd54b322a1d73f419ac5d6c2f975ff04a8aaf45751362cb9db3",
+      "registros": 15
+    }
+  ],
+  "versiones_declaradas": [],
+  "auditoria": {
+    "advertencias": [
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 1,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 1,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 1,
+        "tipo": "revisar_nota_adaptacion"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 2,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 2,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 3,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 3,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 4,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 4,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 5,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 5,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 6,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 6,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 7,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 7,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 8,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 8,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 9,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 9,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 10,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 10,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 11,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 11,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 12,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 12,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 13,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 13,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 14,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 14,
+        "tipo": "adaptacion_no_declarada"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 15,
+        "tipo": "modelo_no_identificado"
+      },
+      {
+        "fuente": "datos/evaluaciones/evaluacion_p1_2026-12-08.json",
+        "intento": 15,
+        "tipo": "adaptacion_no_declarada"
+      }
+    ],
+    "por_persona": {
+      "p1": {
+        "glosas_antes": 3,
+        "glosas_despues": 0,
+        "mismas_glosas_y_repeticiones": false,
+        "cumple_minimos_de_cantidad": false
+      }
+    },
+    "personas_con_minimos_completos": 0,
+    "nota": "No se excluyen registros. Los metadatos son declaraciones, no prueba de qué modelo corrió. Los mínimos no certifican independencia ni cierran B3."
+  },
+  "nota": "Top-1 incluye «no sé» como fallo; top-3 cuenta opciones. Wilson por intento es descriptivo: las señas de una persona pueden estar correlacionadas.",
+  "por_persona": {
+    "p1": {
+      "antes": {
+        "intentos": 15,
+        "aciertos_top1": 0,
+        "top1": 0.0,
+        "ic95_wilson_descriptivo": [
+          0.0,
+          0.20388330103584862
+        ],
+        "top3": 0.0,
+        "no_se": 0.3333333333333333,
+        "cobertura": 0.6666666666666666,
+        "exactitud_respondidas": 0.0
+      }
+    }
+  },
+  "por_fase": {
+    "antes": {
+      "personas": 1,
+      "intentos": 15,
+      "top1_media_por_persona": 0.0,
+      "top3_media_por_persona": 0.0,
+      "no_se_media_por_persona": 0.3333333333333333,
+      "cobertura_media_por_persona": 0.6666666666666666,
+      "exactitud_respondidas_media_por_persona": 0.0
+    }
+  },
+  "personas_con_ambas_fases": []
+}

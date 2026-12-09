@@ -1,0 +1,281 @@
+{
+  "seleccion": {
+    "protocolo": "(fijado antes de entrenar; no se cambia después de ver resultados):\n- Receta: la de la página (modelos.MODELO_PAGINA: 6 GRU, 3 TCN y la cabeza lineal, 3 extracciones\n  de UAEMex). Cada variante cambia SOLO su idea; base es la receta tal cual.\n- Webcam (decide): cada variante se entrena con UAEMex 01–09 e ITESO, como el modelo de la página, y\n  se prueba en el dataset propio (p1 y p2, webcam, nunca usado para entrenar), top-1 entre todas\n  las glosas. base se entrena igual (debe dar casi lo mismo que modelos/palabras.json).\n- UAEMex (guarda): pliegues 01–06 sin ITESO, cada uno entrenado con las otras personas de 01–09 (como\n  P9); base es el candidato de P9 (datos/p9_confirmacion_cache; la simulación en vivo comprobó que\n  este código lo reproduce).\n- REGLA: una variante PASA si (a) en el dataset propio su top-1 sube al menos MEJORA_WEBCAM (0.02)\n  contra base, ninguna de las dos personas baja, y la prueba de signos permutados sobre las celdas\n  persona × glosa da p < 0.05 (prueba_por_celdas); y (b) en UAEMex 01–06 su top-1 medio no baja\n  más de TOLERANCIA_UAEMEX (0.005) contra base.\n  Cambio del 2026-12-04, antes de ver ningún resultado (el entrenamiento estaba corriendo y no\n  había terminado ningún pliegue): la primera versión pedía McNemar p < 0.05 sobre las 500 señas,\n  como N14. La revisión mostró que no son independientes: son 50 celdas (persona, glosa) de 10\n  repeticiones grabadas seguidas, y con eso una sola celda que cambia (10 señas, justo el +0.02)\n  ya daba p < 0.001; dos modelos que solo difieren en la semilla de una TCN pasaban la regla.\n  McNemar se sigue reportando, pero no decide.\n- Se entrenan A y B; AB (las dos juntas) solo si las dos pasan. Gana la que pase con mayor top-1 en\n  el dataset propio; si ninguna pasa, no se adopta nada y se reporta igual.\n- CONFIRMACIÓN, una sola vez: la ganadora en UAEMex 07–09 con la guarda (b). Antes de exportarla a la\n  página, además, se repite (a) con las sesiones de T5 grabadas después de hoy, que nadie ha visto.\n- DIAGNÓSTICO (no decide): la importancia por permutación (importancia_entradas: movimiento,\n  trayectoria, lugar, forma, orientación) en el dataset propio, con REPETICIONES permutaciones fijas\n  por persona e iguales para todas las variantes. Se espera que A y B suban la caída por revolver\n  el movimiento; si una variante gana sin usarlo más, se dice.\n- uaemex-10 y 11 no se cargan.",
+    "uaemex": [
+      "uaemex-01",
+      "uaemex-02",
+      "uaemex-03",
+      "uaemex-04",
+      "uaemex-05",
+      "uaemex-06"
+    ],
+    "webcam": "dataset propio (p1, p2)",
+    "nunca_cargadas": [
+      "uaemex-10",
+      "uaemex-11"
+    ],
+    "mejora_webcam": 0.02,
+    "p_maxima": 0.05,
+    "volteos": 100000,
+    "tolerancia_uaemex": 0.005,
+    "tapar": 0.25,
+    "repeticiones_importancia": 3,
+    "variantes": {
+      "base": {
+        "webcam": {
+          "top1": 0.208,
+          "diferencia": 0.0,
+          "diferencia_por_persona": {
+            "propio-p1": 0.0,
+            "propio-p2": 0.0
+          },
+          "prueba_por_celdas": {
+            "celdas": 50,
+            "celdas_que_mejoran": 0,
+            "celdas_que_empeoran": 0,
+            "diferencia_media": 0.0,
+            "p": 1.0
+          },
+          "mcnemar_solo_informativo": {
+            "mejoran": 0,
+            "empeoran": 0,
+            "p": 1.0
+          }
+        },
+        "uaemex": {
+          "por_persona": {
+            "uaemex-01": 0.45901639344262296,
+            "uaemex-02": 0.23387096774193547,
+            "uaemex-03": 0.4016393442622951,
+            "uaemex-04": 0.4204081632653061,
+            "uaemex-05": 0.4732510288065844,
+            "uaemex-06": 0.4444444444444444
+          },
+          "top1_medio": 0.40543839032719803,
+          "diferencia": 0.0
+        },
+        "importancia_webcam": {
+          "propio-p1": {
+            "top1": 0.2037037037037037,
+            "movimiento": {
+              "top1": 0.20246913580246914,
+              "caida": 0.0012345679012345512
+            },
+            "trayectoria": {
+              "top1": 0.1839506172839506,
+              "caida": 0.019753086419753096
+            },
+            "lugar": {
+              "top1": 0.1839506172839506,
+              "caida": 0.019753086419753096
+            },
+            "forma": {
+              "top1": 0.07530864197530864,
+              "caida": 0.12839506172839504
+            },
+            "orientacion": {
+              "top1": 0.1469135802469136,
+              "caida": 0.056790123456790104
+            }
+          },
+          "propio-p2": {
+            "top1": 0.21304347826086956,
+            "movimiento": {
+              "top1": 0.2159420289855072,
+              "caida": -0.002898550724637655
+            },
+            "trayectoria": {
+              "top1": 0.2101449275362319,
+              "caida": 0.002898550724637655
+            },
+            "lugar": {
+              "top1": 0.21159420289855072,
+              "caida": 0.0014492753623188415
+            },
+            "forma": {
+              "top1": 0.059420289855072465,
+              "caida": 0.15362318840579708
+            },
+            "orientacion": {
+              "top1": 0.13333333333333333,
+              "caida": 0.07971014492753623
+            }
+          }
+        },
+        "igual_que_la_pagina": 0.978
+      },
+      "A": {
+        "webcam": {
+          "top1": 0.228,
+          "diferencia": 0.020000000000000018,
+          "diferencia_por_persona": {
+            "propio-p1": -0.00740740740740739,
+            "propio-p2": 0.05217391304347829
+          },
+          "prueba_por_celdas": {
+            "celdas": 50,
+            "celdas_que_mejoran": 9,
+            "celdas_que_empeoran": 2,
+            "diferencia_media": 0.019999999999999997,
+            "p": 0.35724642753572466
+          },
+          "mcnemar_solo_informativo": {
+            "mejoran": 17,
+            "empeoran": 7,
+            "p": 0.06391465663909912
+          }
+        },
+        "uaemex": {
+          "por_persona": {
+            "uaemex-01": 0.4344262295081967,
+            "uaemex-02": 0.21370967741935484,
+            "uaemex-03": 0.36475409836065575,
+            "uaemex-04": 0.3836734693877551,
+            "uaemex-05": 0.4279835390946502,
+            "uaemex-06": 0.4444444444444444
+          },
+          "top1_medio": 0.3781652430358428,
+          "diferencia": -0.027273147291355215
+        },
+        "importancia_webcam": {
+          "propio-p1": {
+            "top1": 0.1962962962962963,
+            "movimiento": {
+              "top1": 0.19382716049382717,
+              "caida": 0.00246913580246913
+            },
+            "trayectoria": {
+              "top1": 0.1839506172839506,
+              "caida": 0.012345679012345706
+            },
+            "lugar": {
+              "top1": 0.1851851851851852,
+              "caida": 0.0111111111111111
+            },
+            "forma": {
+              "top1": 0.07901234567901234,
+              "caida": 0.11728395061728396
+            },
+            "orientacion": {
+              "top1": 0.13827160493827162,
+              "caida": 0.05802469135802468
+            }
+          },
+          "propio-p2": {
+            "top1": 0.26521739130434785,
+            "movimiento": {
+              "top1": 0.25942028985507243,
+              "caida": 0.005797101449275421
+            },
+            "trayectoria": {
+              "top1": 0.22028985507246376,
+              "caida": 0.044927536231884085
+            },
+            "lugar": {
+              "top1": 0.22318840579710145,
+              "caida": 0.0420289855072464
+            },
+            "forma": {
+              "top1": 0.07971014492753624,
+              "caida": 0.1855072463768116
+            },
+            "orientacion": {
+              "top1": 0.1608695652173913,
+              "caida": 0.10434782608695656
+            }
+          }
+        },
+        "pasa": false
+      },
+      "B": {
+        "webcam": {
+          "top1": 0.22,
+          "diferencia": 0.01200000000000001,
+          "diferencia_por_persona": {
+            "propio-p1": -0.0037037037037036813,
+            "propio-p2": 0.03043478260869567
+          },
+          "prueba_por_celdas": {
+            "celdas": 50,
+            "celdas_que_mejoran": 6,
+            "celdas_que_empeoran": 5,
+            "diferencia_media": 0.01199999999999999,
+            "p": 0.6586934130658694
+          },
+          "mcnemar_solo_informativo": {
+            "mejoran": 13,
+            "empeoran": 7,
+            "p": 0.26317596435546875
+          }
+        },
+        "uaemex": {
+          "por_persona": {
+            "uaemex-01": 0.4180327868852459,
+            "uaemex-02": 0.22983870967741934,
+            "uaemex-03": 0.4057377049180328,
+            "uaemex-04": 0.3877551020408163,
+            "uaemex-05": 0.448559670781893,
+            "uaemex-06": 0.4279835390946502
+          },
+          "top1_medio": 0.3863179188996763,
+          "diferencia": -0.019120471427521712
+        },
+        "importancia_webcam": {
+          "propio-p1": {
+            "top1": 0.2,
+            "movimiento": {
+              "top1": 0.1962962962962963,
+              "caida": 0.003703703703703709
+            },
+            "trayectoria": {
+              "top1": 0.1876543209876543,
+              "caida": 0.012345679012345706
+            },
+            "lugar": {
+              "top1": 0.19012345679012346,
+              "caida": 0.009876543209876548
+            },
+            "forma": {
+              "top1": 0.06790123456790123,
+              "caida": 0.13209876543209878
+            },
+            "orientacion": {
+              "top1": 0.1333333333333333,
+              "caida": 0.06666666666666671
+            }
+          },
+          "propio-p2": {
+            "top1": 0.24347826086956523,
+            "movimiento": {
+              "top1": 0.24347826086956523,
+              "caida": 0.0
+            },
+            "trayectoria": {
+              "top1": 0.22028985507246376,
+              "caida": 0.023188405797101463
+            },
+            "lugar": {
+              "top1": 0.22173913043478258,
+              "caida": 0.02173913043478265
+            },
+            "forma": {
+              "top1": 0.06376811594202898,
+              "caida": 0.17971014492753623
+            },
+            "orientacion": {
+              "top1": 0.15652173913043477,
+              "caida": 0.08695652173913046
+            }
+          }
+        },
+        "pasa": false
+      }
+    },
+    "pendiente_ab": false,
+    "ganadora": null
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

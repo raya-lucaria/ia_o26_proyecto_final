@@ -1,0 +1,307 @@
+{
+  "experimento": "P5 «no sé»: cobertura contra exactitud, calibración y señas desconocidas",
+  "datos": [
+    "datos/secuencias_uaemex.npz"
+  ],
+  "sin_calibrar": {
+    "ece": 0.36697098676731443,
+    "curva": [
+      {
+        "umbral": 0.0,
+        "cobertura": 1.0,
+        "exactitud": 0.1464968152866242
+      },
+      {
+        "umbral": 0.05,
+        "cobertura": 1.0,
+        "exactitud": 0.1464968152866242
+      },
+      {
+        "umbral": 0.1,
+        "cobertura": 1.0,
+        "exactitud": 0.1464968152866242
+      },
+      {
+        "umbral": 0.15,
+        "cobertura": 0.9913557779799818,
+        "exactitud": 0.14777420835245525
+      },
+      {
+        "umbral": 0.2,
+        "cobertura": 0.9454049135577798,
+        "exactitud": 0.15158806544754572
+      },
+      {
+        "umbral": 0.25,
+        "cobertura": 0.8726114649681529,
+        "exactitud": 0.15901981230448384
+      },
+      {
+        "umbral": 0.3,
+        "cobertura": 0.7911737943585078,
+        "exactitud": 0.16733755031627373
+      },
+      {
+        "umbral": 0.35,
+        "cobertura": 0.6988171064604186,
+        "exactitud": 0.17317708333333334
+      },
+      {
+        "umbral": 0.4,
+        "cobertura": 0.6091901728844404,
+        "exactitud": 0.19044062733383121
+      },
+      {
+        "umbral": 0.45,
+        "cobertura": 0.5200181983621474,
+        "exactitud": 0.20297462817147857
+      },
+      {
+        "umbral": 0.5,
+        "cobertura": 0.454049135577798,
+        "exactitud": 0.22044088176352705
+      },
+      {
+        "umbral": 0.55,
+        "cobertura": 0.40172884440400364,
+        "exactitud": 0.23556058890147225
+      },
+      {
+        "umbral": 0.6,
+        "cobertura": 0.34121929026387626,
+        "exactitud": 0.25733333333333336
+      },
+      {
+        "umbral": 0.65,
+        "cobertura": 0.29572338489535943,
+        "exactitud": 0.2723076923076923
+      },
+      {
+        "umbral": 0.7,
+        "cobertura": 0.2443130118289354,
+        "exactitud": 0.3016759776536313
+      },
+      {
+        "umbral": 0.75,
+        "cobertura": 0.2051865332120109,
+        "exactitud": 0.3237250554323725
+      },
+      {
+        "umbral": 0.8,
+        "cobertura": 0.1583257506824386,
+        "exactitud": 0.3706896551724138
+      },
+      {
+        "umbral": 0.85,
+        "cobertura": 0.12374886260236578,
+        "exactitud": 0.40808823529411764
+      },
+      {
+        "umbral": 0.9,
+        "cobertura": 0.0832575068243858,
+        "exactitud": 0.45901639344262296
+      },
+      {
+        "umbral": 0.95,
+        "cobertura": 0.044585987261146494,
+        "exactitud": 0.5408163265306123
+      }
+    ],
+    "umbral_objetivo": null,
+    "umbral_exactitud_por_cobertura": {
+      "umbral": 0.0,
+      "cobertura": 1.0,
+      "exactitud": 0.1464968152866242
+    }
+  },
+  "calibrado": {
+    "ece": 0.029062260731707687,
+    "curva": [
+      {
+        "umbral": 0.0,
+        "cobertura": 1.0,
+        "exactitud": 0.1464968152866242
+      },
+      {
+        "umbral": 0.05,
+        "cobertura": 0.9444949954504095,
+        "exactitud": 0.15366088631984587
+      },
+      {
+        "umbral": 0.1,
+        "cobertura": 0.49954504094631486,
+        "exactitud": 0.20856102003642987
+      },
+      {
+        "umbral": 0.15,
+        "cobertura": 0.2443130118289354,
+        "exactitud": 0.30353817504655495
+      },
+      {
+        "umbral": 0.2,
+        "cobertura": 0.1278434940855323,
+        "exactitud": 0.4412811387900356
+      },
+      {
+        "umbral": 0.25,
+        "cobertura": 0.07097361237488627,
+        "exactitud": 0.532051282051282
+      },
+      {
+        "umbral": 0.3,
+        "cobertura": 0.040036396724294813,
+        "exactitud": 0.5795454545454546
+      },
+      {
+        "umbral": 0.35,
+        "cobertura": 0.02183803457688808,
+        "exactitud": 0.7291666666666666
+      },
+      {
+        "umbral": 0.4,
+        "cobertura": 0.015013648771610554,
+        "exactitud": 0.7575757575757576
+      },
+      {
+        "umbral": 0.45,
+        "cobertura": 0.010464058234758872,
+        "exactitud": 0.8260869565217391
+      },
+      {
+        "umbral": 0.5,
+        "cobertura": 0.006824385805277525,
+        "exactitud": 0.9333333333333333
+      },
+      {
+        "umbral": 0.55,
+        "cobertura": 0.003639672429481347,
+        "exactitud": 1.0
+      },
+      {
+        "umbral": 0.6,
+        "cobertura": 0.0031847133757961785,
+        "exactitud": 1.0
+      },
+      {
+        "umbral": 0.65,
+        "cobertura": 0.001364877161055505,
+        "exactitud": 1.0
+      },
+      {
+        "umbral": 0.7,
+        "cobertura": 0.0009099181073703367,
+        "exactitud": 1.0
+      },
+      {
+        "umbral": 0.75,
+        "cobertura": 0.00045495905368516835,
+        "exactitud": 1.0
+      },
+      {
+        "umbral": 0.8,
+        "cobertura": 0.00045495905368516835,
+        "exactitud": 1.0
+      },
+      {
+        "umbral": 0.85,
+        "cobertura": 0.0,
+        "exactitud": null
+      },
+      {
+        "umbral": 0.9,
+        "cobertura": 0.0,
+        "exactitud": null
+      },
+      {
+        "umbral": 0.95,
+        "cobertura": 0.0,
+        "exactitud": null
+      }
+    ],
+    "umbral_objetivo": null,
+    "umbral_exactitud_por_cobertura": {
+      "umbral": 0.0,
+      "cobertura": 1.0,
+      "exactitud": 0.1464968152866242
+    },
+    "temperatura_por_persona": {
+      "uaemex-01": 2.620478929024878,
+      "uaemex-02": 2.4709824186769938,
+      "uaemex-03": 2.620478929024878,
+      "uaemex-04": 2.4709824186769938,
+      "uaemex-05": 2.620478929024878,
+      "uaemex-06": 2.620478929024878,
+      "uaemex-07": 2.4709824186769938,
+      "uaemex-08": 2.620478929024878,
+      "uaemex-09": 2.620478929024878
+    }
+  },
+  "temperatura_final": 2.4709824186769938,
+  "umbral_elegido": {
+    "umbral": 0.0,
+    "cobertura": 1.0,
+    "exactitud": 0.1464968152866242
+  },
+  "criterio": "menor umbral con exactitud de lo respondido >= 0.9 y cobertura >= 0.2; si ninguno, el que maximiza exactitud × cobertura (curva calibrada)",
+  "senas_desconocidas": {
+    "glosas_desconocidas": [
+      "ABRAZAR",
+      "ABRIL",
+      "ABUELA",
+      "ABUELO",
+      "ADIOS",
+      "ADULTO",
+      "AEROPUERTO",
+      "AGOSTO",
+      "ASUSTAR",
+      "AYUDAR",
+      "AÑO",
+      "BIGOTE",
+      "BRAZO",
+      "BUENOS-DIAS",
+      "CASA",
+      "CIEGO",
+      "CIRCO",
+      "CLASE",
+      "COMER",
+      "DOMINGO",
+      "ESCALERAS",
+      "ESCUELA",
+      "ESPOSO",
+      "FAMILIA",
+      "GUANAJUATO",
+      "HACER",
+      "HIDALGO",
+      "HOMBRE",
+      "HOSPITAL",
+      "HOTEL",
+      "JALISCO",
+      "LEER",
+      "MEJILLA",
+      "MIERCOLES",
+      "MOTO",
+      "NADIE",
+      "NIÑO",
+      "NOSOTRAS",
+      "NUEVO-LEON",
+      "ORDENAR",
+      "POR-FAVOR",
+      "PRIMA",
+      "QUINTANA-ROO",
+      "RESTAURANTE",
+      "SABADO",
+      "SACAPUNTAS",
+      "SERVILLETA",
+      "TAMAULIPAS",
+      "ZACATECAS"
+    ],
+    "auroc_conocidas_vs_desconocidas": 0.5661047827001999,
+    "umbral": 0.0,
+    "rechazo_desconocidas": 0.0,
+    "rechazo_conocidas": 0.0
+  },
+  "entorno": {
+    "python": "3.14.5",
+    "numpy": "2.5.5"
+  }
+}

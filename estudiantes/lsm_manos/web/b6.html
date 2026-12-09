@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Captura de diagnóstico B6</title>
+<body>
+<h1>Captura para comparar los cortes</h1>
+<p>Se guardan puntos y tiempos, sin video. Haz únicamente las señas que conozcas.
+Antes de iniciar y antes de terminar cada intento, deja las manos abajo durante dos segundos.
+Mantén manos y torso visibles. No se adapta la red.</p>
+<label>Alias <input id="alias" value="p1" pattern="[a-zA-Z0-9_-]+"></label>
+<fieldset><legend>Observación de límites (opcional)</legend>
+<label><input id="observada" type="checkbox"> Otra persona observará y marcará las señas</label>
+<label>Alias del observador (sin nombre real) <input id="observador" placeholder="obs1" pattern="[a-zA-Z0-9_-]+"></label>
+<p>El observador pulsa al empezar y al acabar cada seña, en el orden indicado.
+Las marcas tienen el retraso humano de pulsar: no son límites exactos ni automáticos.
+Si estás solo, deja esta opción apagada; la captura quedará sin límites observados.</p>
+</fieldset>
+<button id="camara">Encender cámara</button>
+<p id="estado" role="status">Cámara apagada.</p>
+<video id="video" autoplay muted playsinline width="640" style="max-width:100%"></video>
+<canvas id="puntos" hidden></canvas>
+<p id="objetivo"></p>
+<button id="inicio" disabled>Iniciar intento</button>
+<button id="fin" disabled>Terminar intento</button>
+<p id="marca-objetivo" role="status">Sin observación activada.</p>
+<button id="marcar" disabled>Marcar límite observado</button>
+<button id="anular-marca" disabled>Anular última marca</button>
+<p id="calidad" role="status"></p>
+<button id="descargar" disabled>Descargar puntos (.json)</button>
+<p>Completa 15 intentos individuales y luego cinco parejas. No repitas un intento porque haya salido mal.
+Descarga antes de cerrar esta pestaña. Este archivo sirve para evaluar cortes, no se importa al entrenamiento.</p>
+<script type="module" src="./b6.js"></script>
+</body></html>

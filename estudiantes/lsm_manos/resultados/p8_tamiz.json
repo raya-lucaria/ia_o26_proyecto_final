@@ -1,0 +1,24 @@
+{
+  "experimento": "P8 tamiz de detección de manos en UAEMex (200 señas al azar de las personas 01-09)",
+  "resultados": {
+    "imagen": {
+      "cuadros": 2592,
+      "sin_mano": 0.16087962962962962,
+      "dos_manos": 0.45177469135802467
+    },
+    "video": {
+      "cuadros": 2592,
+      "sin_mano": 0.16473765432098766,
+      "dos_manos": 0.4212962962962963
+    },
+    "recortes": {
+      "cuadros": 2592,
+      "sin_mano": 0.044753086419753084,
+      "dos_manos": 0.7426697530864198
+    }
+  },
+  "entorno": {
+    "python": "3.14.5",
+    "numpy": "2.5.5"
+  }
+}

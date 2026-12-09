@@ -1,0 +1,228 @@
+{
+ "que_es": "N9: lo que debería salir de cada frase de desarrollo (MAYÚSCULAS = la glosa del sentido de la palabra; «palabra?» = no hay seña y se deletrea). Mismas reglas que las reservadas: las palabras vacías se quitan, «mi/mis» es YO y «tu/tus/usted» es TU.",
+ "esperado": {
+  "Hola, ¿cómo estás?": [
+   "hola?",
+   "COMO-PREGUNTA",
+   "ESTAR"
+  ],
+  "Buenos días, maestra.": [
+   "BUENOS-DIAS",
+   "MAESTRO"
+  ],
+  "Me llamo Ana y soy sorda.": [
+   "me?",
+   "llamo?",
+   "ana?",
+   "soy?",
+   "SORDO"
+  ],
+  "¿Cómo te llamas?": [
+   "COMO-PREGUNTA",
+   "te?",
+   "llamas?"
+  ],
+  "Mucho gusto en conocerte.": [
+   "mucho?",
+   "gusto?",
+   "conocerte?"
+  ],
+  "Mi hermano tiene diez años.": [
+   "YO",
+   "HERMANO",
+   "tiene?",
+   "diez?",
+   "AÑO"
+  ],
+  "Mis papás trabajan en una tienda.": [
+   "YO",
+   "PAPA",
+   "trabajan?",
+   "tienda?"
+  ],
+  "Vivo con mi abuela y mis tíos.": [
+   "vivo?",
+   "con?",
+   "YO",
+   "ABUELA",
+   "YO",
+   "TIO"
+  ],
+  "¿Dónde está el baño?": [
+   "dónde?",
+   "ESTAR",
+   "BAÑO"
+  ],
+  "Tengo hambre, vamos a comer.": [
+   "tengo?",
+   "hambre?",
+   "vamos?",
+   "COMER"
+  ],
+  "Ayer comimos tacos con mi familia.": [
+   "AYER",
+   "COMER",
+   "tacos?",
+   "con?",
+   "YO",
+   "FAMILIA"
+  ],
+  "¿Quieres agua o café?": [
+   "quieres?",
+   "AGUA",
+   "CAFE"
+  ],
+  "Hoy es lunes y mañana es martes.": [
+   "hoy?",
+   "LUNES",
+   "mañana?",
+   "MARTES"
+  ],
+  "El sábado vamos a la playa.": [
+   "SABADO",
+   "vamos?",
+   "playa?"
+  ],
+  "Mi cumpleaños es en marzo.": [
+   "YO",
+   "cumpleaños?",
+   "MARZO"
+  ],
+  "¿Qué hora es?": [
+   "qué?",
+   "HORA"
+  ],
+  "Llego tarde a la escuela.": [
+   "llego?",
+   "tarde?",
+   "ESCUELA"
+  ],
+  "Estoy muy cansado, quiero dormir.": [
+   "ESTAR",
+   "muy?",
+   "CANSADO",
+   "quiero?",
+   "DORMIR"
+  ],
+  "Gracias por tu ayuda.": [
+   "GRACIAS",
+   "por?",
+   "TU",
+   "AYUDAR"
+  ],
+  "Por favor, habla más despacio.": [
+   "POR-FAVOR",
+   "habla?",
+   "más?",
+   "despacio?"
+  ],
+  "No entiendo, ¿puedes repetir?": [
+   "no?",
+   "entiendo?",
+   "puedes?",
+   "repetir?"
+  ],
+  "Mi perro es grande y bonito.": [
+   "YO",
+   "perro?",
+   "grande?",
+   "BONITO"
+  ],
+  "Hace mucho calor hoy.": [
+   "hace?",
+   "mucho?",
+   "CALOR",
+   "hoy?"
+  ],
+  "Está lloviendo, lleva tu paraguas.": [
+   "ESTAR",
+   "lloviendo?",
+   "lleva?",
+   "TU",
+   "paraguas?"
+  ],
+  "Me duele la cabeza.": [
+   "me?",
+   "duele?",
+   "CABEZA"
+  ],
+  "Necesito ir al doctor.": [
+   "necesito?",
+   "ir?",
+   "DOCTOR"
+  ],
+  "Mi mamá está en el hospital.": [
+   "YO",
+   "MAMA",
+   "ESTAR",
+   "HOSPITAL"
+  ],
+  "¿Cuánto cuesta el pan?": [
+   "cuánto?",
+   "cuesta?",
+   "pan?"
+  ],
+  "Compramos fruta en el mercado.": [
+   "compramos?",
+   "fruta?",
+   "MERCADO"
+  ],
+  "Los niños juegan en el parque.": [
+   "NIÑO",
+   "JUGAR",
+   "parque?"
+  ],
+  "Mi papá maneja un camión.": [
+   "YO",
+   "PAPA",
+   "maneja?",
+   "AUTOBUS"
+  ],
+  "Estudio inglés en la universidad.": [
+   "estudio?",
+   "inglés?",
+   "universidad?"
+  ],
+  "Te quiero mucho, mamá.": [
+   "te?",
+   "AMAR",
+   "mucho?",
+   "MAMA"
+  ],
+  "Nos vemos el viernes.": [
+   "NOS-VEMOS",
+   "VIERNES"
+  ],
+  "Buenas noches, que descanses.": [
+   "BUENAS-NOCHES",
+   "descanses?"
+  ],
+  "¿Tienes hermanos?": [
+   "tienes?",
+   "HERMANO"
+  ],
+  "Mi casa es pequeña pero bonita.": [
+   "YO",
+   "CASA",
+   "pequeña?",
+   "pero?",
+   "BONITO"
+  ],
+  "Ella es mi mejor amiga.": [
+   "ELLA",
+   "YO",
+   "mejor?",
+   "amiga?"
+  ],
+  "Estoy feliz porque es domingo.": [
+   "ESTAR",
+   "feliz?",
+   "porque?",
+   "DOMINGO"
+  ],
+  "Adiós, hasta luego.": [
+   "ADIOS",
+   "NOS-VEMOS"
+  ]
+ }
+}

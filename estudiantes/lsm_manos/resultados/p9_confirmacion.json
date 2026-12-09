@@ -1,0 +1,2804 @@
+{
+  "seleccion": {
+    "pliegues": [
+      "uaemex-01",
+      "uaemex-02",
+      "uaemex-03",
+      "uaemex-04",
+      "uaemex-05",
+      "uaemex-06"
+    ],
+    "solo_entrenan": [
+      "uaemex-07",
+      "uaemex-08",
+      "uaemex-09"
+    ],
+    "nunca_cargadas": [
+      "uaemex-10",
+      "uaemex-11"
+    ],
+    "regla": "(escrita antes de ver las combinaciones):\n1. La base es lo más simple que ganó: la familia datos (P8 entrenado con las\n   3 extracciones). Una variante que agrega otra familia la reemplaza solo si,\n   contra ella y pareada por persona, sube el top-1 medio al menos MEJORA_MINIMA\n   y mejoran al menos 4 de 6 personas; entre las que pasan, la de mayor top-1.\n2. Probar promediando las 3 extracciones obliga a buscar manos en recortes en\n   camara.js; se elige solo si supera a la misma variante probada en la normal\n   por al menos MEJORA_MINIMA_RECORTES en top-1 medio.",
+    "mejora_minima": 0.005,
+    "mejora_minima_recortes": 0.01,
+    "variantes": {
+      "p8_referencia": {
+        "pesos": [
+          [
+            "p8:geo_apagar_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:lineal_aumento",
+            "normal",
+            0.5
+          ]
+        ],
+        "resumen": {
+          "top1": 0.3085101975973943,
+          "top5": 0.5342246300212747,
+          "f1_macro": 0.24288403467207673
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.38934426229508196,
+            "top5": 0.610655737704918,
+            "f1_macro": 0.31824746291959405
+          },
+          "uaemex-02": {
+            "top1": 0.1774193548387097,
+            "top5": 0.3709677419354839,
+            "f1_macro": 0.12305107526881719
+          },
+          "uaemex-03": {
+            "top1": 0.3442622950819672,
+            "top5": 0.5737704918032787,
+            "f1_macro": 0.2811008052919183
+          },
+          "uaemex-04": {
+            "top1": 0.2857142857142857,
+            "top5": 0.5306122448979592,
+            "f1_macro": 0.21421768707482994
+          },
+          "uaemex-05": {
+            "top1": 0.29218106995884774,
+            "top5": 0.5596707818930041,
+            "f1_macro": 0.2212946632699719
+          },
+          "uaemex-06": {
+            "top1": 0.36213991769547327,
+            "top5": 0.5596707818930041,
+            "f1_macro": 0.299392514207329
+          }
+        }
+      },
+      "datos_promedio_3": {
+        "pesos": [
+          [
+            "tres_p8gru_s0",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s0",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s0",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s1",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s1",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s1",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s2",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s2",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_s2",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.16666666666666666
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.16666666666666666
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.16666666666666666
+          ]
+        ],
+        "resumen": {
+          "top1": 0.37681270122697635,
+          "top5": 0.6250704776016122,
+          "f1_macro": 0.30308095615540515
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.4139344262295082,
+            "top5": 0.7090163934426229,
+            "f1_macro": 0.3389599471566684
+          },
+          "uaemex-02": {
+            "top1": 0.2056451612903226,
+            "top5": 0.3870967741935484,
+            "f1_macro": 0.14508768561187915
+          },
+          "uaemex-03": {
+            "top1": 0.4057377049180328,
+            "top5": 0.6721311475409836,
+            "f1_macro": 0.33390135174000574
+          },
+          "uaemex-04": {
+            "top1": 0.3795918367346939,
+            "top5": 0.6653061224489796,
+            "f1_macro": 0.2998639455782313
+          },
+          "uaemex-05": {
+            "top1": 0.4279835390946502,
+            "top5": 0.6748971193415638,
+            "f1_macro": 0.347599451303155
+          },
+          "uaemex-06": {
+            "top1": 0.4279835390946502,
+            "top5": 0.6419753086419753,
+            "f1_macro": 0.35307335554249136
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.06830250362958205,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.09084584758033759,
+          "diferencias_top1": {
+            "uaemex-01": 0.0246,
+            "uaemex-02": 0.0282,
+            "uaemex-03": 0.0615,
+            "uaemex-04": 0.0939,
+            "uaemex-05": 0.1358,
+            "uaemex-06": 0.0658
+          }
+        }
+      },
+      "datos+aum_0.5_promedio_3": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s0",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s0",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s1",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s1",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s2",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_s2",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "recortes",
+            0.027777777777777776
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "filtrada",
+            0.027777777777777776
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.16666666666666666
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.16666666666666666
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.16666666666666666
+          ]
+        ],
+        "resumen": {
+          "top1": 0.37618497624614733,
+          "top5": 0.6393239527869872,
+          "f1_macro": 0.3057636804513661
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.4262295081967213,
+            "top5": 0.7213114754098361,
+            "f1_macro": 0.34940100882723835
+          },
+          "uaemex-02": {
+            "top1": 0.18951612903225806,
+            "top5": 0.41935483870967744,
+            "f1_macro": 0.13410138248847925
+          },
+          "uaemex-03": {
+            "top1": 0.38114754098360654,
+            "top5": 0.6598360655737705,
+            "f1_macro": 0.31668823698590737
+          },
+          "uaemex-04": {
+            "top1": 0.3836734693877551,
+            "top5": 0.6938775510204082,
+            "f1_macro": 0.3071525753158406
+          },
+          "uaemex-05": {
+            "top1": 0.448559670781893,
+            "top5": 0.6707818930041153,
+            "f1_macro": 0.36907701352145794
+          },
+          "uaemex-06": {
+            "top1": 0.4279835390946502,
+            "top5": 0.6707818930041153,
+            "f1_macro": 0.358161865569273
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.06767477864875311,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.10509932276571247,
+          "diferencias_top1": {
+            "uaemex-01": 0.0369,
+            "uaemex-02": 0.0121,
+            "uaemex-03": 0.0369,
+            "uaemex-04": 0.098,
+            "uaemex-05": 0.1564,
+            "uaemex-06": 0.0658
+          }
+        }
+      },
+      "datos+aum_0.7_promedio_3": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s0",
+            "recortes",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s0",
+            "filtrada",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s1",
+            "recortes",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s1",
+            "filtrada",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s2",
+            "recortes",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_s2",
+            "filtrada",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "recortes",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "filtrada",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "recortes",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "filtrada",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "recortes",
+            0.03888888888888889
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "filtrada",
+            0.03888888888888889
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.09999999999999999
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.09999999999999999
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.09999999999999999
+          ]
+        ],
+        "resumen": {
+          "top1": 0.39862694364490675,
+          "top5": 0.6447801816167075,
+          "f1_macro": 0.3294307193274131
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.45491803278688525,
+            "top5": 0.75,
+            "f1_macro": 0.37806756085444604
+          },
+          "uaemex-02": {
+            "top1": 0.22580645161290322,
+            "top5": 0.42338709677419356,
+            "f1_macro": 0.16858038914490525
+          },
+          "uaemex-03": {
+            "top1": 0.4016393442622951,
+            "top5": 0.6721311475409836,
+            "f1_macro": 0.3443346190935391
+          },
+          "uaemex-04": {
+            "top1": 0.40816326530612246,
+            "top5": 0.6857142857142857,
+            "f1_macro": 0.325578231292517
+          },
+          "uaemex-05": {
+            "top1": 0.45267489711934156,
+            "top5": 0.6666666666666666,
+            "f1_macro": 0.3744268077601411
+          },
+          "uaemex-06": {
+            "top1": 0.448559670781893,
+            "top5": 0.6707818930041153,
+            "f1_macro": 0.38559670781893
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.0901167460475125,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.1105555515954328,
+          "diferencias_top1": {
+            "uaemex-01": 0.0656,
+            "uaemex-02": 0.0484,
+            "uaemex-03": 0.0574,
+            "uaemex-04": 0.1224,
+            "uaemex-05": 0.1605,
+            "uaemex-06": 0.0864
+          }
+        }
+      },
+      "datos+tcn_tercios_promedio_3": {
+        "pesos": [
+          [
+            "tres_p8gru_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_tcn_s0",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.1111111111111111
+          ]
+        ],
+        "resumen": {
+          "top1": 0.39247641091808955,
+          "top5": 0.6597198206113242,
+          "f1_macro": 0.3203655051167994
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.430327868852459,
+            "top5": 0.75,
+            "f1_macro": 0.35467032967032963
+          },
+          "uaemex-02": {
+            "top1": 0.2217741935483871,
+            "top5": 0.4637096774193548,
+            "f1_macro": 0.16068548387096773
+          },
+          "uaemex-03": {
+            "top1": 0.3975409836065574,
+            "top5": 0.6885245901639344,
+            "f1_macro": 0.32856568857051016
+          },
+          "uaemex-04": {
+            "top1": 0.4163265306122449,
+            "top5": 0.6857142857142857,
+            "f1_macro": 0.3321088435374149
+          },
+          "uaemex-05": {
+            "top1": 0.4609053497942387,
+            "top5": 0.6954732510288066,
+            "f1_macro": 0.38463648834019204
+          },
+          "uaemex-06": {
+            "top1": 0.4279835390946502,
+            "top5": 0.6748971193415638,
+            "f1_macro": 0.36152619671138186
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.08396621332069527,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.12549519059004957,
+          "diferencias_top1": {
+            "uaemex-01": 0.041,
+            "uaemex-02": 0.0444,
+            "uaemex-03": 0.0533,
+            "uaemex-04": 0.1306,
+            "uaemex-05": 0.1687,
+            "uaemex-06": 0.0658
+          }
+        }
+      },
+      "datos+aum+tcn_tercios_promedio_3": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_tcn_s0",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.1111111111111111
+          ]
+        ],
+        "resumen": {
+          "top1": 0.40543839032719803,
+          "top5": 0.652897606466272,
+          "f1_macro": 0.33477063060024265
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.45901639344262296,
+            "top5": 0.7213114754098361,
+            "f1_macro": 0.383179457154867
+          },
+          "uaemex-02": {
+            "top1": 0.23387096774193547,
+            "top5": 0.4637096774193548,
+            "f1_macro": 0.17225422427035328
+          },
+          "uaemex-03": {
+            "top1": 0.4016393442622951,
+            "top5": 0.680327868852459,
+            "f1_macro": 0.3400488927236123
+          },
+          "uaemex-04": {
+            "top1": 0.4204081632653061,
+            "top5": 0.6775510204081633,
+            "f1_macro": 0.3319144800777453
+          },
+          "uaemex-05": {
+            "top1": 0.4732510288065844,
+            "top5": 0.6995884773662552,
+            "f1_macro": 0.3959043699784441
+          },
+          "uaemex-06": {
+            "top1": 0.4444444444444444,
+            "top5": 0.6748971193415638,
+            "f1_macro": 0.3853223593964335
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.0969281927298038,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.11867297644499736,
+          "diferencias_top1": {
+            "uaemex-01": 0.0697,
+            "uaemex-02": 0.0565,
+            "uaemex-03": 0.0574,
+            "uaemex-04": 0.1347,
+            "uaemex-05": 0.1811,
+            "uaemex-06": 0.0823
+          }
+        }
+      },
+      "datos+aum12_promedio_3": {
+        "pesos": [
+          [
+            "tres_p8gru_s0",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s0",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s0",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s1",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s1",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s1",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s2",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s2",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_s2",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s0",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s0",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s1",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s1",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s2",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_s2",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "recortes",
+            0.013888888888888888
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "filtrada",
+            0.013888888888888888
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.16666666666666666
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.16666666666666666
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.16666666666666666
+          ]
+        ],
+        "resumen": {
+          "top1": 0.38916604400213056,
+          "top5": 0.6366773079976671,
+          "f1_macro": 0.31361483948947894
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.4385245901639344,
+            "top5": 0.7459016393442623,
+            "f1_macro": 0.35655737704918034
+          },
+          "uaemex-02": {
+            "top1": 0.18951612903225806,
+            "top5": 0.3951612903225806,
+            "f1_macro": 0.1321844598054275
+          },
+          "uaemex-03": {
+            "top1": 0.4016393442622951,
+            "top5": 0.680327868852459,
+            "f1_macro": 0.3337647397181478
+          },
+          "uaemex-04": {
+            "top1": 0.40408163265306124,
+            "top5": 0.6612244897959184,
+            "f1_macro": 0.3216326530612244
+          },
+          "uaemex-05": {
+            "top1": 0.448559670781893,
+            "top5": 0.6831275720164609,
+            "f1_macro": 0.36515775034293546
+          },
+          "uaemex-06": {
+            "top1": 0.45267489711934156,
+            "top5": 0.654320987654321,
+            "f1_macro": 0.37239205695995814
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.0806558464047363,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.10245267797639239,
+          "diferencias_top1": {
+            "uaemex-01": 0.0492,
+            "uaemex-02": 0.0121,
+            "uaemex-03": 0.0574,
+            "uaemex-04": 0.1184,
+            "uaemex-05": 0.1564,
+            "uaemex-06": 0.0905
+          }
+        }
+      },
+      "datos_prueba_normal": {
+        "pesos": [
+          [
+            "tres_p8gru_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_p8gru_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_p8gru_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.5
+          ]
+        ],
+        "resumen": {
+          "top1": 0.3446196719194475,
+          "top5": 0.586644690650088,
+          "f1_macro": 0.27849951791338917
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.4016393442622951,
+            "top5": 0.6926229508196722,
+            "f1_macro": 0.3280835284933646
+          },
+          "uaemex-02": {
+            "top1": 0.2217741935483871,
+            "top5": 0.4435483870967742,
+            "f1_macro": 0.16769393241167432
+          },
+          "uaemex-03": {
+            "top1": 0.3319672131147541,
+            "top5": 0.610655737704918,
+            "f1_macro": 0.26024590163934425
+          },
+          "uaemex-04": {
+            "top1": 0.3510204081632653,
+            "top5": 0.5755102040816327,
+            "f1_macro": 0.27830903790087463
+          },
+          "uaemex-05": {
+            "top1": 0.36213991769547327,
+            "top5": 0.5720164609053497,
+            "f1_macro": 0.3003723300019596
+          },
+          "uaemex-06": {
+            "top1": 0.3991769547325103,
+            "top5": 0.6255144032921811,
+            "f1_macro": 0.33629237703311776
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.03610947432205326,
+          "personas_que_mejoran": 5,
+          "personas": 6,
+          "p_signos": 0.21875,
+          "p_wilcoxon": 0.09375,
+          "diferencia_top5_media": 0.05242006062881332,
+          "diferencias_top1": {
+            "uaemex-01": 0.0123,
+            "uaemex-02": 0.0444,
+            "uaemex-03": -0.0123,
+            "uaemex-04": 0.0653,
+            "uaemex-05": 0.07,
+            "uaemex-06": 0.037
+          }
+        }
+      },
+      "datos+aum_0.5_prueba_normal": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.5
+          ]
+        ],
+        "resumen": {
+          "top1": 0.3453859930546701,
+          "top5": 0.5962520998458424,
+          "f1_macro": 0.27781781925692667
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.4098360655737705,
+            "top5": 0.7049180327868853,
+            "f1_macro": 0.3335540142917192
+          },
+          "uaemex-02": {
+            "top1": 0.2056451612903226,
+            "top5": 0.43548387096774194,
+            "f1_macro": 0.1500768049155146
+          },
+          "uaemex-03": {
+            "top1": 0.3442622950819672,
+            "top5": 0.6147540983606558,
+            "f1_macro": 0.28538251366120215
+          },
+          "uaemex-04": {
+            "top1": 0.3224489795918367,
+            "top5": 0.5836734693877551,
+            "f1_macro": 0.2515646258503401
+          },
+          "uaemex-05": {
+            "top1": 0.3786008230452675,
+            "top5": 0.6049382716049383,
+            "f1_macro": 0.3087105624142661
+          },
+          "uaemex-06": {
+            "top1": 0.411522633744856,
+            "top5": 0.6337448559670782,
+            "f1_macro": 0.3376183944085179
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.036875795457275824,
+          "personas_que_mejoran": 5,
+          "personas": 6,
+          "p_signos": 0.0625,
+          "p_wilcoxon": 0.0625,
+          "diferencia_top5_media": 0.062027469824567756,
+          "diferencias_top1": {
+            "uaemex-01": 0.0205,
+            "uaemex-02": 0.0282,
+            "uaemex-03": 0.0,
+            "uaemex-04": 0.0367,
+            "uaemex-05": 0.0864,
+            "uaemex-06": 0.0494
+          }
+        }
+      },
+      "datos+aum_0.7_prueba_normal": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.11666666666666665
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.11666666666666665
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.11666666666666665
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.11666666666666665
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.11666666666666665
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.11666666666666665
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.3
+          ]
+        ],
+        "resumen": {
+          "top1": 0.3624212612862203,
+          "top5": 0.5982760963836736,
+          "f1_macro": 0.2966396835297879
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.45081967213114754,
+            "top5": 0.7172131147540983,
+            "f1_macro": 0.37185792349726776
+          },
+          "uaemex-02": {
+            "top1": 0.2217741935483871,
+            "top5": 0.43548387096774194,
+            "f1_macro": 0.16471774193548386
+          },
+          "uaemex-03": {
+            "top1": 0.3770491803278688,
+            "top5": 0.610655737704918,
+            "f1_macro": 0.3220083115213298
+          },
+          "uaemex-04": {
+            "top1": 0.32653061224489793,
+            "top5": 0.6040816326530613,
+            "f1_macro": 0.25690962099125364
+          },
+          "uaemex-05": {
+            "top1": 0.3662551440329218,
+            "top5": 0.5925925925925926,
+            "f1_macro": 0.3026063100137174
+          },
+          "uaemex-06": {
+            "top1": 0.43209876543209874,
+            "top5": 0.6296296296296297,
+            "f1_macro": 0.3617381932196747
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.05391106368882606,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.06405146636239896,
+          "diferencias_top1": {
+            "uaemex-01": 0.0615,
+            "uaemex-02": 0.0444,
+            "uaemex-03": 0.0328,
+            "uaemex-04": 0.0408,
+            "uaemex-05": 0.0741,
+            "uaemex-06": 0.07
+          }
+        }
+      },
+      "datos+tcn_tercios_prueba_normal": {
+        "pesos": [
+          [
+            "tres_p8gru_s0",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_p8gru_s1",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_p8gru_s2",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_tcn_s0",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_tcn_s1",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_tcn_s2",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.3333333333333333
+          ]
+        ],
+        "resumen": {
+          "top1": 0.35618245686786026,
+          "top5": 0.607792534897675,
+          "f1_macro": 0.29118712576025846
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.42213114754098363,
+            "top5": 0.7049180327868853,
+            "f1_macro": 0.34842896174863386
+          },
+          "uaemex-02": {
+            "top1": 0.24596774193548387,
+            "top5": 0.4596774193548387,
+            "f1_macro": 0.1890552995391705
+          },
+          "uaemex-03": {
+            "top1": 0.3319672131147541,
+            "top5": 0.6188524590163934,
+            "f1_macro": 0.2723750975800156
+          },
+          "uaemex-04": {
+            "top1": 0.3510204081632653,
+            "top5": 0.6081632653061224,
+            "f1_macro": 0.2828509585652442
+          },
+          "uaemex-05": {
+            "top1": 0.3662551440329218,
+            "top5": 0.6090534979423868,
+            "f1_macro": 0.30187471422039325
+          },
+          "uaemex-06": {
+            "top1": 0.41975308641975306,
+            "top5": 0.6460905349794238,
+            "f1_macro": 0.35253772290809327
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.04767225927046603,
+          "personas_que_mejoran": 5,
+          "personas": 6,
+          "p_signos": 0.21875,
+          "p_wilcoxon": 0.0625,
+          "diferencia_top5_media": 0.0735679048764004,
+          "diferencias_top1": {
+            "uaemex-01": 0.0328,
+            "uaemex-02": 0.0685,
+            "uaemex-03": -0.0123,
+            "uaemex-04": 0.0653,
+            "uaemex-05": 0.0741,
+            "uaemex-06": 0.0576
+          }
+        }
+      },
+      "datos+aum+tcn_tercios_prueba_normal": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.05555555555555555
+          ],
+          [
+            "tres_tcn_s0",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_tcn_s1",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_tcn_s2",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.3333333333333333
+          ]
+        ],
+        "resumen": {
+          "top1": 0.36101671751390274,
+          "top5": 0.6098500792268822,
+          "f1_macro": 0.2958555012718625
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.4344262295081967,
+            "top5": 0.7213114754098361,
+            "f1_macro": 0.3571756795117451
+          },
+          "uaemex-02": {
+            "top1": 0.23790322580645162,
+            "top5": 0.4596774193548387,
+            "f1_macro": 0.18382616487455197
+          },
+          "uaemex-03": {
+            "top1": 0.3524590163934426,
+            "top5": 0.6270491803278688,
+            "f1_macro": 0.2999357119897139
+          },
+          "uaemex-04": {
+            "top1": 0.3306122448979592,
+            "top5": 0.5959183673469388,
+            "f1_macro": 0.2631098153547133
+          },
+          "uaemex-05": {
+            "top1": 0.38271604938271603,
+            "top5": 0.6131687242798354,
+            "f1_macro": 0.31091514795218494
+          },
+          "uaemex-06": {
+            "top1": 0.4279835390946502,
+            "top5": 0.6419753086419753,
+            "f1_macro": 0.3601704879482657
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.052506519916508475,
+          "personas_que_mejoran": 6,
+          "personas": 6,
+          "p_signos": 0.03125,
+          "p_wilcoxon": 0.03125,
+          "diferencia_top5_media": 0.07562544920560751,
+          "diferencias_top1": {
+            "uaemex-01": 0.0451,
+            "uaemex-02": 0.0605,
+            "uaemex-03": 0.0082,
+            "uaemex-04": 0.0449,
+            "uaemex-05": 0.0905,
+            "uaemex-06": 0.0658
+          }
+        }
+      },
+      "datos+aum12_prueba_normal": {
+        "pesos": [
+          [
+            "tres_p8gru_s0",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_p8gru_s1",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_p8gru_s2",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_p8gru_inv_s0",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_p8gru_inv_s1",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_p8gru_inv_s2",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.041666666666666664
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.5
+          ]
+        ],
+        "resumen": {
+          "top1": 0.3528609150036113,
+          "top5": 0.6002703720151167,
+          "f1_macro": 0.28506990830746853
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.4139344262295082,
+            "top5": 0.7090163934426229,
+            "f1_macro": 0.3331967213114754
+          },
+          "uaemex-02": {
+            "top1": 0.21370967741935484,
+            "top5": 0.4596774193548387,
+            "f1_macro": 0.16130952380952382
+          },
+          "uaemex-03": {
+            "top1": 0.3442622950819672,
+            "top5": 0.6065573770491803,
+            "f1_macro": 0.28149308903889425
+          },
+          "uaemex-04": {
+            "top1": 0.3510204081632653,
+            "top5": 0.5959183673469388,
+            "f1_macro": 0.27430515063168126
+          },
+          "uaemex-05": {
+            "top1": 0.37037037037037035,
+            "top5": 0.6008230452674898,
+            "f1_macro": 0.30487948265726045
+          },
+          "uaemex-06": {
+            "top1": 0.42386831275720166,
+            "top5": 0.6296296296296297,
+            "f1_macro": 0.35523548239597624
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.04435071740621701,
+          "personas_que_mejoran": 5,
+          "personas": 6,
+          "p_signos": 0.0625,
+          "p_wilcoxon": 0.0625,
+          "diferencia_top5_media": 0.06604574199384203,
+          "diferencias_top1": {
+            "uaemex-01": 0.0246,
+            "uaemex-02": 0.0363,
+            "uaemex-03": 0.0,
+            "uaemex-04": 0.0653,
+            "uaemex-05": 0.0782,
+            "uaemex-06": 0.0617
+          }
+        }
+      }
+    },
+    "aplicacion_de_la_regla": {
+      "contra_base_datos_promedio_3": {
+        "datos+aum_0.7_promedio_3": {
+          "diferencia_top1_media": 0.02181424241793045,
+          "personas_que_mejoran": 5,
+          "personas": 6,
+          "p_signos": 0.21875,
+          "p_wilcoxon": 0.0625,
+          "diferencia_top5_media": 0.019709704015095208,
+          "diferencias_top1": {
+            "uaemex-01": 0.041,
+            "uaemex-02": 0.0202,
+            "uaemex-03": -0.0041,
+            "uaemex-04": 0.0286,
+            "uaemex-05": 0.0247,
+            "uaemex-06": 0.0206
+          }
+        },
+        "datos+tcn_tercios_promedio_3": {
+          "diferencia_top1_media": 0.01566370969111323,
+          "personas_que_mejoran": 4,
+          "personas": 6,
+          "p_signos": 0.375,
+          "p_wilcoxon": 0.125,
+          "diferencia_top5_media": 0.03464934300971198,
+          "diferencias_top1": {
+            "uaemex-01": 0.0164,
+            "uaemex-02": 0.0161,
+            "uaemex-03": -0.0082,
+            "uaemex-04": 0.0367,
+            "uaemex-05": 0.0329,
+            "uaemex-06": 0.0
+          }
+        },
+        "datos+aum+tcn_tercios_promedio_3": {
+          "diferencia_top1_media": 0.028625689100221757,
+          "personas_que_mejoran": 5,
+          "personas": 6,
+          "p_signos": 0.21875,
+          "p_wilcoxon": 0.0625,
+          "diferencia_top5_media": 0.027827128864659777,
+          "diferencias_top1": {
+            "uaemex-01": 0.0451,
+            "uaemex-02": 0.0282,
+            "uaemex-03": -0.0041,
+            "uaemex-04": 0.0408,
+            "uaemex-05": 0.0453,
+            "uaemex-06": 0.0165
+          }
+        },
+        "datos+aum12_promedio_3": {
+          "diferencia_top1_media": 0.01235334277515425,
+          "personas_que_mejoran": 4,
+          "personas": 6,
+          "p_signos": 0.6875,
+          "p_wilcoxon": 0.15625,
+          "diferencia_top5_media": 0.011606830396054793,
+          "diferencias_top1": {
+            "uaemex-01": 0.0246,
+            "uaemex-02": -0.0161,
+            "uaemex-03": -0.0041,
+            "uaemex-04": 0.0245,
+            "uaemex-05": 0.0206,
+            "uaemex-06": 0.0247
+          }
+        }
+      },
+      "promedio_3_contra_prueba_normal": {
+        "variante": "datos+aum+tcn_tercios_promedio_3",
+        "diferencia_top1_media": 0.044421672813295336,
+        "personas_que_mejoran": 5,
+        "personas": 6,
+        "p_signos": 0.21875,
+        "p_wilcoxon": 0.0625,
+        "diferencia_top5_media": 0.04304752723938985,
+        "diferencias_top1": {
+          "uaemex-01": 0.0246,
+          "uaemex-02": -0.004,
+          "uaemex-03": 0.0492,
+          "uaemex-04": 0.0898,
+          "uaemex-05": 0.0905,
+          "uaemex-06": 0.0165
+        }
+      }
+    }
+  },
+  "entorno": {
+    "python": "3.14.5",
+    "numpy": "2.5.5"
+  },
+  "candidato_congelado": {
+    "variante": "datos+aum+tcn_tercios_promedio_3",
+    "pesos": [
+      [
+        "tres_aumgru_s0",
+        "normal",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s0",
+        "recortes",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s0",
+        "filtrada",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s1",
+        "normal",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s1",
+        "recortes",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s1",
+        "filtrada",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s2",
+        "normal",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s2",
+        "recortes",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_s2",
+        "filtrada",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s0",
+        "normal",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s0",
+        "recortes",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s0",
+        "filtrada",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s1",
+        "normal",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s1",
+        "recortes",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s1",
+        "filtrada",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s2",
+        "normal",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s2",
+        "recortes",
+        0.018518518518518517
+      ],
+      [
+        "tres_aumgru_inv_s2",
+        "filtrada",
+        0.018518518518518517
+      ],
+      [
+        "tres_tcn_s0",
+        "normal",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s0",
+        "recortes",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s0",
+        "filtrada",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s1",
+        "normal",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s1",
+        "recortes",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s1",
+        "filtrada",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s2",
+        "normal",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s2",
+        "recortes",
+        0.037037037037037035
+      ],
+      [
+        "tres_tcn_s2",
+        "filtrada",
+        0.037037037037037035
+      ],
+      [
+        "tres_lineal",
+        "normal",
+        0.1111111111111111
+      ],
+      [
+        "tres_lineal",
+        "recortes",
+        0.1111111111111111
+      ],
+      [
+        "tres_lineal",
+        "filtrada",
+        0.1111111111111111
+      ]
+    ],
+    "miembros": {
+      "tres_aumgru_inv_s0": {
+        "tipo": "gru_aum",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 0,
+        "invertir": true,
+        "config": "ConfigP9(oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, aumentar=True, columnas_fuera=(), geometria=True, apagar=0.15, intensidad=1.0, invertir=True, semilla=0, reemplazo=0.8, modo_reemplazo='ambos', velocidad=(), espacial=0.0, suavizado=0.0, coseno=True, eta_final=0.02, caida_pesos=0.0, drop_entrada=0.0, drop_resumen=0.5, mixup=0.0, cutmix=0.0)"
+      },
+      "tres_aumgru_inv_s1": {
+        "tipo": "gru_aum",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 1,
+        "invertir": true,
+        "config": "ConfigP9(oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, aumentar=True, columnas_fuera=(), geometria=True, apagar=0.15, intensidad=1.0, invertir=True, semilla=1, reemplazo=0.8, modo_reemplazo='ambos', velocidad=(), espacial=0.0, suavizado=0.0, coseno=True, eta_final=0.02, caida_pesos=0.0, drop_entrada=0.0, drop_resumen=0.5, mixup=0.0, cutmix=0.0)"
+      },
+      "tres_aumgru_inv_s2": {
+        "tipo": "gru_aum",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 2,
+        "invertir": true,
+        "config": "ConfigP9(oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, aumentar=True, columnas_fuera=(), geometria=True, apagar=0.15, intensidad=1.0, invertir=True, semilla=2, reemplazo=0.8, modo_reemplazo='ambos', velocidad=(), espacial=0.0, suavizado=0.0, coseno=True, eta_final=0.02, caida_pesos=0.0, drop_entrada=0.0, drop_resumen=0.5, mixup=0.0, cutmix=0.0)"
+      },
+      "tres_aumgru_s0": {
+        "tipo": "gru_aum",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 0,
+        "invertir": false,
+        "config": "ConfigP9(oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, aumentar=True, columnas_fuera=(), geometria=True, apagar=0.15, intensidad=1.0, invertir=False, semilla=0, reemplazo=0.8, modo_reemplazo='ambos', velocidad=(), espacial=0.0, suavizado=0.0, coseno=True, eta_final=0.02, caida_pesos=0.0, drop_entrada=0.0, drop_resumen=0.5, mixup=0.0, cutmix=0.0)"
+      },
+      "tres_aumgru_s1": {
+        "tipo": "gru_aum",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 1,
+        "invertir": false,
+        "config": "ConfigP9(oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, aumentar=True, columnas_fuera=(), geometria=True, apagar=0.15, intensidad=1.0, invertir=False, semilla=1, reemplazo=0.8, modo_reemplazo='ambos', velocidad=(), espacial=0.0, suavizado=0.0, coseno=True, eta_final=0.02, caida_pesos=0.0, drop_entrada=0.0, drop_resumen=0.5, mixup=0.0, cutmix=0.0)"
+      },
+      "tres_aumgru_s2": {
+        "tipo": "gru_aum",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 2,
+        "invertir": false,
+        "config": "ConfigP9(oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, aumentar=True, columnas_fuera=(), geometria=True, apagar=0.15, intensidad=1.0, invertir=False, semilla=2, reemplazo=0.8, modo_reemplazo='ambos', velocidad=(), espacial=0.0, suavizado=0.0, coseno=True, eta_final=0.02, caida_pesos=0.0, drop_entrada=0.0, drop_resumen=0.5, mixup=0.0, cutmix=0.0)"
+      },
+      "tres_lineal": {
+        "tipo": "lineal",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 0,
+        "invertir": false,
+        "config": "ConfigLineal(geometria=True, tramos=(2, 3), lam_por_columna=0.3, copias_aumentadas=4, semilla=0)"
+      },
+      "tres_tcn_s0": {
+        "tipo": "tcn",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 0,
+        "invertir": false,
+        "config": "ConfigRed(arquitectura='tcn', oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, geometria=True, apagar=0.15, invertir=False, velocidad=False, abandono=0.5, suavizar=0.0, swa_desde=14, preentrenada='', semilla=0)"
+      },
+      "tres_tcn_s1": {
+        "tipo": "tcn",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 1,
+        "invertir": false,
+        "config": "ConfigRed(arquitectura='tcn', oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, geometria=True, apagar=0.15, invertir=False, velocidad=False, abandono=0.5, suavizar=0.0, swa_desde=14, preentrenada='', semilla=1)"
+      },
+      "tres_tcn_s2": {
+        "tipo": "tcn",
+        "entrenar": [
+          "normal",
+          "recortes",
+          "filtrada"
+        ],
+        "semilla": 2,
+        "invertir": false,
+        "config": "ConfigRed(arquitectura='tcn', oculta=128, epocas=20, lote=32, eta=0.002, mu=1e-05, geometria=True, apagar=0.15, invertir=False, velocidad=False, abandono=0.5, suavizar=0.0, swa_desde=14, preentrenada='', semilla=2)"
+      }
+    },
+    "congelado_antes_de_ver": [
+      "uaemex-07",
+      "uaemex-08",
+      "uaemex-09"
+    ],
+    "receta": "Entrenamiento: las secuencias de UAEMex de tres extracciones de las mismas fotos se juntan (normal = datos/secuencias_uaemex.npz; recortes = datos/secuencias_uaemex_recortes.npz; filtrada = la normal más las manos que solo hallaron los recortes con largo de palma |p9−p0| entre 0.5 y 1.6 veces la mediana de las palmas de la normal en esa seña). Miembros: (a) 6 GRU (oculta 128, geometría, apagar 0.15, aumento de P8, Adam η 2e-3 con decaimiento coseno hasta 0.02·η, μ 1e-5, lote 32, 20 épocas = los pasos de 60 con una extracción; aumento por reemplazo con probabilidad 0.8: de otra seña de la misma glosa y otra persona, la mano no dominante o el resto de la seña desde un corte en [4, 12]; abandono 0.5 del resumen [h_T; h̄]); semillas 0, 1, 2 hacia adelante y al revés. (b) 3 TCN (núcleo 3, dilataciones 1, 2, 4, 128 canales, ReLU, residuales; r = [media; máximo]; misma entrada y aumento de P8; abandono 0.5 en r; 20 épocas; SWA = promedio de los pesos al final de las épocas 14–19); semillas 0, 1, 2. (c) La cabeza lineal ridge de P8 (tramos 2 y 3, λ 0.3 por columna, 4 copias aumentadas, semilla 0). Pesos: 1/3 al bloque de GRU (1/18 cada una), 1/3 a las TCN (1/9 cada una), 1/3 a la lineal. Prueba: la seña se extrae de las 3 maneras, el ensamble corre en cada una y se promedian los logaritmos de las probabilidades con pesos 1/3 (= promediar logits).",
+    "congelado_en": "2026-11-29T16:36:54"
+  },
+  "confirmacion": {
+    "nota": "01_09 incluye los pliegues 01–06, que se usaron para seleccionar (optimista); 07_09 es la única estimación sin selección",
+    "criterio": "se adopta si en 07–09 el top-1 medio sube contra P8 y mejoran al menos 2 de las 3 personas",
+    "confirmado": true,
+    "07_09": {
+      "p8_referencia": {
+        "pesos": [
+          [
+            "p8:geo_apagar_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:lineal_aumento",
+            "normal",
+            0.5
+          ]
+        ],
+        "resumen": {
+          "top1": 0.21119186153698663,
+          "top5": 0.41188967058250925,
+          "f1_macro": 0.16464191837413553
+        },
+        "por_persona": {
+          "uaemex-07": {
+            "top1": 0.08333333333333333,
+            "top5": 0.225,
+            "f1_macro": 0.05728442445024695
+          },
+          "uaemex-08": {
+            "top1": 0.30327868852459017,
+            "top5": 0.5450819672131147,
+            "f1_macro": 0.24856557377049177
+          },
+          "uaemex-09": {
+            "top1": 0.24696356275303644,
+            "top5": 0.46558704453441296,
+            "f1_macro": 0.18807575690166783
+          }
+        }
+      },
+      "datos+aum+tcn_tercios_promedio_3": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_tcn_s0",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.1111111111111111
+          ]
+        ],
+        "resumen": {
+          "top1": 0.3094854096148315,
+          "top5": 0.5539214656017935,
+          "f1_macro": 0.25003928929003155
+        },
+        "por_persona": {
+          "uaemex-07": {
+            "top1": 0.15,
+            "top5": 0.32916666666666666,
+            "f1_macro": 0.10571827057182705
+          },
+          "uaemex-08": {
+            "top1": 0.4262295081967213,
+            "top5": 0.7172131147540983,
+            "f1_macro": 0.364763856362217
+          },
+          "uaemex-09": {
+            "top1": 0.3522267206477733,
+            "top5": 0.6153846153846154,
+            "f1_macro": 0.27963574093605054
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.09829354807784486,
+          "personas_que_mejoran": 3,
+          "personas": 3,
+          "p_signos": 0.25,
+          "p_wilcoxon": 0.25,
+          "diferencia_top5_media": 0.14203179501928423,
+          "diferencias_top1": {
+            "uaemex-07": 0.0667,
+            "uaemex-08": 0.123,
+            "uaemex-09": 0.1053
+          }
+        }
+      }
+    },
+    "01_09": {
+      "p8_referencia": {
+        "pesos": [
+          [
+            "p8:geo_apagar_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s0",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s1",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:geo_apagar_inv_s2",
+            "normal",
+            0.08333333333333333
+          ],
+          [
+            "p8:lineal_aumento",
+            "normal",
+            0.5
+          ]
+        ],
+        "resumen": {
+          "top1": 0.276070752243925,
+          "top5": 0.49344631020835283,
+          "f1_macro": 0.21680332923942966
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.38934426229508196,
+            "top5": 0.610655737704918,
+            "f1_macro": 0.31824746291959405
+          },
+          "uaemex-02": {
+            "top1": 0.1774193548387097,
+            "top5": 0.3709677419354839,
+            "f1_macro": 0.12305107526881719
+          },
+          "uaemex-03": {
+            "top1": 0.3442622950819672,
+            "top5": 0.5737704918032787,
+            "f1_macro": 0.2811008052919183
+          },
+          "uaemex-04": {
+            "top1": 0.2857142857142857,
+            "top5": 0.5306122448979592,
+            "f1_macro": 0.21421768707482994
+          },
+          "uaemex-05": {
+            "top1": 0.29218106995884774,
+            "top5": 0.5596707818930041,
+            "f1_macro": 0.2212946632699719
+          },
+          "uaemex-06": {
+            "top1": 0.36213991769547327,
+            "top5": 0.5596707818930041,
+            "f1_macro": 0.299392514207329
+          },
+          "uaemex-07": {
+            "top1": 0.08333333333333333,
+            "top5": 0.225,
+            "f1_macro": 0.05728442445024695
+          },
+          "uaemex-08": {
+            "top1": 0.30327868852459017,
+            "top5": 0.5450819672131147,
+            "f1_macro": 0.24856557377049177
+          },
+          "uaemex-09": {
+            "top1": 0.24696356275303644,
+            "top5": 0.46558704453441296,
+            "f1_macro": 0.18807575690166783
+          }
+        }
+      },
+      "datos+aum+tcn_tercios_promedio_3": {
+        "pesos": [
+          [
+            "tres_aumgru_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s0",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s1",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "normal",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "recortes",
+            0.018518518518518517
+          ],
+          [
+            "tres_aumgru_inv_s2",
+            "filtrada",
+            0.018518518518518517
+          ],
+          [
+            "tres_tcn_s0",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s0",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s1",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "normal",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "recortes",
+            0.037037037037037035
+          ],
+          [
+            "tres_tcn_s2",
+            "filtrada",
+            0.037037037037037035
+          ],
+          [
+            "tres_lineal",
+            "normal",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "recortes",
+            0.1111111111111111
+          ],
+          [
+            "tres_lineal",
+            "filtrada",
+            0.1111111111111111
+          ]
+        ],
+        "resumen": {
+          "top1": 0.3734540634230759,
+          "top5": 0.6199055595114458,
+          "f1_macro": 0.30652685016350556
+        },
+        "por_persona": {
+          "uaemex-01": {
+            "top1": 0.45901639344262296,
+            "top5": 0.7213114754098361,
+            "f1_macro": 0.383179457154867
+          },
+          "uaemex-02": {
+            "top1": 0.23387096774193547,
+            "top5": 0.4637096774193548,
+            "f1_macro": 0.17225422427035328
+          },
+          "uaemex-03": {
+            "top1": 0.4016393442622951,
+            "top5": 0.680327868852459,
+            "f1_macro": 0.3400488927236123
+          },
+          "uaemex-04": {
+            "top1": 0.4204081632653061,
+            "top5": 0.6775510204081633,
+            "f1_macro": 0.3319144800777453
+          },
+          "uaemex-05": {
+            "top1": 0.4732510288065844,
+            "top5": 0.6995884773662552,
+            "f1_macro": 0.3959043699784441
+          },
+          "uaemex-06": {
+            "top1": 0.4444444444444444,
+            "top5": 0.6748971193415638,
+            "f1_macro": 0.3853223593964335
+          },
+          "uaemex-07": {
+            "top1": 0.15,
+            "top5": 0.32916666666666666,
+            "f1_macro": 0.10571827057182705
+          },
+          "uaemex-08": {
+            "top1": 0.4262295081967213,
+            "top5": 0.7172131147540983,
+            "f1_macro": 0.364763856362217
+          },
+          "uaemex-09": {
+            "top1": 0.3522267206477733,
+            "top5": 0.6153846153846154,
+            "f1_macro": 0.27963574093605054
+          }
+        },
+        "contra_p8": {
+          "diferencia_top1_media": 0.09738331117915083,
+          "personas_que_mejoran": 9,
+          "personas": 9,
+          "p_signos": 0.00390625,
+          "p_wilcoxon": 0.00390625,
+          "diferencia_top5_media": 0.126459249303093,
+          "diferencias_top1": {
+            "uaemex-01": 0.0697,
+            "uaemex-02": 0.0565,
+            "uaemex-03": 0.0574,
+            "uaemex-04": 0.1347,
+            "uaemex-05": 0.1811,
+            "uaemex-06": 0.0823,
+            "uaemex-07": 0.0667,
+            "uaemex-08": 0.123,
+            "uaemex-09": 0.1053
+          }
+        }
+      }
+    }
+  }
+}

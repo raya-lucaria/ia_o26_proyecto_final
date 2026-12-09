@@ -1,0 +1,620 @@
+LEEME · Cómo ponerse al día con lsm_manos (para personas y para sus agentes)
+==========================================================================
+
+Escrito el 2026-11-25. Si eres un agente (Claude Code u otro): lee este archivo completo antes de
+tocar nada; aquí está todo el contexto que no se deduce del código. Si algo de aquí contradice el
+README del repo del curso (../../README.md) o herramientas/revisar.py, manda el repo del curso.
+
+Avance Bernardo 2026-12-09 — B6 y B3 cerradas como mejoras parciales:
+  - B3 se cierra sin la medición en vivo N4: la página usa el umbral 0.3 de N25,
+    medido fuera de línea y en la prueba final (solo descriptivo). Límites (sin
+    personas en vivo; no distingue señas fuera del vocabulario) en
+    docs/B3_TRAZABILIDAD.md.
+  - B6 se cierra sin la captura observada: queda la regla del 2 de diciembre
+    con B11, y la página no cambia. Límites (sin marcas humanas, una sola
+    persona, sin corrida de Chrome en 01–06 ni con N25) en docs/B6_CAMARA.md.
+  - B6: web/b6.html permite a un observador marcar inicio y fin de cada seña.
+    Guarda tiempos con el reloj de los puntos y conserva las marcas anuladas.
+    herramientas/revisar_captura_b6.mjs revisa márgenes, reloj y colas sin
+    palabras.json. Ver docs/B6_OBSERVADOR.md; la prueba observada no se hizo.
+  - B6: candidato experimental de máximo de cinco segundos en lugar de 150 cuadros.
+    En la captura existente conserva 20 extras individuales y 0/20 secuencias exactas;
+    no se activa en la página. El veto con Pose tampoco mejora los conteos.
+    Esperar 200 ms de ausencia reduce extras 20→9 y parejas incorrectas 4→2,
+    pero deja 4 intentos abiertos frente a 3: falla la regla y no se adopta.
+    Evidencia y limitaciones en docs/B6_CAMARA.md.
+  - B3: el formulario admite versión declarada del modelo y adaptación previa;
+    el analizador conserva intentos fallidos, registra huellas y avisa por datos
+    desconocidos o fases incompletas. El piloto p1 da 0/15 top-1, cobertura 10/15
+    y exactitud respondida 0/10, sin fase después ni modelo identificado.
+    N4 no se hizo; ver docs/B3_TRAZABILIDAD.md. No se modifica el umbral.
+
+--------------------------------------------------------------------------
+0. QUÉ ES ESTO, EN UNA FRASE
+--------------------------------------------------------------------------
+
+Proyecto final de Introducción a la IA (ITAM), equipo de Alexis Cuevas, Nadia Medina y Bernardo
+Murrieta: un traductor bidireccional Lengua de Señas Mexicana (LSM) ⇄ español que corre completo
+en el navegador.
+
+  - Señas → texto (web/index.html): cámara → MediaPipe (puntos del cuerpo y las manos) → un
+    ensamble de GRU y redes convolucionales temporales, escritas desde cero en NumPy (y con
+    inferencia equivalente en JavaScript), reconoce palabras de 280 glosas; con
+    la casilla «Deletrear» marcada, la red densa de letras (unidad 10 del curso) reconoce el
+    alfabeto (apagada por omisión: resultados/letras_falsas_webcam.json).
+    Subtítulos, voz, «no sé» con sus 3 mejores opciones y adaptación a quien la usa (al corregir
+    una palabra se reentrena la capa de salida en el navegador).
+  - Voz → señas (web/voz.html): micrófono o texto → glosas → avatar 3D (three.js) que seña con
+    movimientos tomados de grabaciones reales; lo que no está en el vocabulario lo deletrea.
+  - Grabar datos (web/grabar.html): grabador de nuestro propio dataset (solo puntos, nunca video).
+
+Historia: empezó como «solo el alfabeto»; al revisar el tema se amplió a palabras completas y a un
+traductor bidireccional. De ahí el alcance
+actual. El objetivo del equipo: calidad «de tesis», sin dejar cosas fuera por falta de tiempo.
+
+--------------------------------------------------------------------------
+1. REGLAS DEL EQUIPO (respetarlas siempre, también los agentes)
+--------------------------------------------------------------------------
+
+  1. Honestidad estricta. No inventar datasets, URLs, versiones ni resultados. Todo número que se
+     reporte sale de un archivo en resultados/*.json generado por un script del repo. Si algo no
+     se pudo verificar, se escribe «sin verificar». Si un resultado contradice lo que se dijo
+     antes, se corrige en voz alta (ya pasó con P6; ver sección 6).
+  2. Pedir permiso antes de instalar algo pesado o descargar más de 500 MB.
+  3. Solo se toca estudiantes/lsm_manos/. Nunca push al repo del curso (upstream); todo va al fork
+     (origin = github.com/alexiscuevasheras/ia_o26_proyecto_final).
+  4. No cambiar git config, no falsificar autoría ni fechas. Cada quien hace commits con SU cuenta
+     de GitHub (el curso revisa quién hizo qué; si todo sale de una sola cuenta se nota y se
+     avisa). Nada de «Co-Authored-By» de herramientas ni «Generated with ...» en commits o PRs.
+  5. Nunca se suben datos/ ni modelos/ (están en .gitignore), ni fotos, ni caras, ni datos
+     personales. Ningún archivo de más de 5 MB y la carpeta completa, máximo 50 MB (lo revisa
+     herramientas/revisar.py). Hoy lo versionado pesa ~4.8 MB.
+  6. Commits pequeños, en español, que digan qué y por qué. Código limpio, sin código muerto.
+  7. Las decisiones de producto son del equipo, no del agente (por ejemplo, si se sube pesos.json).
+
+--------------------------------------------------------------------------
+2. LLEGAR EXACTAMENTE A DONDE ESTAMOS
+--------------------------------------------------------------------------
+
+2.1 Código
+
+    git clone https://github.com/alexiscuevasheras/ia_o26_proyecto_final.git
+    cd ia_o26_proyecto_final/estudiantes/lsm_manos
+    git log --oneline | head     # el último commit de esta etapa es el que agrega este LEEME
+
+  Necesitas Python 3.12+ (se usó 3.14) y Node 20+ (se usó 26) para las pruebas de JavaScript.
+
+    make entorno        # .venv con numpy, pytest, torch (solo para comprobar gradientes),
+                        # mediapipe 1.2.3 y scikit-learn (baselines). Pesa bastante.
+    make pruebas        # ejecuta las pruebas de Python y JavaScript
+    node --test tests/web/*.test.mjs   # todas las pruebas de JS deben pasar
+
+  Todos los comandos de Python se corren desde estudiantes/lsm_manos con:
+    export PYTHONPATH=src
+
+2.2 Datos y modelos (no están en git). Dos caminos:
+
+  CAMINO CORTO (recomendado para ponerse al día): bajar del Drive del equipo (sección 7) los
+  archivos ya generados y ponerlos tal cual:
+    datos/secuencias_uaemex.npz      26 MB   puntos de UAEMex (umbral de manos 0.1)
+    datos/secuencias_uaemex_recortes.npz 32 MB  la misma, buscando también en recortes (P8/P9;
+                                             el modelo de la página la usa para entrenar)
+    datos/secuencias_iteso.npz      242 MB   puntos de ITESO (los 2,159 videos, umbral 0.1)
+    datos/landmarks_d1.csv          350 MB   puntos del alfabeto D1 (solo si vas a tocar letras)
+    datos/secuencias_cicese.npz      73 MB   puntos del CICESE (N16; el modelo de la página lo usa)
+    modelos/palabras.json          6.4 MB   ensamble de palabras de P9 en float16 (UAEMex con 3 extracciones,
+                                             ITESO y el CICESE desde N16; 280 glosas)
+    modelos/animaciones.json        8.5 MB   clips del avatar (280 glosas + 21 letras)
+    modelos/pesos.json              1.0 MB   red de letras
+    modelos/hand_landmarker.task    7.5 MB   detector de MediaPipe (también se baja, ver abajo)
+    modelos/pose_landmarker_full.task 9.0 MB detector de MediaPipe (también se baja, ver abajo)
+  Con eso ya corren la demo y todos los experimentos.
+
+  Para saber si tienes las versiones correctas (las de umbral de manos 0.1, del 2026-11-25):
+      shasum -a 256 datos/*.npz modelos/*.json modelos/*.task | cut -c1-16
+    e949f728b2862a7e  datos/secuencias_uaemex.npz     27,266,092 bytes
+    834c8fbe137e8883  datos/secuencias_iteso.npz     241,971,066 bytes
+    bc670ba68a7fea79  datos/secuencias_uaemex_recortes.npz 33,186,674 bytes
+    9d7d7ec7a9f5949d  datos/secuencias_cicese.npz     72,946,604 bytes (N16, 2026-12-05)
+    63bfee09bb5b1e9c  modelos/palabras.json            6,371,969 bytes (N25: receta A de P18 + p5–p9, P5 de esa
+                                                                         receta: umbral 0.3; demo pública)
+    82e90217ee2b7b3c  modelos/palabras.json            6,371,828 bytes (P9 + CICESE, N16, P5 con CICESE: umbral 0, la
+                                                                         página usa su 0.3; hasta N25)
+    70eae6361b4dde1a  modelos/palabras.json            6,371,766 bytes (P9 compacto sin CICESE, umbral 0.3; hasta N16)
+    33e66becc4242915  modelos/palabras.json            6,371,766 bytes (el mismo con umbral 0.0, antes del 2026-12-02)
+    14c39d20441e0ba9  modelos/palabras.json           24,611,714 bytes (P9 original, si se reentrena)
+    08413a9dc836f1be  modelos/palabras_solo_uaemex.json 23,318,145 bytes (P9 sin ITESO, 2026-11-29)
+    c4a974f601c9e81d  modelos/animaciones.json         8,483,806 bytes (canales B–F, propias y p5–p9, prioridad nueva,
+                                                                         2026-12-09; ver resultados/animaciones_2026-12-09_origenes.json)
+    d081e13767e4d78e  modelos/animaciones.json         8,655,669 bytes (grabaciones propias y slerp, 2026-12-03)
+    57f7a5d79c761933  modelos/animaciones.json         8,765,359 bytes (la anterior, 2026-11-28)
+    b04b3006304726b0  modelos/pesos.json               1,045,360 bytes
+    e4c1cc90f57c77c2  datos/landmarks_d1.csv         367,010,582 bytes
+    fbc2a30080c3c557  modelos/hand_landmarker.task     7,819,105 bytes
+    4eaa5eb7a9836522  modelos/pose_landmarker_full.task 9,398,198 bytes
+  El palabras.json viejo (1.7 MB, una sola GRU) ya no lo lee web/gru.js: el formato cambió con
+  P8 (docs/FORMATOS.md). El de P8 (17 MB) sí lo lee, pero sin TCN ni extracciones. Si lo tienes,
+  regenéralo con el comando de exportar de abajo.
+  `make modelos` descarga los cinco archivos actuales de la demo pública, comprueba tamaño y
+  prefijo SHA-256 y conserva cada archivo anterior si una descarga falla.
+  Los .task se bajan de una URL «latest»: si la huella no coincide, Google publicó otra versión
+  y los números pueden cambiar un poco; usa la copia del Drive.
+  Si un .npz mide 23,341,480 (UAEMex) o 232,812,857 (ITESO) bytes es de la extracción vieja
+  (umbral 0.3): pide la nueva o regenérala con el camino largo. Los modelos se regeneran a
+  partir de los .npz con los tres últimos comandos de palabras del camino largo.
+
+  CAMINO LARGO (reproducir todo desde cero; ~14 GB de descargas, pedir permiso antes):
+
+    # Detectores de MediaPipe (van en modelos/)
+    curl -L -o modelos/hand_landmarker.task \
+      https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+    curl -L -o modelos/pose_landmarker_full.task \
+      https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task
+
+    # Palabras. UAEMex: zip de 1.89 GB. ITESO: 2,159 videos, 10.7 GB (CC BY 4.0 los dos)
+    .venv/bin/python -m lsm.palabras.descargar uaemex datos/crudos/uaemex --zip
+    .venv/bin/python -m lsm.palabras.descargar iteso datos/crudos/iteso
+    #   (si fallan videos, se vuelve a correr: salta los que ya están y verifica sha256)
+
+    # Puntos de cada seña (MediaPipe; tarda: ITESO más de una hora). Umbral de manos 0.1 por
+    # omisión (P7); --confianza-manos 0.3 reproduce la extracción vieja.
+    .venv/bin/python -m lsm.palabras.extraer uaemex datos/crudos/uaemex datos/secuencias_uaemex.npz
+    .venv/bin/python -m lsm.palabras.extraer iteso datos/crudos/iteso datos/secuencias_iteso.npz
+    .venv/bin/python -m lsm.palabras.extraer uaemex datos/crudos/uaemex datos/secuencias_uaemex_recortes.npz \
+        --recortes
+
+    # CICESE (N16): .7z de 2.67 GB de Zenodo, ver docs/DATOS.md (P4); sus puntos:
+    .venv/bin/python -m lsm.palabras.extraer cicese datos/crudos/cicese/videos datos/secuencias_cicese.npz
+
+    # Calibración del ensamble de la página (P5 con ITESO, unas 2–3 h con 5 procesos) → modelo
+    # de la página (entrena 6 GRU, 3 TCN y la cabeza lineal con las 3 extracciones de UAEMex,
+    # ITESO y el CICESE; la temperatura y el umbral salen del P5 corrido con la misma receta:
+    # N16 en docs/REPARTO.md, y docs/P5_CICESE_INSTRUCCIONES.md para correrlo en otra compu)
+    # → animaciones del avatar
+    .venv/bin/python -m lsm.palabras.experimentos.p5_no_se datos/secuencias_uaemex.npz \
+        --recortes datos/secuencias_uaemex_recortes.npz --iteso datos/secuencias_iteso.npz \
+        --cicese datos/secuencias_cicese.npz --modelo pagina \
+        --salida resultados/p5_no_se_pagina_cicese.json --procesos 5
+    .venv/bin/python -m lsm.palabras.exportar modelo modelos/palabras.json \
+        --uaemex datos/secuencias_uaemex.npz --recortes datos/secuencias_uaemex_recortes.npz \
+        --iteso datos/secuencias_iteso.npz --cicese datos/secuencias_cicese.npz \
+        --no-se resultados/p5_no_se_pagina_cicese.json
+    #   (ya sale en float16, docs/FORMATOS.md; uno viejo con los pesos en listas se convierte sin
+    #   reentrenar: .venv/bin/python -m lsm.palabras.exportar compactar viejo.json modelos/palabras.json)
+    #   (sin ITESO: el mismo comando sin --iteso ni --no-se, a modelos/palabras_solo_uaemex.json;
+    #   su temperatura sale entonces de resultados/p5_no_se.json, la de la GRU sola: la página
+    #   no usa ese archivo)
+    #   (animaciones.json: el comando completo, con las grabaciones propias y
+    #   --min-glosas-propias, está en el README, «Cómo correrlo»; sin ellas el avatar
+    #   pierde los clips propios)
+
+    # Letras (D1): 7z de 4.8 GB en Zenodo (registro 10067509, md5 en docs/DATOS.md). Zenodo va
+    # a ~0.6 MB/s: más de 2 horas; usar caffeinate y corriente.
+    .venv/bin/python -m lsm.landmarks --archivo datos/d1_zip/MSL-ABC.7z \
+        --salida datos/landmarks_d1.csv --modelo modelos/hand_landmarker.task
+    .venv/bin/python -m lsm.exportar pesos modelos/pesos.json
+
+2.3 Rehacer TODOS los resultados (en este orden; cada uno escribe su resultados/*.json)
+
+    PY=.venv/bin/python; U=datos/secuencias_uaemex.npz; I=datos/secuencias_iteso.npz
+    $PY -m lsm.palabras.experimentos.p1_reconocimiento $U                     # P1, 5 modelos
+    $PY -m lsm.palabras.experimentos.p1_reconocimiento $U --iteso $I --modelos logistica mlp gru \
+        --salida resultados/p1_palabras_con_iteso.json
+    $PY -m lsm.palabras.experimentos.p2_ablaciones $U                         # el más lento
+    $PY -m lsm.palabras.experimentos.p3_entre_datasets $U $I
+    $PY -m lsm.palabras.experimentos.p5_no_se $U
+    $PY -m lsm.palabras.experimentos.p5_no_se $U --iteso $I --salida resultados/p5_no_se_con_iteso.json
+    $PY -m lsm.palabras.experimentos.p6_personas_conocidas $U $I
+    $PY -m lsm.palabras.experimentos.p7_tamiz datos/crudos/uaemex             # necesita las fotos
+    $PY -m lsm.palabras.experimentos.p7_extraccion datos/secuencias_uaemex_c03.npz $U --nombres 0.3 0.1
+        #   (secuencias_uaemex_c03.npz = extraer con --confianza-manos 0.3)
+    $PY -m lsm.palabras.experimentos.p8_tamiz datos/crudos/uaemex              # necesita las fotos
+    $PY -m lsm.palabras.extraer uaemex datos/crudos/uaemex datos/secuencias_uaemex_recortes.npz --recortes
+    $PY -m lsm.palabras.experimentos.p8_mejoras $U --otra-extraccion datos/secuencias_uaemex_recortes.npz \
+        --cache datos/p8_cache      # ~1.5 h: 30 validaciones de la GRU; con --cache se pueden retomar
+    # P9: tres familias de ideas elegidas con los pliegues 01–06 (cada una escribe su json;
+    # ver el docstring de cada script) y la integración con confirmación en 07–09:
+    #   lsm.palabras.experimentos.p9_datos · p9_aumento · p9_arquitectura (+ p9_redes)
+    $PY -m lsm.palabras.experimentos.p9_confirmacion entrenar tres_lineal tres_aumgru_s0 tres_aumgru_s1 \
+        tres_aumgru_s2 tres_aumgru_inv_s0 tres_aumgru_inv_s1 tres_aumgru_inv_s2 tres_tcn_s0 tres_tcn_s1 \
+        tres_tcn_s2 tres_p8gru_s0 tres_p8gru_s1 tres_p8gru_s2 tres_p8gru_inv_s0 tres_p8gru_inv_s1 \
+        tres_p8gru_inv_s2 --pliegues seleccion      # ~25 min con 8 procesos
+    $PY -m lsm.palabras.experimentos.p9_confirmacion seleccionar   # aplica la regla y congela
+    $PY -m lsm.palabras.experimentos.p9_confirmacion entrenar <los miembros del candidato> \
+        --pliegues confirmacion
+    $PY -m lsm.palabras.experimentos.p9_confirmacion confirmar     # una sola vez; se niega a repetir
+        #   (lee las GRU de P8 de datos/p8_cache: correr antes P8 con --cache)
+    $PY -m lsm.palabras.profundidad_manos $I --salida resultados/profundidad_manos.json
+        #   (la tabla PROFUNDIDAD_POR_ALTURA de animaciones.py se copió de aquí)
+    # y luego el modelo de la página y las animaciones (comandos de 2.2, camino largo), y:
+    $PY -m lsm.palabras.revisar_animaciones modelos/animaciones.json \
+        --salida resultados/revisar_animaciones.json       # poses imposibles y manos espejadas
+    $PY -m lsm.palabras.experimentos.compresion_modelo modelos/palabras_listas.json \
+        --compacto modelos/palabras.json --uaemex $U --recortes datos/secuencias_uaemex_recortes.npz
+        #   (palabras_listas.json = el palabras.json de 24.6 MB del Drive, 14c39d…; float16 contra int8)
+  La GRU usa semillas fijas: los números deben salir iguales a los de la sección 5.
+  Tiempos de referencia (laptop de Alexis): P1 y P5 tardan decenas de minutos; P2, más de una hora.
+
+2.4 La demo
+
+    make demo     # o: python3 -m http.server 8000 --bind 127.0.0.1
+    # Chrome: http://localhost:8000/web/        (señas → texto, pide la cámara)
+    #         http://localhost:8000/web/voz.html  (voz → señas; el reconocimiento de voz de
+    #                                               Chrome manda el audio a Google; escribir no)
+    #         http://localhost:8000/web/grabar.html (grabar el dataset propio)
+
+  Docker: make docker (modelos verificados + docker compose up --build) → http://localhost:8000.
+  Imagen estática (~200 MB, sin
+  modelos) que sirve la página; modelos/ se monta como volumen y main.py baja al arrancar los
+  modelos públicos que falten. Probado el 2026-11-25 con
+  Docker 29.1.3: el 2026-11-30 se probó desde una copia sin datos ni modelos: make modelos bajó
+  los cinco archivos públicos, Compose construyó y sirvió la demo, el grabador, los dos
+  formularios y los modelos por HTTP. El contenedor temporal se retiró al terminar.
+
+  Demo pública: https://alexiscuevasheras.github.io/lsm-manos-demo/ (GitHub Pages del repo
+  público alexiscuevasheras/lsm-manos-demo; solo hospeda la demo, el código vive aquí).
+  Volver a publicar cuando cambien los modelos o web/ (un comando; necesita gh con sesión de
+  alguien con permiso de escritura en ese repo):
+
+    make publicar-demo     # = PYTHONPATH=src .venv/bin/python -m lsm.publicar_demo
+
+  Copia web/, los 5 modelos (palabras, pesos, animaciones y los dos .task), LICENSE, un index
+  que redirige a web/index.html y un README con créditos (UAEMex, ITESO y D1, CC BY 4.0;
+  MediaPipe: Apache 2.0 según la etiqueta del modelo de manos en Hugging Face; la del modelo de
+  cuerpo, sin verificar). Reemplaza la historia de ese repo con un solo commit (push forzado)
+  para que no se acumulen modelos viejos. Publica lo que hay en la carpeta aunque no tenga
+  commit: revisar antes que web/ funcione en local. GitHub Pages tarda ~1 minuto en reflejarlo.
+  Se eligió GitHub Pages y no Hugging Face Spaces: es estático (no se duerme ni tiene arranque
+  en frío), HTTPS, gratis, sin LFS para archivos de menos de 50 MB, y se maneja con gh.
+
+--------------------------------------------------------------------------
+3. DATOS: LO QUE HAY QUE SABER (detalle y citas en docs/DATOS.md)
+--------------------------------------------------------------------------
+
+  UAEMex «Mexican sign language dataset» — Mendeley, doi:10.17632/6rj76z6y3n.1, CC BY 4.0.
+    249 palabras, 11 personas (01–11), 31,415 JPG (~12 fotos por seña, una repetición por
+    persona y palabra). Caras pixeladas, ropa negra sobre fondo negro: MediaPipe no ve mano en
+    ~27 % de los cuadros con el umbral 0.3 (15 % con el 0.1 que usamos ahora, ver P7) y pierde
+    la mano levantada frente a la cara. Algunas grabaciones tienen el marco de los hombros mal
+    estimado (p. ej. persona 06, glosa YO: la mano nunca baja del nivel de la cara).
+    PRUEBA FINAL FIJA: personas 10 y 11 (las de número más alto). No se usan para elegir nada.
+  ITESO-MX-100 — Mendeley, doi:10.17632/g45jkzys4f.1, CC BY 4.0.
+    El artículo dice 100 señas; Mendeley publica solo 49 carpetas: 2,159 videos (10.7 GB), 42
+    glosas útiles. Videos de teléfono, 75 cuadros a 15 fps. Dos manos visibles en 48 % de los
+    cuadros, cuerpo en 100 %.
+    OJO: NO dice quién es quién. La hipótesis «el sufijo del archivo es la persona» es FALSA
+    (1,854 de 2,159 videos no tienen sufijo). Por eso ITESO solo sirve para entrenar, para el
+    avatar, para P3 y para P6; nunca para evaluar por persona.
+  D1 alfabeto estático (Zenodo 10067509, CC BY 4.0): 21 letras, 20 participantes; prueba
+    oficial participantes 18 y 20.
+  Vocabulario: src/lsm/palabras/vocabulario.csv (traducción nuestra; puede tener errores).
+
+  Trampas de descarga ya resueltas (no repetir el diagnóstico):
+    - Mendeley responde 403 al User-Agent de urllib → descargar.py usa uno propio.
+    - El inventario de Mendeley (24 MB) se colgaba → se guarda en caché.
+    - Mendeley limita a ~25 fotos/min → por eso UAEMex se baja como zip (--zip).
+    - Timeouts cortos y reintentos que nunca lanzan excepción.
+    - Indexar un .npz lo descomprime entero cada vez → usar conjunto.leer_secuencias (carga una
+      vez a un dict; bajó la carga de 249 s a 1.4 s).
+
+--------------------------------------------------------------------------
+4. CÓMO FUNCIONA (mapa de archivos)
+--------------------------------------------------------------------------
+
+  src/redneuronal/red.py           red densa de la unidad 10 (letras)
+  src/redneuronal/recurrente.py    GRU desde cero: adelante, BPTT (probada contra diferencias
+                                   finitas), Adam con recorte; salida softmax(V[h_T; h̄] + c);
+                                   abandono (dropout) del resumen al entrenar
+  src/redneuronal/convolucional.py TCN desde cero (P9): convoluciones temporales dilatadas 1, 2, 4
+                                   con residuales; resumen [media; máximo]; gradiente probado
+  src/lsm/palabras/secuencias.py   features de una seña: T=16 momentos × 126 números (por mano,
+                                   dominante y luego no dominante: muñeca en el marco de los
+                                   hombros (2), forma de la mano como en letras (60), presencia (1)).
+                                   Marco robusto: escala = mediana de la palma / 0.24; centro =
+                                   hombros solo si su ancho es plausible; seguimiento de cada mano
+                                   a su brazo; los zurdos se espejan.
+  src/lsm/palabras/conjunto.py     carga, personas, glosas, dominancia, personas de prueba; con
+                                   --recortes, las 3 extracciones de cada seña (normal, recortes,
+                                   filtrada) en X de forma (n, 3, T, D)
+  src/lsm/palabras/modelos.py      GRU (oculta 128, 60 épocas, aumento de datos; opciones de P8:
+                                   geometría de la mano, apagar cuadros, leer al revés; de P9:
+                                   paso coseno, reemplazo, abandono), TCN con SWA, cabeza lineal
+                                   ridge sobre resúmenes en el tiempo, ensamble, el modelo de
+                                   varias extracciones y MODELO_PAGINA (P9), el que exporta
+                                   exportar.py; MLP, sklearn
+  src/lsm/palabras/adaptar.py      adaptación: solo V y c (convexo), η=0.05, 100 pasos
+  src/lsm/palabras/exportar.py     modelo para la web y casos de paridad Python↔JS
+  src/lsm/palabras/animaciones.py  clips del avatar: esqueleto fijo, muñecas desde la mano 2D,
+                                   codo por cinemática inversa, forma de la mano en 3D; limpieza
+                                   (sin detecciones sueltas, filtro de Hampel, sin volteos de
+                                   MediaPipe, huecos cortos rellenados girando la mano, reposo si
+                                   la mano casi no se ve, sin atravesar cabeza/torso); en UAEMex,
+                                   la repetición más creíble entre las más típicas (N12)
+  src/lsm/palabras/extraer.py      MediaPipe sobre fotos/videos → npz; umbral de manos 0.1
+                                   (debe coincidir con web/camara.js)
+  src/lsm/palabras/revisar_animaciones.py  cuenta poses imposibles en animaciones.json
+  herramientas/medir_avatar.mjs   el avatar como lo dibuja la página (muñeca caída, giros, saltos)
+  src/lsm/palabras/importar_propios.py  JSON de grabar.html → npz del dataset propio
+  src/lsm/palabras/experimentos/   P1–P10 (ver sección 5); comun.py tiene la validación, las
+                                   pruebas pareadas y el entrenamiento en procesos
+  web/secuencias.js, gru.js        espejo exacto de Python (pruebas de paridad); gru.js corre el
+                                   ensamble completo, GRU y TCN, sobre las 3 extracciones
+                                   (formato en docs/FORMATOS.md)
+  web/camara.js                    MediaPipe por cuadro; si falta una mano cuya muñeca se ve, la
+                                   busca en 6 recortes (como extraer.py --recortes), salvo en
+                                   reposo con el cuerpo bien visto (decisionRecortes, B7)
+  web/manos.js                     manos → brazos y búsqueda en recortes (como extraer.py); aparte
+                                   de en_vivo.js para que grabar.html no cargue la red
+  web/segmentador.js, en_vivo.js   corta de reposo a reposo; «no sé»; deletreo solo con la casilla
+  web/reproducir.js                pasa una sesión de grabar.html por el traductor, sin cámara
+  web/avatar.js, cinematica.js     avatar three.js 0.170.0; cinematica.js reconstruye cada mano con
+                                   falanges y límites anatómicos y elige el codo (puro, con pruebas)
+  web/practicar.js, practica.js    pestaña «Practicar con guía» de index.html; descripcion_sena.js
+                                   describe la seña a partir de su clip
+  docs/FORMATOS.md                 formato de los JSON (modelos, animaciones, sesiones)
+  docs/NOTAS_ESTUDIO.md            derivaciones y preguntas de examen (hitos 1–8): ¡léanlas!
+
+--------------------------------------------------------------------------
+5. RESULTADOS HASTA HOY (todos en resultados/*.json; tabla en README.md)
+--------------------------------------------------------------------------
+
+  Validación: dejando una persona fuera (las 9 de UAEMex que no son de prueba). Azar con 249
+  glosas: 0.004.
+
+  Todo sale de la extracción con umbral de manos 0.1 (ver P7).
+
+  P1 UAEMex, persona nueva (top-1):  GRU 0.146 ± 0.048 (top-5 0.339) · logística 0.114 ·
+                                     SVM 0.105 · red densa 0.105 · kNN 0.069
+  P1 + ITESO al entrenar (280 glosas): GRU 0.110 — no ayuda a reconocer personas nuevas de UAEMex
+  P2 ablaciones (GRU): sin forma de la mano 0.052 · solo dominante 0.108 · sin posición 0.126 ·
+                       sin aumento 0.130 · T=8 0.133 · T=32 0.135
+  P3 entre datasets (11 glosas compartidas, azar 0.091): UAEMex→ITESO 0.344; ITESO→UAEMex 0.232
+  P4 adaptación con k ejemplos: piloto de cuatro glosas con p1 y p2 (resultados/p4_adaptacion.json):
+     top-1 medio 0.833 sin adaptación y 0.967 con 5 ejemplos. No representa el vocabulario
+     completo; Python adapta una GRU y la página adapta el ensamble.
+  P5 «no sé»: temperatura baja el ECE de 0.367 a 0.029 (τ 2.47); con ITESO 0.433 → 0.017 (τ 2.78,
+     la del modelo de antes de P8). Ningún umbral que responda al menos al 20 % llega a 90 % de
+     exactitud → umbral 0 (sin esa cobertura mínima el criterio elegía uno que respondía al 0.7 %).
+     La confianza sí ordena: con umbral 0.15 responde al 24 % y acierta el 30 %.
+     Distinguir señas conocidas de desconocidas: AUROC 0.566 (cerca del azar).
+     Ensamble de la página con ITESO (resultados/p5_no_se_pagina.json, rehecho con el modelo de
+     P9): acierta 0.350 de las señas de UAEMex de personas nuevas (la GRU sola con ITESO,
+     0.110). Sale bien
+     calibrado de origen: ECE 0.052 sin calibrar y 0.063 calibrado sin trampa (τ 1.22; la
+     temperatura ya casi no aporta). La regla original de P5 da umbral 0: ningún umbral llega a
+     90 % respondiendo al menos al 20 %. Como punto operativo exploratorio se usa 0.3: responde
+     al 42 % y acierta el 55 % de lo respondido en validación. AUROC
+     conocidas/desconocidas 0.519: sigue sin distinguirlas. Entrenar con ITESO sigue costando
+     acierto en UAEMex (sin ITESO, P9 en las 9 personas: 0.373; ojo, 0.350 es sobre todas las
+     señas juntas y 0.373 es la media por persona), a cambio de 31 glosas más: decisión del
+     equipo.
+  P6 diagnóstico con personas conocidas (división al azar; NO mide generalización):
+     UAEMex 0.121 · ITESO 0.974 · ITESO con solo 7 ejemplos por glosa 0.876.
+  P7 umbral de manos de MediaPipe en UAEMex, 0.3 → 0.1: cuadros sin mano de 26.9 % a 15.1 %;
+     GRU 0.107 → 0.146, mejoran 8 de 9 personas (Wilcoxon p = 0.008, signos p = 0.039).
+     El umbral se eligió por la detección (400 fotos y revisión a ojo), no por la exactitud.
+  P8 mejoras al modelo (mismas particiones y semillas que P1; resultados/p8_mejoras.json):
+     ensamble de la página 0.276 ± 0.090 (top-5 0.493) contra 0.146: mejoran las 9 personas
+     (Wilcoxon p cruda = 0.004). Las 23 comparaciones exploratorias contra su referencia
+     inmediata están en resultados/p8_holm.json; ninguna queda en p < 0.05 tras Holm.
+     Paso a paso (top-1): 3 semillas de la GRU 0.175 · + geometría de la
+     mano (ángulos de dedos y distancias entre puntas) 0.210 · + apagar 15 % de cuadros de mano
+     al entrenar 0.230 · + cabeza lineal (ridge sobre media, desviación, mín., máx. y medias por
+     mitades y tercios) 0.253 · 6 GRU (3 leen la seña al revés) + cabeza lineal con aumento 0.276.
+     La cabeza lineal sola: 0.176 (sin tramos 0.145). No ayudaron (sin diferencia significativa
+     contra su referencia, 1 semilla): 100 épocas 0.183, aumento el doble de fuerte 0.190, apagar
+     0.3 0.194 (contra 0.183). Regla fijada antes: adoptar solo si Wilcoxon p < 0.05 contra su
+     referencia. Apagar cuadros pasó la regla con 1 semilla (0.161 → 0.183, p = 0.008); con 3
+     semillas su paso (0.210 → 0.230) da p = 0.074. Los tramos y las 4 copias aumentadas de la cabeza lineal salieron de un tamiz con
+     esta misma validación: esa parte de la ganancia es algo optimista.
+  P8 extracción con recortes (extraer.py --recortes; resultados/p8_tamiz.json y p8_mejoras.json):
+     buscar las manos que faltan en recortes donde se ven el doble de grandes baja los cuadros sin
+     mano de 15.1 % a 3.9 % (dos manos: 46 % → 76 %). El ensamble sube de 0.276 a 0.296, pero solo
+     mejoran 5 de 9 personas (p = 0.16; la GRU sola, 6 de 9, p = 0.055): por la regla NO se adoptó.
+     Leer las fotos como video (seguimiento de MediaPipe) no recupera manos (16.1 % → 16.5 % sin
+     mano en el tamiz). Las manos que encuentran los recortes salen más chicas y más lejos de la
+     muñeca del cuerpo que las de la imagen completa: puede haber detecciones falsas.
+
+  P9 mejoras con protocolo de selección y confirmación (resultados/p9_confirmacion.json y los de
+     cada familia: p9_datos.json, p9_aumento.json, p9_arquitectura.json):
+     - Selección: todo se eligió SOLO con los pliegues uaemex-01..06 (07–09 entrenan pero no se
+       evalúan; 10 y 11 ni se cargan). Referencia P8 en esos pliegues: 0.309 (top-5 0.534).
+       Lo mejor de cada familia: 3 extracciones de las mismas fotos (normal, recortes y
+       «filtrada»: la normal más las manos de recortes con palma de tamaño plausible) para
+       entrenar y promediadas al probar 0.377; GRU con paso coseno, aumento por reemplazo y
+       abandono del resumen 0.333; 3 TCN con abandono y SWA agregadas a P8 0.328.
+     - Combinación elegida con una regla escrita antes (docstring de p9_confirmacion.py): 3
+       extracciones + 6 GRU de la familia aumento + 3 TCN + la cabeza lineal, un tercio cada
+       bloque: 0.405 (top-5 0.653) en 01–06. La receta completa quedó congelada en el json
+       antes de confirmar.
+     - Confirmación, una sola vez, en uaemex-07..09: P8 0.211 → 0.309 (top-5 0.412 → 0.554);
+       mejoran las 3 personas (con 3 personas Wilcoxon no baja de p = 0.25). En las 9 personas
+       0.276 → 0.373, mejoran las 9 (optimista: incluye los pliegues de selección).
+     - Es el nuevo modelo de la página. En vivo, camara.js busca en recortes las manos que
+       faltan para armar las 3 extracciones. Diferencia con el entrenamiento: en UAEMex se
+       buscaba en toda foto con menos de dos manos; en vivo solo cuando a un brazo le falta la
+       mano y el detector de cuerpo ve esa muñeca dentro de la imagen (en reposo las manos
+       quedan fuera de cuadro y buscar costaría 6 detecciones más por cuadro sin nada que
+       hallar). La simulación con la página actual está en resultados/simulacion_vivo_vocabulario_t5.json
+       (UAEMex 07–09: 0.212 en «cuadros» y 0.158 simulando cámara, contra 0.309 con los puntos de
+       Python); la histórica, en resultados/simulacion_vivo.json.
+
+  Lectura (la importante para la tesis): la red y las features funcionan con personas conocidas
+  en ITESO (top-1 0.974 en resultados/p6_personas_conocidas.json). En
+  UAEMex falla igual con personas conocidas que con nuevas, así que su límite son sus datos, no
+  generalizar a personas. P6 no separa del todo dos factores: 249 glosas contra 42, y que en
+  ITESO la misma persona repite la seña. Corrección registrada: primero dijimos que el problema
+  era «generalizar a personas nuevas»; P6 lo desmintió y se corrigió. P7 confirmó la lectura:
+  mejorar la extracción (no la red) subió la GRU de 0.107 a 0.146.
+
+  Avatar: animaciones.json elige por glosa una repetición que empiece y termine en reposo, que no
+  se salga del espacio de señas, y luego el medoide (263 glosas); en UAEMex, la más creíble de las
+  más típicas (N12, resultados/revisar_animaciones_n12.json). Quiralidad (2026-11-28;
+  resultados/revisar_animaciones_antes.json → revisar_animaciones.json): 19 de 21 letras y 1,807
+  de 12,172 cuadros con mano tenían forma de mano izquierda en el brazo derecho (o al revés); ahora
+  0, pero ese 0 sale por construcción (el arreglo usa la misma medida). La prueba independiente,
+  manos en reposo con la palma hacia el cuerpo, sube poco: 86.3 % → 88.4 %.
+
+--------------------------------------------------------------------------
+6. QUÉ FALTA (en orden de impacto)
+--------------------------------------------------------------------------
+
+  1. GRABAR EL DATASET PROPIO — es la palanca principal y necesita a Nadia y Bernardo.
+     Estado (2026-11-29): p1 (Bernardo) y p2 (Nadia) grabaron solo YO, ADIOS, COMER y DORMIR
+     × 10; P1 y P4 con esas sesiones están en resultados/ (sus aciertos están inflados porque
+     las dos personas grabaron las mismas 4 glosas). Desde el 2026-12-03 la lista es la de T5
+     (39 glosas, web/grabar.js); ver docs/REPARTO.md.
+     Aporte de Bernardo del viernes 2026-11-27: grabó con la cámara su sesión p1 de esas cuatro
+     glosas y añadió ese JSON al conjunto de datos propios compartido en Drive. Los archivos de
+     datos/ están ignorados por Git y la sesión se compartió por Drive, así que el archivo grabado
+     y esa aportación al material de entrenamiento no aparecen como archivos en sus commits.
+     Avance del 2026-12-07: Bernardo tiene siete sesiones p1 (380 repeticiones de 38 glosas).
+     Sus dos tandas del 5 de diciembre suman 110 repeticiones de 11 glosas, pasaron
+     `revisar_sesion` sin cortes por tiempo y ya están en el Drive con SHA-256 idéntico al local.
+     Con las cinco sesiones p2 que están locales (270), `datos/secuencias_propias.npz` se
+     regeneró con 650 repeticiones de dos personas, sin p4. El NPZ anterior, que contenía
+     una sesión p4 reservada y alias viejos `p3t*`, se apartó en `datos/no_usar/`.
+     La revisión reproducible y las huellas están en `resultados/revision_propios_p1_dic05.json`.
+     El modelo publicado todavía no usa este NPZ. A Bernardo solo le falta COMO-PREGUNTA
+     de la lista T5 de 39 glosas.
+     Los resultados versionados de P1 y P4 muestran el piloto hecho después con p1 y p2; Nadia
+     registró que corrió esos experimentos con el modelo de P8. No atribuir a este piloto una
+     evaluación del modelo final de P9 ni una mejora sobre las 280 glosas.
+     Cómo se graba (no se graba video; nadie tiene que subir un video):
+       a. Abrir web/grabar.html (o la demo pública: .../lsm-manos-demo/web/grabar.html) en Chrome.
+       b. Alias: siempre el mismo por persona y distinto entre personas (p1 Bernardo, p2 Nadia).
+          Dos personas con el mismo alias son una sola para la validación.
+       c. Dejar la lista del equipo (39 glosas, T5 en docs/REPARTO.md) o borrar las que ya
+          se grabaron. La página no empieza si alguna glosa no está en
+          el vocabulario; las frases van con guiones (BUENOS-DIAS).
+       d. Entre seña y seña, bajar LAS DOS manos (a las piernas o fuera de la cámara). Si una
+          mano se queda a la altura del pecho, la página no ve el reposo, corta a los 5 s y
+          descarta esa repetición (avisa en rojo sobre la cámara).
+       e. «Descargar sesión (.json)» antes de cerrar. Se puede grabar en varias sesiones. El
+          esquema que produce `web/grabar.js` (version, alias, inicio, aspecto, muestras, cuadros
+          con cuerpo/manos 2D y 3D) está descrito en `docs/FORMATOS.md`; lo consume
+          `src/lsm/palabras/importar_propios.py`.
+       f. Subir el JSON a la subcarpeta «propios» del Drive del equipo, para que todos lo tengan.
+     Después, cada quien en su compu (bajando de «propios» todas las sesiones):
+       mkdir -p datos/propios   # ahí van los JSON (datos/ no se sube)
+       .venv/bin/python -m lsm.palabras.revisar_sesion datos/propios/*.json
+       #   resume por glosa grabadas/válidas, cortes, cuadros sin mano y duración estimada;
+       #   dice qué sesiones NO USAR (p. ej. muchas repeticiones cortadas por tiempo): moverlas
+       #   a datos/propios_descartadas/ para que el siguiente comando no las tome; las p4 (prueba
+       #   final, B1) van en datos/propios_prueba_final/: importar_propios las rechaza (FORMATOS.md)
+       .venv/bin/python -m lsm.palabras.importar_propios datos/propios/*.json \
+           --salida datos/secuencias_propias.npz
+       .venv/bin/python -m lsm.palabras.experimentos.p1_reconocimiento datos/secuencias_uaemex.npz \
+           --iteso datos/secuencias_iteso.npz --propios datos/secuencias_propias.npz \
+           --salida resultados/p1_palabras_con_propios.json
+       .venv/bin/python -m lsm.palabras.experimentos.p4_adaptacion datos/secuencias_uaemex.npz \
+           datos/secuencias_propias.npz --iteso datos/secuencias_iteso.npz
+     y volver a exportar el modelo con --propios.
+  2. (Hecho) proyecto.toml ya tiene los 3 logins reales de GitHub en `equipo`.
+  3. El PR de la propuesta al repo del curso (lo abre el equipo, no un agente).
+  4. (Hecho) Docker probado; falta decidir con el profesor si los modelos van dentro de la imagen.
+  5. Preguntas pendientes al profesor: ¿equipo de 3 permitido?, ¿modelos dentro de Docker o
+     montados?, fecha de entrega.
+  6. Evaluación humana del avatar con señantes (protocolo en docs/EVALUACION_HUMANA.md).
+  7. BITACORA.md tiene filas de los tres. Dos de Bernardo usan evidencia indirecta (PR #2 y #12);
+     falta complementarlas con evidencia directa.
+  8. Decidir si se borra la carpeta vieja Redes/lsm_manos/ (fuera del repo, en la compu de Alexis).
+
+  Ideas técnicas que siguen, por si sobra tiempo:
+  0. (P9) La extracción con recortes ya se usa en el modelo de la página (P9), junto con la
+     normal y la filtrada. P1–P7 y animaciones.json siguen con la normal: no hace falta
+     regenerarlos. Falta medir en vivo cuánto cuesta buscar en recortes (cuadros por segundo) y
+     si ayuda con la cámara. Pesos mayores a pares casi iguales (PRIMA/PRIMO) siguen sin probar.
+     lsm.palabras.adaptar (P4, Python) sigue
+     adaptando una sola GRU; la página ya adapta el ensamble completo (su V y c).
+  9. Probar la página señas → texto EN VIVO con cámara y anotar qué tan bien reconoce: nunca se
+     ha medido en vivo; todos los números son de los datasets. Con el dataset propio eso queda
+     medido de verdad (P1 con --propios).
+  10. Grabaciones con el marco de hombros mal estimado (como persona 06): ensucian también las
+     features, no solo el avatar. Medir cuántas son (extremos_en_reposo de animaciones.py sirve
+     de detector: 15 % de UAEMex no empiezan o no terminan en reposo) y probar si excluirlas o
+     corregir su centro sube P1. Decidirlo sin mirar a las personas 10 y 11.
+  11. Las personas de prueba 10 y 11 NO se han evaluado nunca. Se evalúan una sola vez, al final,
+      con el modelo ya elegido. p9_prueba_final.py está preparado y exige --ejecutar-final; no
+      ejecutar hasta congelar la receta, ni usarlo para elegir otro modelo.
+  12. Avatar: 8 clips quedan topados en la coronilla y en 26 una mano casi no se ve
+     (revisar_animaciones.py los lista). La evaluación humana dirá cuáles importan.
+
+--------------------------------------------------------------------------
+7. RELEVO HISTÓRICO (estado al 2026-11-25; ver arriba y REPARTO para avances posteriores)
+--------------------------------------------------------------------------
+
+  - Todo el código, resultados y documentación están en main del fork; no queda nada sin commit
+    ni nada corriendo. git log --oneline muestra la historia completa con el porqué de cada paso.
+  - Lo último que se hizo: P7 (umbral de manos 0.1), rehacer P1–P6 con esa extracción, corregir
+    el criterio de P5 (cobertura mínima 20 %), clips del avatar que empiezan y terminan en
+    reposo, Docker probado, este LEEME.
+  - Drive (carpeta «lsm_manos · datos y modelos», privada; pídele acceso a Alexis): verifica las
+    huellas de la sección 2.2. Si los .npz o los modelos son los viejos, regénéralos.
+  - En la compu de Alexis quedan, fuera de git y sin necesidad de copiarse: las extracciones
+    viejas (datos/secuencias_*_c03.npz, para P7), modelos/palabras_solo_uaemex.json y las
+    descargas crudas (datos/crudos, 12 GB).
+  - Errores que ya nos pasaron y conviene no repetir:
+      * Un resultado se dijo antes de medirlo bien («el problema es generalizar a personas») y
+        P6 lo desmintió. Antes de afirmar, medir; si se contradice, corregirlo por escrito.
+      * El aumento de datos ensuciaba las columnas que una ablación ponía en cero: las
+        columnas_fuera se aplican dentro del modelo, después del aumento (modelos.py).
+      * Un criterio de «exactitud ≥ 90 %» sin cobertura mínima eligió responder al 0.7 %.
+      * Una detección suelta de MediaPipe interpolada a todo el clip dejaba un brazo levantado.
+      * El ancho de hombros de UAEMex es bimodal (ropa negra): por eso el marco robusto.
+      * Correr procesos largos con «&» en la terminal: mueren al cerrarla. Usar nohup o una
+        terminal que no se cierre (o el modo en segundo plano del agente).
+  - Para un agente que retoma: lee este archivo, README.md, docs/DATOS.md, docs/NOTAS_ESTUDIO.md;
+    corre make pruebas y node --test tests/web/*.test.mjs; verifica las huellas de 2.2; levanta
+    la demo y mira web/voz.html. Después sigue la sección 6 en orden. Pregunta al equipo antes
+    de descargar más de 500 MB, instalar algo pesado o cambiar algo fuera de esta carpeta.
+
+--------------------------------------------------------------------------
+8. CÓMO TRABAJAR SIN PISARSE
+--------------------------------------------------------------------------
+
+  - Una rama por tarea (git checkout -b nadia/grabar-dataset), commits pequeños en español,
+    pull request a main del fork, revisión por alguien distinto de quien lo hizo.
+  - Antes de cada PR: make pruebas, node --test tests/web/*.test.mjs y
+      python3 ../../herramientas/revisar.py .     (desde estudiantes/lsm_manos)
+  - Si cambias features en Python, cambia también web/secuencias.js y regenera la paridad:
+      .venv/bin/python -m lsm.palabras.exportar paridad web/fixtures/paridad_palabras.json
+  - Si cambias algo que mueve resultados, vuelve a correr el experimento y sube el JSON nuevo
+    junto con el cambio; el README y docs/NOTAS_ESTUDIO.md citan esos números.
+
+Instrucción para agentes: antes de afirmar algo sobre el proyecto, verifícalo en el código o en
+resultados/*.json; este archivo describe el estado del 2026-11-25 y puede haber quedado viejo.
+
+Avance 2026-12-02 — B7, cámara falsa de Chrome
+  UAEMex crudo quedó descargado localmente en datos/crudos/uaemex (31,417 archivos;
+  datos/ está ignorado por Git). Se compararon ambas reglas en las mismas 40 señas
+  por persona de UAEMex 07–09, con cámara falsa de Chrome y el modelo público.
+  resultados/b7_recortes.json resume: búsquedas por cuadro 1.266→1.161 (−8.3 %),
+  FPS 21.32→21.03 (−1.4 %), top-1 37.5→40.8 % (+3.3 pp), cobertura
+  80.8→77.5 % (−3.3 pp). No cumple el criterio fijado (+10 % FPS, −20 % búsquedas,
+  caídas máximas de 1 pp en top-1 y cobertura); no se cambió la regla de producción.
+  Es exploratorio: el modelo vio a las personas 07–09 al entrenar los pliegues de P9,
+  por lo que 40.8 % no mide generalización a personas nuevas. Chrome sin interfaz no
+  equivale a la cámara física de cada usuario. Personas 10–11 no se cargaron.
+
+Avance 2026-12-01 — Bernardo: diagnóstico de cortes sin fotos
+  PYTHONPATH=src .venv/bin/python -m lsm.palabras.diagnostico_cortes
+  escribe resultados/diagnostico_cortes.json usando solo UAEMex 01–06.
+  A diferencia del ensayo por clip, conserva estado entre señas de una persona:
+  permite contar fusiones, múltiples cortes y errores de inicio/fin (parejas 1:1).
+  Comparación explícita 0.3/0.5: omisiones 155/136; señas fragmentadas 63/73;
+  eventos fusionados 38/38, sobre 1,467 clips. No se cambió el segmentador.
+  Es diagnóstico exploratorio con puntos existentes y pausas artificiales,
+  no exactitud con cámara ni prueba independiente. B6 aún requiere comprobar
+  reconocimiento y uso real. Las personas reservadas no se evalúan.
+
+Avance 2026-12-02 — nueva regla de cortes B6
+  Se amplió la búsqueda a doce reglas, conservando bajar > subir. Con 01–04 se
+  eligió subir 1.1, inicio fuerte 0.6, bajar 1.15 y cierre tras cinco cuadros.
+  En 01–04, omisiones 77→69, fragmentaciones 43→29 y fusiones 30→28;
+  costo estructural 180→154. En 05–06, omisiones 59→59,
+  fragmentaciones 30→17 y fusiones 8→6; costo 105→88. Las medianas máximas
+  por persona de los errores de inicio y fin no empeoraron. La regla pasa
+  el criterio de cortes y reemplaza los parámetros por defecto de
+  web/segmentador.js. 05–06 ya se habían usado antes, así que esto es
+  exploratorio; falta probar integración y reconocimiento con cámara.

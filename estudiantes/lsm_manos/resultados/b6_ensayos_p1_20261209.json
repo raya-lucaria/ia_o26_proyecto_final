@@ -1,0 +1,91 @@
+{
+  "referencia_archivo": "resultados/b6_p1_p9_actual_20261209.json",
+  "referencia_sha256": "1806a9ec2dac2515a5819b3fc8e4d6379921d65cb873624fdd16c5ad8f43e965",
+  "captura_sha256": "780d5da2b68c8b941710c8df0aba4aa403e199c9c82871fc9aceb814c10c5f3d",
+  "modelo_sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1",
+  "nota": "Desarrollo exploratorio sobre la misma captura. Pasar conteos solo permite confirmar con límites anotados y otras personas; no autoriza adopción ni cierra B6.",
+  "ensayos": [
+    {
+      "archivo": "resultados/b6_p1_pose_experimental_20261209.json",
+      "sha256": "36c97322d0307e6f9a89974c8753ea8b87f377510716266ced2923aa749e2c4f",
+      "referencia": {
+        "intentos": 20,
+        "individuales": 15,
+        "parejas": 5,
+        "individuales_sin_salida": 0,
+        "extras_individuales": 20,
+        "parejas_cantidad_incorrecta": 4,
+        "abiertas": 3,
+        "costo_conteos": 27,
+        "secuencias_exactas": 0,
+        "salidas_totales": 51
+      },
+      "candidato": {
+        "intentos": 20,
+        "individuales": 15,
+        "parejas": 5,
+        "individuales_sin_salida": 0,
+        "extras_individuales": 20,
+        "parejas_cantidad_incorrecta": 4,
+        "abiertas": 3,
+        "costo_conteos": 27,
+        "secuencias_exactas": 0,
+        "salidas_totales": 51
+      },
+      "diferencia": {
+        "individuales_sin_salida": 0,
+        "extras_individuales": 0,
+        "parejas_cantidad_incorrecta": 0,
+        "abiertas": 0,
+        "costo_conteos": 0,
+        "secuencias_exactas": 0,
+        "salidas_totales": 0
+      },
+      "pasa_regla_conteos": false,
+      "motivos": [
+        "No reduce costo_conteos"
+      ]
+    },
+    {
+      "archivo": "resultados/b6_p1_ausencia_experimental_20261209.json",
+      "sha256": "f71ef2a5f0a90395336470fe384103f2fabe0c916c79da9f2f98418dcf89b534",
+      "referencia": {
+        "intentos": 20,
+        "individuales": 15,
+        "parejas": 5,
+        "individuales_sin_salida": 0,
+        "extras_individuales": 20,
+        "parejas_cantidad_incorrecta": 4,
+        "abiertas": 3,
+        "costo_conteos": 27,
+        "secuencias_exactas": 0,
+        "salidas_totales": 51
+      },
+      "candidato": {
+        "intentos": 20,
+        "individuales": 15,
+        "parejas": 5,
+        "individuales_sin_salida": 0,
+        "extras_individuales": 9,
+        "parejas_cantidad_incorrecta": 2,
+        "abiertas": 4,
+        "costo_conteos": 15,
+        "secuencias_exactas": 0,
+        "salidas_totales": 36
+      },
+      "diferencia": {
+        "individuales_sin_salida": 0,
+        "extras_individuales": -11,
+        "parejas_cantidad_incorrecta": -2,
+        "abiertas": 1,
+        "costo_conteos": -12,
+        "secuencias_exactas": 0,
+        "salidas_totales": -15
+      },
+      "pasa_regla_conteos": false,
+      "motivos": [
+        "Aumenta abiertas"
+      ]
+    }
+  ]
+}

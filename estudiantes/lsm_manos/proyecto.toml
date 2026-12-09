@@ -1,0 +1,6 @@
+# Los datos de tu proyecto. Llena todo; el check del PR lo revisa.
+estado = "entrega"     # "propuesta" en el primer PR; "entrega" en el segundo
+titulo = "Manos que hablan: traductor LSM ⇄ español con redes hechas desde cero"
+tema = "Un ensamble de GRU y TCN y una red densa, escritos en NumPy, reconocen palabras y letras de la LSM con puntos de MediaPipe; en el navegador traduce señas a texto y voz a un avatar 3D que seña, se adapta a quien la usa y dice «no sé»"
+equipo = ["alexiscuevasheras", "nadiamed", "Berny-mk"]
+demo = "https://alexiscuevasheras.github.io/lsm-manos-demo/"

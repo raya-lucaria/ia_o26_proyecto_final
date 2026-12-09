@@ -1,0 +1,27 @@
+{
+  "que_es": "Un solo video público de un canal de YouTube de enseñanza de LSM, alias E, usado con autorización de sus dueños (confirmada por la integrante el 2026-12-08), con la misma condición que los canales B, C y D y que CONADIS: en el repo no hay caras, video, títulos ni nombres, solo estas anotaciones y, fuera del repo, los puntos de MediaPipe. La integrante eligió este video para CONSTRUIR. Es otra forma de la seña que la del canal B (resultados/canal_lsm_anotaciones.json): allá las manos planas se van poniendo una encima de otra, como apilando ladrillos; aquí la mano derecha da vueltas alrededor de la palma izquierda, que se queda vertical.",
+  "como_se_anoto": "El intérprete hace la seña completa dos veces: primero de frente y luego, después de una pausa con las manos abajo y de girar el cuerpo, de lado. Se corta solo la primera, con la regla del canal B: desde que empiezan a subir las manos hasta justo antes de bajarlas (el movimiento que se repite dentro de la seña es parte de ella, no una repetición). El corte se ubicó con hojas de contacto (cada 0.25 s y cuadro por cuadro en el inicio y el final) y la altura de las muñecas en MediaPipe, y se revisó dibujando las manos sobre los cuadros.",
+  "carpeta_videos": "datos/crudos/canal_e",
+  "interpretes": {
+    "E": "intérprete del video (alias); diestro: la mano derecha da vueltas alrededor de la palma izquierda, que se queda quieta. Sin espejo: la mano que se mueve sale del lado izquierdo de la imagen."
+  },
+  "videos": [
+    {
+      "id": "1eMsvIOpuuI",
+      "url": "https://www.youtube.com/watch?v=1eMsvIOpuuI",
+      "tema": "verbos",
+      "interprete": "E",
+      "resolucion": "1280x720, 29.97 fps",
+      "acercamiento": true,
+      "senas": [
+        {
+          "glosa": "CONSTRUIR",
+          "texto": "Construir",
+          "t_inicio": 0.13,
+          "t_fin": 1.55,
+          "nota": "La seña de frente: de 0 a 0.13 s está quieto con las manos abajo; la mano izquierda sube plana y vertical frente al pecho y se queda quieta, y la derecha da dos vueltas alrededor de ella: llega a la palma izquierda en 0.57–0.60 s y en 1.00–1.03 s, y después de cada llegada sube por arriba con el pulgar levantado (0.67–0.80 s y 1.10–1.27 s). De 1.30 a 1.50 s baja con la palma hacia arriba y se queda separada, sin volver a llegar a la palma (de 1.43 a 1.50 s casi quieta). En 1.54 s la mano izquierda apenas empieza a inclinarse y en 1.57 s ya bajan las dos (corte en 1.55); de 1.9 a 3.7 s está en reposo y gira, y de 3.9 a 5.8 s repite toda la seña de lado (fuera del corte). Con acercamiento (a nivel del video): agrega 3 manos reales que el cuadro entero no veía (la derecha en 0.13 y 1.20 s, la izquierda que sube en 0.27 s), sin copias ni manos falsas; la mano derecha sigue faltando en 5 cuadros donde va borrosa (0.27, 0.53, 0.73, 0.93 y 1.00 s), y la izquierda en el primero (0.13 s, todavía abajo). El filtro de piel quita una detección corrida fuera de la mano en 0.93 s. Fondo negro, sin letreros ni dibujos: no se tapa nada. La limpieza de confusiones no cambia ningún cuadro."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "experimento": "P4 con el modelo de la página: adaptar su capa de salida con k ejemplos por glosa (adaptar_salida_pagina, igual que web/adaptar.js), dataset propio",
+  "modelo": "modelos/palabras.json",
+  "modelo_sha256": "70eae6361b4dde1a4528e0cd545726af32537baeca1d9ed322305c82d98ee1a1",
+  "datos": [
+    "datos/secuencias_propias.npz"
+  ],
+  "procedencia": {
+    "huellas_sha256": {
+      "datos/secuencias_propias.npz": "e9f23f4e67af2e074f2dd0bcf76bc480f194e63b7d145cf295c8e93a5c57980d"
+    },
+    "senas_por_dataset": {
+      "propio": 500
+    },
+    "senas_propias_por_persona": {
+      "propio-p1": 270,
+      "propio-p2": 230
+    },
+    "sesiones_propias": {
+      "sesion_p1_2026-11-27-20-39": 40,
+      "sesion_p1_2026-12-01-23-21": 60,
+      "sesion_p1_2026-12-02-00-06": 60,
+      "sesion_p1_2026-12-02-00-26": 50,
+      "sesion_p1_2026-12-02-00-35": 60,
+      "sesion_p2_2026-11-29-08-15": 40,
+      "sesion_p2_2026-12-02-22-49": 60,
+      "sesion_p2_2026-12-02-23-04": 60,
+      "sesion_p2_2026-12-03-20-53": 70
+    }
+  },
+  "ks": [
+    0,
+    1,
+    2,
+    5
+  ],
+  "semillas": [
+    0,
+    1,
+    2
+  ],
+  "glosas_del_modelo": 280,
+  "glosas_fuera_del_modelo": [],
+  "glosas_evaluadas": [
+    "ABRIL",
+    "ABUELO",
+    "ADIOS",
+    "AGOSTO",
+    "COMER",
+    "DICIEMBRE",
+    "DOMINGO",
+    "DORMIR",
+    "ENERO",
+    "FEBRERO",
+    "HERMANO",
+    "JUEVES",
+    "JULIO",
+    "JUNIO",
+    "LUNES",
+    "MAMA",
+    "MARTES",
+    "MARZO",
+    "MAYO",
+    "MIERCOLES",
+    "NOVIEMBRE",
+    "OCTUBRE",
+    "PAPA",
+    "SABADO",
+    "SEPTIEMBRE",
+    "VIERNES",
+    "YO"
+  ],
+  "extracciones": "las 3 iguales: el grabador no guarda la búsqueda en recortes",
+  "por_persona": {
+    "propio-p1": {
+      "glosas": 27,
+      "repeticiones": 270,
+      "por_k": {
+        "0": {
+          "top1": 0.20246913580246914,
+          "top5": 0.33827160493827163,
+          "top1_solo_sus_glosas": 0.38518518518518513
+        },
+        "1": {
+          "top1": 0.6493827160493827,
+          "top5": 0.8987654320987654,
+          "top1_solo_sus_glosas": 0.6518518518518519
+        },
+        "2": {
+          "top1": 0.762962962962963,
+          "top5": 0.9481481481481482,
+          "top1_solo_sus_glosas": 0.7679012345679013
+        },
+        "5": {
+          "top1": 0.8222222222222223,
+          "top5": 0.9629629629629629,
+          "top1_solo_sus_glosas": 0.8222222222222223
+        }
+      },
+      "senas_evaluadas": 135
+    },
+    "propio-p2": {
+      "glosas": 23,
+      "repeticiones": 230,
+      "por_k": {
+        "0": {
+          "top1": 0.22318840579710145,
+          "top5": 0.40869565217391307,
+          "top1_solo_sus_glosas": 0.4202898550724638
+        },
+        "1": {
+          "top1": 0.8782608695652175,
+          "top5": 0.9681159420289855,
+          "top1_solo_sus_glosas": 0.881159420289855
+        },
+        "2": {
+          "top1": 0.9391304347826086,
+          "top5": 0.9884057971014494,
+          "top1_solo_sus_glosas": 0.9391304347826086
+        },
+        "5": {
+          "top1": 0.982608695652174,
+          "top5": 1.0,
+          "top1_solo_sus_glosas": 0.982608695652174
+        }
+      },
+      "senas_evaluadas": 115
+    }
+  },
+  "media_por_k": {
+    "0": {
+      "top1": 0.2128287707997853,
+      "top5": 0.37348362855609235,
+      "top1_solo_sus_glosas": 0.40273752012882447
+    },
+    "1": {
+      "top1": 0.7638217928073001,
+      "top5": 0.9334406870638754,
+      "top1_solo_sus_glosas": 0.7665056360708535
+    },
+    "2": {
+      "top1": 0.8510466988727858,
+      "top5": 0.9682769726247988,
+      "top1_solo_sus_glosas": 0.8535158346752549
+    },
+    "5": {
+      "top1": 0.9024154589371982,
+      "top5": 0.9814814814814814,
+      "top1_solo_sus_glosas": 0.9024154589371982
+    }
+  },
+  "celdas_contra_k0": {
+    "que_es": "top-1 solo entre las glosas de la persona, por celda persona × glosa (media de las semillas), con k contra k = 0; prueba de signos permutados sobre las celdas",
+    "1": {
+      "celdas": 50,
+      "celdas_que_mejoran": 32,
+      "celdas_que_empeoran": 13,
+      "diferencia_media": 0.35600000000000004,
+      "p": 1.999980000199998e-05
+    },
+    "2": {
+      "celdas": 50,
+      "celdas_que_mejoran": 34,
+      "celdas_que_empeoran": 10,
+      "diferencia_media": 0.4453333333333333,
+      "p": 9.99990000099999e-06
+    },
+    "5": {
+      "celdas": 50,
+      "celdas_que_mejoran": 34,
+      "celdas_que_empeoran": 6,
+      "diferencia_media": 0.4946666666666667,
+      "p": 9.99990000099999e-06
+    }
+  },
+  "entre_personas": {
+    "propio-p1->propio-p2": {
+      "glosas_comunes": 23,
+      "senas_evaluadas": 230,
+      "top1_sin_adaptar": 0.21739130434782608,
+      "top1_adaptado": 0.7521739130434782,
+      "top1_sin_adaptar_solo_glosas_adaptadas": 0.4260869565217391,
+      "top1_adaptado_solo_glosas_adaptadas": 0.7521739130434782,
+      "celdas_solo_glosas_adaptadas": {
+        "celdas": 23,
+        "celdas_que_mejoran": 12,
+        "celdas_que_empeoran": 3,
+        "diferencia_media": 0.32608695652173914,
+        "p": 0.004179958200417996
+      },
+      "glosas_no_adaptadas": null
+    },
+    "propio-p2->propio-p1": {
+      "glosas_comunes": 23,
+      "senas_evaluadas": 230,
+      "top1_sin_adaptar": 0.20434782608695654,
+      "top1_adaptado": 0.717391304347826,
+      "top1_sin_adaptar_solo_glosas_adaptadas": 0.3782608695652174,
+      "top1_adaptado_solo_glosas_adaptadas": 0.717391304347826,
+      "celdas_solo_glosas_adaptadas": {
+        "celdas": 23,
+        "celdas_que_mejoran": 13,
+        "celdas_que_empeoran": 4,
+        "diferencia_media": 0.33913043478260874,
+        "p": 0.0008599914000859991
+      },
+      "glosas_no_adaptadas": {
+        "glosas": 4,
+        "senas_evaluadas": 40,
+        "top1_sin_adaptar": 0.2,
+        "top1_adaptado": 0.125,
+        "fraccion_contestada_con_glosa_adaptada_sin_adaptar": 0.0,
+        "fraccion_contestada_con_glosa_adaptada": 0.4
+      }
+    }
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

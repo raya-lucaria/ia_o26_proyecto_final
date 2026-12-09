@@ -1,0 +1,2280 @@
+{
+  "que_es": "Videos públicos de un canal de YouTube de enseñanza de LSM, usados con autorización por escrito de la dueña del canal, con la misma condición que CONADIS: en el repo no hay caras ni video, solo estas anotaciones y, fuera del repo, los puntos de MediaPipe. La intérprete se identifica solo por alias, nunca por nombre.",
+  "como_se_anoto": "Cada video enseña varias señas: aparece la palabra en pantalla y la intérprete hace la seña dos veces. Se descartan el saludo, el título, las explicaciones y la despedida. Para cada palabra se miró la hoja de contacto (una foto cada 0.25 s, y cada 0.1 s en las dudosas) junto con la velocidad de la punta del índice (MediaPipe): el tramo va desde que la mano empieza a subir hasta justo antes de la repetición; si no se ve repetición, la seña completa. Una regla automática fallaba en varias, así que los cortes son a mano; la integrante del equipo los revisó en video uno por uno (2026-12-06). En el video de partes del cuerpo las señas que solo señalan (ojo, nariz, oreja) no se repiten: la intérprete se queda quieta varios segundos mientras sale el letrero, así que el tramo es la subida de la mano más 1 s quieta; en las que se mueven, la repetición se buscó con la altura de la mano (palmaditas), la vuelta del dedo alrededor de la cara o la boca, o por dónde va la mano sobre el otro brazo. Los otros videos del canal (2026-12-06): agentes revisaron los 44 videos restantes con una foto por segundo y encontraron las glosas del vocabulario (verificadas por otro agente); la integrante eligió qué cortar y dio indicaciones por seña (palabras compuestas, frases, dónde empieza o termina). Ocho agentes cortaron 260 señas con la misma regla (tiras de fotos cada 0.25 s y la trayectoria de la mano sin manos falsas); la integrante revisó cada corte en video: 252 aprobados (8 de ellos rehechos por una segunda pasada) y 8 descartados (en «descartadas», con el motivo). Se descartaron los videos sin señas del vocabulario, Abecedario, Adjetivos de personalidad 1, Animales, Naturaleza y Reyes Magos.",
+  "interpretes": {
+    "B": "dueña del canal (alias)"
+  },
+  "videos": [
+    {
+      "id": "wlHCaHZ7MHo",
+      "url": "https://www.youtube.com/watch?v=wlHCaHZ7MHo",
+      "tema": "pronombres y posesivos",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "YO",
+          "texto": "YO",
+          "t_inicio": 22.8,
+          "t_fin": 24.25,
+          "nota": "señala su pecho; repite en 24.3 s"
+        },
+        {
+          "glosa": "TU",
+          "texto": "TÚ",
+          "t_inicio": 28.4,
+          "t_fin": 31.4,
+          "nota": "señala al frente; no se ve repetición (seña completa)"
+        },
+        {
+          "glosa": "EL",
+          "texto": "ÉL",
+          "t_inicio": 32.85,
+          "t_fin": 35.95,
+          "nota": "señala a un lado; no se ve repetición (seña completa)"
+        },
+        {
+          "glosa": "ELLA",
+          "texto": "ELLA",
+          "t_inicio": 37.85,
+          "t_fin": 41.35,
+          "nota": "señala a un lado y pone el índice en la barbilla (marca de mujer); una sola seña"
+        },
+        {
+          "glosa": "NOSOTROS",
+          "texto": "NOSOTROS",
+          "t_inicio": 43.85,
+          "t_fin": 45.0,
+          "nota": "arco a la altura del pecho; la mano queda casi fuera del cuadro por abajo"
+        },
+        {
+          "glosa": "USTEDES",
+          "texto": "USTEDES",
+          "t_inicio": 49.7,
+          "t_fin": 51.85,
+          "nota": "del centro al lado señalando al frente; repite en 51.9 s"
+        },
+        {
+          "glosa": "ELLOS",
+          "texto": "ELLOS/ELLAS",
+          "t_inicio": 56.25,
+          "t_fin": 57.85,
+          "nota": "la misma seña para ELLOS y ELLAS; repite en 57.9 s"
+        },
+        {
+          "glosa": "ELLAS",
+          "texto": "ELLOS/ELLAS",
+          "t_inicio": 56.25,
+          "t_fin": 57.85,
+          "nota": "la misma seña para ELLOS y ELLAS; repite en 57.9 s"
+        }
+      ],
+      "sin_anotar": "los posesivos (MI, TU, SU, NUESTRO), que no están en el vocabulario"
+    },
+    {
+      "id": "S4CY17MjgPk",
+      "url": "https://www.youtube.com/watch?v=S4CY17MjgPk",
+      "tema": "partes del cuerpo",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "CABEZA",
+          "texto": "Cabeza",
+          "t_inicio": 28.5,
+          "t_fin": 30.1,
+          "nota": "palmaditas con la palma en la cabeza; repite (otra tanda) en 30.4 s"
+        },
+        {
+          "glosa": "CARA",
+          "texto": "Cara",
+          "t_inicio": 34.2,
+          "t_fin": 36.35,
+          "nota": "el índice da una vuelta alrededor de la cara; la segunda vuelta empieza en 37.0 s"
+        },
+        {
+          "glosa": "OJOS",
+          "texto": "Ojo",
+          "t_inicio": 47.05,
+          "t_fin": 48.7,
+          "nota": "señala el ojo; se queda quieta casi 4 s (se deja 1 s)"
+        },
+        {
+          "glosa": "NARIZ",
+          "texto": "Nariz",
+          "t_inicio": 53.3,
+          "t_fin": 54.9,
+          "nota": "señala la nariz; se queda quieta unos 3 s (se deja 1 s)"
+        },
+        {
+          "glosa": "BOCA",
+          "texto": "Boca",
+          "t_inicio": 59.35,
+          "t_fin": 60.7,
+          "nota": "vueltas del índice sobre la boca sin pausa (unas 5); se toma la primera"
+        },
+        {
+          "glosa": "OREJAS",
+          "texto": "Oreja",
+          "t_inicio": 65.8,
+          "t_fin": 68.0,
+          "nota": "sube por la mandíbula hasta la oreja y se queda señalando 4 s (se deja 1 s)"
+        },
+        {
+          "glosa": "BRAZO",
+          "texto": "Brazo",
+          "t_inicio": 104.0,
+          "t_fin": 107.25,
+          "nota": "la mano derecha baja por el brazo izquierdo 4 veces seguidas; se toman las 2 primeras pasadas (la seña hecha una vez)"
+        },
+        {
+          "glosa": "PIES",
+          "texto": "Pie",
+          "t_inicio": 145.55,
+          "t_fin": 147.5,
+          "nota": "una mano sobre la otra, de frente; en 147.6 s la repite girando las manos (de lado). Se tapa el dibujo del pie de la derecha: tiene color de piel, MediaPipe lo tomaba por mano y, como busca máximo dos, le quitaba el lugar a la segunda mano real. manos_juntas porque las dos manos van encimadas",
+          "tapar": [[0.72, 0.22, 0.90, 0.72]],
+          "manos_juntas": true
+        }
+      ],
+      "sin_anotar": "cuerpo, frente, cuello, pecho, hombro, espalda, estómago, codo, mano, dedo, pierna y rodilla, que no están en el vocabulario"
+    },
+    {
+      "id": "rAYxfMOwHWU",
+      "url": "https://www.youtube.com/watch?v=rAYxfMOwHWU",
+      "tema": "Transporte 1",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "APRENDER",
+          "texto": "Hoy nuevas señas aprenderemos",
+          "t_inicio": 7.2,
+          "t_fin": 8.9,
+          "nota": "Empieza en 7.2 s, cuando el puño derecho se separa del otro y sube a la frente. Ahí la mano no se queda quieta: cierra los dedos (7.9 a 8.2), los abre (8.3) y los vuelve a cerrar (8.4 a 8.9). Es la misma forma que ya aprobamos en los otros videos ('se abre y se cierra dos veces'). Termina antes de que la mano baje, en 9.0 s.",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "BICICLETA",
+          "texto": "Bicicleta",
+          "t_inicio": 44.75,
+          "t_fin": 47.8,
+          "nota": "Los puños dan vueltas como pedales desde 44.8; hacia 47.0 se detiene un momento con las manos quietas y en 47.9 vuelve a pedalear (la repetición). Corté justo antes de esa segunda vez."
+        },
+        {
+          "glosa": "MOTO",
+          "texto": "Motocicleta",
+          "t_inicio": 53.5,
+          "t_fin": 57.1,
+          "nota": "Sube los puños como si agarrara el manubrio (53.5), los deja quietos hasta 55.3 y gira las muñecas dos veces como acelerando. En 57.2 vuelve a levantar los puños para repetir; corté antes."
+        },
+        {
+          "glosa": "COCHE",
+          "texto": "Auto/Carro",
+          "t_inicio": 64.1,
+          "t_fin": 67.35,
+          "nota": "Antes (62.1-63.2) enseña la letra A con la mano arriba; no la incluí. La seña empieza cuando sube el puño izquierdo (64.1): la mano derecha sube y baja dos veces sobre el brazo y se queda quieta. En 67.4 empieza la repetición."
+        },
+        {
+          "glosa": "CAMIONETA",
+          "texto": "Camioneta",
+          "t_inicio": 73.75,
+          "t_fin": 75.5,
+          "nota": "Empieza en 73.75 s, cuando las manos abiertas (cuatro dedos) empiezan a doblarse como garras. Bajan hacia el frente y vuelven a subir al pecho, donde se acomodan en 75.4 s. Corto en 75.5 s y dejo fuera la pausa larga. La repetición (76.8 s) hace el mismo movimiento desde el pecho.",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "AUTOBUS",
+          "texto": "Camión/Autobús",
+          "t_inicio": 83.8,
+          "t_fin": 87.25,
+          "nota": "Antes deja quieta una mano en forma de C junto a la cara (82.3-83.7), que parece la letra C; no la incluí. La seña empieza cuando sube la otra mano (83.8): junta las dos C, las separa y las sostiene. En 87.3 empieza a bajar las manos y en 88.7 la repite."
+        },
+        {
+          "glosa": "TREN",
+          "texto": "Tren",
+          "t_inicio": 113.75,
+          "t_fin": 118.6,
+          "nota": "Las dos manos giran alternadas como ruedas desde 113.8. Hacia 118.6 se detiene medio segundo y en 119.2 vuelve a girar; tomé ese alto como el inicio de la repetición. La primera vez dura casi 5 s."
+        },
+        {
+          "glosa": "METRO",
+          "texto": "Metro",
+          "t_inicio": 127.15,
+          "t_fin": 130,
+          "nota": "Antes (125.0-126.5) hace la letra M; no la incluí. La seña empieza cuando sube la mano derecha (127.15), pasa por debajo de la mano izquierda hacia abajo y se queda estirada. En 130.1 la regresa para repetir."
+        },
+        {
+          "glosa": "AVION",
+          "texto": "Avión",
+          "t_inicio": 138.95,
+          "t_fin": 141.55,
+          "nota": "Primero enseña quieta la forma de la mano junto a la cara (137.7-138.9); no la incluí porque en las repeticiones no la hace. La seña: la mano va arriba a un lado, baja y sube en diagonal como avión despegando. En 141.6 baja y en 142.7 repite."
+        },
+        {
+          "glosa": "HELICOPTERO",
+          "texto": "Helicóptero",
+          "t_inicio": 150.45,
+          "t_fin": 153.45,
+          "nota": "Pone el índice izquierdo arriba y la mano derecha plana encima, y la hace girar sin parar de 151.5 a 157.5 mientras mueve las manos de lado. No hay una pausa clara entre repeticiones; corté la subida y los dos primeros giros. Revisa si prefieres otro final."
+        },
+        {
+          "glosa": "BARCO",
+          "texto": "Barco",
+          "t_inicio": 163.3,
+          "t_fin": 166.35,
+          "nota": "Desde 160.3 deja las manos juntas abajo, quietas, esperando el letrero; empecé el corte en 163.3, justo antes de que se muevan. Sube las manos juntas y las baja como barco, dos veces. En 166.4 repite."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 170.15,
+          "t_fin": 171.55,
+          "nota": "La mano empieza en la boca y baja al pecho; se queda ahí y en 171.6 baja. Corté antes de que baje. Los corazones salen a los lados y no tapan nada."
+        },
+        {
+          "glosa": "AQUI",
+          "texto": "Escribe aquí abajo",
+          "t_inicio": 178.65,
+          "t_fin": 179.15,
+          "nota": "Cambia la pinza por el índice y señala hacia abajo frente al pecho (178.7). Desde 179.2 sigue bajando la mano señalando, que ya es ABAJO; corté antes."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 185.8,
+          "t_fin": 187.8,
+          "nota": "Sube la mano y la abre y cierra varias veces para despedirse. En 187.9 se acerca a la cámara y termina el video; corté antes."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "ESCRIBIR",
+          "texto": "Escribe aquí abajo",
+          "motivo": "No se puede saber con seguridad dónde empieza ESCRIBIR: la primera parte junto a la barbilla podría ser otra seña."
+        }
+      ]
+    },
+    {
+      "id": "J2oLDSr4-uM",
+      "url": "https://www.youtube.com/watch?v=J2oLDSr4-uM",
+      "tema": "Partes de la Casa",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "APRENDER",
+          "texto": "Hoy aprenderemos señas de la casa",
+          "t_inicio": 12.9,
+          "t_fin": 14.2,
+          "nota": "Es la última seña de la frase: la mano sube a la frente y la toca varias veces con los dedos doblados. Empieza cuando deja la seña de CASA (el techito con las dos manos) y termina antes de que la mano baje."
+        },
+        {
+          "glosa": "MESA",
+          "texto": "Comedor (subtítulo: Mesa, comer, sillas)",
+          "t_inicio": 31.45,
+          "t_fin": 32.6,
+          "nota": "Primera de las tres señas de «Comedor»: brazo izquierdo acostado (la tabla) y el puño derecho debajo (la pata). Corté antes de que la mano derecha suba a la boca para COMER.",
+          "variante": "MESA tiene dos señas en el canal: brazo acostado con el puño abajo (Comedor) y mano plana sobre el puño en T (Objetos de la casa); se guardan las dos."
+        },
+        {
+          "glosa": "COMER",
+          "texto": "Comedor (subtítulo: Mesa, comer, sillas)",
+          "t_inicio": 32.65,
+          "t_fin": 33.85,
+          "nota": "Segunda seña de «Comedor»: los dedos juntos tocan la boca varias veces. Empieza cuando la mano sube a la boca después de MESA y termina antes de que las dos manos bajen a hacer SILLAS."
+        },
+        {
+          "glosa": "COCINA",
+          "texto": "Cocina",
+          "t_inicio": 42.6,
+          "t_fin": 45.25,
+          "nota": "Mano izquierda plana arriba y la derecha debajo moviendo los dedos (como la lumbre). La hace dos veces; corté la primera, antes de que bajen las manos para repetirla."
+        },
+        {
+          "glosa": "CUARTO",
+          "texto": "Cuarto, Habitación",
+          "t_inicio": 50.15,
+          "t_fin": 52.85,
+          "nota": "Con la letra C: las manos marcan las paredes y se quedan una frente a la otra. La hace dos veces; corté la primera, antes de que las manos bajen al pecho."
+        },
+        {
+          "glosa": "CUARTO",
+          "texto": "Cuarto de estudio",
+          "t_inicio": 57.7,
+          "t_fin": 59.15,
+          "nota": "Solo CUARTO (las manos en C una frente a la otra). Corté justo antes de que abra las manos para hacer ESTUDIO."
+        },
+        {
+          "glosa": "BAÑO",
+          "texto": "Baño",
+          "t_inicio": 67.6,
+          "t_fin": 70.35,
+          "nota": "La mano plana se frota en el pecho de arriba abajo. La hace dos veces; corté la primera, hasta antes de que la mano baje."
+        },
+        {
+          "glosa": "ESCALERAS",
+          "texto": "Escaleras",
+          "t_inicio": 102.65,
+          "t_fin": 105.85,
+          "nota": "Dos dedos suben por escalones desde abajo hasta arriba de la cabeza. Corté la primera subida, antes de que la mano baje; la repetición empieza en 107.3."
+        },
+        {
+          "glosa": "PISO",
+          "texto": "Piso",
+          "t_inicio": 111.65,
+          "t_fin": 114.35,
+          "nota": "Primero señala hacia abajo con el índice junto a la cara y luego pasa la mano plana de lado a lado (el suelo). Las dos partes van juntas porque las hace igual las dos veces; si para ustedes PISO es solo la mano plana, empieza en 112.65."
+        },
+        {
+          "glosa": "PARED",
+          "texto": "Pared",
+          "t_inicio": 119.6,
+          "t_fin": 121.1,
+          "nota": "Las dos manos planas suben hasta arriba de la cabeza y vuelven a bajar (la pared). Corté la primera vez, hasta que las manos se detienen abajo."
+        },
+        {
+          "glosa": "TECHO",
+          "texto": "Techo",
+          "t_inicio": 126.6,
+          "t_fin": 129.1,
+          "nota": "Las manos planas se ponen en la frente y suben arriba de la cabeza. Corté la primera vez, antes de que las manos bajen."
+        },
+        {
+          "glosa": "PUERTA",
+          "texto": "Puerta",
+          "t_inicio": 144.6,
+          "t_fin": 147.1,
+          "nota": "Es la «Opción 1»: las manos juntas frente a la cara se abren hacia los lados (puertas que se abren). Corté la primera vez, antes de que vuelva a juntarlas. Después enseña otra forma («Opción 2», 150-153 s) que no corté."
+        },
+        {
+          "glosa": "VENTANA",
+          "texto": "Ventana",
+          "t_inicio": 154.7,
+          "t_fin": 158.05,
+          "nota": "Brazos acostados uno sobre otro; el de arriba sube y baja (la ventana que se corre). Corté la primera vez, antes de que bajen los brazos."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 162.7,
+          "t_fin": 163.95,
+          "nota": "La mano plana sale de la boca hacia adelante. Termina antes de que la mano baje; después vienen los aplausos con las manos arriba, que no van."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos pronto",
+          "t_inicio": 167.72,
+          "t_fin": 168.65,
+          "nota": "Las manos suben con dos dedos y se apuntan una a la otra frente al pecho. Corté antes de que la mano derecha suba a la cara para hacer PRONTO."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 170.7,
+          "t_fin": 171.75,
+          "nota": "La mano sube y se abre y cierra para decir adiós. Sigue así hasta 173.2; corté la subida y las primeras tres cerradas (lo demás es lo mismo repetido)."
+        }
+      ]
+    },
+    {
+      "id": "PCHx3s-cwLU",
+      "url": "https://www.youtube.com/watch?v=PCHx3s-cwLU",
+      "tema": "Saludos y Cortesía",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "TU",
+          "texto": "¿Cómo estás tú?",
+          "t_inicio": 6.1,
+          "t_fin": 7,
+          "nota": "Después de ESTAR (puños) sube la mano derecha con el índice y señala a la cámara; la deja quieta hasta 7.0 y luego baja. Corto desde que sube hasta antes de que baje."
+        },
+        {
+          "glosa": "BUENOS-DIAS",
+          "texto": "Buenos / Buenos días",
+          "t_inicio": 22.85,
+          "t_fin": 27.5,
+          "nota": "Lo hace una sola vez: mano plana en el pecho (BUENOS) y luego el índice arriba apoyado en el otro brazo (DÍAS), que deja quieto unos 2 s. Corto hasta antes de que baje las manos."
+        },
+        {
+          "glosa": "BUENOS",
+          "texto": "Buenos",
+          "t_inicio": 22.85,
+          "t_fin": 24.05,
+          "nota": "Solo la mano plana en el pecho. En 24.1 la mano se despega para hacer DÍAS; eso queda fuera.",
+          "parte_de": "BUENOS-DIAS"
+        },
+        {
+          "glosa": "BUENAS-TARDES",
+          "texto": "Buenas / Buenas tardes",
+          "t_inicio": 29.6,
+          "t_fin": 32.9,
+          "nota": "Una sola vez: mano en el pecho (BUENAS) y luego el brazo baja como sol que se mete sobre el otro brazo (TARDES), lo deja quieto y en 33.0 baja."
+        },
+        {
+          "glosa": "BUENOS",
+          "texto": "Buenas",
+          "t_inicio": 29.6,
+          "t_fin": 30.8,
+          "nota": "Solo la mano plana en el pecho. En 30.85 la mano sale hacia arriba para TARDES; eso queda fuera.",
+          "parte_de": "BUENAS-TARDES"
+        },
+        {
+          "glosa": "BUENAS-NOCHES",
+          "texto": "Buenas / Buenas noches",
+          "t_inicio": 35.55,
+          "t_fin": 38.95,
+          "nota": "Una sola vez: mano en el pecho (BUENAS), luego la mano baja por la cara desde la frente y termina en la barbilla (NOCHES); la deja quieta y en 39.0 baja."
+        },
+        {
+          "glosa": "BUENOS",
+          "texto": "Buenas",
+          "t_inicio": 35.55,
+          "t_fin": 36.55,
+          "nota": "Solo la mano plana en el pecho. En 36.6 la mano sube a la frente para NOCHES; eso queda fuera.",
+          "parte_de": "BUENAS-NOCHES"
+        },
+        {
+          "glosa": "COMO-PREGUNTA",
+          "texto": "¿Cómo estás?",
+          "t_inicio": 40.9,
+          "t_fin": 42.65,
+          "nota": "Las dos manos con los dedos doblados hacia abajo, moviéndose un poco. En 42.7 cambian a puños para ESTAR; corto justo antes. No veo una segunda vez clara; el movimiento es parte de la seña."
+        },
+        {
+          "glosa": "ESTAR",
+          "texto": "¿Cómo estás?",
+          "t_inicio": 42.7,
+          "t_fin": 44.15,
+          "nota": "Empieza cuando las manos dejan CÓMO y se cierran en puños; los puños bajan y se quedan frente al pecho. En 44.2 abre las manos y baja."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "Bien",
+          "t_inicio": 46.85,
+          "t_fin": 48.4,
+          "nota": "Una sola vez: la mano va a la boca y sale hacia adelante con la palma abierta; la deja quieta y en 48.5 baja."
+        },
+        {
+          "glosa": "POR-FAVOR",
+          "texto": "Por favor",
+          "t_inicio": 59,
+          "t_fin": 61.9,
+          "nota": "Junta las palmas frente al pecho y las deja quietas casi 3 s, sin repetir. Corto desde que suben hasta antes de que bajen. Si se quiere más corto, basta con 59.0 a 60.3."
+        },
+        {
+          "glosa": "GRACIAS",
+          "texto": "Gracias",
+          "t_inicio": 64.4,
+          "t_fin": 65.55,
+          "nota": "Las manos se cruzan frente al pecho y se abren hacia los lados con la palma arriba. En 65.6 vuelven a cruzarse para la segunda vez; corto antes."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos",
+          "t_inicio": 84.85,
+          "t_fin": 85.65,
+          "nota": "Las dos manos suben a los hombros y bajan al pecho apuntándose una a la otra. En 85.7 vuelven a subir y bajar (segunda vez); corto antes."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "Bien / Bienvenidos",
+          "t_inicio": 100.65,
+          "t_fin": 101.7,
+          "nota": "Solo BIEN: la mano va a la barbilla y sale hacia adelante con la palma arriba. En 101.8 la mano sube a la cara para la segunda parte de BIENVENIDOS; eso queda fuera."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Hasta / Hasta luego",
+          "motivo": "No es la misma seña que NOS-VEMOS."
+        }
+      ]
+    },
+    {
+      "id": "TuuyArehf3M",
+      "url": "https://www.youtube.com/watch?v=TuuyArehf3M",
+      "tema": "Lugares 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "CASA",
+          "texto": "Casa",
+          "t_inicio": 14.2,
+          "t_fin": 16.35,
+          "nota": "Sube las dos manos y junta las puntas de los dedos como un techo; las separa y las vuelve a juntar, y deja el techo quieto. En 16.4 las separa otra vez para la segunda vez; corto antes. La casita dibujada está a un lado y no tapa."
+        },
+        {
+          "glosa": "CENTRO",
+          "texto": "Centro",
+          "t_inicio": 28.55,
+          "t_fin": 32.15,
+          "nota": "Pone la mano izquierda plana frente al cuerpo y baja encima el puño con el pulgar hacia abajo, lo levanta y lo vuelve a bajar; lo deja quieto. En 32.2 lo levanta para la segunda vez; corto antes."
+        },
+        {
+          "glosa": "ESCUELA",
+          "texto": "Escuela",
+          "t_inicio": 38.45,
+          "t_fin": 40.85,
+          "nota": "Antes hace la letra E quieta junto al hombro (no entra). La seña empieza cuando la mano va a la cara (38.5) y sube y baja frente a la nariz y la boca; se queda un momento en la boca. En 40.9 vuelve a subir para la segunda vez; corto antes."
+        },
+        {
+          "glosa": "RESTAURANTE",
+          "texto": "Restaurante",
+          "t_inicio": 46.85,
+          "t_fin": 49.55,
+          "nota": "Antes hace la letra R quieta (no entra). Desde 46.9 la mano en R va al pecho y sale hacia el lado varias veces, y se queda afuera un momento. En 49.6 regresa al pecho para la segunda vez; corto antes."
+        },
+        {
+          "glosa": "CINE",
+          "texto": "Cine",
+          "t_inicio": 54.65,
+          "t_fin": 57.65,
+          "nota": "Pone el brazo izquierdo acostado y encima la mano derecha abierta, que se mueve de un lado a otro como pantalla que parpadea; luego la deja quieta. En 57.7 vuelve a moverse para la segunda vez; corto antes."
+        },
+        {
+          "glosa": "MERCADO",
+          "texto": "Mercado",
+          "t_inicio": 64.25,
+          "t_fin": 67.35,
+          "nota": "Antes muestra la letra M con las dos manos (no entra). Desde 64.3 abre las manos, las baja planas y las sube y baja tres veces; las deja abajo quietas. En 67.4 vuelven a subir para la segunda vez; corto antes."
+        },
+        {
+          "glosa": "HOTEL",
+          "texto": "Hotel",
+          "t_inicio": 84.3,
+          "t_fin": 86.25,
+          "nota": "Antes hace la letra H quieta (no entra). Desde 84.3 la mano en H baja, va hacia el pecho y regresa hacia afuera, donde se queda quieta. En 86.3 vuelve a ir al pecho para la segunda vez; corto antes."
+        },
+        {
+          "glosa": "HOSPITAL",
+          "texto": "Hospital",
+          "t_inicio": 90.85,
+          "t_fin": 92.75,
+          "nota": "La mano izquierda se pone en el pecho; la derecha en H sube parada y luego se acuesta sobre el pecho (como dibujando una cruz) y se queda ahí. En 92.8 la levanta para la segunda vez; corto antes. Más adelante sale la letra H sola y otra vez la seña, eso no entra."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 112.75,
+          "t_fin": 113.25,
+          "nota": "Sube la mano a la barbilla y la saca rápido hacia adelante; en 113.3 ya bajó. Es rápida (medio segundo) pero se ve completa. Después aplaude con las manos arriba, eso no entra. La carita dibujada está junto a la cara pero no la tapa."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 119.2,
+          "t_fin": 121.35,
+          "nota": "Sube la mano y dobla y abre los dedos varias veces seguidas sin bajarla; ese aleteo es la seña, así que la dejo completa. En 121.4 empieza a bajar. El dibujo de la orilla no tapa la mano."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Hasta luego",
+          "motivo": "No es la misma seña que NOS-VEMOS (es HASTA, de «Hasta luego»)."
+        }
+      ]
+    },
+    {
+      "id": "HnSHRCUp0dA",
+      "url": "https://www.youtube.com/watch?v=HnSHRCUp0dA",
+      "tema": "Ropa 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "CAMISA",
+          "texto": "Camisa",
+          "t_inicio": 22.4,
+          "t_fin": 24.65,
+          "nota": "Empieza cuando sale la palabra «Camisa» (22.4), como pediste. Marca el cuello con los dos índices y luego baja la mano en pinza por el pecho como abotonando. La hace una sola vez; en 24.7 baja la mano."
+        },
+        {
+          "glosa": "FALDA",
+          "texto": "Falda",
+          "t_inicio": 43.75,
+          "t_fin": 45,
+          "nota": "Sube las dos manos en forma de F y las gira hacia abajo a la cadera; en 45.1 las vuelve a subir para repetir (lo hace tres veces). El dibujo de falda tapa el cuerpo pero no las manos ni la cara."
+        },
+        {
+          "glosa": "VESTIDO",
+          "texto": "Vestido",
+          "t_inicio": 48.45,
+          "t_fin": 49.55,
+          "nota": "Pone las manos con dos dedos en el pecho y las baja hasta la cintura; en 49.6 las sube otra vez para repetir (lo hace tres veces). El video tiene un salto en 48.5 y ella ya aparece con las manos subiendo."
+        },
+        {
+          "glosa": "ROPA-INTERIOR",
+          "texto": "Calzón",
+          "t_inicio": 58.6,
+          "t_fin": 62.25,
+          "nota": "La mano se queda casi 3 s en la cara: empieza en la barbilla, a la mitad se tapa la boca (parece que se ríe) y luego sube con dos dedos por la mejilla hasta el ojo. No sé qué parte es la seña.",
+          "decision": "la integrante la conservó (2026-12-06)"
+        },
+        {
+          "glosa": "PIJAMA",
+          "texto": "Pijama",
+          "t_inicio": 69.45,
+          "t_fin": 72.15,
+          "nota": "Sube la mano a la frente, da tres golpecitos con los dedos, la deja quieta y la baja tapando los ojos (como dormir). No la repite; corté antes de que la mano baje al pecho (72.2)."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "SHORT",
+          "texto": "Short",
+          "motivo": "MediaPipe no ve las manos en 34 de 44 cuadros (un dibujo las tapa); la integrante la descartó."
+        },
+        {
+          "glosa": "BLUSA",
+          "texto": "Blusa",
+          "motivo": "26.6–30.25 s. La integrante prefiere la del canal C: en B se hace distinto (2026-12-08). Nota del corte: tiene dos partes seguidas: primero pellizca la playera con las dos manos (26.6-28.5) y luego pasa el índice por la mejilla hacia abajo (28.7-30.2). La hace una sola vez; en 30.3 baja la mano."
+        },
+        {
+          "glosa": "PANTALON",
+          "texto": "Pantalón",
+          "motivo": "32.85–34.52 s. Se queda la del canal C (la integrante, 2026-12-08). Nota del corte: sube las dos manos con dos dedos y las baja a la cadera; en 34.7 las vuelve a subir para repetir. Desde 34.2 sale un dibujo de pantalón que tapa la cara y el cuerpo. Decisión anterior: la integrante pidió cortar hasta el cuadro 80 del visor (34.52 s), antes de que las manos bajen bajo el dibujo."
+        }
+      ]
+    },
+    {
+      "id": "twy3tveM9fY",
+      "url": "https://www.youtube.com/watch?v=twy3tveM9fY",
+      "tema": "Tiempo 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "SABADO",
+          "texto": "sábado (frase 'El día de hoy es sábado')",
+          "t_inicio": 7.75,
+          "t_fin": 9.4,
+          "nota": "Es la última seña de la frase. Antes hace otras señas (la última con el pulgar hacia abajo); el corte empieza cuando sube el puño y lo mueve en círculos. Hace unos dos círculos y medio; corto después de dos, antes de que se quede quieta y baje."
+        },
+        {
+          "glosa": "AYER",
+          "texto": "Ayer",
+          "t_inicio": 41.95,
+          "t_fin": 43.65,
+          "nota": "La escena empieza con la mano ya subiendo. Lleva el pulgar apuntando hacia atrás desde la barbilla hasta junto al hombro y lo deja ahí un momento. A los 43.7 s lo baja un poco para repetir; corto antes."
+        },
+        {
+          "glosa": "SEGUNDO",
+          "texto": "Segundo",
+          "t_inicio": 58.35,
+          "t_fin": 59.75,
+          "nota": "Antes muestra la letra S con el puño a un lado (sale una «S» en pantalla); eso no va. El corte empieza cuando lleva el puño a la barbilla; ahí gira la muñeca varias veces sin parar. Corto después de dos giros."
+        },
+        {
+          "glosa": "MINUTO",
+          "texto": "Minuto",
+          "t_inicio": 65.25,
+          "t_fin": 66.75,
+          "nota": "Antes muestra la letra M (tres dedos) a un lado; eso no va. El corte empieza cuando lleva la mano en M a la barbilla; ahí la gira varias veces sin parar. Corto después de dos giros."
+        },
+        {
+          "glosa": "HORA",
+          "texto": "Hora",
+          "t_inicio": 71.85,
+          "t_fin": 74.2,
+          "nota": "Con el índice dibuja un círculo alrededor de la cara: empieza en la frente, pasa sobre el ojo, baja por un lado hasta el pecho y sube por el otro. Da tres vueltas seguidas; corto la primera, cuando el dedo vuelve a la frente."
+        },
+        {
+          "glosa": "DIA",
+          "texto": "Día",
+          "t_inicio": 82.45,
+          "t_fin": 85.05,
+          "nota": "Antes levanta el índice solo un rato (la letra D); eso no va. El corte empieza cuando pone el brazo izquierdo de lado; el índice derecho hace un arco por arriba y baja hasta apoyarse en ese brazo, y se queda ahí. A los 85.1 s lo vuelve a subir para repetir."
+        },
+        {
+          "glosa": "SEMANA",
+          "texto": "Semana",
+          "t_inicio": 90.9,
+          "t_fin": 92.85,
+          "nota": "Pone el brazo izquierdo de lado, sube el puño derecho y lo baja hasta apoyarlo sobre ese brazo, donde lo deja quieto. A los 92.9 s lo vuelve a levantar para repetir; corto antes."
+        },
+        {
+          "glosa": "AÑO",
+          "texto": "Año",
+          "t_inicio": 105.05,
+          "t_fin": 107.25,
+          "nota": "Los dos puños con el pulgar arriba giran uno alrededor del otro frente a la cara y quedan uno sobre otro. Los puños le tapan la cara un momento (son sus manos, no un dibujo). A los 107.3 s los vuelve a girar; corto antes."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos",
+          "t_inicio": 113.45,
+          "t_fin": 114.3,
+          "nota": "En la despedida. Sube las dos manos y las baja frente al pecho con los dedos apuntándose entre sí. Hay flores de adorno a los lados pero no tapan las manos. Corto antes de que bajen las manos."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 115.1,
+          "t_fin": 116.05,
+          "nota": "Sube la mano y la abre y cierra varias veces para despedirse. Corto después de dos veces; las flores de adorno no tapan la mano."
+        }
+      ]
+    },
+    {
+      "id": "hBnD2ff2gcE",
+      "url": "https://www.youtube.com/watch?v=hBnD2ff2gcE",
+      "tema": "Verbos 1",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "LEER",
+          "texto": "Leer",
+          "t_inicio": 31.7,
+          "t_fin": 33.55,
+          "nota": "Mano izquierda abierta (el libro) y la derecha con los dedos abiertos baja por ella y vuelve a subir. Lo hace cuatro veces seguidas sin parar; tomé la subida de las manos y las dos primeras pasadas. Las manos quedan un poco cortadas por el borde de abajo."
+        },
+        {
+          "glosa": "ESCRIBIR",
+          "texto": "Escribir",
+          "t_inicio": 41.85,
+          "t_fin": 43.45,
+          "nota": "Antes, de 39 a 41.8 s, tiene la mano quieta junto al hombro con la letra E; eso no va. La seña empieza cuando la mano baja a «escribir» sobre la palma izquierda. Hace seis trazos: los tres primeros grandes y los otros tres más chicos; corté los tres primeros."
+        },
+        {
+          "glosa": "COMER",
+          "texto": "Comer",
+          "t_inicio": 48.55,
+          "t_fin": 49.4,
+          "nota": "Los dedos juntos tocan la boca. Toca cuatro veces seguidas (la última se queda quieta); tomé la subida y los dos primeros toques, antes de que la mano se aparte por segunda vez."
+        },
+        {
+          "glosa": "DORMIR",
+          "texto": "Dormir",
+          "t_inicio": 55.35,
+          "t_fin": 58.6,
+          "nota": "De 54.5 a 55.3 s hace la letra D junto a la cara; eso no va. La seña: la mano se cierra frente al ojo (el ojo que se cierra) y luego baja a la barbilla. Corté hasta antes de que la mano vuelva al ojo para repetir."
+        },
+        {
+          "glosa": "HACER",
+          "texto": "Hacer",
+          "t_inicio": 88.55,
+          "t_fin": 90.1,
+          "nota": "Las dos manos en garra se mueven alternando, como trabajando. Hay una pausa corta a los 90.1-90.3 s entre la primera y la segunda vez; corté hasta esa pausa."
+        },
+        {
+          "glosa": "AYUDAR",
+          "texto": "Ayudar",
+          "t_inicio": 112.1,
+          "t_fin": 115.95,
+          "nota": "De 110.5 a 112 s hace la letra A junto a la cara; eso no va. La seña: el puño con el pulgar arriba se pone sobre la palma izquierda y las dos manos suben juntas hasta la cara. Entre 113 y 114.4 s las manos están quietas esperando; si prefieren quitar esa pausa, empiecen en 114.45."
+        },
+        {
+          "glosa": "AMAR",
+          "texto": "Amar",
+          "t_inicio": 134.8,
+          "t_fin": 136.55,
+          "nota": "Las dos manos se cruzan sobre el pecho (el corazón). Lo hace dos veces; corté la primera, antes de que las manos bajen."
+        }
+      ]
+    },
+    {
+      "id": "9I1sy1qdmEM",
+      "url": "https://www.youtube.com/watch?v=9I1sy1qdmEM",
+      "tema": "Adjetivos Físicos 1",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "AQUI",
+          "texto": "Pero ya estoy aquí de regreso",
+          "t_inicio": 18.1,
+          "t_fin": 19.1,
+          "nota": "Antes se señala a sí misma (estoy); el corte empieza cuando la mano deja el pecho y baja con el índice apuntando al piso. Termina antes de que pase a la seña de «regreso»."
+        },
+        {
+          "glosa": "FEO",
+          "texto": "Feo",
+          "t_inicio": 51.3,
+          "t_fin": 52.8,
+          "nota": "Sube el índice, toca la cara junto a la nariz y lo saca hacia un lado, donde lo deja quieto. La hace una sola vez; corto antes de que baje la mano."
+        },
+        {
+          "glosa": "FEO",
+          "texto": "Fea",
+          "t_inicio": 54.55,
+          "t_fin": 57.1,
+          "nota": "Hace FEO igual y luego agrega la marca de mujer: el índice baja por la mejilla hasta la barbilla y se queda ahí. Sí lleva marca extra. Una sola vez; corto antes de bajar la mano."
+        },
+        {
+          "glosa": "ALTO",
+          "texto": "Alto",
+          "t_inicio": 59.75,
+          "t_fin": 60.55,
+          "nota": "Sube el brazo con el índice hacia arriba, apoya el codo en la otra mano y empuja hacia arriba. Luego repite ese empujón varias veces sin bajar la mano; corto después del primero."
+        },
+        {
+          "glosa": "ALTO",
+          "texto": "Alta",
+          "t_inicio": 62.75,
+          "t_fin": 65.1,
+          "nota": "La mano sigue arriba desde «Alto» (no vuelve a subir), por eso el corte empieza cuando cambia el letrero. Después lleva el índice a la mejilla y lo baja a la barbilla: sí lleva marca de mujer."
+        },
+        {
+          "glosa": "BAJO",
+          "texto": "Chaparro",
+          "t_inicio": 68.1,
+          "t_fin": 70.2,
+          "nota": "La mano con el pulgar hacia abajo baja desde arriba de la cabeza en dos tiempos y al final se apoya en la palma de la otra mano con el pulgar arriba. Lo dejo completo porque ese apoyo final sale una sola vez."
+        },
+        {
+          "glosa": "BAJO",
+          "texto": "Chaparra",
+          "t_inicio": 70.4,
+          "t_fin": 71.88,
+          "nota": "Se puede separar. Al principio la mano está apoyada en la palma, porque así terminó la seña anterior (Chaparro). En 70.4 s se despega y sube con el pulgar hacia abajo. Baja hasta la cara, sube otra vez y baja a apoyarse en la palma con el pulgar arriba (71.7 s). Corto en 71.88 s, antes de que vaya a la mejilla para la marca de mujer. Es igual que el «Chaparro» ya aprobado.",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "GORDO",
+          "texto": "Gordo",
+          "t_inicio": 77.25,
+          "t_fin": 78.8,
+          "nota": "Sube los dos puños y abre los brazos a los lados, con las mejillas infladas, y los deja así. Una sola vez; corto antes de que bajen."
+        },
+        {
+          "glosa": "GORDO",
+          "texto": "Gorda",
+          "t_inicio": 80.9,
+          "t_fin": 81.75,
+          "nota": "Se puede separar. Ya tiene las mejillas infladas; sube los dos puños (80.9) y abre los brazos a los lados (81.2 a 81.4), donde se quedan un momento. Corto en 81.75 s, justo antes de que la mano derecha suba a la mejilla para la marca de mujer.",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "DELGADO",
+          "texto": "Delagado",
+          "t_inicio": 85.35,
+          "t_fin": 87.7,
+          "nota": "Sube el dedo meñique por arriba de la cabeza y lo baja despacio hasta el pecho, donde lo deja quieto. Una sola vez; corto antes de bajar la mano."
+        },
+        {
+          "glosa": "DELGADO",
+          "texto": "Delgada",
+          "t_inicio": 88.85,
+          "t_fin": 92,
+          "nota": "Baja el meñique como en «Delgado» y luego hace la marca de mujer (índice por la mejilla hasta la barbilla). Sí lleva marca extra."
+        },
+        {
+          "glosa": "JOVEN",
+          "texto": "Joven",
+          "t_inicio": 101.45,
+          "t_fin": 102.95,
+          "nota": "Las dos manos rozan el pecho hacia arriba una y otra vez, sin pausa (unas cinco veces). Corto las dos primeras rozadas; es difícil saber dónde empieza exactamente la repetición."
+        },
+        {
+          "glosa": "CABELLO",
+          "texto": "Cabello corto",
+          "t_inicio": 116.85,
+          "t_fin": 118.15,
+          "nota": "Primero toma un mechón de pelo junto a la cabeza (CABELLO) y después sube la mano para «corto». Corto solo el mechón de la primera vez; a los 119.5 s lo repite."
+        },
+        {
+          "glosa": "CABELLO",
+          "texto": "Cabello largo",
+          "t_inicio": 122.65,
+          "t_fin": 123.85,
+          "nota": "Toma un mechón de pelo (CABELLO) y después baja la mano plana por el pelo para «largo». Corto solo el mechón de la primera vez; a los 126.2 s lo repite."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 138.35,
+          "t_fin": 139.4,
+          "nota": "Lleva la mano plana a la boca y la baja hacia el frente, donde la deja un momento. Hay estrellitas de adorno pero no tapan la mano."
+        },
+        {
+          "glosa": "GRACIAS",
+          "texto": "Gracias por seguir viendo mis videos",
+          "t_inicio": 140.55,
+          "t_fin": 141.7,
+          "nota": "Es la primera seña de la frase: la mano derecha toca la izquierda frente al pecho y sale hacia un lado. Es la misma forma que usa con el letrero «¡Gracias!» en otro video (e-Jo-JpsGqY)."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 147.55,
+          "t_fin": 148.55,
+          "nota": "Sube la mano y la abre y cierra para despedirse. Corto antes de que el video se ponga azul y salga un dibujo sobre la cara."
+        }
+      ]
+    },
+    {
+      "id": "iQNQ3wRHCt4",
+      "url": "https://www.youtube.com/watch?v=iQNQ3wRHCt4",
+      "tema": "Especial San Valentín",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "AMAR",
+          "texto": "Amor",
+          "t_inicio": 23.15,
+          "t_fin": 24.95,
+          "nota": "Cruza las dos manos sobre el pecho y las deja ahí; en 25.05 las baja. En 26.35 las vuelve a subir (segunda vez); esa queda fuera. El emoji está junto a su hombro y no tapa las manos ni la cara."
+        },
+        {
+          "glosa": "NOVIO",
+          "texto": "Novio",
+          "t_inicio": 36.45,
+          "t_fin": 37.75,
+          "nota": "Una sola vez: sube la mano a la mejilla con el índice doblado y la separa un poco hacia afuera; en 37.8 baja. El dibujo de la pareja no tapa nada, pero el detector de manos lo confunde con una mano: conviene revisar los puntos."
+        },
+        {
+          "glosa": "NOVIA",
+          "texto": "Novia",
+          "t_inicio": 38.8,
+          "t_fin": 41.25,
+          "nota": "Una sola vez: primero la misma seña de NOVIO (38.8 a 39.9) y luego la marca de mujer: el índice derecho baja por la mejilla hasta la barbilla (40.0 a 41.25). Dejé las dos partes porque así se hace NOVIA. El dibujo confunde al detector de manos igual que en NOVIO."
+        },
+        {
+          "glosa": "BESAR",
+          "texto": "Beso",
+          "t_inicio": 65,
+          "t_fin": 66.35,
+          "nota": "Lleva las puntas de los dedos juntas a los labios y luego a la mejilla; en 66.4 baja la mano. En 67.1 la vuelve a subir (segunda vez); esa queda fuera."
+        },
+        {
+          "glosa": "ABRAZAR",
+          "texto": "Abrazo",
+          "t_inicio": 69.7,
+          "t_fin": 73.9,
+          "nota": "Cruza los brazos como abrazándose y se queda así unos 4 s, solo con un balanceo suave; no repite. Corto hasta antes de que baje los brazos (74.0). Si se quiere más corto, basta con 69.7 a 71.0."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 114.55,
+          "t_fin": 115.7,
+          "nota": "Una sola vez: la mano va a la boca y sale hacia adelante con la palma abierta; en 115.8 baja. Después agita las dos manos (festejo), eso queda fuera. Caen papelitos de confeti encima, pero son chicos y no tapan la cara ni la mano."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 125.4,
+          "t_fin": 127.1,
+          "nota": "Sube la mano y la abre y cierra varias veces seguidas, sin pausa ni bajar la mano; ese abrir y cerrar es la seña, así que la dejo completa. En 127.2 baja. El arcoíris dibujado queda junto a la mano pero no la tapa."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "AMAR",
+          "texto": "Te quiero, Te amo",
+          "motivo": "Es otra seña (mano de «te amo»), no la de AMAR; juntarlas mezclaría dos señas con el mismo nombre."
+        }
+      ]
+    },
+    {
+      "id": "0JAMCS4So34",
+      "url": "https://www.youtube.com/watch?v=0JAMCS4So34",
+      "tema": "Profesiones y Oficios 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "LENGUA-DE-SEÑAS",
+          "texto": "(de) Lengua de Señas",
+          "t_inicio": 8.8,
+          "t_fin": 10.15,
+          "nota": "Sí se puede separar: justo antes hace «intérprete» con los dos índices arriba. El corte empieza cuando las manos cambian a forma de L y las mueve en círculos, una y otra. Da unas tres vueltas; corto después de dos, antes de que bajen las manos."
+        },
+        {
+          "glosa": "MAESTRO",
+          "texto": "Profesor",
+          "t_inicio": 18.95,
+          "t_fin": 21.45,
+          "nota": "Desde los 17.3 s tiene las dos manos arriba con los dedos cruzados, quietas, esperando la palabra; el corte empieza cuando las mueve (sale «Profesor»). Toca los hombros con esos dedos y luego baja las manos abiertas hasta la cintura. A los 21.5 s las vuelve a subir para repetir."
+        },
+        {
+          "glosa": "DOCTOR",
+          "texto": "Médico",
+          "t_inicio": 37.45,
+          "t_fin": 39.55,
+          "nota": "Antes muestra varias formas de mano quieta (sin letrero); eso no va. El corte empieza cuando pone el brazo izquierdo de lado: lleva la mano derecha a la boca y luego a la muñeca izquierda, dos veces, y la deja en la muñeca. A los 39.6 s la vuelve a subir para repetir."
+        },
+        {
+          "glosa": "POLICIA",
+          "texto": "Policía",
+          "t_inicio": 70.25,
+          "t_fin": 72.85,
+          "nota": "Sube la mano en forma de L a la barbilla y toca dos veces los labios con el índice; se queda tocando. A los 72.9 s separa el dedo y vuelve a tocar dos veces (la repetición); corto antes."
+        },
+        {
+          "glosa": "COCINAR",
+          "texto": "Cocinero",
+          "t_inicio": 77.15,
+          "t_fin": 78.95,
+          "nota": "Pone la mano izquierda con la palma hacia arriba y voltea la derecha encima, como volteando una tortilla, unas tres veces; luego para un momento. A los 79 s vuelve a voltear (la repetición); corto antes."
+        },
+        {
+          "glosa": "BOMBERO",
+          "texto": "Bombero",
+          "t_inicio": 85.3,
+          "t_fin": 87.65,
+          "nota": "Antes muestra la letra B con la mano quieta; eso no va. El corte empieza cuando sube la mano a la frente; de ahí la pasa por arriba de la cabeza y la deja ahí (se sale un poco por arriba de la imagen). A los 87.7 s la regresa a la frente para repetir."
+        },
+        {
+          "glosa": "SECRETARIA",
+          "texto": "Secretaria",
+          "t_inicio": 95.85,
+          "t_fin": 97.6,
+          "nota": "Antes tiene el puño levantado, quieto (letra S), y el brazo izquierdo de lado. El corte empieza cuando lleva el puño junto a la cara (sale la palabra); luego lo baja hasta la muñeca izquierda y lo deja ahí. A los 97.6 s lo vuelve a subir para repetir."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 114.8,
+          "t_fin": 115.3,
+          "nota": "Lleva la mano plana a la boca y la saca hacia el frente y abajo. Es rápida (medio segundo). Los corazones de adorno están a un lado y no tapan la mano. Después vienen aplausos con estrellas, que no van."
+        },
+        {
+          "glosa": "GRACIAS",
+          "texto": "¡Gracias!",
+          "t_inicio": 117.95,
+          "t_fin": 118.55,
+          "nota": "La mano derecha toca la barbilla y sale hacia el frente. La mano izquierda ya está levantada a un lado para el aplauso que sigue; corto antes del aplauso. El sol de adorno no tapa la cara."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 125,
+          "t_fin": 125.9,
+          "nota": "Sube la mano y la abre y cierra varias veces para despedirse. Corto después de dos veces."
+        }
+      ]
+    },
+    {
+      "id": "PdPK_wJixFU",
+      "url": "https://www.youtube.com/watch?v=PdPK_wJixFU",
+      "tema": "Colores 1",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "BLANCO",
+          "texto": "Blanco",
+          "t_inicio": 30.95,
+          "t_fin": 32.78,
+          "nota": "Primero muestra la letra B con las dos manos (sale una «B» con flecha); eso no va. Luego acomoda el brazo izquierdo de lado con la mano derecha encima y espera quieta casi 2 s. El corte empieza cuando la mano derecha se desliza por el brazo hacia la mano y se para de canto; ahí se queda. A los 32.8 s regresa para repetir."
+        },
+        {
+          "glosa": "CAFE",
+          "texto": "Café",
+          "t_inicio": 63.6,
+          "t_fin": 67.1,
+          "nota": "Primero muestra la letra C (sale una «C» con flecha); el corte empieza cuando la mano en C baja sobre la palma izquierda. Ahí hace giritos pequeños, como moliendo, y para un momento. A los 67.2 s vuelve a moler (la repetición); corto antes. El movimiento es pequeño; revisa que se note."
+        },
+        {
+          "glosa": "AZUL",
+          "texto": "Azul",
+          "t_inicio": 86.9,
+          "t_fin": 89.5,
+          "nota": "Primero muestra la letra A (sale una «A» con flecha) y pone el puño con el pulgar arriba sobre la palma izquierda, quieta, hasta que sale «Azul». El corte empieza cuando mueve el puño de un lado a otro sobre la palma (unas tres veces) y para. A los 89.6 s lo vuelve a mover (la repetición); corto antes."
+        },
+        {
+          "glosa": "ANARANJADO",
+          "texto": "Naranja",
+          "t_inicio": 121.25,
+          "t_fin": 124.9,
+          "nota": "Sube la mano abierta junto a la mejilla, la cierra, la abre y la vuelve a cerrar (como exprimiendo), y se queda cerrada. A los 124.95 s la abre otra vez para repetir; corto antes."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 177.85,
+          "t_fin": 178.65,
+          "nota": "Lleva la mano plana a la boca y la saca hacia el frente, donde la deja un momento. Una carita de adorno aparece al lado de la mano pero no la tapa. Corto antes de que baje la mano y empiecen los aplausos."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Hasta luego",
+          "motivo": "Es «Hasta luego» (HASTA), no NOS-VEMOS, como en Saludos y Lugares 1."
+        }
+      ]
+    },
+    {
+      "id": "KE1eEEanRWk",
+      "url": "https://www.youtube.com/watch?v=KE1eEEanRWk",
+      "tema": "Objetos de la casa 1",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "MESA",
+          "texto": "Mesa",
+          "t_inicio": 40.25,
+          "t_fin": 41.9,
+          "nota": "Pone la mano plana encima del puño con el pulgar arriba (forma de T) y la deja quieta casi 2 s. Corto con 1 s quieta; a los 45.2 s la repite.",
+          "variante": "MESA tiene dos señas en el canal: brazo acostado con el puño abajo (Comedor) y mano plana sobre el puño en T (Objetos de la casa); se guardan las dos."
+        },
+        {
+          "glosa": "CAMA",
+          "texto": "Cama",
+          "t_inicio": 102.55,
+          "t_fin": 104.3,
+          "nota": "Desde 101.2 s sube la mano en forma de C, espera sin tocar la cabeza y la baja un poco; la seña de verdad empieza cuando sale el letrero: la mano sube y se apoya en el lado de la cabeza. Corto con 1 s quieta; a los 105.4 s la repite."
+        },
+        {
+          "glosa": "ROPERO",
+          "texto": "Clóset",
+          "t_inicio": 126.35,
+          "t_fin": 130.05,
+          "nota": "Es una seña larga en tres partes (abrir las puertas, ropa, cerrarlas): los puños juntos arriba se separan, las manos rozan el pecho y los puños se vuelven a juntar frente a la cara. Corto las tres partes de la primera vez; a los 130.9 s la repite."
+        },
+        {
+          "glosa": "MESA",
+          "texto": "Mesa, escribir (subtítulo bajo el letrero 'Escritorio')",
+          "t_inicio": 145.2,
+          "t_fin": 146.45,
+          "nota": "Es la primera seña de «Escritorio»: la mano plana sobre el puño (forma de T). Corto hasta que la mano cambia para escribir; a los 149.4 s repite todo.",
+          "variante": "MESA tiene dos señas en el canal: brazo acostado con el puño abajo (Comedor) y mano plana sobre el puño en T (Objetos de la casa); se guardan las dos."
+        },
+        {
+          "glosa": "ESCRIBIR",
+          "texto": "Mesa, escribir (subtítulo bajo el letrero 'Escritorio')",
+          "t_inicio": 146.5,
+          "t_fin": 148.1,
+          "nota": "Es la segunda seña de «Escritorio»: después de MESA, junta los dedos como si tomara un lápiz y lo desliza de lado, como escribiendo. Corto solo eso; a los 150.5 s la repite."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 163.75,
+          "t_fin": 165,
+          "nota": "Lleva la mano a la boca y la baja con la palma hacia arriba. Después agita las dos manos arriba (aplauso), eso ya no entra. Los adornos de fiesta están a los lados y no tapan la mano."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 177.55,
+          "t_fin": 178.6,
+          "nota": "Sube la mano y la abre y cierra varias veces. Corto el primer grupo de movimientos; después hace una pausa, vuelve a mover la mano y se acerca a la cámara."
+        }
+      ]
+    },
+    {
+      "id": "-xWV7RdmP9I",
+      "url": "https://www.youtube.com/watch?v=-xWV7RdmP9I",
+      "tema": "Profesiones y Oficios 2",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "PRESIDENTE",
+          "texto": "Presidente",
+          "t_inicio": 89.85,
+          "t_fin": 91.65,
+          "nota": "Sube la mano al hombro izquierdo y la baja cruzando el pecho hasta la cadera, como una banda presidencial. Luego deja la mano apoyada en la cintura sin moverse hasta 93.4; esa espera no la incluí. En 93.45 vuelve a subir para la segunda vez. Si prefieres incluir la espera, el corte llegaría a 93.4."
+        },
+        {
+          "glosa": "CARPINTERO",
+          "texto": "Carpintero",
+          "t_inicio": 106.35,
+          "t_fin": 109.15,
+          "nota": "Ahora empieza con los puños ya juntos, justo antes de moverse, y lleva el movimiento de la seña: la mano de arriba va y viene sobre la de abajo, como si cepillara madera (5 veces seguidas). Corto en 109.15, cuando termina el último vaivén y antes de que suba los puños y baje las manos (109.35). El índice arriba con el puño de antes (102.3 a 103.5) sigue fuera: no aparece en «Carpintera», que ya está aprobada y tiene el mismo vaivén.",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "CARPINTERO",
+          "texto": "Carpintera",
+          "t_inicio": 110.45,
+          "t_fin": 112.25,
+          "nota": "Hace CARPINTERO (puños juntos y la mano de arriba va y viene tres veces) y luego agrega la marca de mujer: el índice baja por la mejilla hasta la barbilla (112.3 a 114.1). Sí lleva marca extra. Corto solo CARPINTERO, antes de que la mano suba a la mejilla."
+        },
+        {
+          "glosa": "MESERO",
+          "texto": "Mesero",
+          "t_inicio": 116.15,
+          "t_fin": 118.25,
+          "nota": "Sube la mano abierta con la palma arriba junto al hombro, como cargando una charola, y la lleva al frente del pecho, donde la deja quieta. En 118.3 baja la mano y en 119.2 la vuelve a subir para la segunda vez; corto antes de que baje."
+        },
+        {
+          "glosa": "MESERO",
+          "texto": "Mesera",
+          "t_inicio": 122.45,
+          "t_fin": 123.85,
+          "nota": "Hace MESERO igual (charola del hombro al pecho) y luego la marca de mujer: el índice baja por la mejilla hasta la barbilla (123.9 a 125.4). Sí lleva marca extra. Corto solo MESERO. En 126.2 repite las dos."
+        },
+        {
+          "glosa": "CONSTRUIR",
+          "texto": "Constructor",
+          "t_inicio": 133.05,
+          "t_fin": 135.75,
+          "nota": "Primero se toca la barbilla (eso no entra). Desde 133.05 las manos planas se van poniendo una encima de otra, subiendo como si apilara ladrillos, hasta la altura de la cara. En 135.8 baja las manos; en 136.6 vuelve a empezar todo (barbilla y CONSTRUIR)."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 261.85,
+          "t_fin": 263.25,
+          "nota": "Lleva la mano plana a la boca y la baja hacia adelante con la palma arriba; en 263.3 baja la mano y luego aplaude con las manos arriba, eso no entra. El texto «¡Bien!» está abajo y no tapa la mano."
+        },
+        {
+          "glosa": "ESCRIBIR",
+          "texto": "Escribe (frase 'Escribe aquí abajo cuál es tu trabajo')",
+          "t_inicio": 265.95,
+          "t_fin": 266.75,
+          "nota": "Después de los aplausos junta los dedos como con un lápiz y escribe sobre la otra mano frente al pecho. Después sube la mano en pinza junto a la cara (266.85 a 267.55); eso no lo incluí porque no sé si es parte de ESCRIBIR."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 273.55,
+          "t_fin": 274.85,
+          "nota": "Sube la mano y la abre y cierra para despedirse. Desde 274.9 se acerca a la cámara y la imagen se agranda; corto antes. El texto «¡Adiós!» está abajo y no tapa la mano."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "AQUI",
+          "texto": "aquí (frase 'Escribe aquí abajo cuál es tu trabajo')",
+          "motivo": "No se puede separar AQUÍ de ABAJO con seguridad: señala hacia abajo en un solo movimiento."
+        }
+      ]
+    },
+    {
+      "id": "VlePHMqA_1s",
+      "url": "https://www.youtube.com/watch?v=VlePHMqA_1s",
+      "tema": "Adjetivos Calificativos 2",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "BIEN",
+          "texto": "Bien",
+          "t_inicio": 15.75,
+          "t_fin": 17.65,
+          "nota": "Una sola vez: la mano va a la boca y sale hacia adelante con la palma arriba; la deja quieta y en 17.7 empieza a bajar. El emoji del pulgar está a un lado y no tapa nada (el detector a veces lo toma por mano)."
+        },
+        {
+          "glosa": "BUENA-PERSONA",
+          "texto": "Bueno",
+          "t_inicio": 24.2,
+          "t_fin": 26.15,
+          "nota": "Empieza cuando la mano entra al cuadro subiendo (24.2). Pone la mano plana en el pecho y la frota arriba y abajo unas 5 veces sin bajarla; ese frotar es la seña, igual que el abrir y cerrar de ADIOS en este mismo video, que ya está aprobado. Corto al terminar el último frotar (26.15), antes de la pausa y de que baje la mano. Si se quiere más corto, el primer frotar completo termina cerca de 24.9.",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "CALOR",
+          "texto": "Caliente",
+          "t_inicio": 78.1,
+          "t_fin": 78.9,
+          "nota": "La mano en garra junto a la boca se avienta hacia abajo, cruzando el pecho. En 79.0 la mano vuelve a subir y se queda en puño junto al hombro hasta 80.0; no sé qué es ese puño (no repite la garra), así que lo dejé fuera."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos pronto",
+          "t_inicio": 86.3,
+          "t_fin": 87.05,
+          "nota": "Solo NOS-VEMOS: las dos manos suben a los hombros y bajan al pecho apuntándose una a la otra. En 87.1 se separan y la derecha sube para PRONTO; eso queda fuera."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 89.35,
+          "t_fin": 91.45,
+          "nota": "Sube la mano y la abre y cierra varias veces seguidas sin bajarla; ese abrir y cerrar es la seña, así que la dejo completa. En 91.5 empieza a bajar. El corazón dibujado queda a un lado y no tapa la mano."
+        }
+      ]
+    },
+    {
+      "id": "eh-EIKrXUjw",
+      "url": "https://www.youtube.com/watch?v=eh-EIKrXUjw",
+      "tema": "Bebidas 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "YO",
+          "texto": "A mí (frase 'A mí el té me gusta mucho')",
+          "t_inicio": 4.15,
+          "t_fin": 5.1,
+          "nota": "Se señala el pecho con el índice y deja la mano ahí (cerrada) un momento antes de pasar a «té». El subtítulo de la frase pasa justo debajo de la mano y la tapa un poco."
+        },
+        {
+          "glosa": "AGUA",
+          "texto": "Agua",
+          "t_inicio": 19.1,
+          "t_fin": 21.3,
+          "nota": "Sube el índice junto a la cara y lo dobla y estira varias veces. Hace una pausa con el dedo estirado (21.3 a 22.1 s) y vuelve a doblarlo otras tantas veces; corto el primer grupo."
+        },
+        {
+          "glosa": "CAFE",
+          "texto": "Café",
+          "t_inicio": 36.65,
+          "t_fin": 40.5,
+          "nota": "Tiene dos partes: un puño gira sobre el otro (como moliendo) y luego lleva la mano cerca de la boca como tomando. Hace las dos partes juntas dos veces; corto la primera vez completa."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 109.65,
+          "t_fin": 110.65,
+          "nota": "Sube la mano y la abre y cierra para despedirse sin parar hasta que se acerca a la cámara; corto como 1 s de ese movimiento. El dibujo de la orilla no tapa la mano."
+        }
+      ],
+      "descartadas": [
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos",
+          "motivo": "Unos corazones dibujados tapan la mano derecha entre 108.2 y 108.5 s."
+        }
+      ]
+    },
+    {
+      "id": "7pl_WB9Vufw",
+      "url": "https://www.youtube.com/watch?v=7pl_WB9Vufw",
+      "tema": "Personas 1",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "NOSOTROS",
+          "texto": "Hoy nosotros",
+          "t_inicio": 5.3,
+          "t_fin": 6.8,
+          "nota": "HOY (las dos manos abajo) termina en 5.2 s. En 5.3 s sube el índice al hombro y lo pasa por el pecho hasta el otro lado; corto antes de que la mano se vaya a la siguiente seña. Empieza un poco antes del segundo 6 que indicaste porque ahí ya se ve el índice."
+        },
+        {
+          "glosa": "NIÑO",
+          "texto": "Niño",
+          "t_inicio": 17.3,
+          "t_fin": 19,
+          "nota": "Sube la mano a la barbilla y mueve los dedos ahí. Luego se queda quieta casi un segundo y en 19.8 s repite el movimiento; corto al terminar el primero y dejo fuera la pausa."
+        },
+        {
+          "glosa": "NIÑO",
+          "texto": "Niña",
+          "t_inicio": 24.2,
+          "t_fin": 25.65,
+          "nota": "Hace NIÑO en la barbilla y después la marca de mujer (índice en la mejilla, 25.8 a 26.8 s): la marca extra sí se ve. Corto solo NIÑO, antes de que la mano suba a la mejilla. En 27.7 s repite las dos."
+        },
+        {
+          "glosa": "JOVEN",
+          "texto": "Joven",
+          "t_inicio": 34.1,
+          "t_fin": 36.4,
+          "nota": "Las dos manos rozan el pecho hacia arriba varias veces (así es la seña). Luego bajan un momento y en 36.9 s la repite; corto antes de que bajen."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 153.6,
+          "t_fin": 154.85,
+          "nota": "Sube la mano a la boca y la saca hacia adelante, una sola vez; corto antes de que la baje. Las flores están en las esquinas y no tapan; el texto «¡Bien!» pasa sobre la parte baja de la mano pero se ve bien."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 160.85,
+          "t_fin": 162.85,
+          "nota": "Sube la mano y dobla los dedos muchas veces (ese aleteo es la seña); la hace una sola vez. Corto antes de que estire el brazo hacia la cámara. El dibujo de la derecha no tapa la mano."
+        }
+      ]
+    },
+    {
+      "id": "q81r6iVedh0",
+      "url": "https://www.youtube.com/watch?v=q81r6iVedh0",
+      "tema": "Emociones y Sentimientos 2",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "ASUSTAR",
+          "texto": "Asustado/Miedo",
+          "t_inicio": 26,
+          "t_fin": 28.45,
+          "nota": "Sube la mano al pecho con los dedos doblados y la hace temblar ahí. Corto antes de que la baje; en 29.8 s la vuelve a hacer. Los emojis están a los lados y no tapan."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 133.5,
+          "t_fin": 134.85,
+          "nota": "Sube la mano a la boca y la saca hacia adelante, una sola vez; corto antes de que la baje. Lo que sigue (manos arriba agitándose) son aplausos, no BIEN."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos pronto",
+          "t_inicio": 139.35,
+          "t_fin": 140.35,
+          "nota": "Sube las dos manos a los lados y las baja frente al pecho con los dedos apuntándose entre sí. Corto cuando las manos se separan para hacer PRONTO. Las flores de abajo no tapan las manos."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 142.85,
+          "t_fin": 144.6,
+          "nota": "Sube la mano y dobla los dedos varias veces (ese aleteo es la seña). Corto en 144.6 s porque después ella se acerca a la cámara y la imagen se agranda. El dibujo de la derecha no tapa la mano."
+        }
+      ]
+    },
+    {
+      "id": "j9Kkc95XG7Q",
+      "url": "https://www.youtube.com/watch?v=j9Kkc95XG7Q",
+      "tema": "Especial Día de la Independencia de México",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "MEXICO",
+          "texto": "México",
+          "t_inicio": 28.1,
+          "t_fin": 30.05,
+          "nota": "Antes tiene la mano quieta en V junto al hombro desde 25.7 (no entra). Desde 28.1 lleva los dos dedos doblados a la frente y luego los baja al pecho, donde los deja quietos. En 30.1 la mano vuelve a subir a la frente para la segunda vez (la hace tres veces); corto antes."
+        },
+        {
+          "glosa": "MEXICO",
+          "texto": "¡Viva México!",
+          "t_inicio": 113.55,
+          "t_fin": 114.85,
+          "nota": "Primero hace VIVA con los puños arriba (no entra). Desde 113.55 lleva los dedos doblados a la frente y los baja por la cara hasta el pecho. En 114.9 baja la mano; en 115.4 repite toda la frase. Es la misma seña que con el letrero «México»."
+        },
+        {
+          "glosa": "GRACIAS",
+          "texto": "¡Gracias!",
+          "t_inicio": 121.85,
+          "t_fin": 122.75,
+          "nota": "Las manos suben, se cruzan frente al pecho y se abren hacia los lados con la palma arriba. En 122.8 bajan; corto antes. Caen papelitos de confeti, pero son chicos y no tapan la cara ni las manos."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 124,
+          "t_fin": 125.95,
+          "nota": "Sube la mano y la abre y cierra varias veces seguidas sin bajarla; ese movimiento es la seña, así que la dejo completa. En 126.0 baja la mano. Sale un sombrero dibujado sobre su cabeza y otros dibujos alrededor, pero no tapan la cara ni la mano."
+        }
+      ]
+    },
+    {
+      "id": "kBG6UYogT0Y",
+      "url": "https://www.youtube.com/watch?v=kBG6UYogT0Y",
+      "tema": "Especial Día nacional de la Lengua de Señas Mexicana",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "LENGUA-DE-SEÑAS",
+          "texto": "Lengua de Señas Mexicana",
+          "t_inicio": 9.2,
+          "t_fin": 11.35,
+          "nota": "Seguí la indicación: el corte dura lo que está en pantalla el texto «Lengua de Señas Mexicana» (9.2–11.35 s). Ojo: de 9.2 a 10.0 hace las dos manos en L girando (LENGUA DE SEÑAS) y de 10.3 a 10.6 lleva la mano a la frente, que parece la seña de MEXICANA. Si solo se quiere LENGUA DE SEÑAS, cortar 9.2–10.0 s. Después empieza a deletrear L-S-M."
+        },
+        {
+          "glosa": "SORDO",
+          "texto": "Sordo",
+          "t_inicio": 51.25,
+          "t_fin": 53,
+          "nota": "Sube el índice a la oreja y luego lo lleva a la boca. Lo hace una sola vez; corté antes de que baje la mano (53.05 s)."
+        },
+        {
+          "glosa": "SORDO",
+          "texto": "Comunidad Sorda",
+          "t_inicio": 63.9,
+          "t_fin": 65.6,
+          "nota": "Primero hace COMUNIDAD con las dos manos (62.5–63.8 s, fuera del corte). SORDO empieza cuando sube el índice a la oreja (63.9 s) y lo lleva a la boca. Corté antes de que baje la mano (65.65 s)."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos el próximo video",
+          "t_inicio": 72.1,
+          "t_fin": 73.15,
+          "nota": "Sube las dos manos y las junta frente al pecho, con los dedos apuntándose una a la otra (NOS VEMOS). Corté antes de que empiece la siguiente seña de la frase (PRÓXIMO, 73.2 s)."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 75.95,
+          "t_fin": 77.25,
+          "nota": "Sube la mano y dobla y abre los dedos varias veces (así es la seña); lo hace una sola vez. Corté antes de que mueva la mano hacia un lado y el video se ponga azul."
+        }
+      ]
+    },
+    {
+      "id": "wawoljSodLc",
+      "url": "https://www.youtube.com/watch?v=wawoljSodLc",
+      "tema": "Interrogativas 1",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "TU",
+          "texto": "Tú (frase '¿Tú qué haces?')",
+          "t_inicio": 3.4,
+          "t_fin": 4.35,
+          "nota": "Sube la mano y apunta con el índice hacia la cámara (TÚ). Corté desde que sube la mano hasta antes de que abra las manos para la siguiente seña (4.4 s)."
+        },
+        {
+          "glosa": "COMO-PREGUNTA",
+          "texto": "cómo / ¿cómo?",
+          "t_inicio": 49.45,
+          "t_fin": 51.1,
+          "nota": "Antes sube las manos con los dedos arriba y las voltea hacia abajo (46.8–49.4 s, fuera del corte). La seña: con los dedos hacia abajo mueve las manos frente al pecho (sale «cómo»). La deja quieta y la repite cuando sale «¿cómo?» (51.85 s). Corté la primera vez."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 109.05,
+          "t_fin": 110.05,
+          "nota": "Lleva la mano a la boca y la saca hacia adelante con la palma al frente. El dibujo de confeti queda a un lado y no tapa la mano. Corté antes de que baje la mano (110.1 s)."
+        }
+      ]
+    },
+    {
+      "id": "5JObpDrSpzA",
+      "url": "https://www.youtube.com/watch?v=5JObpDrSpzA",
+      "tema": "Pasado y Futuro",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "AYER",
+          "texto": "Ayer",
+          "t_inicio": 60.65,
+          "t_fin": 62.15,
+          "nota": "Sube la mano con el pulgar extendido a la mejilla y lo lleva hacia atrás, al hombro. Lo hace una sola vez y lo sostiene; corto antes de que empiece a bajar la mano."
+        }
+      ]
+    },
+    {
+      "id": "VnzD0YK3Kj4",
+      "url": "https://www.youtube.com/watch?v=VnzD0YK3Kj4",
+      "tema": "Preposiciones de lugar",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "CASA",
+          "texto": "casa",
+          "t_inicio": 5.3,
+          "t_fin": 6.95,
+          "nota": "Frase «Mi casa (está) lejos del centro». Antes hace MI con la mano en el pecho (hasta 5.25). La seña empieza cuando la mano deja el pecho y suben las dos manos (5.3); junta y separa las puntas de los dedos como un techo tres veces. En 7.0 separa las manos para hacer LEJOS; corto antes. La casita dibujada está a un lado."
+        },
+        {
+          "glosa": "CENTRO",
+          "texto": "(del) centro",
+          "t_inicio": 9.15,
+          "t_fin": 11.05,
+          "nota": "Antes va LEJOS con la mano arriba (hasta 9.1). Desde 9.15 la mano baja y forma el pulgar hacia abajo, lo pone sobre la palma izquierda, lo levanta y lo vuelve a bajar. En 11.1 baja las manos; corto antes."
+        },
+        {
+          "glosa": "DERECHA",
+          "texto": "Derecha",
+          "t_inicio": 122.95,
+          "t_fin": 124.75,
+          "nota": "Sube el índice parado y lo lleva despacio hacia su derecha. En 124.8 baja la mano; en 126.3 la vuelve a subir para la segunda vez. Corto antes de que baje. El letrero está del otro lado y no tapa la mano."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 129.3,
+          "t_fin": 129.85,
+          "nota": "Sube la mano a la boca y la saca hacia adelante y abajo; en 129.9 la mano ya se sale por abajo del cuadro. Es rápida (medio segundo). Después aplaude con las manos arriba, eso no entra. Las flores dibujadas están en las esquinas y no tapan."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos",
+          "t_inicio": 132.75,
+          "t_fin": 133.55,
+          "nota": "Sube los dos puños a los hombros y los baja abiertos en V, con los dedos apuntándose frente al pecho. En 133.6 baja las manos; corto antes. El sol dibujado queda arriba de la mano y no la tapa."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 133.85,
+          "t_fin": 135.75,
+          "nota": "Sube la mano y la abre y cierra varias veces seguidas sin bajarla; ese movimiento es la seña, así que la dejo completa. En 135.8 acerca la mano a la cámara y el video se pone azul; corto antes. La mano dibujada de la derecha no tapa nada."
+        }
+      ]
+    },
+    {
+      "id": "5Gnof840txE",
+      "url": "https://www.youtube.com/watch?v=5Gnof840txE",
+      "tema": "Adjetivos de Personalidad 2",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "MENTIR",
+          "texto": "Mentiroso",
+          "t_inicio": 58.75,
+          "t_fin": 60.65,
+          "nota": "Primera vez: pone el índice frente a los labios, baja la mano y la vuelve a subir con el índice levantado frente al pecho, quieto. En 60.7 sube otra vez a la nariz (segunda vez); corto antes. Duda: si el índice levantado frente al pecho es otra seña (la de «-oso») y no parte de MENTIR, el corte sería solo 58.75 a 59.55."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "Bien",
+          "t_inicio": 79.25,
+          "t_fin": 80.2,
+          "nota": "Una sola vez: la mano va a la boca y sale hacia adelante con la palma abierta; en 80.3 baja."
+        },
+        {
+          "glosa": "OJOS",
+          "texto": "Ojo:",
+          "t_inicio": 92.6,
+          "t_fin": 93.85,
+          "nota": "Sube el índice y señala su ojo; lo deja quieto. Corto la subida más 1 s quieta. En 93.9 el dedo se aparta y baja. Aquí «Ojo» quiere decir «atención», pero la seña es señalar el ojo."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 99.85,
+          "t_fin": 101.6,
+          "nota": "Sube la mano y la abre y cierra varias veces seguidas sin bajarla; ese abrir y cerrar es la seña, así que la dejo completa. En 101.7 empieza a bajar y luego entra la cortinilla final. Hay estrellitas encima, pero son chicas y no tapan la mano."
+        }
+      ]
+    },
+    {
+      "id": "e-Jo-JpsGqY",
+      "url": "https://www.youtube.com/watch?v=e-Jo-JpsGqY",
+      "tema": "Comida: Platillos 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "COMIDA",
+          "texto": "Mi comida",
+          "t_inicio": 5.55,
+          "t_fin": 6.6,
+          "nota": "Antes hace MI (mano en el pecho) y baja la mano un instante fuera de cuadro. El corte empieza cuando la sube a la boca con los dedos juntos y da toquecitos; termina antes de que vaya a la frente para «mexicana»."
+        },
+        {
+          "glosa": "GRACIAS",
+          "texto": "¡Gracias!",
+          "t_inicio": 195.5,
+          "t_fin": 196.6,
+          "nota": "La mano derecha toca la izquierda frente al pecho y sale rápido hacia un lado, donde se queda abierta un momento. Es rápida pero el corte dura más de 1 s; las flores de adorno no tapan las manos."
+        },
+        {
+          "glosa": "NOS-VEMOS",
+          "texto": "Nos vemos",
+          "t_inicio": 197.25,
+          "t_fin": 198.05,
+          "nota": "Sube los dos puños a los lados y los baja abiertos en V, con los dedos apuntándose frente al pecho. Corto antes de que bajen las manos."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 198.75,
+          "t_fin": 199.75,
+          "nota": "Sube la mano y la abre y cierra para despedirse hasta que se acerca a la cámara; corto como 1 s de ese movimiento. El dibujo de la orilla no tapa la mano."
+        }
+      ]
+    },
+    {
+      "id": "2e8BACk4c3s",
+      "url": "https://www.youtube.com/watch?v=2e8BACk4c3s",
+      "tema": "Deportes 1",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "BICICLETA",
+          "texto": "Ciclismo",
+          "t_inicio": 111.92,
+          "t_fin": 117.1,
+          "nota": "Los puños dan vueltas como pedales sin parar durante 5 s; no hay pausa ni se ve dónde empieza una segunda vez, así que dejé todo, hasta que baja las manos (117.2). Las manos salen muy borrosas por el movimiento y el detector casi no las ve; revisa si sirve."
+        }
+      ]
+    },
+    {
+      "id": "WyXgN3HY7vw",
+      "url": "https://www.youtube.com/watch?v=WyXgN3HY7vw",
+      "tema": "Especial Día de Muertos",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "MUJER",
+          "texto": "Catrina (Mujer, calavera)",
+          "t_inicio": 134.15,
+          "t_fin": 136,
+          "nota": "Sube el índice a la mejilla y lo baja hasta la barbilla, donde lo deja (MUJER). Termino a los 136 s, como pediste; a los 136.4 s cruza los brazos sobre el pecho para «calavera», que no va. La calavera dibujada está en la esquina y no tapa la cara ni la mano. Toda la palabra la repite desde los 139.4 s."
+        }
+      ]
+    },
+    {
+      "id": "-53XoFr58y8",
+      "url": "https://www.youtube.com/watch?v=-53XoFr58y8",
+      "tema": "Especial Navidad y Año Nuevo",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "AÑO",
+          "texto": "Año Nuevo",
+          "t_inicio": 35.75,
+          "t_fin": 37.2,
+          "nota": "Los dos puños con el pulgar arriba giran uno alrededor del otro y quedan uno sobre otro (AÑO). Termino hacia el segundo 37, como pediste, con los puños ya quietos; a los 37.6 s cambia a la mano abierta de «nuevo», que no va. Toda la palabra la repite desde los 39.2 s."
+        },
+        {
+          "glosa": "NIÑO",
+          "texto": "Niño Jesús",
+          "t_inicio": 74.8,
+          "t_fin": 76.15,
+          "nota": "Sube la mano y apoya la punta del dedo en la barbilla, junto a la boca (NIÑO). Corto a los 76.15 s, justo antes de que suba las dos manos abiertas para «Jesús». Toda la palabra la repite desde los 78 s."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 124.4,
+          "t_fin": 125.7,
+          "nota": "Lleva la mano plana a la boca y la baja hacia el frente con la palma hacia arriba, donde la deja un momento. Corto antes de que baje la mano."
+        },
+        {
+          "glosa": "GRACIAS",
+          "texto": "Gracias de corazón",
+          "t_inicio": 130.6,
+          "t_fin": 131.08,
+          "nota": "La mano derecha toca la barbilla y baja hacia el pecho; la izquierda ya está levantada a un lado. Después abre las dos manos a los lados (como aplauso) y forma un corazón; eso ya no va. Es rápida (medio segundo)."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡Adiós!",
+          "t_inicio": 139.4,
+          "t_fin": 140.2,
+          "nota": "Sube la mano y la abre y cierra varias veces para despedirse. Corto después de dos veces."
+        }
+      ]
+    },
+    {
+      "id": "Sm5BrOdvSjk",
+      "url": "https://www.youtube.com/watch?v=Sm5BrOdvSjk",
+      "tema": "Días y Meses",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "LUNES",
+          "texto": "LUNES",
+          "t_inicio": 23.2,
+          "t_fin": 25.5,
+          "nota": "Sube la mano con la forma de L, la deja quieta un momento y hace un círculo grande. Corto cuando la mano vuelve al punto de inicio, justo antes del segundo círculo (más chico)."
+        },
+        {
+          "glosa": "MARTES",
+          "texto": "MARTES",
+          "t_inicio": 28,
+          "t_fin": 30,
+          "nota": "La mano ya estaba arriba (de LUNES); empiezo cuando deja la L y forma la M. Hace un círculo y corto cuando regresa al inicio, antes del segundo círculo."
+        },
+        {
+          "glosa": "MIERCOLES",
+          "texto": "MIÉRCOLES",
+          "t_inicio": 32.4,
+          "t_fin": 34.5,
+          "nota": "Empieza cuando cambia de la M a tres dedos arriba; espera quieta y hace un círculo. Corto cuando vuelve al inicio, antes del segundo círculo."
+        },
+        {
+          "glosa": "JUEVES",
+          "texto": "JUEVES",
+          "t_inicio": 36.8,
+          "t_fin": 38.3,
+          "nota": "Empieza cuando cierra la mano y levanta el meñique (J); hace un círculo y corto cuando regresa al inicio, antes del segundo círculo."
+        },
+        {
+          "glosa": "VIERNES",
+          "texto": "VIERNES",
+          "t_inicio": 40.5,
+          "t_fin": 42.4,
+          "nota": "Empieza cuando abre los dedos en V; hace un círculo y corto cuando regresa al inicio, antes del segundo círculo."
+        },
+        {
+          "glosa": "SABADO",
+          "texto": "SÁBADO",
+          "t_inicio": 44,
+          "t_fin": 45.9,
+          "nota": "Empieza cuando cierra la V en puño (S); hace un círculo y corto cuando regresa al inicio, antes del segundo círculo."
+        },
+        {
+          "glosa": "DOMINGO",
+          "texto": "DOMINGO",
+          "t_inicio": 47.5,
+          "t_fin": 49.3,
+          "nota": "Empieza cuando del puño levanta el índice (D); hace un círculo y corto cuando regresa al inicio, antes del segundo círculo."
+        },
+        {
+          "glosa": "ENERO",
+          "texto": "ENERO",
+          "t_inicio": 51.95,
+          "t_fin": 52.9,
+          "nota": "Forma la E y gira la muñeca hacia un lado. Corto cuando la mano empieza a regresar al frente para girar otra vez. Es un giro pequeño y rápido."
+        },
+        {
+          "glosa": "FEBRERO",
+          "texto": "FEBRERO",
+          "t_inicio": 55.5,
+          "t_fin": 56.4,
+          "nota": "Cambia de la E a la F y gira la muñeca hacia un lado. Corto cuando empieza a regresar al frente para el segundo giro."
+        },
+        {
+          "glosa": "MARZO",
+          "texto": "MARZO",
+          "t_inicio": 59.25,
+          "t_fin": 61.4,
+          "nota": "Empieza cuando la mano deja la F de FEBRERO y forma la M (59.25). Lleva la M al pecho, hace un círculo hacia afuera y arriba, y regresa al pecho. Corto en 61.4, cuando ya se quedó quieta. Ojo: en el otro conjunto de datos MARZO se hace en la sien; esta es otra variante, como los demás meses de este video.",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "ABRIL",
+          "texto": "ABRIL",
+          "t_inicio": 62.9,
+          "t_fin": 65.1,
+          "nota": "Forma la A junto al hombro, espera y hace un solo círculo. No se ve repetición: corto cuando la mano vuelve a su lugar y se queda quieta."
+        },
+        {
+          "glosa": "MAYO",
+          "texto": "MAYO",
+          "t_inicio": 66.8,
+          "t_fin": 68.3,
+          "nota": "Pasa de una forma con el índice arriba a la M (tres dedos). Corto cuando vuelve a la primera forma para repetir el cambio."
+        },
+        {
+          "glosa": "JUNIO",
+          "texto": "JUNIO",
+          "t_inicio": 70,
+          "t_fin": 71.3,
+          "nota": "Empieza cuando cierra la mano de MAYO y levanta el meñique (70.0). Gira la muñeca despacio de lado, espera un momento y regresa rápido al frente (71.05). Corto en 71.3, con la mano ya de frente y antes de que empiece el segundo giro (71.35).",
+          "decision": "rehecho y aprobado por la integrante (2026-12-06)"
+        },
+        {
+          "glosa": "JULIO",
+          "texto": "JULIO",
+          "t_inicio": 73.3,
+          "t_fin": 74.2,
+          "nota": "Abre el pulgar, índice y meñique y gira la muñeca hacia un lado. Corto cuando regresa al frente para el segundo giro."
+        },
+        {
+          "glosa": "AGOSTO",
+          "texto": "AGOSTO",
+          "t_inicio": 76.45,
+          "t_fin": 77.1,
+          "nota": "Forma la A (puño con pulgar) y gira la muñeca. Corto cuando regresa al frente para el segundo giro. Corte corto pero completo."
+        },
+        {
+          "glosa": "SEPTIEMBRE",
+          "texto": "SEPTIEMBRE",
+          "t_inicio": 79.55,
+          "t_fin": 80.4,
+          "nota": "Mete el pulgar (S) y gira la muñeca. Corto cuando regresa al frente para el segundo giro."
+        },
+        {
+          "glosa": "OCTUBRE",
+          "texto": "OCTUBRE",
+          "t_inicio": 82.4,
+          "t_fin": 83.6,
+          "nota": "Forma la O y gira la muñeca hacia un lado. Corto cuando regresa al frente para el segundo giro."
+        },
+        {
+          "glosa": "NOVIEMBRE",
+          "texto": "NOVIEMBRE",
+          "t_inicio": 85.7,
+          "t_fin": 86.8,
+          "nota": "Forma la N de lado y gira la muñeca hacia el frente. Corto cuando vuelve a girar de lado para repetir."
+        },
+        {
+          "glosa": "DICIEMBRE",
+          "texto": "DICIEMBRE",
+          "t_inicio": 88.9,
+          "t_fin": 89.6,
+          "nota": "Forma la D (índice arriba) y gira la muñeca de lado. Corto cuando regresa al frente para el segundo giro."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡BIEN!",
+          "t_inicio": 92.85,
+          "t_fin": 93.9,
+          "nota": "Sube la mano a la barbilla y la saca hacia adelante, una sola vez. Corto antes de que la baje. El emoji está a un lado y no tapa la mano."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "¡ADIOS!",
+          "t_inicio": 97.3,
+          "t_fin": 98.85,
+          "nota": "Sube la mano y dobla los dedos varias veces (el aleteo es parte de la seña). La hace una sola vez; corto antes de que baje la mano. El sol del letrero no tapa la mano."
+        }
+      ]
+    },
+    {
+      "id": "TzfEPqQtYFc",
+      "url": "https://www.youtube.com/watch?v=TzfEPqQtYFc",
+      "tema": "Familia 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "YO",
+          "texto": "Yo",
+          "t_inicio": 4.05,
+          "t_fin": 5.15,
+          "nota": "En «Yo tengo...» ella sube la mano y se señala el pecho con el índice. Corté desde que sube la mano hasta justo antes de que cambie a la seña de TENER (5.2 s)."
+        },
+        {
+          "glosa": "ABUELO",
+          "texto": "Abuelo",
+          "t_inicio": 24.4,
+          "t_fin": 26.2,
+          "nota": "Antes hace la letra A (22–23.7 s) y sube el puño. Corté desde que el puño baja (cuando sale «Abuelo») hasta 1 s después de poner un pulgar sobre el otro. Lo deja quieto hasta 27.1 s; no repite."
+        },
+        {
+          "glosa": "ABUELA",
+          "texto": "Abuela",
+          "t_inicio": 33.8,
+          "t_fin": 36.7,
+          "nota": "Son dos partes seguidas: la seña de ABUELO (pulgar sobre pulgar) y la marca de femenino (el índice baja por la mejilla). Corté las dos juntas porque sin la marca sería igual que ABUELO. Antes va la letra A, que quedó fuera. No repite."
+        },
+        {
+          "glosa": "MAMA",
+          "texto": "Mamá",
+          "t_inicio": 44.6,
+          "t_fin": 46.1,
+          "nota": "Después de la letra M baja la mano y la sube a la boca (sale «Mamá»). Corté desde que sube hasta 1 s con la mano en la boca; la deja ahí hasta 48.6 s. No repite."
+        },
+        {
+          "glosa": "PAPA",
+          "texto": "Papá",
+          "t_inicio": 54.3,
+          "t_fin": 55.9,
+          "nota": "Después de la letra P lleva la mano en forma de P a la barbilla. Corté desde que la mano deja la letra y va a la barbilla hasta 1 s quieta ahí (la deja hasta 57.5 s). No repite."
+        },
+        {
+          "glosa": "HIJO",
+          "texto": "Hijo",
+          "t_inicio": 61.9,
+          "t_fin": 64.5,
+          "nota": "La mano abierta baja al pecho y luego se separa cerrándose. Antes levanta la mano abierta (61.1–61.7 s), que dejé fuera; empecé cuando baja al pecho (sale «Hijo»). Termina con la mano quieta; no repite."
+        },
+        {
+          "glosa": "HIJA",
+          "texto": "Hija",
+          "t_inicio": 67.8,
+          "t_fin": 71.3,
+          "nota": "Seña de HIJO (mano al pecho que se separa cerrándose) y luego la marca de femenino (índice baja por la mejilla). Corté las dos juntas. No repite."
+        },
+        {
+          "glosa": "HERMANO",
+          "texto": "Hermano",
+          "t_inicio": 77.2,
+          "t_fin": 80.3,
+          "nota": "Tiene los dos índices arriba (75.8–77.1 s, fuera del corte), los voltea hacia abajo y los junta frente al pecho, moviéndolos un poquito uno y otro. Empecé cuando los voltea. Ese movimiento alternado es parte de la seña; no la repite completa."
+        },
+        {
+          "glosa": "HERMANA",
+          "texto": "Hermana",
+          "t_inicio": 85.2,
+          "t_fin": 89.3,
+          "nota": "Seña de HERMANO (índices hacia abajo juntos, con movimiento alternado) y luego la marca de femenino (índice baja por la mejilla). Corté las dos juntas. No repite."
+        },
+        {
+          "glosa": "TIO",
+          "texto": "Tío",
+          "t_inicio": 116.7,
+          "t_fin": 118.3,
+          "nota": "Después de la letra T junta los puños dos veces (toca, separa, vuelve a tocar) y los deja juntos. En este video no repite las señas, así que tomé los dos toques como parte de la seña. Si se quiere solo el primer toque, terminar en 117.35 s."
+        },
+        {
+          "glosa": "TIA",
+          "texto": "Tía",
+          "t_inicio": 125.2,
+          "t_fin": 128.4,
+          "nota": "Seña de TÍO (junta los puños dos veces) y luego la marca de femenino (índice baja por la mejilla). Corté todo junto; la letra T de antes quedó fuera."
+        },
+        {
+          "glosa": "PRIMO",
+          "texto": "Primo",
+          "t_inicio": 136.5,
+          "t_fin": 138.5,
+          "nota": "Después de la letra P pone las manos en P hacia arriba y las junta dos veces (junta, separa un poco, junta) y las deja juntas. Tomé los dos toques como parte de la seña; si se quiere solo el primero, terminar en 137.65 s."
+        },
+        {
+          "glosa": "PRIMA",
+          "texto": "Prima",
+          "t_inicio": 145.2,
+          "t_fin": 149.3,
+          "nota": "Seña de PRIMO (junta las manos dos veces) y luego la marca de femenino (índice baja por la mejilla). Corté todo junto; la letra P quedó fuera."
+        },
+        {
+          "glosa": "SOBRINO",
+          "texto": "Sobrino",
+          "t_inicio": 157.2,
+          "t_fin": 158.7,
+          "nota": "Después de la letra S junta los puños dos veces (toca, separa, toca) y los deja juntos. Tomé los dos toques como parte de la seña; si se quiere solo el primero, terminar en 157.8 s."
+        },
+        {
+          "glosa": "SOBRINA",
+          "texto": "Sobrina",
+          "t_inicio": 165.3,
+          "t_fin": 168.3,
+          "nota": "Seña de SOBRINO (junta los puños dos veces) y luego la marca de femenino (índice baja por la mejilla). Corté todo junto; la letra S quedó fuera."
+        },
+        {
+          "glosa": "FAMILIA",
+          "texto": "Familia",
+          "t_inicio": 173.7,
+          "t_fin": 176.4,
+          "nota": "Después de la letra F pone un brazo de lado y desliza la otra mano desde el codo hasta la mano. Corté desde que deja la letra hasta que llega a la mano (la deja quieta hasta 177.1 s). No repite."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 179.5,
+          "t_fin": 180.55,
+          "nota": "Lleva la mano a la boca y la saca hacia adelante. El emoji sale a un lado y no tapa. Corté antes de que empiece a aplaudir (180.6 s)."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 183.4,
+          "t_fin": 184.8,
+          "nota": "Sube la mano y dobla y abre los dedos varias veces (así es la seña). Lo hace una sola vez; corté antes de que el video se ponga azul (184.9 s). El corazón sale a un lado y no tapa la mano."
+        }
+      ]
+    },
+    {
+      "id": "mxy5vQbmang",
+      "url": "https://www.youtube.com/watch?v=mxy5vQbmang",
+      "tema": "Lugares 2",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "CAFETERIA",
+          "texto": "Cafetería",
+          "t_inicio": 54.55,
+          "t_fin": 58.9,
+          "nota": "Antes (53.2-54.5 s) solo muestra las formas de la mano (letra C y puño) con un subtítulo; eso no va. La seña: la mano en C gira sobre el puño (café), luego el índice sube, la mano pasa por la cara y termina con el pulgar sobre la otra mano. Corté todo eso la primera vez; la repetición empieza en 59 s."
+        },
+        {
+          "glosa": "MUSEO",
+          "texto": "Museo",
+          "t_inicio": 95.25,
+          "t_fin": 98.4,
+          "nota": "Antes (93-94.3 s) solo muestra la forma de la letra M con un subtítulo; eso no va. La seña: las dos manos en M suben y bajan alternando a los lados de la cara. Corté desde que empiezan a moverse hasta que se detienen; la repetición empieza en 99.35 s."
+        },
+        {
+          "glosa": "BIBLIOTECA",
+          "texto": "Biblioteca",
+          "t_inicio": 126.45,
+          "t_fin": 130.35,
+          "nota": "Son tres partes seguidas (lugar, libro, acomodar): el puño sobre la palma, las manos se abren como libro y suben a acomodarlo arriba. Antes (118.4-125.7 s) la explica despacio por partes con un subtítulo, con pausas; corté la versión con el letrero, que va de corrido y solo sale una vez."
+        },
+        {
+          "glosa": "SUPERMERCADO",
+          "texto": "Supermercado",
+          "t_inicio": 172.9,
+          "t_fin": 176.1,
+          "nota": "Los puños toman un carrito imaginario y lo empujan. La primera vez empieza con el subtítulo «Carrito de super imaginario» y sigue con el letrero; corté hasta antes de que bajen las manos. La repetición empieza en 177.5 s."
+        }
+      ]
+    },
+    {
+      "id": "1maqo_Xe63k",
+      "url": "https://www.youtube.com/watch?v=1maqo_Xe63k",
+      "tema": "Verbos 3",
+      "interprete": "B",
+      "resolucion": "626x360, 30 fps",
+      "senas": [
+        {
+          "glosa": "ABRIR",
+          "texto": "Abrir",
+          "t_inicio": 48.05,
+          "t_fin": 51.45,
+          "nota": "Sube las dos manos juntas frente a la cara (como puertas cerradas), las abre hacia los lados y las deja quietas. En 51.5 las vuelve a juntar para repetir; corté antes."
+        },
+        {
+          "glosa": "CERRAR",
+          "texto": "Cerrar",
+          "t_inicio": 56.85,
+          "t_fin": 59.5,
+          "nota": "Sube las manos abiertas a los lados, las junta frente a la cara (como cerrando puertas) y las deja ahí. En 59.6 baja las manos y en 60.75 la repite."
+        },
+        {
+          "glosa": "DAR",
+          "texto": "Dar",
+          "t_inicio": 121.35,
+          "t_fin": 124.25,
+          "nota": "Sube las manos con los dedos juntos al pecho, las deja quietas un momento y luego las abre hacia adelante como entregando algo. En 124.3 las regresa al pecho para repetir; corté antes."
+        },
+        {
+          "glosa": "BUSCAR",
+          "texto": "Buscar",
+          "t_inicio": 139.45,
+          "t_fin": 142.15,
+          "nota": "La mano hace círculos con la muñeca frente al pecho y en 142.2 baja. Después (143.2-144.8) explica el movimiento tomándose la muñeca con la otra mano, y en 145.0 vuelve a hacer la seña; nada de eso entra."
+        }
+      ]
+    },
+    {
+      "id": "x2SCW4vFBrE",
+      "url": "https://www.youtube.com/watch?v=x2SCW4vFBrE",
+      "tema": "Verbos 2",
+      "interprete": "B",
+      "resolucion": "626x360, 28 fps",
+      "senas": [
+        {
+          "glosa": "APRENDER",
+          "texto": "Aprender",
+          "t_inicio": 38.55,
+          "t_fin": 41.55,
+          "nota": "La mano sube a la frente, se abre y se cierra dos veces sobre ella y se queda quieta un rato. Luego repite lo mismo; corté la primera vez, antes de que la mano se vuelva a abrir. Incluye una pausa quieta de 40 a 41.5 s."
+        },
+        {
+          "glosa": "CREER",
+          "texto": "Creer",
+          "t_inicio": 59.45,
+          "t_fin": 61.75,
+          "nota": "El índice toca la frente y luego baja a apoyarse sobre la palma izquierda. La hace dos veces; corté la primera, antes de que la mano vuelva a subir a la frente."
+        },
+        {
+          "glosa": "ESCUCHAR",
+          "texto": "Escuchar",
+          "t_inicio": 66.25,
+          "t_fin": 67.85,
+          "nota": "La mano abierta va a la oreja y luego se cierra a un lado de la cara. La hace dos veces; corté la primera, antes de que la mano regrese a la oreja."
+        },
+        {
+          "glosa": "CORRER",
+          "texto": "Correr",
+          "t_inicio": 100.45,
+          "t_fin": 102.45,
+          "nota": "Los puños se mueven arriba y abajo alternando frente al pecho, como al correr. Hay una pausa de 102.5 a 102.9 s entre la primera y la segunda vez; corté hasta la pausa. En este video la imagen está muy clara y el programa casi no detecta las manos; lo revisé cuadro por cuadro."
+        },
+        {
+          "glosa": "JUGAR",
+          "texto": "Jugar",
+          "t_inicio": 107.6,
+          "t_fin": 110.1,
+          "nota": "Las dos manos con el pulgar estirado se mueven alternando frente al pecho. Hay una pausa corta a los 110.1-110.3 s; corté la primera vez hasta esa pausa."
+        },
+        {
+          "glosa": "BAILAR",
+          "texto": "Bailar",
+          "t_inicio": 121.3,
+          "t_fin": 123.8,
+          "nota": "Las manos a los lados de la cintura se mecen de un lado a otro. Entre las dos veces bajan un momento (123.8-124.3 s); corté la primera. Ojo: las manos quedan muy abajo, pegadas al borde del cuadro y algo borrosas."
+        }
+      ]
+    },
+    {
+      "id": "xDlv_ExjsjU",
+      "url": "https://www.youtube.com/watch?v=xDlv_ExjsjU",
+      "tema": "Materiales de clase",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "CUADERNO",
+          "texto": "Cuaderno",
+          "t_inicio": 36.95,
+          "t_fin": 37.95,
+          "nota": "Antes hace la letra C (36.5-36.9, sale el letrero «C»); no la incluí. La mano derecha va de la boca a la palma izquierda (37.0-37.9) y en 38.0 lo vuelve a hacer más rápido; corté la primera vez."
+        },
+        {
+          "glosa": "REGLA",
+          "texto": "Regla",
+          "t_inicio": 50.95,
+          "t_fin": 53.25,
+          "nota": "Antes hace la letra R (49.4-50.9, sale el letrero «R»); no la incluí. Con el brazo izquierdo acostado, pasa el índice a lo largo del brazo y luego apoya los dedos en el centro. No la repite; en 53.3 baja la mano."
+        },
+        {
+          "glosa": "COLORES",
+          "texto": "Colores",
+          "t_inicio": 55.9,
+          "t_fin": 58.35,
+          "nota": "Sube el puño izquierdo y la mano derecha mueve el índice junto al pulgar izquierdo (57.2-57.7). Se queda quieta un momento y en 58.4 vuelve a mover el índice; tomé eso como la repetición. El movimiento es pequeño y cuesta verlo."
+        },
+        {
+          "glosa": "LAPIZ",
+          "texto": "Lápiz",
+          "t_inicio": 79.5,
+          "t_fin": 81.85,
+          "nota": "Sube la mano con índice y pulgar estirados y la lleva a la barbilla (80.2), donde da tres golpecitos y se queda quieta. No repite la seña entera; en 81.9 baja la mano."
+        },
+        {
+          "glosa": "SACAPUNTAS",
+          "texto": "Sacapuntas",
+          "t_inicio": 84.2,
+          "t_fin": 85.1,
+          "nota": "Mete el índice derecho en el puño izquierdo y gira el puño como sacando punta. En 85.15 saca el dedo y lo vuelve a meter para repetir; corté antes."
+        },
+        {
+          "glosa": "GOMA",
+          "texto": "Goma de borrar",
+          "t_inicio": 88.55,
+          "t_fin": 89.5,
+          "nota": "«Goma de borrar» son dos señas: primero GOMA (las manos con dos dedos doblados se separan y se juntan) y desde 90.6 BORRAR (frota la palma). GOMA la hace dos veces; corté solo la primera, hasta que las manos se juntan (89.5)."
+        }
+      ]
+    },
+    {
+      "id": "zFCRT3HZI2E",
+      "url": "https://www.youtube.com/watch?v=zFCRT3HZI2E",
+      "tema": "Adjetivos calificativos 1",
+      "interprete": "B",
+      "resolucion": "626x360, 29 fps",
+      "senas": [
+        {
+          "glosa": "CREER",
+          "texto": "creo",
+          "t_inicio": 4.9,
+          "t_fin": 6.1,
+          "nota": "En «Yo creo...»: después de señalarse (YO) sube la mano a la frente y la baja a la palma de la otra mano. Corté desde que deja YO hasta antes de que empiece «que el día» (6.15 s)."
+        },
+        {
+          "glosa": "BONITO",
+          "texto": "Bonito/a",
+          "t_inicio": 17.75,
+          "t_fin": 20.2,
+          "nota": "Empieza cuando ya se quitó el título: la mano abierta pasa por la cara y se cierra en la barbilla. Corté hasta 1 s con la mano quieta; la deja quieta hasta 20.9 s y ahí la repite."
+        },
+        {
+          "glosa": "FEO",
+          "texto": "Feo/a",
+          "t_inicio": 27.7,
+          "t_fin": 29.85,
+          "nota": "Primero sube la mano en forma de L y la deja quieta un momento (26.7–27.6 s, fuera del corte). La seña: el índice toca la sien y baja frente al pecho. A los 29.9 s vuelve a subir para repetirla."
+        },
+        {
+          "glosa": "DURO",
+          "texto": "Duro/a",
+          "t_inicio": 62.5,
+          "t_fin": 64.3,
+          "nota": "Sube la mano con dos dedos doblados y la deja quieta (61.4–62.4 s, fuera del corte). Desde que sube el puño de la otra mano, golpea dos veces el dorso del puño; luego sube la mano, espera y repite los dos golpes desde 65.2 s. Tomé los dos golpes como una seña; si se quiere solo el primero, terminar en 63.75 s."
+        },
+        {
+          "glosa": "LIMPIAR",
+          "texto": "Limpio/a",
+          "t_inicio": 86,
+          "t_fin": 89.1,
+          "nota": "Antes pone las manos en posición y las deja quietas (84.8–85.9 s, fuera del corte). La seña: una mano pasa sobre la palma de la otra y sale hacia un lado, dos veces seguidas, sin pausa; después la deja quieta. En este video repite las señas con una pausa, así que tomé las dos pasadas como una sola seña. Si se quiere solo la primera pasada, terminar en 87.75 s."
+        },
+        {
+          "glosa": "BIEN",
+          "texto": "¡Bien!",
+          "t_inicio": 91.3,
+          "t_fin": 92.1,
+          "nota": "Lleva la mano a la boca y la saca hacia adelante. El emoji sale a un lado y no tapa. Corté antes de los aplausos (92.2 s)."
+        },
+        {
+          "glosa": "ADIOS",
+          "texto": "Adiós",
+          "t_inicio": 93.75,
+          "t_fin": 95.15,
+          "nota": "Después de los aplausos sube una mano y dobla y abre los dedos varias veces (así es la seña); lo hace una sola vez. Corté antes de que baje la mano y el video se ponga azul. El gatito sale a un lado y no tapa."
+        }
+      ]
+    }
+  ]
+}

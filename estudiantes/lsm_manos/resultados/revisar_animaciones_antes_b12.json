@@ -1,0 +1,22 @@
+{
+  "animaciones": "modelos/animaciones.json (versión del 2026-11-28, antes de la B12)",
+  "sha256": "57f7a5d79c761933",
+  "clips": 263,
+  "clips_con": {
+    "sobre_la_coronilla": 8,
+    "mano_en_la_cabeza": 0,
+    "mano_casi_no_vista": 26,
+    "mano_espejada": 0
+  },
+  "cuadros_mano": 12172,
+  "cuadros_espejados": 0,
+  "cuadros_encogidos": 1159,
+  "cuadros_encogidos_por_origen": {
+    "uaemex": 1071,
+    "iteso": 88
+  },
+  "cuadros_en_reposo": 5866,
+  "reposo_palma_al_cuerpo": 5187,
+  "letras": 21,
+  "letras_izquierdas": []
+}

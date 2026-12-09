@@ -1,0 +1,3590 @@
+{
+  "captura_sha256": "780d5da2b68c8b941710c8df0aba4aa403e199c9c82871fc9aceb814c10c5f3d",
+  "fuentes_sha256": {
+    "inspector": "33cc2fdd535645c786b0b9c8a25d6e49bcfd424981961870d2beb4f3df2c5f69",
+    "segmentador.js": "d7c0c869928f2d6a941785ce6bceed736bdf5833af261a1096843bda54bce41d",
+    "segmentador_ausencia.js": "0b0b0713e0ea7dca147ec4281dc25cc4a8bf31679d844855a7ef740a01722100",
+    "secuencias.js": "5122c4e179958a5122a0d4bdbf53104ccf0f171aedd63d02e5a022e3065b527c"
+  },
+  "nota": "Índices de cuadro desde 1; tiempos relativos al inicio de cada intento. Son eventos del algoritmo, no límites reales anotados. No se añaden cuadros ni se clasifica la cola pendiente.",
+  "intentos": [
+    {
+      "intento": 16,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "produccion": {
+        "cuadros": 379,
+        "duracion_ms": 10475,
+        "inicios": [
+          {
+            "cuadro": 90,
+            "t_ms": 1672,
+            "cuadros_con_mano_consecutivos_desde_inicio": 3
+          },
+          {
+            "cuadro": 124,
+            "t_ms": 2486,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 297,
+            "t_ms": 7993,
+            "cuadros_con_mano_consecutivos_desde_inicio": 48
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 104,
+            "t_ms": 2006,
+            "cuadros_clip": 17,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 257,
+            "t_ms": 7006,
+            "cuadros_clip": 136,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 349,
+            "t_ms": 9717,
+            "cuadros_clip": 55,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": false,
+          "ultimo_inicio": {
+            "cuadro": 297,
+            "t_ms": 7993,
+            "cuadros_con_mano_consecutivos_desde_inicio": 48
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 0,
+          "ausencia_consecutiva_ms": 1107
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 365,
+            "t_ms": 10126,
+            "intervalo_ms": 26,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 758,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 366,
+            "t_ms": 10150,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 782,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 367,
+            "t_ms": 10174,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 806,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 368,
+            "t_ms": 10199,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 831,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 369,
+            "t_ms": 10227,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 859,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 370,
+            "t_ms": 10251,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 883,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 371,
+            "t_ms": 10275,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 907,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 372,
+            "t_ms": 10299,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 931,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 373,
+            "t_ms": 10326,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 958,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 374,
+            "t_ms": 10354,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 986,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 375,
+            "t_ms": 10379,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1011,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 376,
+            "t_ms": 10403,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1035,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 377,
+            "t_ms": 10427,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1059,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 378,
+            "t_ms": 10450,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1082,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 379,
+            "t_ms": 10475,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1107,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          }
+        ]
+      },
+      "ausencia_200ms": {
+        "cuadros": 379,
+        "duracion_ms": 10475,
+        "inicios": [
+          {
+            "cuadro": 90,
+            "t_ms": 1672,
+            "cuadros_con_mano_consecutivos_desde_inicio": 3
+          },
+          {
+            "cuadro": 124,
+            "t_ms": 2486,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 297,
+            "t_ms": 7993,
+            "cuadros_con_mano_consecutivos_desde_inicio": 48
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 113,
+            "t_ms": 2220,
+            "cuadros_clip": 26,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 265,
+            "t_ms": 7199,
+            "cuadros_clip": 144,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 351,
+            "t_ms": 9765,
+            "cuadros_clip": 57,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": false,
+          "ultimo_inicio": {
+            "cuadro": 297,
+            "t_ms": 7993,
+            "cuadros_con_mano_consecutivos_desde_inicio": 48
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 0,
+          "ausencia_consecutiva_ms": 1107
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 365,
+            "t_ms": 10126,
+            "intervalo_ms": 26,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 758,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 366,
+            "t_ms": 10150,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 782,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 367,
+            "t_ms": 10174,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 806,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 368,
+            "t_ms": 10199,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 831,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 369,
+            "t_ms": 10227,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 859,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 370,
+            "t_ms": 10251,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 883,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 371,
+            "t_ms": 10275,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 907,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 372,
+            "t_ms": 10299,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 931,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 373,
+            "t_ms": 10326,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 958,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 374,
+            "t_ms": 10354,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 986,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 375,
+            "t_ms": 10379,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1011,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 376,
+            "t_ms": 10403,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1035,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 377,
+            "t_ms": 10427,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1059,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 378,
+            "t_ms": 10450,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1082,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 379,
+            "t_ms": 10475,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1107,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          }
+        ]
+      }
+    },
+    {
+      "intento": 17,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "produccion": {
+        "cuadros": 258,
+        "duracion_ms": 8038,
+        "inicios": [
+          {
+            "cuadro": 69,
+            "t_ms": 1462,
+            "cuadros_con_mano_consecutivos_desde_inicio": 69
+          },
+          {
+            "cuadro": 146,
+            "t_ms": 4805,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 166,
+            "t_ms": 5303,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 142,
+            "t_ms": 4702,
+            "cuadros_clip": 76,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 155,
+            "t_ms": 5042,
+            "cuadros_clip": 11,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 228,
+            "t_ms": 7304,
+            "cuadros_clip": 65,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": false,
+          "ultimo_inicio": {
+            "cuadro": 166,
+            "t_ms": 5303,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 0,
+          "ausencia_consecutiva_ms": 1059
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 244,
+            "t_ms": 7686,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 707,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 245,
+            "t_ms": 7711,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 732,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 246,
+            "t_ms": 7735,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 756,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 247,
+            "t_ms": 7760,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 781,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 248,
+            "t_ms": 7785,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 806,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 249,
+            "t_ms": 7812,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 833,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 250,
+            "t_ms": 7836,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 857,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 251,
+            "t_ms": 7861,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 882,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 252,
+            "t_ms": 7888,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 909,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 253,
+            "t_ms": 7916,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 937,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 254,
+            "t_ms": 7941,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 962,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 255,
+            "t_ms": 7966,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 987,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 256,
+            "t_ms": 7990,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1011,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 257,
+            "t_ms": 8014,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1035,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 258,
+            "t_ms": 8038,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1059,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          }
+        ]
+      },
+      "ausencia_200ms": {
+        "cuadros": 258,
+        "duracion_ms": 8038,
+        "inicios": [
+          {
+            "cuadro": 69,
+            "t_ms": 1462,
+            "cuadros_con_mano_consecutivos_desde_inicio": 69
+          },
+          {
+            "cuadro": 166,
+            "t_ms": 5303,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 164,
+            "t_ms": 5256,
+            "cuadros_clip": 98,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 230,
+            "t_ms": 7352,
+            "cuadros_clip": 64,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": false,
+          "ultimo_inicio": {
+            "cuadro": 166,
+            "t_ms": 5303,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 0,
+          "ausencia_consecutiva_ms": 1059
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 244,
+            "t_ms": 7686,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 707,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 245,
+            "t_ms": 7711,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 732,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 246,
+            "t_ms": 7735,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 756,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 247,
+            "t_ms": 7760,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 781,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 248,
+            "t_ms": 7785,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 806,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 249,
+            "t_ms": 7812,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 833,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 250,
+            "t_ms": 7836,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 857,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 251,
+            "t_ms": 7861,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 882,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 252,
+            "t_ms": 7888,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 909,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 253,
+            "t_ms": 7916,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 937,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 254,
+            "t_ms": 7941,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 962,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 255,
+            "t_ms": 7966,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 987,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 256,
+            "t_ms": 7990,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1011,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 257,
+            "t_ms": 8014,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1035,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 258,
+            "t_ms": 8038,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 1059,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          }
+        ]
+      }
+    },
+    {
+      "intento": 18,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "produccion": {
+        "cuadros": 300,
+        "duracion_ms": 9339,
+        "inicios": [
+          {
+            "cuadro": 35,
+            "t_ms": 744,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 57,
+            "t_ms": 1268,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 186,
+            "t_ms": 6452,
+            "cuadros_con_mano_consecutivos_desde_inicio": 79
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 42,
+            "t_ms": 911,
+            "cuadros_clip": 10,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 151,
+            "t_ms": 5581,
+            "cuadros_clip": 97,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 269,
+            "t_ms": 8576,
+            "cuadros_clip": 86,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": false,
+          "ultimo_inicio": {
+            "cuadro": 186,
+            "t_ms": 6452,
+            "cuadros_con_mano_consecutivos_desde_inicio": 79
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 0,
+          "ausencia_consecutiva_ms": 980
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 286,
+            "t_ms": 8990,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 631,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 287,
+            "t_ms": 9017,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 658,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 288,
+            "t_ms": 9042,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 683,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 289,
+            "t_ms": 9066,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 707,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 290,
+            "t_ms": 9090,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 731,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 291,
+            "t_ms": 9115,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 756,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 292,
+            "t_ms": 9140,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 781,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 293,
+            "t_ms": 9164,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 805,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 294,
+            "t_ms": 9189,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 830,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 295,
+            "t_ms": 9215,
+            "intervalo_ms": 26,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 856,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 296,
+            "t_ms": 9244,
+            "intervalo_ms": 29,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 885,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 297,
+            "t_ms": 9268,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 909,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 298,
+            "t_ms": 9292,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 933,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 299,
+            "t_ms": 9316,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 957,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 300,
+            "t_ms": 9339,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 980,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          }
+        ]
+      },
+      "ausencia_200ms": {
+        "cuadros": 300,
+        "duracion_ms": 9339,
+        "inicios": [
+          {
+            "cuadro": 35,
+            "t_ms": 744,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 57,
+            "t_ms": 1268,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 186,
+            "t_ms": 6452,
+            "cuadros_con_mano_consecutivos_desde_inicio": 79
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 51,
+            "t_ms": 1125,
+            "cuadros_clip": 19,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 154,
+            "t_ms": 5653,
+            "cuadros_clip": 100,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 273,
+            "t_ms": 8672,
+            "cuadros_clip": 90,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": false,
+          "ultimo_inicio": {
+            "cuadro": 186,
+            "t_ms": 6452,
+            "cuadros_con_mano_consecutivos_desde_inicio": 79
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 0,
+          "ausencia_consecutiva_ms": 980
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 286,
+            "t_ms": 8990,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 631,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 287,
+            "t_ms": 9017,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 658,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 288,
+            "t_ms": 9042,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 683,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 289,
+            "t_ms": 9066,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 707,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 290,
+            "t_ms": 9090,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 731,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 291,
+            "t_ms": 9115,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 756,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 292,
+            "t_ms": 9140,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 781,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 293,
+            "t_ms": 9164,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 805,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 294,
+            "t_ms": 9189,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 830,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 295,
+            "t_ms": 9215,
+            "intervalo_ms": 26,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 856,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 296,
+            "t_ms": 9244,
+            "intervalo_ms": 29,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 885,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 297,
+            "t_ms": 9268,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 909,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 298,
+            "t_ms": 9292,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 933,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 299,
+            "t_ms": 9316,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 957,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 300,
+            "t_ms": 9339,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 980,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          }
+        ]
+      }
+    },
+    {
+      "intento": 19,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "produccion": {
+        "cuadros": 274,
+        "duracion_ms": 7958,
+        "inicios": [
+          {
+            "cuadro": 64,
+            "t_ms": 1337,
+            "cuadros_con_mano_consecutivos_desde_inicio": 77
+          },
+          {
+            "cuadro": 180,
+            "t_ms": 5419,
+            "cuadros_con_mano_consecutivos_desde_inicio": 60
+          },
+          {
+            "cuadro": 274,
+            "t_ms": 7958,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 145,
+            "t_ms": 4555,
+            "cuadros_clip": 84,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 244,
+            "t_ms": 7210,
+            "cuadros_clip": 67,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": true,
+          "ultimo_inicio": {
+            "cuadro": 274,
+            "t_ms": 7958,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 5,
+          "ausencia_consecutiva_ms": null
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 260,
+            "t_ms": 7608,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 608,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 261,
+            "t_ms": 7631,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 631,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 262,
+            "t_ms": 7656,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 656,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 263,
+            "t_ms": 7683,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 683,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 264,
+            "t_ms": 7708,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 708,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 265,
+            "t_ms": 7731,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 731,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 266,
+            "t_ms": 7756,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 756,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 267,
+            "t_ms": 7784,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 784,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 268,
+            "t_ms": 7808,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 808,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 269,
+            "t_ms": 7832,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 832,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 270,
+            "t_ms": 7856,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 856,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 271,
+            "t_ms": 7887,
+            "intervalo_ms": 31,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 887,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 272,
+            "t_ms": 7911,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 911,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 273,
+            "t_ms": 7934,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 934,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 274,
+            "t_ms": 7958,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              true
+            ],
+            "alturas": [
+              null,
+              -0.5610719151131841
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": null,
+            "reposo_geometrico": false,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          }
+        ]
+      },
+      "ausencia_200ms": {
+        "cuadros": 274,
+        "duracion_ms": 7958,
+        "inicios": [
+          {
+            "cuadro": 64,
+            "t_ms": 1337,
+            "cuadros_con_mano_consecutivos_desde_inicio": 77
+          },
+          {
+            "cuadro": 180,
+            "t_ms": 5419,
+            "cuadros_con_mano_consecutivos_desde_inicio": 60
+          },
+          {
+            "cuadro": 274,
+            "t_ms": 7958,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 154,
+            "t_ms": 4770,
+            "cuadros_clip": 93,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 248,
+            "t_ms": 7313,
+            "cuadros_clip": 71,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": true,
+          "ultimo_inicio": {
+            "cuadro": 274,
+            "t_ms": 7958,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 5,
+          "ausencia_consecutiva_ms": null
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 260,
+            "t_ms": 7608,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 608,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 261,
+            "t_ms": 7631,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 631,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 262,
+            "t_ms": 7656,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 656,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 263,
+            "t_ms": 7683,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 683,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 264,
+            "t_ms": 7708,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 708,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 265,
+            "t_ms": 7731,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 731,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 266,
+            "t_ms": 7756,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 756,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 267,
+            "t_ms": 7784,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 784,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 268,
+            "t_ms": 7808,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 808,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 269,
+            "t_ms": 7832,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 832,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 270,
+            "t_ms": 7856,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 856,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 271,
+            "t_ms": 7887,
+            "intervalo_ms": 31,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 887,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 272,
+            "t_ms": 7911,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 911,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 273,
+            "t_ms": 7934,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 934,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 274,
+            "t_ms": 7958,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              true
+            ],
+            "alturas": [
+              null,
+              -0.5610719151131841
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": null,
+            "reposo_geometrico": false,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          }
+        ]
+      }
+    },
+    {
+      "intento": 20,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "produccion": {
+        "cuadros": 322,
+        "duracion_ms": 9136,
+        "inicios": [
+          {
+            "cuadro": 41,
+            "t_ms": 994,
+            "cuadros_con_mano_consecutivos_desde_inicio": 161
+          },
+          {
+            "cuadro": 217,
+            "t_ms": 6325,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 224,
+            "t_ms": 6499,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 239,
+            "t_ms": 6878,
+            "cuadros_con_mano_consecutivos_desde_inicio": 55
+          },
+          {
+            "cuadro": 311,
+            "t_ms": 8864,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 186,
+            "t_ms": 5452,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros"
+          },
+          {
+            "cuadro": 222,
+            "t_ms": 6451,
+            "cuadros_clip": 8,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 237,
+            "t_ms": 6824,
+            "cuadros_clip": 13,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 298,
+            "t_ms": 8548,
+            "cuadros_clip": 59,
+            "motivo": "reposo"
+          },
+          {
+            "cuadro": 316,
+            "t_ms": 8987,
+            "cuadros_clip": 8,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": false,
+          "ultimo_inicio": {
+            "cuadro": 311,
+            "t_ms": 8864,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          "reposo_contado": 0,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 0,
+          "ausencia_consecutiva_ms": 247
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 308,
+            "t_ms": 8790,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 459,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 309,
+            "t_ms": 8814,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 483,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 310,
+            "t_ms": 8838,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 507,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 311,
+            "t_ms": 8864,
+            "intervalo_ms": 26,
+            "manos_visibles": [
+              false,
+              true
+            ],
+            "alturas": [
+              null,
+              -0.6386058607246287
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": null,
+            "reposo_geometrico": false,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 312,
+            "t_ms": 8889,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 0,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 1,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 313,
+            "t_ms": 8913,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 24,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 2,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 314,
+            "t_ms": 8937,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 48,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 3,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 315,
+            "t_ms": 8964,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 75,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 4,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 316,
+            "t_ms": 8987,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 98,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 317,
+            "t_ms": 9011,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 122,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 318,
+            "t_ms": 9039,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 150,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 319,
+            "t_ms": 9064,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 175,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 320,
+            "t_ms": 9088,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 199,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 321,
+            "t_ms": 9112,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 223,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 322,
+            "t_ms": 9136,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 247,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          }
+        ]
+      },
+      "ausencia_200ms": {
+        "cuadros": 322,
+        "duracion_ms": 9136,
+        "inicios": [
+          {
+            "cuadro": 41,
+            "t_ms": 994,
+            "cuadros_con_mano_consecutivos_desde_inicio": 161
+          },
+          {
+            "cuadro": 217,
+            "t_ms": 6325,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          {
+            "cuadro": 311,
+            "t_ms": 8864,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          }
+        ],
+        "cortes": [
+          {
+            "cuadro": 186,
+            "t_ms": 5452,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros"
+          },
+          {
+            "cuadro": 302,
+            "t_ms": 8643,
+            "cuadros_clip": 88,
+            "motivo": "reposo"
+          }
+        ],
+        "final": {
+          "pendiente": true,
+          "ultimo_inicio": {
+            "cuadro": 311,
+            "t_ms": 8864,
+            "cuadros_con_mano_consecutivos_desde_inicio": 1
+          },
+          "reposo_contado": 2,
+          "reposo_requerido": 5,
+          "cuadros_de_reposo_faltantes_si_continua": 3,
+          "ausencia_consecutiva_ms": 247
+        },
+        "ultimos_cuadros": [
+          {
+            "cuadro": 308,
+            "t_ms": 8790,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 459,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 309,
+            "t_ms": 8814,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 483,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 310,
+            "t_ms": 8838,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 507,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 0,
+            "en_sena": false,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 311,
+            "t_ms": 8864,
+            "intervalo_ms": 26,
+            "manos_visibles": [
+              false,
+              true
+            ],
+            "alturas": [
+              null,
+              -0.6386058607246287
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": null,
+            "reposo_geometrico": false,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 312,
+            "t_ms": 8889,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 0,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 313,
+            "t_ms": 8913,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 24,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 314,
+            "t_ms": 8937,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 48,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 315,
+            "t_ms": 8964,
+            "intervalo_ms": 27,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 75,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 316,
+            "t_ms": 8987,
+            "intervalo_ms": 23,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 98,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 317,
+            "t_ms": 9011,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 122,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 318,
+            "t_ms": 9039,
+            "intervalo_ms": 28,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 150,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 319,
+            "t_ms": 9064,
+            "intervalo_ms": 25,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 175,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 320,
+            "t_ms": 9088,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 199,
+            "reposo_geometrico": true,
+            "reposo_admitido": false,
+            "reposo_contado": 0,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 321,
+            "t_ms": 9112,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 223,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 1,
+            "en_sena": true,
+            "esperando_reposo": false
+          },
+          {
+            "cuadro": 322,
+            "t_ms": 9136,
+            "intervalo_ms": 24,
+            "manos_visibles": [
+              false,
+              false
+            ],
+            "alturas": [
+              null,
+              null
+            ],
+            "hombros_plausibles": true,
+            "ausencia_consecutiva_ms": 247,
+            "reposo_geometrico": true,
+            "reposo_admitido": true,
+            "reposo_contado": 2,
+            "en_sena": true,
+            "esperando_reposo": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "experimento": "P12 paso A: asignación de manos híbrida contra la de siempre, sin reentrenar (exploratorio)",
+  "modelo": "modelos/palabras.json (demo publicada, huella 70eae6361b4dde1a)",
+  "datos": "datos/secuencias_propias.npz (p1 y p2, 500 repeticiones)",
+  "por_persona": {
+    "propio-p1": {
+      "senas": 270,
+      "glosas": 27,
+      "continuidad": {
+        "top1": 0.2037037037037037,
+        "top5": 0.34814814814814815,
+        "top1_solo_sus_glosas": 0.3925925925925926
+      },
+      "hibrida": {
+        "top1": 0.25925925925925924,
+        "top5": 0.4666666666666667,
+        "top1_solo_sus_glosas": 0.4148148148148148
+      },
+      "mcnemar_top1": {
+        "mejoran": 15,
+        "empeoran": 0,
+        "p": 6.103515625e-05
+      }
+    },
+    "propio-p2": {
+      "senas": 230,
+      "glosas": 23,
+      "continuidad": {
+        "top1": 0.21739130434782608,
+        "top5": 0.4217391304347826,
+        "top1_solo_sus_glosas": 0.4260869565217391
+      },
+      "hibrida": {
+        "top1": 0.2565217391304348,
+        "top5": 0.47391304347826085,
+        "top1_solo_sus_glosas": 0.4043478260869565
+      },
+      "mcnemar_top1": {
+        "mejoran": 10,
+        "empeoran": 1,
+        "p": 0.01171875
+      }
+    }
+  },
+  "total": {
+    "senas": 500,
+    "top1_continuidad": 0.21,
+    "top1_hibrida": 0.258,
+    "mcnemar_top1": {
+      "mejoran": 25,
+      "empeoran": 1,
+      "p": 8.046627044677734e-07
+    }
+  },
+  "nota": "Exploratorio: la idea salió de mirar CONADIS y del dataset propio. Decidir con el paso B reentrenado.",
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

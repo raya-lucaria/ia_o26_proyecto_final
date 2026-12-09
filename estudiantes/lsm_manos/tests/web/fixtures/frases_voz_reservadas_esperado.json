@@ -1,0 +1,130 @@
+{
+ "que_es": "N9: lo que debería salir de cada frase reservada, escrito a mano el 2026-12-09 con web/vocabulario.json y ANTES de correr texto_a_glosas.js sobre ellas. MAYÚSCULAS = la glosa del vocabulario que corresponde al sentido de la palabra; «palabra?» = no hay seña para ese sentido y se deletrea. Se aplican las reglas de siempre: los artículos y demás palabras vacías se quitan; «mi/mis» es YO y «tu/tus/usted» es TU, como ya hace la página.",
+ "notas": {
+  "cocina": "en «mi abuelo cocina» es el verbo (COCINAR), no el cuarto (COCINA)",
+  "sales": "es el verbo salir, no el plural de sal",
+  "hace": "«hace frío» es el clima: no es HACER",
+  "quiero": "en «quiero un vaso» es querer (desear); AMAR es el querer de cariño",
+  "guadalajara": "la ciudad; JALISCO es el estado"
+ },
+ "esperado": {
+  "Buenas tardes, ¿cómo está usted?": [
+   "BUENAS-TARDES",
+   "COMO-PREGUNTA",
+   "ESTAR",
+   "TU"
+  ],
+  "Mi abuelo cocina muy rico.": [
+   "YO",
+   "ABUELO",
+   "COCINAR",
+   "muy?",
+   "rico?"
+  ],
+  "¿A qué hora sales del trabajo?": [
+   "qué?",
+   "HORA",
+   "sales?",
+   "trabajo?"
+  ],
+  "Los domingos visitamos a mis primos.": [
+   "DOMINGO",
+   "visitamos?",
+   "YO",
+   "PRIMO"
+  ],
+  "Tengo frío, cierra la ventana.": [
+   "tengo?",
+   "frío?",
+   "CERRAR",
+   "VENTANA"
+  ],
+  "Mi hermana estudia para ser maestra.": [
+   "YO",
+   "HERMANA",
+   "estudia?",
+   "para?",
+   "ser?",
+   "MAESTRO"
+  ],
+  "¿Me prestas tu lápiz?": [
+   "me?",
+   "prestas?",
+   "TU",
+   "LAPIZ"
+  ],
+  "Hoy no fui a la escuela porque estaba enfermo.": [
+   "hoy?",
+   "no?",
+   "fui?",
+   "ESCUELA",
+   "porque?",
+   "ESTAR",
+   "enfermo?"
+  ],
+  "En diciembre hace frío.": [
+   "DICIEMBRE",
+   "hace?",
+   "frío?"
+  ],
+  "Quiero un vaso de leche.": [
+   "quiero?",
+   "VASO",
+   "leche?"
+  ],
+  "Mi tía vive en Guadalajara.": [
+   "YO",
+   "TIA",
+   "vive?",
+   "guadalajara?"
+  ],
+  "¿Dónde compraste esos zapatos?": [
+   "dónde?",
+   "compraste?",
+   "esos?",
+   "ZAPATOS"
+  ],
+  "El niño está llorando.": [
+   "NIÑO",
+   "ESTAR",
+   "LLORAR"
+  ],
+  "Vamos al cine el jueves.": [
+   "vamos?",
+   "CINE",
+   "JUEVES"
+  ],
+  "Ellos son sordos y usan lengua de señas.": [
+   "ELLOS",
+   "SORDO",
+   "usan?",
+   "LENGUA-DE-SEÑAS"
+  ],
+  "Mi papá se levanta temprano.": [
+   "YO",
+   "PAPA",
+   "levanta?",
+   "temprano?"
+  ],
+  "¿Ya comiste?": [
+   "ya?",
+   "COMER"
+  ],
+  "Me gusta mucho bailar.": [
+   "me?",
+   "gusta?",
+   "mucho?",
+   "BAILAR"
+  ],
+  "La comida está lista.": [
+   "COMIDA",
+   "ESTAR",
+   "lista?"
+  ],
+  "Feliz año nuevo.": [
+   "feliz?",
+   "AÑO",
+   "nuevo?"
+  ]
+ }
+}

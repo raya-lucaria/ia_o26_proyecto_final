@@ -1,0 +1,181 @@
+{
+  "que": "palabras.json compacto contra el original, sin reentrenar, con las ecuaciones de web/gru.js",
+  "formato_elegido": "float16",
+  "personas": [
+    "uaemex-01",
+    "uaemex-02",
+    "uaemex-03",
+    "uaemex-04",
+    "uaemex-05",
+    "uaemex-06",
+    "uaemex-07",
+    "uaemex-08",
+    "uaemex-09"
+  ],
+  "uso_de_personas": "01–09 entraron al entrenamiento de palabras.json: mide fidelidad de la conversión, no generalización. Segundo uso de 07–09 (el primero: resultados/p9_confirmacion.json); el formato se eligió después de medir, y seleccion_01_06 basta para elegirlo igual. 10 y 11 no se cargan.",
+  "bytes_original": 24611714,
+  "float16": {
+    "bytes": 6371766,
+    "razon": 3.8626205042683615,
+    "n": 2198,
+    "top1_cambian": 0,
+    "top1_completo": 0.9658780709736123,
+    "top1_comprimido": 0.9658780709736123,
+    "delta_top1": 0.0,
+    "max_diferencia_probabilidad": 0.0002149171942448791,
+    "seleccion_01_06": {
+      "n": 1467,
+      "top1_cambian": 0,
+      "top1_completo": 0.9693251533742331,
+      "top1_comprimido": 0.9693251533742331,
+      "delta_top1": 0.0
+    },
+    "por_persona": {
+      "uaemex-01": {
+        "n": 244,
+        "top1_cambian": 0,
+        "top1_completo": 0.9344262295081968,
+        "top1_comprimido": 0.9344262295081968,
+        "delta_top1": 0.0
+      },
+      "uaemex-02": {
+        "n": 248,
+        "top1_cambian": 0,
+        "top1_completo": 0.9919354838709677,
+        "top1_comprimido": 0.9919354838709677,
+        "delta_top1": 0.0
+      },
+      "uaemex-03": {
+        "n": 244,
+        "top1_cambian": 0,
+        "top1_completo": 0.9590163934426229,
+        "top1_comprimido": 0.9590163934426229,
+        "delta_top1": 0.0
+      },
+      "uaemex-04": {
+        "n": 245,
+        "top1_cambian": 0,
+        "top1_completo": 0.9795918367346939,
+        "top1_comprimido": 0.9795918367346939,
+        "delta_top1": 0.0
+      },
+      "uaemex-05": {
+        "n": 243,
+        "top1_cambian": 0,
+        "top1_completo": 0.9794238683127572,
+        "top1_comprimido": 0.9794238683127572,
+        "delta_top1": 0.0
+      },
+      "uaemex-06": {
+        "n": 243,
+        "top1_cambian": 0,
+        "top1_completo": 0.9711934156378601,
+        "top1_comprimido": 0.9711934156378601,
+        "delta_top1": 0.0
+      },
+      "uaemex-07": {
+        "n": 240,
+        "top1_cambian": 0,
+        "top1_completo": 0.9708333333333333,
+        "top1_comprimido": 0.9708333333333333,
+        "delta_top1": 0.0
+      },
+      "uaemex-08": {
+        "n": 244,
+        "top1_cambian": 0,
+        "top1_completo": 0.9713114754098361,
+        "top1_comprimido": 0.9713114754098361,
+        "delta_top1": 0.0
+      },
+      "uaemex-09": {
+        "n": 247,
+        "top1_cambian": 0,
+        "top1_completo": 0.9352226720647774,
+        "top1_comprimido": 0.9352226720647774,
+        "delta_top1": 0.0
+      }
+    }
+  },
+  "alternativa_int8_por_fila": {
+    "bytes": 3351489,
+    "razon": 7.343516269932558,
+    "n": 2198,
+    "top1_cambian": 3,
+    "top1_completo": 0.9658780709736123,
+    "top1_comprimido": 0.9654231119199272,
+    "delta_top1": -0.00045495905368508893,
+    "max_diferencia_probabilidad": 0.036255151821310394,
+    "seleccion_01_06": {
+      "n": 1467,
+      "top1_cambian": 3,
+      "top1_completo": 0.9693251533742331,
+      "top1_comprimido": 0.9686434901158828,
+      "delta_top1": -0.0006816632583502846
+    },
+    "por_persona": {
+      "uaemex-01": {
+        "n": 244,
+        "top1_cambian": 1,
+        "top1_completo": 0.9344262295081968,
+        "top1_comprimido": 0.930327868852459,
+        "delta_top1": -0.004098360655737765
+      },
+      "uaemex-02": {
+        "n": 248,
+        "top1_cambian": 0,
+        "top1_completo": 0.9919354838709677,
+        "top1_comprimido": 0.9919354838709677,
+        "delta_top1": 0.0
+      },
+      "uaemex-03": {
+        "n": 244,
+        "top1_cambian": 0,
+        "top1_completo": 0.9590163934426229,
+        "top1_comprimido": 0.9590163934426229,
+        "delta_top1": 0.0
+      },
+      "uaemex-04": {
+        "n": 245,
+        "top1_cambian": 0,
+        "top1_completo": 0.9795918367346939,
+        "top1_comprimido": 0.9795918367346939,
+        "delta_top1": 0.0
+      },
+      "uaemex-05": {
+        "n": 243,
+        "top1_cambian": 1,
+        "top1_completo": 0.9794238683127572,
+        "top1_comprimido": 0.9753086419753086,
+        "delta_top1": -0.004115226337448541
+      },
+      "uaemex-06": {
+        "n": 243,
+        "top1_cambian": 1,
+        "top1_completo": 0.9711934156378601,
+        "top1_comprimido": 0.9753086419753086,
+        "delta_top1": 0.004115226337448541
+      },
+      "uaemex-07": {
+        "n": 240,
+        "top1_cambian": 0,
+        "top1_completo": 0.9708333333333333,
+        "top1_comprimido": 0.9708333333333333,
+        "delta_top1": 0.0
+      },
+      "uaemex-08": {
+        "n": 244,
+        "top1_cambian": 0,
+        "top1_completo": 0.9713114754098361,
+        "top1_comprimido": 0.9713114754098361,
+        "delta_top1": 0.0
+      },
+      "uaemex-09": {
+        "n": 247,
+        "top1_cambian": 0,
+        "top1_completo": 0.9352226720647774,
+        "top1_comprimido": 0.9352226720647774,
+        "delta_top1": 0.0
+      }
+    }
+  }
+}

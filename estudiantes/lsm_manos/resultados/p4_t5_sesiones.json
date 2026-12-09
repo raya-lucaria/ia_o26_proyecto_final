@@ -1,0 +1,47 @@
+{
+  "que_es": "P4 sobre el ensamble de la página: top-1 con sesiones propias antes y después de adaptar la capa de salida con k repeticiones por glosa (web/adaptar.js), evaluado en las demás repeticiones.",
+  "modelo": "palabras.json",
+  "sesiones": [
+    "sesion_p4_2026-12-06-20-32.json",
+    "sesion_p4_2026-12-06-22-21.json",
+    "sesion_p4_2026-12-06-22-42.json"
+  ],
+  "glosas_fuera_del_modelo": [],
+  "por_persona": {
+    "p4": {
+      "muestras": 300,
+      "glosas": 30,
+      "curva": {
+        "0": {
+          "top1": 0.22666666666666666,
+          "top5": 0.45,
+          "top1_solo_sus_glosas": 0.46,
+          "senas_evaluadas": 300,
+          "semillas": 1
+        },
+        "1": {
+          "top1": 0.711111111111111,
+          "top5": 0.9207407407407407,
+          "top1_solo_sus_glosas": 0.7288888888888889,
+          "senas_evaluadas": 270,
+          "semillas": 5
+        },
+        "2": {
+          "top1": 0.8225,
+          "top5": 0.9524999999999999,
+          "top1_solo_sus_glosas": 0.8258333333333333,
+          "senas_evaluadas": 240,
+          "semillas": 5
+        },
+        "5": {
+          "top1": 0.9026666666666667,
+          "top5": 0.9720000000000001,
+          "top1_solo_sus_glosas": 0.9026666666666667,
+          "senas_evaluadas": 150,
+          "semillas": 5
+        }
+      }
+    }
+  },
+  "entre_personas": {}
+}

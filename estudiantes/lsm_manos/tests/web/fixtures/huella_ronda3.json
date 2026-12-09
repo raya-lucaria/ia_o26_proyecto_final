@@ -1,0 +1,30 @@
+{
+ "AYUDAR": {
+  "cuadros": 138,
+  "huella": "a4d318d8cffe0bc24e7013407f4896c7e1f4f8475212b8df40cf116ba77e7862"
+ },
+ "CORTAR": {
+  "cuadros": 138,
+  "huella": "654396f1b7cc99f97090a505def4c6dff14e2d536fcd77e501c61b9b7d26af87"
+ },
+ "ROCE": {
+  "cuadros": 138,
+  "huella": "cd1df9efef414b4b952c01ec69aae91b0f8f5b09f23efc883a028f7e87dd589b"
+ },
+ "METRO": {
+  "cuadros": 146,
+  "huella": "620800fc6f6c8df174a34cced5d2d90d833b33d09b5d4bc9832e4a51d83ee028"
+ },
+ "QUIETA": {
+  "cuadros": 122,
+  "huella": "a81310f64f8a57135b61ec15ffa947451016d3015c03baed8fd5093707b15c71"
+ },
+ "LIMPIAR": {
+  "cuadros": 138,
+  "huella": "adcc80038a8ee519ddf0c84404df42b8de1780060c1f3eaf06a515e23ec00758"
+ },
+ "frase": {
+  "cuadros": 245,
+  "huella": "4342fe178623cb1ac1a5ce9344f20f837190f9cbefb2fa8b6c5f545c3dc7c75a"
+ }
+}

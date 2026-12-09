@@ -1,0 +1,131 @@
+{
+  "experimento": "P1 reconocimiento de palabras aisladas, dejando una persona fuera",
+  "datos": {
+    "archivos": [
+      "datos/secuencias_uaemex.npz",
+      "datos/secuencias_iteso.npz",
+      "datos/secuencias_propias.npz"
+    ],
+    "recortes": "datos/secuencias_uaemex_recortes.npz",
+    "secuencias": 4857,
+    "glosas": 280,
+    "personas_validacion": [
+      "propio-p1",
+      "propio-p2"
+    ],
+    "personas_prueba_sin_tocar": [
+      "uaemex-10",
+      "uaemex-11"
+    ],
+    "huellas_sha256": {
+      "datos/secuencias_uaemex.npz": "e949f728b2862a7ed5f883de4e374401145bf85bb8fd0ad1d5250d2219b4a2f2",
+      "datos/secuencias_iteso.npz": "834c8fbe137e88835c3cf29ae0fb3e596a808c44959c8a53e316ccb1e5d3d145",
+      "datos/secuencias_propias.npz": "e9f23f4e67af2e074f2dd0bcf76bc480f194e63b7d145cf295c8e93a5c57980d",
+      "datos/secuencias_uaemex_recortes.npz": "bc670ba68a7fea79fc9ea7ffbc189b917d7f19709e50b67c5b6298834c0f3001"
+    },
+    "senas_por_dataset": {
+      "iteso": 2159,
+      "propio": 500,
+      "uaemex": 2198
+    },
+    "senas_propias_por_persona": {
+      "propio-p1": 270,
+      "propio-p2": 230
+    },
+    "sesiones_propias": {
+      "sesion_p1_2026-11-27-20-39": 40,
+      "sesion_p1_2026-12-01-23-21": 60,
+      "sesion_p1_2026-12-02-00-06": 60,
+      "sesion_p1_2026-12-02-00-26": 50,
+      "sesion_p1_2026-12-02-00-35": 60,
+      "sesion_p2_2026-11-29-08-15": 40,
+      "sesion_p2_2026-12-02-22-49": 60,
+      "sesion_p2_2026-12-02-23-04": 60,
+      "sesion_p2_2026-12-03-20-53": 70
+    }
+  },
+  "referencia": "datos/p13_cache/base/propios.npz",
+  "referencia_sha256": "7d7fa3b7f788d57b2a268a0d188c6791d97526951063b94840fb70600eea9c3c",
+  "modelos": {
+    "pagina": {
+      "resumen": {
+        "top1": {
+          "media": 0.6676328502415458,
+          "desviacion": 0.04541062801932366,
+          "por_pliegue": [
+            0.6222222222222222,
+            0.7130434782608696
+          ],
+          "peor": 0.6222222222222222
+        },
+        "top5": {
+          "media": 0.8535426731078906,
+          "desviacion": 0.0942834138486312,
+          "por_pliegue": [
+            0.7592592592592593,
+            0.9478260869565217
+          ],
+          "peor": 0.7592592592592593
+        },
+        "f1_macro": {
+          "media": 0.6438051254087509,
+          "desviacion": 0.05222950009148247,
+          "por_pliegue": [
+            0.5915756253172684,
+            0.6960346255002333
+          ],
+          "peor": 0.5915756253172684
+        }
+      },
+      "por_persona": {
+        "propio-p1": {
+          "top1": 0.6222222222222222,
+          "top5": 0.7592592592592593,
+          "f1_macro": 0.5915756253172684
+        },
+        "propio-p2": {
+          "top1": 0.7130434782608696,
+          "top5": 0.9478260869565217,
+          "f1_macro": 0.6960346255002333
+        }
+      },
+      "comparacion_con_referencia": {
+        "top1": 0.664,
+        "top1_referencia": 0.208,
+        "por_persona": {
+          "propio-p1": {
+            "top1": 0.6222222222222222,
+            "top1_referencia": 0.2037037037037037,
+            "glosas_vistas_con_webcam": 23,
+            "glosas_no_vistas_con_webcam": 4,
+            "top1_glosas_vistas": 0.691304347826087,
+            "top1_glosas_vistas_referencia": 0.20434782608695654,
+            "top1_glosas_no_vistas": 0.225,
+            "top1_glosas_no_vistas_referencia": 0.2
+          },
+          "propio-p2": {
+            "top1": 0.7130434782608696,
+            "top1_referencia": 0.21304347826086956,
+            "glosas_vistas_con_webcam": 23,
+            "glosas_no_vistas_con_webcam": 0,
+            "top1_glosas_vistas": 0.7130434782608696,
+            "top1_glosas_vistas_referencia": 0.21304347826086956,
+            "top1_glosas_no_vistas": null,
+            "top1_glosas_no_vistas_referencia": null
+          }
+        },
+        "prueba_por_celdas": {
+          "celdas": 50,
+          "celdas_que_mejoran": 35,
+          "celdas_que_empeoran": 0,
+          "diferencia_media": 0.45599999999999996,
+          "p": 9.99990000099999e-06
+        }
+      }
+    }
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

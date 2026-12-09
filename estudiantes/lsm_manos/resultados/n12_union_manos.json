@@ -1,0 +1,32 @@
+{
+  "que_es": "Largo de la palma de la mano unida entre el de las originales (1 = no se aplasta).",
+  "animaciones": "modelos/animaciones.json",
+  "mezcla_recta": {
+    "pares": 10917,
+    "mediana": 0.9989279014469948,
+    "p1": 0.7487071705810899,
+    "minimo": 0.08581600256427578,
+    "menos_de_80": 0.015022442062837775
+  },
+  "mezcla_girando": {
+    "pares": 10917,
+    "mediana": 1,
+    "p1": 0.9999999999999991,
+    "minimo": 0.9999999999999983,
+    "menos_de_80": 0
+  },
+  "promedio_recto": {
+    "pares": 10010,
+    "mediana": 0.9972482525606862,
+    "p1": 0.5900158958789127,
+    "minimo": 0.25007032748378055,
+    "menos_de_80": 0.046153846153846156
+  },
+  "promedio_girando": {
+    "pares": 10010,
+    "mediana": 1,
+    "p1": 0.9999999999999991,
+    "minimo": 0.9999999999999986,
+    "menos_de_80": 0
+  }
+}

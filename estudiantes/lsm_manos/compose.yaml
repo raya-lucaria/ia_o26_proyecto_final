@@ -1,0 +1,11 @@
+# `docker compose up --build` levanta tu proyecto. Agrega servicios si hacen falta.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./modelos:/app/modelos

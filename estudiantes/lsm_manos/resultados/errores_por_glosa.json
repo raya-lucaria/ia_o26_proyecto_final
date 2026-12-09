@@ -1,0 +1,3279 @@
+{
+ "que_es": "N8 · Qué señas confunde el modelo de la página.",
+ "modelo": "candidato congelado de resultados/p9_confirmacion.json: datos+aum+tcn_tercios_promedio_3",
+ "pliegues": [
+  "uaemex-01",
+  "uaemex-02",
+  "uaemex-03",
+  "uaemex-04",
+  "uaemex-05",
+  "uaemex-06",
+  "uaemex-07",
+  "uaemex-08",
+  "uaemex-09"
+ ],
+ "nunca_cargadas": [
+  "uaemex-10",
+  "uaemex-11"
+ ],
+ "nota": "La tabla por glosa y los pares usan 01–09 (cada predicción, de un modelo que no vio a la persona; la receta se eligió con 01–06). 07–09 solos dan ~3 señas por glosa.",
+ "global": {
+  "01_09": {
+   "top1": 0.3734540634230759,
+   "top5": 0.6199055595114458,
+   "f1_macro": 0.30652685016350556
+  },
+  "07_09": {
+   "top1": 0.3094854096148315,
+   "top5": 0.5539214656017935,
+   "f1_macro": 0.25003928929003155
+  }
+ },
+ "glosas_nunca_acertadas": 30,
+ "glosas_siempre_acertadas": 0,
+ "top1_por_persona": {
+  "uaemex-01": 0.45901639344262296,
+  "uaemex-02": 0.23387096774193547,
+  "uaemex-03": 0.4016393442622951,
+  "uaemex-04": 0.4204081632653061,
+  "uaemex-05": 0.4732510288065844,
+  "uaemex-06": 0.4444444444444444,
+  "uaemex-07": 0.15,
+  "uaemex-08": 0.4262295081967213,
+  "uaemex-09": 0.3522267206477733
+ },
+ "consistencia_01_06_contra_07_09": {
+  "grupos": [
+   [
+    "uaemex-01",
+    "uaemex-02",
+    "uaemex-03",
+    "uaemex-04",
+    "uaemex-05",
+    "uaemex-06"
+   ],
+   [
+    "uaemex-07",
+    "uaemex-08",
+    "uaemex-09"
+   ]
+  ],
+  "glosas": 249,
+  "spearman": 0.4534021903970698,
+  "p": 4.99805738303229e-14
+ },
+ "partes_de_la_cabeza": {
+  "nota": "lista armada después de ver la tabla: exploratorio",
+  "glosas": [
+   "BARBA",
+   "BIGOTE",
+   "BOCA",
+   "CABELLO",
+   "CABEZA",
+   "CARA",
+   "DIENTES",
+   "MEJILLA",
+   "NARIZ",
+   "OIDO",
+   "OJOS",
+   "OREJAS"
+  ],
+  "top1_medio": 0.08333333333333333,
+  "top1_medio_del_resto": 0.3866536065903154,
+  "p_mann_whitney": 2.2873250922774786e-05
+ },
+ "pares_mas_confundidos": [
+  {
+   "a": "NOVIA",
+   "b": "SABADO",
+   "errores": 7,
+   "a_como_b": 4,
+   "b_como_a": 3,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.23082653193418837,
+    "orientacion": 0.010720300557066978,
+    "lugar": 0.2870190439176059,
+    "movimiento": 0.06066200285011012,
+    "dos_manos": 0.44600984583495273
+   }
+  },
+  {
+   "a": "VASO",
+   "b": "VIDRIO",
+   "errores": 6,
+   "a_como_b": 3,
+   "b_como_a": 3,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.17191346029278404,
+    "orientacion": 0.04735069309496049,
+    "lugar": 0.014347713434382693,
+    "movimiento": 0.10247441378416894,
+    "dos_manos": 0.34317916828604744
+   }
+  },
+  {
+   "a": "ACTOR",
+   "b": "COCHE",
+   "errores": 5,
+   "a_como_b": 4,
+   "b_como_a": 1,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.5497149889882109,
+    "orientacion": 0.12456276719782355,
+    "lugar": 0.0635768881979531,
+    "movimiento": 0.114263505635445,
+    "dos_manos": 0.3832102603964244
+   }
+  },
+  {
+   "a": "ADIOS",
+   "b": "BEBE",
+   "errores": 5,
+   "a_como_b": 3,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.0006153646845446302,
+    "orientacion": 0.10020728073584662,
+    "lugar": 0.33764088612514576,
+    "movimiento": 0.25631558492032647,
+    "dos_manos": 0.20682730923694778
+   }
+  },
+  {
+   "a": "ABRAZAR",
+   "b": "AMAR",
+   "errores": 4,
+   "a_como_b": 2,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.07063738826272833,
+    "orientacion": 0.6359955952843632,
+    "lugar": 0.3081033812670035,
+    "movimiento": 0.4456535820702163,
+    "dos_manos": 0.6400440471563674
+   }
+  },
+  {
+   "a": "BAJO",
+   "b": "CENTRO",
+   "errores": 4,
+   "a_como_b": 2,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.5386384246664075,
+    "orientacion": 0.13314548516647234,
+    "lugar": 0.9386578572353932,
+    "movimiento": 0.641566265060241,
+    "dos_manos": 0.42680399015416504
+   }
+  },
+  {
+   "a": "BARCO",
+   "b": "COCINA",
+   "errores": 4,
+   "a_como_b": 2,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 8,
+   "percentil_de_parecido": {
+    "forma": 0.7385347842984843,
+    "orientacion": 0.04029019303018526,
+    "lugar": 0.8551949734421557,
+    "movimiento": 0.30735846612255474,
+    "dos_manos": 0.7984194843891695
+   }
+  },
+  {
+   "a": "CACHETADA",
+   "b": "ORDENAR",
+   "errores": 4,
+   "a_como_b": 3,
+   "b_como_a": 1,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.09424795958025652,
+    "orientacion": 0.5186552662261951,
+    "lugar": 0.3788055447596839,
+    "movimiento": 0.7773999222697241,
+    "dos_manos": 0.3961976940018137
+   }
+  },
+  {
+   "a": "DIA",
+   "b": "SEMANA",
+   "errores": 4,
+   "a_como_b": 1,
+   "b_como_a": 3,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.6062313771213887,
+    "orientacion": 0.8058362482186812,
+    "lugar": 0.31529343179168284,
+    "movimiento": 0.1221660836895971,
+    "dos_manos": 0.77539189014121
+   }
+  },
+  {
+   "a": "ELLA",
+   "b": "ELLAS",
+   "errores": 4,
+   "a_como_b": 3,
+   "b_como_a": 1,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.006995724834823164,
+    "orientacion": 0.5612449799196787,
+    "lugar": 0.7976097940147687,
+    "movimiento": 0.4319212333203783,
+    "dos_manos": 0.10072548257546314
+   }
+  },
+  {
+   "a": "HERMANA",
+   "b": "HERMANO",
+   "errores": 4,
+   "a_como_b": 3,
+   "b_como_a": 1,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.42858530897784686,
+    "orientacion": 0.10891954916439954,
+    "lugar": 0.8799714988988211,
+    "movimiento": 0.8727490607591657,
+    "dos_manos": 0.5818435030444358
+   }
+  },
+  {
+   "a": "HIJO",
+   "b": "MINUTO",
+   "errores": 4,
+   "a_como_b": 2,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 8,
+   "percentil_de_parecido": {
+    "forma": 0.06487239279699443,
+    "orientacion": 0.20277885736494364,
+    "lugar": 0.28763440860215056,
+    "movimiento": 0.2104547221142635,
+    "dos_manos": 0.09509003756963337
+   }
+  },
+  {
+   "a": "JOVEN",
+   "b": "JUGAR",
+   "errores": 4,
+   "a_como_b": 1,
+   "b_como_a": 3,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.009457183573001684,
+    "orientacion": 0.4551755408731701,
+    "lugar": 0.2957636999611349,
+    "movimiento": 0.04084078248477782,
+    "dos_manos": 0.5844668998574944
+   }
+  },
+  {
+   "a": "MAMA",
+   "b": "MUDO",
+   "errores": 4,
+   "a_como_b": 1,
+   "b_como_a": 3,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.029407954398238113,
+    "orientacion": 0.14535561601243685,
+    "lugar": 0.15283715507190052,
+    "movimiento": 0.0189467547609794,
+    "dos_manos": 0.013473247830029797
+   }
+  },
+  {
+   "a": "PIES",
+   "b": "TRACTOR",
+   "errores": 4,
+   "a_como_b": 1,
+   "b_como_a": 3,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.055253271149112576,
+    "orientacion": 0.31441896618732995,
+    "lugar": 0.6104417670682731,
+    "movimiento": 0.7428099494753206,
+    "dos_manos": 0.6614522606555253
+   }
+  },
+  {
+   "a": "SABADO",
+   "b": "SINALOA",
+   "errores": 4,
+   "a_como_b": 2,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.1981474284233709,
+    "orientacion": 0.08051561083041844,
+    "lugar": 0.5343956471045472,
+    "movimiento": 0.1661160772120741,
+    "dos_manos": 0.08517942738696722
+   }
+  },
+  {
+   "a": "ARREGLAR",
+   "b": "ZAPATERO",
+   "errores": 3,
+   "a_como_b": 2,
+   "b_como_a": 1,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.8959709806969814,
+    "orientacion": 0.34036144578313254,
+    "lugar": 0.11640108822386319,
+    "movimiento": 0.5384764865915274,
+    "dos_manos": 0.5080321285140562
+   }
+  },
+  {
+   "a": "AUTOBUS",
+   "b": "ESCUCHAR",
+   "errores": 3,
+   "a_como_b": 1,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.03854126182147947,
+    "orientacion": 0.04391760590750097,
+    "lugar": 0.16870708641015675,
+    "movimiento": 0.0006801399144966964,
+    "dos_manos": 0.46068143541909573
+   }
+  },
+  {
+   "a": "BARBA",
+   "b": "MUSEO",
+   "errores": 3,
+   "a_como_b": 3,
+   "b_como_a": 0,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.09168933799714989,
+    "orientacion": 0.8219005052467936,
+    "lugar": 0.8822710195621194,
+    "movimiento": 0.8395841430237078,
+    "dos_manos": 0.8920844668998575
+   }
+  },
+  {
+   "a": "BLUSA",
+   "b": "CAMISA",
+   "errores": 3,
+   "a_como_b": 1,
+   "b_como_a": 2,
+   "senas_a": 9,
+   "senas_b": 9,
+   "percentil_de_parecido": {
+    "forma": 0.100595932115559,
+    "orientacion": 0.013052208835341365,
+    "lugar": 0.4665112061147817,
+    "movimiento": 0.8043140303148076,
+    "dos_manos": 0.10393185645809043
+   }
+  }
+ ],
+ "parecido_de_los_pares": {
+  "umbral": 0.25,
+  "componentes": {
+   "forma": "forma de la mano dominante sin importar el giro: media de sus 30 números de geometría (flexión de cada dedo, distancias entre puntas y de cada punta a la muñeca)",
+   "orientacion": "media de la dirección muñeca → base del dedo medio y de la normal de la palma",
+   "lugar": "lugar medio de la muñeca dominante respecto al centro de los hombros, en anchos de hombro",
+   "movimiento": "trayectoria de la muñeca dominante menos su lugar medio (16 cuadros)",
+   "dos_manos": "fracción de cuadros en que se ve la otra mano"
+  },
+  "forma": {
+   "pares_parecidos": 14,
+   "pares_con_dato": 20,
+   "mediana_del_percentil": 0.09742194584790775
+  },
+  "orientacion": {
+   "pares_parecidos": 12,
+   "pares_con_dato": 20,
+   "mediana_del_percentil": 0.1392505505894546
+  },
+  "lugar": {
+   "pares_parecidos": 5,
+   "pares_con_dato": 20,
+   "mediana_del_percentil": 0.32646715895841427
+  },
+  "movimiento": {
+   "pares_parecidos": 9,
+   "pares_con_dato": 20,
+   "mediana_del_percentil": 0.28183702552144063
+  },
+  "dos_manos": {
+   "pares_parecidos": 6,
+   "pares_con_dato": 20,
+   "mediana_del_percentil": 0.4364069179945589
+  }
+ },
+ "parecido_contra_confusion": {
+  "umbral_de_errores": 2,
+  "permutaciones": 1000,
+  "forma": {
+   "pares_confundidos": 164,
+   "pares_sin_errores": 29727,
+   "mediana_confundidos": 0.17369477911646586,
+   "mediana_sin_errores": 0.5086151055836248,
+   "auc": 0.7458116830638485,
+   "auc_al_azar_p95": 0.5372570677720099,
+   "p_permutacion": 0.000999000999000999
+  },
+  "orientacion": {
+   "pares_confundidos": 164,
+   "pares_sin_errores": 29727,
+   "mediana_confundidos": 0.13494299779764218,
+   "mediana_sin_errores": 0.5076110895193678,
+   "auc": 0.7524208098575083,
+   "auc_al_azar_p95": 0.5365351117937457,
+   "p_permutacion": 0.000999000999000999
+  },
+  "lugar": {
+   "pares_confundidos": 164,
+   "pares_sin_errores": 29727,
+   "mediana_confundidos": 0.3143056095349138,
+   "mediana_sin_errores": 0.5031092110376992,
+   "auc": 0.647383055725804,
+   "auc_al_azar_p95": 0.5376155228022156,
+   "p_permutacion": 0.000999000999000999
+  },
+  "movimiento": {
+   "pares_confundidos": 164,
+   "pares_sin_errores": 29727,
+   "mediana_confundidos": 0.3529278403938334,
+   "mediana_sin_errores": 0.5041456147169322,
+   "auc": 0.6074856396459817,
+   "auc_al_azar_p95": 0.5390628192158398,
+   "p_permutacion": 0.000999000999000999
+  },
+  "dos_manos": {
+   "pares_confundidos": 164,
+   "pares_sin_errores": 29727,
+   "mediana_confundidos": 0.3258679880813577,
+   "mediana_sin_errores": 0.5041456147169322,
+   "auc": 0.6419071067035224,
+   "auc_al_azar_p95": 0.5373743392103918,
+   "p_permutacion": 0.000999000999000999
+  }
+ },
+ "secuencias_identicas_con_glosas_distintas": [
+  {
+   "persona": "uaemex-01",
+   "glosas": [
+    "HERMANA",
+    "HERMANO"
+   ],
+   "ident": [
+    "01051",
+    "01052"
+   ],
+   "respuesta_del_modelo": [
+    "PRIMO"
+   ]
+  },
+  {
+   "persona": "uaemex-01",
+   "glosas": [
+    "JOVEN",
+    "NIÑO"
+   ],
+   "ident": [
+    "01087",
+    "01088"
+   ],
+   "respuesta_del_modelo": [
+    "NIÑO"
+   ]
+  },
+  {
+   "persona": "uaemex-01",
+   "glosas": [
+    "MUDO",
+    "FUERTE"
+   ],
+   "ident": [
+    "01094",
+    "01095"
+   ],
+   "respuesta_del_modelo": [
+    "MAMA"
+   ]
+  },
+  {
+   "persona": "uaemex-01",
+   "glosas": [
+    "SAL",
+    "QUIERO-MAS"
+   ],
+   "ident": [
+    "01112",
+    "01113"
+   ],
+   "respuesta_del_modelo": [
+    "QUIERO-MAS"
+   ]
+  },
+  {
+   "persona": "uaemex-01",
+   "glosas": [
+    "OLVIDAR",
+    "BAJA-CALIFORNIA"
+   ],
+   "ident": [
+    "01200",
+    "01220"
+   ],
+   "respuesta_del_modelo": [
+    "OLVIDAR"
+   ]
+  },
+  {
+   "persona": "uaemex-02",
+   "glosas": [
+    "COMER",
+    "PARAR"
+   ],
+   "ident": [
+    "02190",
+    "02191"
+   ],
+   "respuesta_del_modelo": [
+    "MESERO"
+   ]
+  },
+  {
+   "persona": "uaemex-03",
+   "glosas": [
+    "CAMISA",
+    "CAMIONETA"
+   ],
+   "ident": [
+    "03118",
+    "03156"
+   ],
+   "respuesta_del_modelo": [
+    "BARCO"
+   ]
+  },
+  {
+   "persona": "uaemex-04",
+   "glosas": [
+    "COMIDA",
+    "COMER"
+   ],
+   "ident": [
+    "04107",
+    "04190"
+   ],
+   "respuesta_del_modelo": [
+    "PARAR"
+   ]
+  }
+ ],
+ "fotos_de_uaemex": {
+  "pares_que_comparten_fotos": [
+   {
+    "personas": [
+     "uaemex-01"
+    ],
+    "glosas": [
+     "HERMANA",
+     "HERMANO"
+    ],
+    "carpetas": [
+     "051/01051",
+     "052/01052"
+    ],
+    "fotos_compartidas": 15,
+    "fotos": [
+     15,
+     15
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-01"
+    ],
+    "glosas": [
+     "JOVEN",
+     "NIÑO"
+    ],
+    "carpetas": [
+     "087/01087",
+     "088/01088"
+    ],
+    "fotos_compartidas": 15,
+    "fotos": [
+     15,
+     15
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-01"
+    ],
+    "glosas": [
+     "MUDO",
+     "FUERTE"
+    ],
+    "carpetas": [
+     "094/01094",
+     "095/01095"
+    ],
+    "fotos_compartidas": 16,
+    "fotos": [
+     16,
+     16
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-04"
+    ],
+    "glosas": [
+     "COMIDA",
+     "COMER"
+    ],
+    "carpetas": [
+     "107/04107",
+     "190/04190"
+    ],
+    "fotos_compartidas": 15,
+    "fotos": [
+     15,
+     15
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-01"
+    ],
+    "glosas": [
+     "SAL",
+     "QUIERO-MAS"
+    ],
+    "carpetas": [
+     "112/01112",
+     "113/01113"
+    ],
+    "fotos_compartidas": 10,
+    "fotos": [
+     10,
+     10
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-03"
+    ],
+    "glosas": [
+     "CAMISA",
+     "CAMIONETA"
+    ],
+    "carpetas": [
+     "118/03118",
+     "156/03156"
+    ],
+    "fotos_compartidas": 10,
+    "fotos": [
+     10,
+     10
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-01"
+    ],
+    "glosas": [
+     "OIDO",
+     "MEJILLA"
+    ],
+    "carpetas": [
+     "141/01141",
+     "142/01142"
+    ],
+    "fotos_compartidas": 4,
+    "fotos": [
+     15,
+     15
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-02"
+    ],
+    "glosas": [
+     "COMER",
+     "PARAR"
+    ],
+    "carpetas": [
+     "190/02190",
+     "191/02191"
+    ],
+    "fotos_compartidas": 12,
+    "fotos": [
+     12,
+     12
+    ]
+   },
+   {
+    "personas": [
+     "uaemex-01"
+    ],
+    "glosas": [
+     "OLVIDAR",
+     "BAJA-CALIFORNIA"
+    ],
+    "carpetas": [
+     "200/01200",
+     "220/01220"
+    ],
+    "fotos_compartidas": 11,
+    "fotos": [
+     11,
+     11
+    ]
+   }
+  ],
+  "carpetas_con_nombre_de_otra_clase": [
+   {
+    "carpeta": "228/07229",
+    "glosa_de_la_carpeta": "DURANGO",
+    "glosa_que_dice_su_nombre": "GUANAJUATO"
+   },
+   {
+    "carpeta": "249/08248",
+    "glosa_de_la_carpeta": "ZACATECAS",
+    "glosa_que_dice_su_nombre": "YUCATAN"
+   }
+  ]
+ },
+ "por_glosa": [
+  {
+   "glosa": "BONITO",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.0,
+   "mas_confundida_con": {
+    "glosa": "CALLAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "COMIDA",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.0,
+   "mas_confundida_con": {
+    "glosa": "BAJO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MEJILLA",
+   "senas": 8,
+   "top1": 0.0,
+   "top5": 0.0,
+   "mas_confundida_con": {
+    "glosa": "ESCUELA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MORELOS",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.0,
+   "mas_confundida_con": {
+    "glosa": "COMER",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "OIDO",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.0,
+   "mas_confundida_con": {
+    "glosa": "ELLAS",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ROPA-INTERIOR",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.0,
+   "mas_confundida_con": {
+    "glosa": "CAMPECHE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SAN-LUIS-POTOSI",
+   "senas": 8,
+   "top1": 0.0,
+   "top5": 0.0,
+   "mas_confundida_con": {
+    "glosa": "ESTILISTA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BIGOTE",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA-SUR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CALLAR",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA-SUR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "DIENTES",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "AGOSTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "AÑO",
+   "senas": 8,
+   "top1": 0.0,
+   "top5": 0.125,
+   "mas_confundida_con": {
+    "glosa": "ABUELO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ARETE",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "COMER",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BAJA-CALIFORNIA-SUR",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BOCA",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "ABRIL",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "COMER",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA-SUR",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "HOMBRE",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "BUENA-PERSONA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MUDO",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "MAMA",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "OREJAS",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "ARETE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CABELLO",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "ELLAS",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "DICIEMBRE",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "ABUELA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ELLA",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "ELLAS",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "PAPA",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "BUENAS-NOCHES",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ZAPATOS",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "BICICLETA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MENTIR",
+   "senas": 8,
+   "top1": 0.0,
+   "top5": 0.375,
+   "mas_confundida_con": {
+    "glosa": "DIENTES",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "FUERTE",
+   "senas": 7,
+   "top1": 0.0,
+   "top5": 0.42857142857142855,
+   "mas_confundida_con": {
+    "glosa": "MESERO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ESTILISTA",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "PUEBLA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "SABADO",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "NOVIA",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "SEGUNDO",
+   "senas": 8,
+   "top1": 0.0,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "HIJO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "DIA",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ADULTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NOVIA",
+   "senas": 9,
+   "top1": 0.0,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "SABADO",
+    "veces": 4
+   }
+  },
+  {
+   "glosa": "CARA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "ARETE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "GUERRERO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "ARETE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NARIZ",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "NIÑO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "OJOS",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "AGOSTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SAL",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.1111111111111111,
+   "mas_confundida_con": {
+    "glosa": "BEBE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ADULTO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "CASA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ALTO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "BOMBERO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "COAHUILA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "MARZO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "JALISCO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "BRAZO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "LAPIZ",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.2222222222222222,
+   "mas_confundida_con": {
+    "glosa": "CORTINA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MAYO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "FEBRERO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MUJER",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "BRAZO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NOVIO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "SEPTIEMBRE",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "POLICIA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "NARIZ",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "TU",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "DOMINGO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CENA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "SERVILLETA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CERRAR",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "AEROPUERTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ENERO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "SEPTIEMBRE",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ESCUCHAR",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "AUTOBUS",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MEXICO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SERVILLETA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "DESAYUNO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "COLLAR",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "LLORAR",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "NOSOTRAS",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "AVION",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TECHO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "ADULTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "VIDRIO",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "VASO",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "CACHETADA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ORDENAR",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "MALA-PERSONA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "LAPIZ",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "PUERTA",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "PRIMO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ACTOR",
+   "senas": 9,
+   "top1": 0.1111111111111111,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "COCHE",
+    "veces": 4
+   }
+  },
+  {
+   "glosa": "ESCUELA",
+   "senas": 8,
+   "top1": 0.125,
+   "top5": 0.25,
+   "mas_confundida_con": {
+    "glosa": "CAMPECHE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SORDO",
+   "senas": 8,
+   "top1": 0.125,
+   "top5": 0.375,
+   "mas_confundida_con": {
+    "glosa": "NIÑO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "COLIMA",
+   "senas": 8,
+   "top1": 0.125,
+   "top5": 0.5,
+   "mas_confundida_con": {
+    "glosa": "CAMA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MICHOACAN",
+   "senas": 8,
+   "top1": 0.125,
+   "top5": 0.5,
+   "mas_confundida_con": {
+    "glosa": "MARZO",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "CREER",
+   "senas": 8,
+   "top1": 0.125,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "BAJO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ESCRIBIR",
+   "senas": 8,
+   "top1": 0.125,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "BAJO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CALIFICACION",
+   "senas": 7,
+   "top1": 0.14285714285714285,
+   "top5": 0.7142857142857143,
+   "mas_confundida_con": {
+    "glosa": "CUADERNO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "DORMIR",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "ESCUELA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "EXAMEN",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "AÑO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NAYARIT",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.3333333333333333,
+   "mas_confundida_con": {
+    "glosa": "AEROPUERTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "AYUDAR",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "ABUELO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "FEO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "AVENTAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TABASCO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "ABRIL",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CIEGO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "CASA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "DESAYUNO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "MAMA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "JUNIO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "SEPTIEMBRE",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "LIMPIAR",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "CUADERNO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "LLORAR",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "BLUSA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MESA",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "ABRAZAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MIERCOLES",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "QUINTANA-ROO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "AMAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SACAPUNTAS",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "ABUELO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TIA",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "SOBRINA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ZAPATERO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "COCHE",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BRAZO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "FAMILIA",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "CAMISA",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BLUSA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "HERMANA",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "HERMANO",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "SEMANA",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "DIA",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "HELICOPTERO",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "COCINA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "JOVEN",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ALGUIEN",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CABEZA",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "ELLAS",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "JUGAR",
+   "senas": 9,
+   "top1": 0.2222222222222222,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "JOVEN",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "SONORA",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.25,
+   "mas_confundida_con": {
+    "glosa": "BOCA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MINUTO",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.375,
+   "mas_confundida_con": {
+    "glosa": "HIJO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "GOMA",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.5,
+   "mas_confundida_con": {
+    "glosa": "ADULTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "AGOSTO",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "GUARDAR",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CAMIONETA",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "BARCO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CUADERNO",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "ESCRIBIR",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "EDIFICIO",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "NADIE",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "TRAJE",
+   "senas": 8,
+   "top1": 0.25,
+   "top5": 0.875,
+   "mas_confundida_con": {
+    "glosa": "CAMISA",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "SHORT",
+   "senas": 7,
+   "top1": 0.2857142857142857,
+   "top5": 0.8571428571428571,
+   "mas_confundida_con": {
+    "glosa": "PANTALON",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ABUELO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "ABUELA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "FEBRERO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "BEBE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "GORDO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "AYUDAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MARZO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "CABELLO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "QUERETARO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "GUARDAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BUENOS-DIAS",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "BRAZO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CARPINTERO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "ZAPATERO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "DOMINGO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "ZACATECAS",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "EL",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "ELLOS",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "HOSPITAL",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "COLORES",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MAMA",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "BEBE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NOVIEMBRE",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "JUEVES",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "RECOGER",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "TENEDOR",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "REIR",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "HACER",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "AGUASCALIENTES",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "AVION",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BEBE",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ADIOS",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BICICLETA",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "MOTO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BOTA",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BRAZO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CLASE",
+   "senas": 6,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BICICLETA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ESPOSO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ESPOSA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "HIDALGO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "PUEBLA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "NIÑO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BIGOTE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NO-ME-GUSTO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "GUANAJUATO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "SINALOA",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "SABADO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "VASO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "VIDRIO",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "YUCATAN",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "TABASCO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "AMAR",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ABRAZAR",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BARCO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "COCINA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CENTRO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "BAJO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "MECANICO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ARREGLAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ORDENAR",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ABRAZAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MAESTRO",
+   "senas": 9,
+   "top1": 0.3333333333333333,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "VESTIDO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "AVENTAR",
+   "senas": 8,
+   "top1": 0.375,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "ABRIL",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SUPERMERCADO",
+   "senas": 8,
+   "top1": 0.375,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "BOTA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ASUSTAR",
+   "senas": 8,
+   "top1": 0.375,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "ABRAZAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "COCINA",
+   "senas": 8,
+   "top1": 0.375,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "BARCO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "JUEVES",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "ARETE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TREN",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.4444444444444444,
+   "mas_confundida_con": {
+    "glosa": "ABUELO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "AVION",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "CARA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BIBLIOTECA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "CENTRO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CUCHARA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "BAJO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ESPOSA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "BOMBERO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "HORA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "AMAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "OLVIDAR",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "MARZO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CAMION-DE-CARGA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ADULTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CAMPECHE",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BRAZO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "COCHE",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ACTOR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ESCOBA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "MOTO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "RESTAURANTE",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BLUSA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SEPTIEMBRE",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ADIOS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "VIERNES",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "FEO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ZACATECAS",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "CIEGO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ABUELA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "BUENAS-TARDES",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BAJO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "CENTRO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BLUSA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ALGUIEN",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "METRO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "CAFETERIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PIJAMA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ALGUIEN",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PLATO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ARREGLAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "QUIERO-MAS",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "BUENOS-DIAS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SOBRINO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "HERMANA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TIO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ABUELO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CAFETERIA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "MESA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "HIJO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "MINUTO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ROPERO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "MERCADO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BARBA",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "MUSEO",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "PRIMO",
+   "senas": 9,
+   "top1": 0.4444444444444444,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "DIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "DOCTOR",
+   "senas": 8,
+   "top1": 0.5,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "ACTOR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NOSOTROS",
+   "senas": 8,
+   "top1": 0.5,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "AEROPUERTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "DURANGO",
+   "senas": 10,
+   "top1": 0.5,
+   "top5": 0.7,
+   "mas_confundida_con": {
+    "glosa": "AVION",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "GRACIAS",
+   "senas": 8,
+   "top1": 0.5,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "CUCHARA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "REGLA",
+   "senas": 8,
+   "top1": 0.5,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "BRAZO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TAMAULIPAS",
+   "senas": 8,
+   "top1": 0.5,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "LIMPIAR",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "JULIO",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "AEROPUERTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "OCTUBRE",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.5555555555555556,
+   "mas_confundida_con": {
+    "glosa": "AUTOBUS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "AUTOBUS",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "AVION",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BAJA-CALIFORNIA",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA-SUR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CHIHUAHUA",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "CENA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ELLAS",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ELLA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ELLOS",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "USTEDES",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "GUARDAR",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "BICICLETA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "LEER",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "AMAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MERCADO",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "CASA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PRIMA",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "DELGADO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CASA",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ADULTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MESERO",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PARED",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "CORTINA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BAÑO",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "BUENA-PERSONA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CINE",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "BARBA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CUARTO",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "CASA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "HERMANO",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "BICICLETA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "HIJA",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "MINUTO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "LENGUA-DE-SEÑAS",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "TLAXCALA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "NUEVO-LEON",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "ABRAZAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "OAXACA",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "ALTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ADIOS",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "BEBE",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "ARREGLAR",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "ZAPATERO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "CORTINA",
+   "senas": 9,
+   "top1": 0.5555555555555556,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "SUPERMERCADO",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "GUANAJUATO",
+   "senas": 8,
+   "top1": 0.625,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "AEROPUERTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TAXI",
+   "senas": 8,
+   "top1": 0.625,
+   "top5": 0.625,
+   "mas_confundida_con": {
+    "glosa": "CIEGO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "USTEDES",
+   "senas": 8,
+   "top1": 0.625,
+   "top5": 0.75,
+   "mas_confundida_con": {
+    "glosa": "COLIMA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "FALDA",
+   "senas": 8,
+   "top1": 0.625,
+   "top5": 0.875,
+   "mas_confundida_con": {
+    "glosa": "COCINA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "POR-FAVOR",
+   "senas": 8,
+   "top1": 0.625,
+   "top5": 0.875,
+   "mas_confundida_con": {
+    "glosa": "CIEGO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "UÑA",
+   "senas": 8,
+   "top1": 0.625,
+   "top5": 0.875,
+   "mas_confundida_con": {
+    "glosa": "CACHETADA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ESCALERAS",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "CINE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "LUNES",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "DOMINGO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PARAR",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.6666666666666666,
+   "mas_confundida_con": {
+    "glosa": "ADIOS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BUENAS-TARDES",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "DIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CUNA",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "BEBE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "GUANTE",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "CASA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "NOS-VEMOS",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "METRO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SECRETARIA",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "FEO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "SOBRINA",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "HERMANO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CAMA",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "AUTOBUS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "COLORES",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "HERMANA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PUEBLA",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "NOSOTRAS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "VERACRUZ",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "PUEBLA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "ABRIL",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "ESCALERAS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MOTO",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "CUNA",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "NADIE",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "CINE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TRACTOR",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "PIES",
+    "veces": 3
+   }
+  },
+  {
+   "glosa": "VESTIDO",
+   "senas": 9,
+   "top1": 0.6666666666666666,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "DEBIL",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ALGUIEN",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "COLLAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BUENAS-NOCHES",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "PRESIDENTE",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BUSCAR",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ELLAS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CUCHILLO",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "FALDA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "DELGADO",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "ESCALERAS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "FAMILIA",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "PLATO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "HOTEL",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "MESERO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MARTES",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "PANTALON",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PRESIDENTE",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "GUARDAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "VENTANA",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.7777777777777778,
+   "mas_confundida_con": {
+    "glosa": "CIEGO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "ABRAZAR",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "AMAR",
+    "veces": 2
+   }
+  },
+  {
+   "glosa": "BUENA-PERSONA",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "ELLAS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CHIAPAS",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "CAMISA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "DEBIL",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "PRIMO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "LAMPARA",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "MAYO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PANTALON",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "PIJAMA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PASILLO",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "RECOGER",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PIES",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "HACER",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "YO",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "AGOSTO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TENEDOR",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "CENTRO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "TLAXCALA",
+   "senas": 9,
+   "top1": 0.7777777777777778,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "CIRCO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "PISO",
+   "senas": 8,
+   "top1": 0.875,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "MERCADO",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "AEROPUERTO",
+   "senas": 9,
+   "top1": 0.8888888888888888,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "ELLAS",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "BOMBERO",
+   "senas": 9,
+   "top1": 0.8888888888888888,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "BAJA-CALIFORNIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "MUSEO",
+   "senas": 9,
+   "top1": 0.8888888888888888,
+   "top5": 0.8888888888888888,
+   "mas_confundida_con": {
+    "glosa": "CACHETADA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "CIRCO",
+   "senas": 9,
+   "top1": 0.8888888888888888,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "ORDENAR",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "COSTURERA",
+   "senas": 9,
+   "top1": 0.8888888888888888,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "SECRETARIA",
+    "veces": 1
+   }
+  },
+  {
+   "glosa": "HACER",
+   "senas": 9,
+   "top1": 0.8888888888888888,
+   "top5": 1.0,
+   "mas_confundida_con": {
+    "glosa": "GUANTE",
+    "veces": 1
+   }
+  }
+ ],
+ "entorno": {
+  "python": "3.13.9",
+  "numpy": "2.5.5"
+ }
+}

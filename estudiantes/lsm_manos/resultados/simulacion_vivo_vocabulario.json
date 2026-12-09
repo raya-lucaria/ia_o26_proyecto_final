@@ -1,0 +1,124 @@
+{
+  "que_es": "Top-1 de la simulación en vivo si la página eligiera solo entre las glosas de la lista de web/grabar.js, frente a elegir entre todas.",
+  "vocabulario": [
+    "BUENOS-DIAS",
+    "BUENAS-TARDES",
+    "BUENAS-NOCHES",
+    "GRACIAS",
+    "POR-FAVOR",
+    "NOS-VEMOS",
+    "ADIOS",
+    "YO",
+    "TU",
+    "EL",
+    "ELLA",
+    "NOSOTROS",
+    "USTEDES",
+    "ELLOS",
+    "COMER",
+    "DORMIR",
+    "AYUDAR",
+    "BUSCAR",
+    "JUGAR",
+    "ESCUCHAR",
+    "OLVIDAR",
+    "HACER",
+    "LIMPIAR",
+    "CERRAR",
+    "ESCRIBIR",
+    "LEER",
+    "AMAR",
+    "FAMILIA",
+    "MAMA",
+    "PAPA",
+    "HERMANO",
+    "HERMANA",
+    "ESCUELA",
+    "CASA",
+    "BAÑO",
+    "COMIDA",
+    "DOCTOR",
+    "MAESTRO",
+    "HOSPITAL",
+    "DIA",
+    "SEMANA",
+    "SORDO",
+    "LENGUA-DE-SEÑAS"
+  ],
+  "fuera_del_modelo": [
+    "ABRIR",
+    "APRENDER",
+    "ESTAR",
+    "DAR",
+    "AGUA",
+    "AYER",
+    "BIEN"
+  ],
+  "protocolo": "Mismos pliegues y corridas de resultados/simulacion_vivo.json (uaemex-07 a 09, que ya se usaron para confirmar P9 y para la simulación: número exploratorio). La lista se fijó por utilidad antes de medir y no se eligió nada con estos datos. Cada persona aporta ~42 señas del vocabulario: el intervalo es ancho.",
+  "por_persona": {
+    "uaemex-07": {
+      "senas_en_el_vocabulario": 40,
+      "python": {
+        "todas": 0.15,
+        "vocabulario": 0.275
+      },
+      "cuadros": {
+        "todas": 0.05,
+        "vocabulario": 0.1
+      },
+      "camara_x2": {
+        "todas": 0.025,
+        "vocabulario": 0.025
+      }
+    },
+    "uaemex-08": {
+      "senas_en_el_vocabulario": 42,
+      "python": {
+        "todas": 0.4262295081967213,
+        "vocabulario": 0.6428571428571429
+      },
+      "cuadros": {
+        "todas": 0.26639344262295084,
+        "vocabulario": 0.38095238095238093
+      },
+      "camara_x2": {
+        "todas": 0.16393442622950818,
+        "vocabulario": 0.2857142857142857
+      }
+    },
+    "uaemex-09": {
+      "senas_en_el_vocabulario": 43,
+      "python": {
+        "todas": 0.3522267206477733,
+        "vocabulario": 0.6744186046511628
+      },
+      "cuadros": {
+        "todas": 0.2631578947368421,
+        "vocabulario": 0.46511627906976744
+      },
+      "camara_x2": {
+        "todas": 0.1700404858299595,
+        "vocabulario": 0.18604651162790697
+      }
+    }
+  },
+  "media": {
+    "camara_x2": {
+      "todas": 0.11965830401982257,
+      "vocabulario": 0.16558693244739756
+    },
+    "cuadros": {
+      "todas": 0.19318377911993098,
+      "vocabulario": 0.3153562200073828
+    },
+    "python": {
+      "todas": 0.3094854096148315,
+      "vocabulario": 0.5307585825027686
+    },
+    "senas_en_el_vocabulario": 41.666666666666664
+  },
+  "entorno": {
+    "python": "3.14.5",
+    "numpy": "2.5.5"
+  }
+}

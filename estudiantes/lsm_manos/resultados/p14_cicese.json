@@ -1,0 +1,118 @@
+{
+  "decision": {
+    "protocolo": "(fijado antes de entrenar; no se cambia después de ver resultados):\n- Receta: la de la página (modelos.MODELO_PAGINA), sin cambios. base se entrena con UAEMex 01–09\n  (3 extracciones) e ITESO, como el modelo publicado; cicese con lo mismo más el CICESE.\n- Webcam (decide): las dos se prueban en la validación, top-1 entre todas las glosas. cicese PASA si\n  (a) sube al menos MEJORA_WEBCAM (0.02), (b) ninguna de las dos personas baja y (c) la prueba de\n  signos permutados sobre las celdas persona × glosa (comun.prueba_por_celdas: las 10 repeticiones\n  de una glosa, grabadas seguidas, no son independientes) da p < P_MAXIMA (0.05); y además\n- UAEMex (guarda): en los pliegues 01–06 (cada uno entrenado con las otras personas de 01–09, como\n  P9), cicese entrena también con el CICESE y su top-1 medio no baja más de TOLERANCIA_UAEMEX (0.012)\n  contra el candidato de P9 (datos/p9_confirmacion_cache, que la simulación en vivo reproduce).\n  Cambio del 2026-12-06, antes de ver ningún resultado (solo había terminado un pliegue de UAEMex y\n  nadie lo había leído): la primera versión usaba 0.005, como P13. La revisión mostró que eso es\n  menos que el ruido entre dos entrenamientos de la misma receta. Al agregar el CICESE cambian todas\n  las barajas y los aumentos, así que cicese es otra realización al azar contra una base fija. Con\n  las semillas de P9 y P10, la diferencia entre dos ensambles completos tiene una desviación de\n  ~0.006, y con 0.005 un CICESE neutro fallaría la guarda ~1 de cada 5 veces. 0.012 son ~2\n  desviaciones.\n- Con dos personas la prueba tiene poca potencia: si cicese no pasa, se reporta como «no se\n  demostró que ayude», no como «no ayuda».\n- Si pasa, el modelo de la página se reentrena con el CICESE; la prueba final (p4 y uaemex-10/11) se\n  corre una sola vez al final, con el modelo congelado.\n- DIAGNÓSTICO (no decide): top-1 en las 5 glosas de T5 que tiene el CICESE y en las otras 6; top-1 en\n  el dataset propio anterior (ya usado en P12 y P13); y la importancia por permutación del\n  movimiento y de la forma en la validación (importancia_entradas), con permutaciones fijas.",
+    "validacion": "sesiones de T5 de p1 (2026-12-05) y p2 (2026-12-06), 220 señas",
+    "reservado_para_la_prueba_final": [
+      "sesión p4 (2026-12-03)",
+      "uaemex-10",
+      "uaemex-11"
+    ],
+    "mejora_webcam": 0.02,
+    "p_maxima": 0.05,
+    "tolerancia_uaemex": 0.012,
+    "webcam": {
+      "base": {
+        "top1": 0.17272727272727273,
+        "diferencia": 0.0,
+        "diferencia_por_persona": {
+          "propio-p1": 0.0,
+          "propio-p2": 0.0
+        },
+        "prueba_por_celdas": {
+          "celdas": 22,
+          "celdas_que_mejoran": 0,
+          "celdas_que_empeoran": 0,
+          "diferencia_media": 0.0,
+          "p": 1.0
+        },
+        "top1_glosas_del_cicese": 0.28,
+        "top1_otras_glosas": 0.08333333333333333,
+        "glosas_del_cicese": [
+          "BONITO",
+          "GRACIAS",
+          "NOS-VEMOS",
+          "POR-FAVOR",
+          "SORDO"
+        ],
+        "top1_dataset_propio_anterior": 0.208,
+        "caida_al_revolver": {
+          "propio-p1": {
+            "movimiento": 0.0,
+            "trayectoria": 0.042424242424242406,
+            "forma": 0.1212121212121212,
+            "orientacion": 0.04848484848484848
+          },
+          "propio-p2": {
+            "movimiento": 0.0,
+            "trayectoria": 0.06363636363636363,
+            "forma": 0.16363636363636364,
+            "orientacion": 0.11515151515151514
+          }
+        }
+      },
+      "cicese": {
+        "top1": 0.42727272727272725,
+        "diferencia": 0.2545454545454545,
+        "diferencia_por_persona": {
+          "propio-p1": 0.2090909090909091,
+          "propio-p2": 0.30000000000000004
+        },
+        "prueba_por_celdas": {
+          "celdas": 22,
+          "celdas_que_mejoran": 9,
+          "celdas_que_empeoran": 3,
+          "diferencia_media": 0.2545454545454546,
+          "p": 0.00953990460095399
+        },
+        "top1_glosas_del_cicese": 0.87,
+        "top1_otras_glosas": 0.058333333333333334,
+        "glosas_del_cicese": [
+          "BONITO",
+          "GRACIAS",
+          "NOS-VEMOS",
+          "POR-FAVOR",
+          "SORDO"
+        ],
+        "top1_dataset_propio_anterior": 0.186,
+        "caida_al_revolver": {
+          "propio-p1": {
+            "movimiento": 0.006060606060606044,
+            "trayectoria": 0.018181818181818188,
+            "forma": 0.20303030303030303,
+            "orientacion": 0.07272727272727275
+          },
+          "propio-p2": {
+            "movimiento": 0.00303030303030305,
+            "trayectoria": 0.05151515151515157,
+            "forma": 0.30000000000000004,
+            "orientacion": 0.14545454545454545
+          }
+        }
+      }
+    },
+    "uaemex": {
+      "base": {
+        "uaemex-01": 0.45901639344262296,
+        "uaemex-02": 0.23387096774193547,
+        "uaemex-03": 0.4016393442622951,
+        "uaemex-04": 0.4204081632653061,
+        "uaemex-05": 0.4732510288065844,
+        "uaemex-06": 0.4444444444444444
+      },
+      "cicese": {
+        "uaemex-01": 0.4385245901639344,
+        "uaemex-02": 0.23790322580645162,
+        "uaemex-03": 0.4139344262295082,
+        "uaemex-04": 0.3877551020408163,
+        "uaemex-05": 0.46502057613168724,
+        "uaemex-06": 0.42386831275720166
+      },
+      "diferencia": -0.010937351472264767
+    },
+    "cicese_pasa": true
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}

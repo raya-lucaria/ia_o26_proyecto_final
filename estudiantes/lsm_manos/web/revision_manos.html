@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisión de manos del canal</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    :root {
+      --der: #d6332a; --izq: #1f6fd1; --cuerpo: #1f9d55; --quitada: #8e8e93; --falta: #d97a00;
+      --cambio: #8a3ffc; --queda: #c2185b; --lienzo: #e9e8e3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --der: #ff6b5e; --izq: #5b9dff; --cuerpo: #3ccf7d; --quitada: #9a9aa2; --falta: #f0a030;
+        --cambio: #b28cff; --queda: #f06292; --lienzo: #2a2a2f;
+      }
+    }
+    header { max-width: 75ch; }
+    header p { margin: 0 0 8px; }
+    main { align-items: start; }
+    .pendientes { grid-column: 1 / -1; }
+    .pendientes ul { margin: 0; padding-left: 1.2rem; }
+    .pendientes li { margin: 4px 0; }
+    .botones { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+    .botones button {
+      margin: 0; padding: 0.3rem 0.7rem; font-size: 0.9rem; background: transparent; color: inherit;
+      border: 1px solid var(--borde); border-radius: 8px;
+    }
+    .botones button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+    .botones button.sin { opacity: 0.55; }
+    .botones button .q { color: var(--queda); font-weight: 600; }
+    .botones button[aria-pressed="true"] .q { color: inherit; }
+    #senas { max-height: 26rem; overflow-y: auto; align-content: flex-start; }
+    .lienzo { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--lienzo); border-radius: 8px; overflow: hidden; }
+    .lienzo video, .lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .lienzo video { object-fit: fill; }
+    .lienzo video[hidden] { display: none; }
+    #linea { width: 100%; height: 64px; display: block; margin-top: 8px; cursor: pointer; }
+    #estado { font-variant-numeric: tabular-nums; min-height: 3em; font-size: 0.9rem; overflow-wrap: anywhere; }
+    .caja p { margin: 4px 0; overflow-wrap: anywhere; }
+    .leyenda { list-style: none; padding: 0; margin: 0 0 8px; font-size: 0.85rem; }
+    .leyenda li { margin: 2px 0; }
+    .leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    input[type="search"] {
+      width: 100%; padding: 8px; margin: 0 0 8px; border: 1px solid var(--borde); border-radius: 6px;
+      background: var(--tarjeta); color: var(--tinta); font: inherit;
+    }
+    @media (max-width: 760px) { #senas { max-height: 12rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Páginas de la demo">
+      <a href="index.html">Demo</a> · <a href="revision_manos.html" aria-current="page">Revisión de manos del canal</a>
+    </nav>
+    <h1>Manos del canal: antes y después de limpiar</h1>
+    <p>Cada seña del canal de enseñanza de LSM (la intérprete es la alias B), dibujada cuadro por cuadro con los
+      puntos que sacó MediaPipe: los brazos en verde, la mano izquierda en azul y la derecha en rojo. Sirve para ver
+      si cada color sigue a la misma mano todo el clip.</p>
+    <p>Hay cuatro versiones: sin y con acercamiento (un segundo detector que mira de cerca la zona de la persona),
+      cada una sin limpiar y con la limpieza de confusiones. Se abre en «Sin acercamiento + limpieza», que es lo que
+      hoy da la extracción. La explicación está en N23 de <code>docs/NOTAS_ESTUDIO.md</code>.</p>
+    <p class="nota">El video no está en el repositorio: la dueña del canal dio permiso con la condición de que solo
+      se suban puntos, sin caras ni video. Por eso los puntos van sobre un fondo liso. Si tienes los videos en
+      <code>datos/crudos/canal_lsm/</code> y sirves la carpeta <code>estudiantes/lsm_manos</code>, la página los pone
+      debajo de los puntos.</p>
+  </header>
+  <main>
+    <section aria-label="La seña">
+      <div class="botones" id="versiones" aria-label="Versión"></div>
+      <div class="botones">
+        <button id="jugar" type="button">▶ Reproducir</button>
+        <button id="lento" type="button" aria-pressed="false">Lento (½)</button>
+        <button id="atras" type="button">◀ Cuadro</button>
+        <button id="adelante" type="button">Cuadro ▶</button>
+      </div>
+      <div class="lienzo" id="lienzo">
+        <video id="video" muted playsinline preload="auto" hidden></video>
+        <canvas id="encima" role="img" aria-label="Pose y manos del cuadro"></canvas>
+      </div>
+      <canvas id="linea" role="img" aria-label="Línea de tiempo: cuadros con y sin cada mano"></canvas>
+      <p class="nota">Línea de tiempo: arriba, en morado, los cuadros que la limpieza cambia; abajo de esa, en rosa,
+        las señales de confusión de esta versión; luego la mano derecha y abajo la izquierda. Haz clic para ir a un
+        cuadro (también con las flechas del teclado; la barra espaciadora reproduce).</p>
+      <p id="estado" aria-live="polite">Cargando…</p>
+      <div class="caja">
+        <p><strong>Lo que cambia la limpieza:</strong> <span id="motivo"></span></p>
+        <p><strong>Señales que quedan en esta versión:</strong> <span id="quedan"></span></p>
+        <p><strong>Cuadros con las dos manos:</strong> <span id="porcentaje"></span></p>
+        <p><strong>Nota del corte:</strong> <span id="nota"></span></p>
+      </div>
+    </section>
+    <section aria-label="Señas y colores">
+      <h2>Señas</h2>
+      <p class="nota">El botón de cada seña dice cuántas confusiones cambia la limpieza en esa versión y, en rosa,
+        cuántas señales de confusión quedan. Las señales se buscan aparte, sin las reglas de la limpieza (sí con la
+        misma pose): la pose pone la mano en el otro brazo, la misma mano sale en los dos colores, o una mano cambia de
+        color de un cuadro al siguiente. No ven manos falsas del lado correcto, dibujos del video ni manos deformes:
+        para eso está la lista de abajo. Primero van las señas con más señales después de limpiar.</p>
+      <input type="search" id="buscar" placeholder="Buscar seña (p. ej. PIES)" aria-label="Buscar seña">
+      <div class="botones" id="senas"></div>
+      <h2>Colores</h2>
+      <ul class="leyenda">
+        <li><i style="background: var(--der)"></i>mano derecha</li>
+        <li><i style="background: var(--izq)"></i>mano izquierda</li>
+        <li><i style="background: var(--cuerpo)"></i>brazos y hombros según la pose</li>
+        <li><i style="background: var(--quitada)"></i>detección que la limpieza quita (punteada)</li>
+        <li><i style="background: var(--cambio)"></i>cuadro que la limpieza cambia (también se marca en las versiones sin limpiar, para ver dónde va a actuar)</li>
+        <li><i style="background: var(--queda)"></i>señal de confusión que queda en esta versión</li>
+        <li><i style="background: var(--falta)"></i>MediaPipe no vio la mano; zona tapada antes de MediaPipe (punteada)</li>
+      </ul>
+      <p class="nota">Como en el video, sin espejo: la mano derecha de ella sale a la izquierda de la imagen.</p>
+    </section>
+    <section class="pendientes" aria-label="Lo que la limpieza no arregla">
+      <h2>Lo que la limpieza no arregla (o no se sabe si arregla), visto en los cuadros</h2>
+      <ul>
+        <li><a href="#hBnD2ff2gcE/04">HACER</a>: el dibujo de las manos (arriba a la derecha) sale como mano en todos los cuadros, y la mano izquierda real sale roja 16 cuadros. No es de pocos cuadros: habría que tapar el dibujo en el manifiesto, como en PIES.</li>
+        <li><a href="#VlePHMqA_1s/00">BIEN</a>: el dibujo del pulgar sale como mano (la limpieza solo le cambia el color). La mano real sí queda roja.</li>
+        <li><a href="#TuuyArehf3M/05">MERCADO</a>: la «mano» falsa de la barbilla sigue roja casi toda la seña. Sí cambian los cuadros sueltos en que la mano izquierda salía roja.</li>
+        <li>Manos falsas del lado correcto del cuerpo, que no se quitan: el codo en <a href="#0JAMCS4So34/02">DOCTOR</a> (cuadros 3 y 5), la cara en GORDO (cuadro 2), el fondo en <a href="#PCHx3s-cwLU/10">POR-FAVOR</a> (cuadro 2). En <a href="#KE1eEEanRWk/02">ROPERO</a> (cuadro 18, el codo, con acercamiento) y <a href="#TzfEPqQtYFc/10">TÍA</a> (cuadro 24, una raya en el pecho) solo les cambia el color.</li>
+        <li><a href="#rAYxfMOwHWU/04">CAMIONETA</a>: el acercamiento agrega manos delgadas y deformes en las garras (cuadros 11, 16 y 17); están en la mano correcta y la limpieza no las toca. La copia del cuadro 19 sí se quita.</li>
+        <li><a href="#S4CY17MjgPk/07">PIES</a>: no se toca (está marcada «manos juntas»). Con acercamiento todavía hay copias (cuadros 2 y 9) y cuadros donde no se sabe cuál mano es cuál.</li>
+        <li><a href="#PCHx3s-cwLU/10">POR-FAVOR</a> (cuadros 27 a 29): las palmas van juntas; la mano derecha solo sale 3 cuadros encima de la izquierda y la limpieza la quita. Si se marcara «manos juntas», como PIES, se quedaría.</li>
+        <li><a href="#2e8BACk4c3s/00">BICICLETA</a>: los puños se mueven rápido y salen borrosos; varios cambios (cuadros 26 y 36 a 40) no se pudieron comprobar a ojo.</li>
+        <li><a href="#rAYxfMOwHWU/05">AUTOBÚS</a> (cuadros 25 a 30) y <a href="#rAYxfMOwHWU/10">BARCO</a> (25, 30 a 35): las dos manos pegadas; los colores alternan y no se ve cuál es cuál.</li>
+        <li>Con acercamiento: <a href="#-53XoFr58y8/00">AÑO</a> (cuadros 9 y 10: la mano en la cara sale roja y la pose dice izquierda), <a href="#0JAMCS4So34/08">GRACIAS</a> (último cuadro rojo), <a href="#mxy5vQbmang/02">BIBLIOTECA</a> (cuadros 30–31 y 40–41) y <a href="#TuuyArehf3M/00">CASA</a> (cuadro 32, un pedazo). Salen en rosa en la línea de tiempo.</li>
+        <li><a href="#xDlv_ExjsjU/01">REGLA</a>: la mano izquierda real (el antebrazo de abajo) casi nunca se detecta. <a href="#hBnD2ff2gcE/05">AYUDAR</a>: el puño derecho junto a la cara no se detecta desde el cuadro 39, y el acercamiento casi no ayuda (con el puño sobre la palma, MediaPipe no ve la mano de abajo).</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const CARPETA = "revision_manos/";
+    const VIDEOS = "../datos/crudos/canal_lsm/";
+    const HUESOS = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12],
+      [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+    const BRAZOS = [[11, 13], [13, 15], [12, 14], [14, 16], [11, 12], [11, 23], [12, 24], [23, 24]];
+    const color = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const video = $("video");
+
+    const leer = (ruta) => fetch(ruta).then((r) => {
+      if (!r.ok) throw new Error(`${ruta}: ${r.status}`);
+      return r.json();
+    });
+    let indice;
+    try {
+      indice = await leer(`${CARPETA}indice.json`);
+    } catch (e) {
+      $("estado").textContent = "No se pudieron leer los datos (web/revision_manos/indice.json). Abre la página con un servidor: " +
+        "en estudiantes/lsm_manos, «python3 -m http.server» y luego http://localhost:8000/web/revision_manos.html.";
+      throw e;
+    }
+    const E = indice.escala, ART = indice.articulaciones, Q = indice.estados;
+    const porClave = Object.fromEntries(indice.versiones.map((v) => [v.clave, v]));
+    const cache = new Map();
+    let videoActual = { id: null, url: null, promesa: null };  // el video que está en memoria (uno a la vez)
+    const sinVideo = new Set();  // videos que no están: no se vuelven a pedir
+    let sena = null, datos = null, version = indice.elegida, k = 0, lento = false;
+    let reproduciendo = false, reloj = null, videoListo = false;
+
+    const n = () => datos.versiones[version].cuadros.length;
+    const tiempo = (f) => datos.t0 + f * datos.dt;
+    const lado = (s) => (s === 1 ? "derecha" : "izquierda");
+    const punto = (m, q) => (m[2 * q] === null ? null : [m[2 * q] / E, m[2 * q + 1] / E]);
+
+    function cuadro(f) {
+      const v = datos.versiones[version], pose = datos.poses[v.pose][f], p = {};
+      ART.forEach((j, i) => { if (pose[2 * i] !== null) p[j] = [pose[2 * i] / E, pose[2 * i + 1] / E]; });
+      const manos = v.cuadros[f].map(([i, brazo, estado = 0, motivo]) => ({ m: datos.manos[i], brazo, estado, motivo }));
+      return { pose: p, manos, cambios: v.cambios[f], quedan: v.quedan[f] };
+    }
+
+    function ajustar(canvas) {
+      const r = canvas.getBoundingClientRect(), d = devicePixelRatio || 1;
+      if (canvas.width !== Math.round(r.width * d) || canvas.height !== Math.round(r.height * d)) {
+        canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+      return [ctx, r.width, r.height];
+    }
+
+    function linea(ctx, a, b) { ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); }
+
+    function dibujar() {
+      if (!datos) return;
+      const [ctx, W, H] = ajustar($("encima"));
+      const c = cuadro(k), P = (p) => [p[0] * W, p[1] * H], grueso = Math.max(1.5, W / 260);
+      ctx.font = "bold 12px system-ui, sans-serif";
+      ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.strokeStyle = ctx.fillStyle = color("--falta");
+      for (const [x0, y0, x1, y1] of sena.tapar) {
+        ctx.strokeRect(x0 * W, y0 * H, (x1 - x0) * W, (y1 - y0) * H); ctx.fillText("tapado", x0 * W + 4, y0 * H + 14);
+      }
+      ctx.setLineDash([]);
+      const { pose } = c;
+      if (!videoListo && pose[0] && pose[11] && pose[12]) {  // sin video, la cabeza como referencia
+        const [a, b] = [P(pose[11]), P(pose[12])];
+        ctx.globalAlpha = 0.5; ctx.lineWidth = grueso; ctx.strokeStyle = color("--cuerpo");
+        ctx.beginPath(); ctx.arc(...P(pose[0]), 0.3 * Math.hypot(a[0] - b[0], a[1] - b[1]), 0, 2 * Math.PI); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.lineWidth = grueso + 1; ctx.strokeStyle = color("--cuerpo");
+      for (const [u, v] of BRAZOS) if (pose[u] && pose[v]) linea(ctx, P(pose[u]), P(pose[v]));
+      const orden = [...c.manos].sort((a, b) => (b.estado === Q.quitada) - (a.estado === Q.quitada));
+      for (const { m, brazo, estado, motivo } of orden) {
+        const quitada = estado === Q.quitada;
+        ctx.strokeStyle = quitada ? color("--quitada") : color(brazo === 1 ? "--der" : "--izq");
+        ctx.setLineDash(quitada ? [5, 4] : []); ctx.lineWidth = grueso;
+        for (const [u, v] of HUESOS) {
+          const a = punto(m, u), b = punto(m, v);
+          if (a && b) linea(ctx, P(a), P(b));
+        }
+        ctx.setLineDash([]);
+        const etiqueta = quitada ? `quitada (${motivo})` : estado === Q.movida ? "cambió de color"
+          : estado === Q.rehecha ? "dibujo más completo" : "";
+        const muneca = punto(m, 0);
+        if (etiqueta && muneca) {
+          ctx.fillStyle = quitada ? color("--quitada") : color("--cambio");
+          ctx.fillText(etiqueta, ...P(muneca));
+        }
+      }
+      dibujarLinea();
+      const est = (s) => {
+        const m = c.manos.find((x) => x.estado !== Q.quitada && x.brazo === s);
+        return m ? (m.estado === Q.movida ? "vista (cambió de color)" : m.estado === Q.rehecha ? "vista (se quedó el dibujo más completo)" : "vista") : "no vista";
+      };
+      const quit = c.manos.filter((m) => m.estado === Q.quitada).map((m) => `${lado(m.brazo)} (${m.motivo})`);
+      $("estado").textContent = `${sena.glosa} (${porClave[version].nombre.toLowerCase()}) · cuadro ${k + 1} de ${n()} · ` +
+        `${tiempo(k).toFixed(2)} s del video · derecha: ${est(1)} · izquierda: ${est(0)}` +
+        (quit.length ? ` · quitada: ${quit.join("; ")}` : "") +
+        (c.cambios ? ` · la limpieza cambia este cuadro: ${c.cambios.join(", ")}` : "") +
+        (c.quedan ? ` · señal que queda: ${c.quedan.join(", ")}` : "") +
+        (sena.tiempo === "aproximado" ? " · tiempos aproximados (los datos se hicieron sin el video)" : "");
+    }
+
+    function dibujarLinea() {
+      const [cl, LW, LH] = ajustar($("linea"));
+      const v = datos.versiones[version], total = n(), w = LW / total, marca = 7, alto = (LH - 2 * marca - 8) / 2;
+      for (let i = 0; i < total; i++) {
+        const x = i * w + 0.3, ancho = Math.max(1, w - 0.6);
+        if (v.cambios[i]) { cl.fillStyle = color("--cambio"); cl.fillRect(x, 1, ancho, marca - 1); }
+        if (v.quedan[i]) { cl.fillStyle = color("--queda"); cl.fillRect(x, marca + 2, ancho, marca - 1); }
+        [1, 0].forEach((s, fila) => {
+          const vista = v.cuadros[i].find((e) => (e[2] ?? 0) !== Q.quitada && e[1] === s);
+          const quitada = v.cuadros[i].find((e) => e[2] === Q.quitada && e[1] === s);
+          cl.fillStyle = vista ? color(s === 1 ? "--der" : "--izq") : quitada ? color("--quitada") : color("--falta");
+          cl.globalAlpha = vista ? 1 : quitada ? 0.8 : 0.3;
+          cl.fillRect(x, 2 * marca + 6 + fila * alto, ancho, alto - 2);
+          cl.globalAlpha = 1;
+        });
+      }
+      cl.fillStyle = color("--tinta"); cl.fillRect(k * w, 0, Math.max(2, w), LH);
+    }
+
+    const cuantas = (s, base) => s.confusiones[base].length;
+    const rango = (c) => (c.desde === c.hasta ? `el cuadro ${c.desde + 1}` : `los cuadros ${c.desde + 1} a ${c.hasta + 1}`);
+    const lista = (cs) => (cs.length ? cs.map((c) => `${c.tipo} en ${rango(c)}`).join("; ") : "ninguna");
+    const pct = (x) => `${Math.round(100 * x)} %`;
+
+    function resumir() {
+      const base = porClave[version].base, r = sena.resumen[version];
+      $("motivo").textContent = `sin acercamiento ${cuantas(sena, "antes")} (${lista(sena.confusiones.antes)}) · ` +
+        `con acercamiento ${cuantas(sena, "acercamiento")} (${lista(sena.confusiones.acercamiento)})` +
+        (sena.manos_juntas ? " · marcada «manos juntas»: la limpieza no la toca" : "");
+      $("quedan").textContent = lista(sena.quedan[version]);
+      $("porcentaje").textContent = `${pct(r.las_dos)} (izquierda ${pct(r.izq)}, derecha ${pct(r.der)}). Cuenta también ` +
+        "las copias de la misma mano: no dice si la detección mejora, hay que mirar los cuadros.";
+      $("nota").textContent = sena.nota || "—";
+      document.querySelectorAll("#versiones button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === version));
+      document.querySelectorAll("#senas button").forEach((b) => {
+        const s = indice.senas[b.dataset.n], q = s.quedan[version].length, c = cuantas(s, base);
+        b.replaceChildren(`${s.glosa} · limpia ${c}`);
+        if (q) { const e = document.createElement("span"); e.className = "q"; e.textContent = ` · quedan ${q}`; b.append(e); }
+        b.classList.toggle("sin", c === 0 && q === 0);
+        b.setAttribute("aria-pressed", s === sena);
+      });
+    }
+
+    function verVideo() {  // el video, si está, en el cuadro k
+      if (videoListo) video.currentTime = tiempo(k) + 0.005;
+    }
+
+    function pausar() {
+      reproduciendo = false; video.pause(); $("jugar").textContent = "▶ Reproducir";
+    }
+
+    function reproducir() {
+      if (!datos) return;
+      if (k >= n() - 1) k = 0;
+      reproduciendo = true; $("jugar").textContent = "❚❚ Pausa";
+      reloj = { p0: performance.now(), t: tiempo(k) };
+      if (videoListo) {
+        video.playbackRate = lento ? 0.5 : 1; verVideo();
+        video.play().catch(() => { videoListo = false; video.hidden = true; });
+      }
+    }
+
+    function ahora() {
+      if (videoListo && !video.paused) return video.currentTime;
+      return reloj.t + ((performance.now() - reloj.p0) / 1000) * (lento ? 0.5 : 1);
+    }
+
+    function ir(f) { pausar(); k = Math.max(0, Math.min(n() - 1, f)); verVideo(); dibujar(); }
+
+    async function elegir(s) {
+      pausar();
+      sena = s; videoListo = false; video.hidden = true;
+      history.replaceState(null, "", `#${s.ident}`);
+      $("lienzo").style.aspectRatio = String(s.aspecto);
+      let d;
+      try {
+        if (!cache.has(s.archivo)) cache.set(s.archivo, leer(CARPETA + s.archivo));
+        d = await cache.get(s.archivo);
+      } catch (e) {
+        cache.delete(s.archivo);
+        $("estado").textContent = `No se pudo leer ${s.archivo}.`;
+        return;
+      }
+      if (sena !== s) return;  // ya eligieron otra
+      datos = d; k = 0;
+      resumir(); dibujar();
+      if (s.tiempo !== "video" || s.recorte) return;  // sin tiempos exactos el video no cuadraría
+      if (await ponerVideo(s.video) && sena === s) { videoListo = true; video.hidden = false; verVideo(); dibujar(); }
+    }
+
+    // El video local, si está, se baja entero y se usa como Blob: así se puede saltar al cuadro aunque el servidor
+    // no deje pedir pedazos del archivo (python3 -m http.server no deja, y sin eso el navegador no salta). En el
+    // repositorio no hay videos: la petición da 404 y la página sigue solo con los puntos.
+    async function ponerVideo(id) {
+      if (sinVideo.has(id)) return false;
+      if (videoActual.id !== id) {
+        if (videoActual.url) URL.revokeObjectURL(videoActual.url);
+        video.removeAttribute("src");
+        const nuevo = { id, url: null };
+        nuevo.promesa = fetch(`${VIDEOS}${id}.mp4`).then((r) => (r.ok ? r.blob() : null)).catch(() => null)
+          .then((blob) => {
+            if (!blob || !blob.type.startsWith("video/")) { sinVideo.add(id); return null; }
+            if (videoActual !== nuevo) return null;  // ya pidieron otro
+            nuevo.url = URL.createObjectURL(blob);
+            video.src = nuevo.url;
+            return nuevo.url;
+          });
+        videoActual = nuevo;
+      }
+      const actual = videoActual;
+      if (!(await actual.promesa) || videoActual !== actual) return false;
+      if (video.readyState >= 1) return true;
+      return new Promise((listo) => {
+        video.addEventListener("loadedmetadata", () => listo(true), { once: true });
+        video.addEventListener("error", () => listo(false), { once: true });
+      });
+    }
+
+    for (const v of indice.versiones) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = v.nombre; b.dataset.v = v.clave;
+      b.onclick = () => { version = v.clave; if (datos) { resumir(); dibujar(); } };
+      $("versiones").append(b);
+    }
+    indice.senas.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.n = i; b.title = s.ident; b.onclick = () => elegir(s);
+      $("senas").append(b);
+    });
+    $("buscar").oninput = (e) => {
+      const texto = e.target.value.trim().toUpperCase();
+      document.querySelectorAll("#senas button").forEach((b) => {
+        const s = indice.senas[b.dataset.n];
+        b.hidden = Boolean(texto) && !`${s.glosa} ${s.texto} ${s.ident}`.toUpperCase().includes(texto);
+      });
+    };
+    $("jugar").onclick = () => (reproduciendo ? pausar() : reproducir());
+    $("lento").onclick = (e) => {
+      if (reproduciendo) reloj = { p0: performance.now(), t: ahora() };
+      lento = !lento; video.playbackRate = lento ? 0.5 : 1; e.currentTarget.setAttribute("aria-pressed", lento);
+    };
+    $("atras").onclick = () => datos && ir(k - 1);
+    $("adelante").onclick = () => datos && ir(k + 1);
+    $("linea").onclick = (e) => {
+      if (!datos) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      ir(Math.floor(((e.clientX - r.left) / r.width) * n()));
+    };
+    addEventListener("keydown", (e) => {
+      if (!datos || e.target.closest("input") || (e.key === " " && e.target.closest("button, a"))) return;
+      if (e.key === "ArrowLeft") { ir(k - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { ir(k + 1); e.preventDefault(); }
+      if (e.key === " ") { reproduciendo ? pausar() : reproducir(); e.preventDefault(); }
+    });
+    (function bucle() {
+      if (reproduciendo && datos) {
+        const t = ahora(), antes = k;
+        if (t >= tiempo(n())) {  // vuelve a empezar
+          k = 0; reloj = { p0: performance.now(), t: tiempo(0) }; verVideo();
+        } else {
+          k = Math.max(0, Math.min(n() - 1, Math.floor((t - datos.t0) / datos.dt + 1e-6)));
+        }
+        if (k !== antes) dibujar();
+      }
+      requestAnimationFrame(bucle);
+    })();
+    addEventListener("resize", dibujar);
+    const buscada = (h) => {
+      const id = decodeURIComponent(h.replace(/^#/, ""));
+      return indice.senas.find((s) => s.ident === id) || indice.senas.find((s) => s.glosa === id.toUpperCase());
+    };
+    addEventListener("hashchange", () => {
+      const s = buscada(location.hash);
+      if (s && s !== sena) { elegir(s); scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    elegir(buscada(location.hash) || indice.senas[0]);
+  </script>
+</body>
+</html>

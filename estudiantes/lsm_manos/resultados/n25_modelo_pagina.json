@@ -1,0 +1,83 @@
+{
+  "experimento": "N25 · el modelo de la página con la receta A de P18 (más p5–p9) y su «no sé» (P5)",
+  "protocolo": "(decidido el 2026-12-09, antes de entrenar):\n- Modelo final: la receta A de P18 (UAEMex 01–09 con sus 3 extracciones, ITESO, CICESE, las 13 sesiones de p1 y\n  p2 —760 señas—, CONADIS, el canal B y el canal C) más las sesiones de p5 a p9 (692 señas), que validaron\n  P18. Regla del curso: una vez elegida la receta con la validación, el modelo final se reajusta con\n  entrenamiento + validación («ningún modelo de pliegue es el que se usa al final»). El corpus22 NO entra: su\n  LEEME permite un solo uso y ya validó (N20, P17 y P18). Las señas de glosas que la red no tiene no entran\n  (no se agregan clases): las 280 glosas son las de UAEMex, ITESO y CICESE, las mismas de P18.\n- P5 con la receta A: las reglas y constantes de p5_no_se sin cambios (las del P5 con el CICESE, PR #72) y las\n  mismas 9 personas validadas (UAEMex 01–09). Cada pliegue entrena con todo lo demás del modelo final. Son 18\n  entrenamientos: 9 pliegues y 9 con el 20 % de las glosas fuera (las mismas glosas desconocidas, semilla 0).\n- Prueba final: no se toca (todas las sesiones p4, uaemex-10 y 11).",
+  "datos_sha256": {
+    "datos/secuencias_uaemex.npz": "e949f728b2862a7ed5f883de4e374401145bf85bb8fd0ad1d5250d2219b4a2f2",
+    "datos/secuencias_uaemex_recortes.npz": "bc670ba68a7fea79fc9ea7ffbc189b917d7f19709e50b67c5b6298834c0f3001",
+    "datos/secuencias_iteso.npz": "834c8fbe137e88835c3cf29ae0fb3e596a808c44959c8a53e316ccb1e5d3d145",
+    "datos/secuencias_cicese.npz": "9d7d7ec7a9f5949dbb34dd8f9b8e3442534a9407c9bfe4068410097b1c3c601b",
+    "datos/secuencias_p1p2_entrenamiento.npz": "745d1e2a3420a5929b22f7d3913dcf8baf49d34c1ebc3b3ca30eab6a8d0eaf78",
+    "datos/secuencias_conadis.npz": "1820435ad23385f8861d58b799ab34c7b848edb00159640309ccfd2f0354deaf",
+    "datos/secuencias_canal.npz": "94c38e42a1dd57ffdd6e3326e3dce8eea4f1cb7e9a641bac85d7c3bdbba29561",
+    "datos/secuencias_canal_c.npz": "2bf22224b6a18e6e8a174fc721df0fa98e2e42f025797f6bda3e0440c5ebebf0",
+    "datos/secuencias_p5p9_validacion.npz": "39889830595af76c07621b4d64a4d60a077eea56cc2e8ad8d9673914427cf57e"
+  },
+  "glosas": 280,
+  "senas_base_por_dataset": {
+    "cicese": 239,
+    "iteso": 2159,
+    "uaemex": 2198
+  },
+  "senas_extra_por_persona": {
+    "canal-B": 265,
+    "canal-C": 108,
+    "conadis-A": 9,
+    "propio-p1": 380,
+    "propio-p2": 380,
+    "propio-p5": 160,
+    "propio-p6": 157,
+    "propio-p7": 160,
+    "propio-p8": 160,
+    "propio-p9": 55
+  },
+  "senas_quitadas_por_glosa_fuera_de_la_red": {
+    "ESTAR": 1
+  },
+  "pliegues_p5": [
+    "uaemex-01",
+    "uaemex-02",
+    "uaemex-03",
+    "uaemex-04",
+    "uaemex-05",
+    "uaemex-06",
+    "uaemex-07",
+    "uaemex-08",
+    "uaemex-09"
+  ],
+  "modelo": {
+    "archivo": "datos/n25/palabras.json",
+    "bytes": 6371969,
+    "sha256": "63bfee09bb5b1e9c54728525fb0df7a4297cdc6f779938a1adf963f88a6e90a2",
+    "temperatura": 1.1514005691509106,
+    "umbral": 0.3
+  },
+  "p5": {
+    "archivo": "resultados/p5_no_se_pagina_a.json",
+    "temperatura_final": 1.1514005691509106,
+    "umbral_elegido": {
+      "umbral": 0.0,
+      "cobertura": 1.0,
+      "exactitud": 0.3662420382165605
+    },
+    "umbral_operacion": {
+      "umbral": 0.3,
+      "cobertura": 0.41628753412192904,
+      "exactitud": 0.5672131147540984,
+      "origen": "curva calibrada de P5; punto operativo exploratorio (no es la regla original de P5)",
+      "criterio": "primer umbral de la rejilla con exactitud >= 0.55 y cobertura >= 0.40"
+    }
+  },
+  "minutos": {
+    "modelo": 15.6,
+    "p5": 211.4
+  },
+  "reservado_para_la_prueba_final": [
+    "todas las sesiones p4",
+    "uaemex-10",
+    "uaemex-11"
+  ],
+  "entorno": {
+    "python": "3.13.18",
+    "numpy": "2.5.5"
+  }
+}

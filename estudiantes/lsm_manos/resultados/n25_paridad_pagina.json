@@ -1,0 +1,11 @@
+{
+ "que_es": "N25: la página (web/gru.js en node) contra Python con el modelo nuevo, en las mismas señas",
+ "modelo_sha256": "63bfee09bb5b1e9c54728525fb0df7a4297cdc6f779938a1adf963f88a6e90a2",
+ "bytes": 6371969,
+ "senas": 220,
+ "de_donde": "T5 de p1 y p2 (datos/secuencias_t5_validacion.npz). Desde N25 esas señas entrenan el modelo, así que aquí NO se mide el acierto: solo que la página y Python den lo mismo",
+ "paridad_js": {
+  "misma_glosa": 1.0,
+  "max_diferencia": 1.1036580205292523e-07
+ }
+}

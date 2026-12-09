@@ -1,0 +1,1811 @@
+{
+  "captura_sha256": "780d5da2b68c8b941710c8df0aba4aa403e199c9c82871fc9aceb814c10c5f3d",
+  "nota": "Sin video ni límites anotados: ausencia de puntos no demuestra ausencia física de manos; el reposo es el criterio del algoritmo.",
+  "intentos": [
+    {
+      "intento": 1,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "cuadros": 422,
+        "duracion_s": 10.169,
+        "fraccion_sin_manos": 0.5781990521327014,
+        "fraccion_sin_hombros_plausibles": 0.4597156398104265,
+        "cortes": [
+          {
+            "inicio_s": 1.314,
+            "fin_s": 1.869,
+            "cuadros_clip": 26,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5652173913043478,
+            "escala_min": 0.21337305674583648,
+            "escala_max": 0.306615350910828
+          },
+          {
+            "inicio_s": 2.332,
+            "fin_s": 6.541,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.0136986301369863,
+            "escala_min": 0.21337305674583648,
+            "escala_max": 0.6996090924179524
+          },
+          {
+            "inicio_s": 6.565,
+            "fin_s": 6.857,
+            "cuadros_clip": 7,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5,
+            "escala_min": 0.6749260780348117,
+            "escala_max": 0.6994734926036912
+          },
+          {
+            "inicio_s": 7.183,
+            "fin_s": 7.286,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.6639515157813868,
+            "escala_max": 0.6639515157813868
+          },
+          {
+            "inicio_s": 7.31,
+            "fin_s": 7.405,
+            "cuadros_clip": 4,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.6164994788775289,
+            "escala_max": 0.6164994788775289
+          },
+          {
+            "inicio_s": 7.984,
+            "fin_s": 8.08,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.569047441973671,
+            "escala_max": 0.569047441973671
+          },
+          {
+            "inicio_s": 8.142,
+            "fin_s": 8.456,
+            "cuadros_clip": 15,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.6,
+            "escala_min": 0.5308404963394943,
+            "escala_max": 0.5520022886730055
+          },
+          {
+            "inicio_s": 8.574,
+            "fin_s": 8.974,
+            "cuadros_clip": 18,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.26666666666666666,
+            "escala_min": 0.20819283402060537,
+            "escala_max": 0.5305187817063377
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 422,
+        "duracion_s": 10.169,
+        "fraccion_sin_manos": 0.5781990521327014,
+        "fraccion_sin_hombros_plausibles": 0.4597156398104265,
+        "cortes": [
+          {
+            "inicio_s": 1.314,
+            "fin_s": 1.893,
+            "cuadros_clip": 26,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5833333333333334,
+            "escala_min": 0.21337305674583648,
+            "escala_max": 0.306615350910828
+          },
+          {
+            "inicio_s": 2.332,
+            "fin_s": 6.541,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.0136986301369863,
+            "escala_min": 0.21337305674583648,
+            "escala_max": 0.6996090924179524
+          },
+          {
+            "inicio_s": 6.565,
+            "fin_s": 6.881,
+            "cuadros_clip": 7,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5555555555555556,
+            "escala_min": 0.6749260780348117,
+            "escala_max": 0.6994734926036912
+          },
+          {
+            "inicio_s": 7.183,
+            "fin_s": 7.43,
+            "cuadros_clip": 13,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8181818181818182,
+            "escala_min": 0.6164994788775289,
+            "escala_max": 0.6639515157813868
+          },
+          {
+            "inicio_s": 7.984,
+            "fin_s": 8.11,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8333333333333334,
+            "escala_min": 0.569047441973671,
+            "escala_max": 0.569047441973671
+          },
+          {
+            "inicio_s": 8.142,
+            "fin_s": 8.473,
+            "cuadros_clip": 14,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.625,
+            "escala_min": 0.5308404963394943,
+            "escala_max": 0.5520022886730055
+          },
+          {
+            "inicio_s": 8.574,
+            "fin_s": 8.998,
+            "cuadros_clip": 18,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.3125,
+            "escala_min": 0.19382061775479098,
+            "escala_max": 0.5305187817063377
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 2,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "cuadros": 404,
+        "duracion_s": 9.633,
+        "fraccion_sin_manos": 0.5099009900990099,
+        "fraccion_sin_hombros_plausibles": 0.4628712871287129,
+        "cortes": [
+          {
+            "inicio_s": 0.806,
+            "fin_s": 1.055,
+            "cuadros_clip": 14,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.6363636363636364,
+            "escala_min": 0.23878150041705265,
+            "escala_max": 0.2711183487578305
+          },
+          {
+            "inicio_s": 2.421,
+            "fin_s": 2.516,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.24498288699837084,
+            "escala_max": 0.24498288699837084
+          },
+          {
+            "inicio_s": 2.827,
+            "fin_s": 6.453,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.247942540888018,
+            "escala_max": 0.6330039222492145
+          },
+          {
+            "inicio_s": 6.476,
+            "fin_s": 6.798,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.4444444444444444,
+            "escala_min": 0.5697783272014441,
+            "escala_max": 0.6344551272732581
+          },
+          {
+            "inicio_s": 6.947,
+            "fin_s": 8.202,
+            "cuadros_clip": 49,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.08695652173913043,
+            "escala_min": 0.5347832922969086,
+            "escala_max": 0.5658956023015993
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 404,
+        "duracion_s": 9.633,
+        "fraccion_sin_manos": 0.5099009900990099,
+        "fraccion_sin_hombros_plausibles": 0.4628712871287129,
+        "cortes": [
+          {
+            "inicio_s": 0.806,
+            "fin_s": 1.078,
+            "cuadros_clip": 14,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.6666666666666666,
+            "escala_min": 0.23878150041705265,
+            "escala_max": 0.2711183487578305
+          },
+          {
+            "inicio_s": 2.421,
+            "fin_s": 2.54,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8333333333333334,
+            "escala_min": 0.24498288699837084,
+            "escala_max": 0.24498288699837084
+          },
+          {
+            "inicio_s": 2.827,
+            "fin_s": 6.453,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.247942540888018,
+            "escala_max": 0.6330039222492145
+          },
+          {
+            "inicio_s": 6.476,
+            "fin_s": 6.829,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5,
+            "escala_min": 0.5697783272014441,
+            "escala_max": 0.6344551272732581
+          },
+          {
+            "inicio_s": 6.947,
+            "fin_s": 8.219,
+            "cuadros_clip": 48,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.10638297872340426,
+            "escala_min": 0.5347832922969086,
+            "escala_max": 0.5658956023015993
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 3,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "cuadros": 398,
+        "duracion_s": 9.91,
+        "fraccion_sin_manos": 0.3768844221105528,
+        "fraccion_sin_hombros_plausibles": 0.23366834170854273,
+        "cortes": [
+          {
+            "inicio_s": 1.567,
+            "fin_s": 5.441,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.33440943922408234,
+            "escala_max": 0.6640912696523024
+          },
+          {
+            "inicio_s": 5.464,
+            "fin_s": 8.038,
+            "cuadros_clip": 102,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.038834951456310676,
+            "escala_min": 0.5463922569930583,
+            "escala_max": 0.7481578661329527
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 398,
+        "duracion_s": 9.91,
+        "fraccion_sin_manos": 0.3768844221105528,
+        "fraccion_sin_hombros_plausibles": 0.23366834170854273,
+        "cortes": [
+          {
+            "inicio_s": 1.567,
+            "fin_s": 5.441,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.33440943922408234,
+            "escala_max": 0.6640912696523024
+          },
+          {
+            "inicio_s": 5.464,
+            "fin_s": 8.061,
+            "cuadros_clip": 102,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.04807692307692308,
+            "escala_min": 0.5463922569930583,
+            "escala_max": 0.7481578661329527
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 4,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "cuadros": 352,
+        "duracion_s": 8.707,
+        "fraccion_sin_manos": 0.4289772727272727,
+        "fraccion_sin_hombros_plausibles": 0.21306818181818182,
+        "cortes": [
+          {
+            "inicio_s": 1.845,
+            "fin_s": 5.448,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.26893518962153934,
+            "escala_max": 0.5625370242339001
+          },
+          {
+            "inicio_s": 5.472,
+            "fin_s": 6.742,
+            "cuadros_clip": 42,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.09302325581395349,
+            "escala_min": 0.5633469975808677,
+            "escala_max": 0.6631261066782362
+          },
+          {
+            "inicio_s": 7.574,
+            "fin_s": 7.911,
+            "cuadros_clip": 16,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.38461538461538464,
+            "escala_min": 0.5801190412774032,
+            "escala_max": 0.583466257106814
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 352,
+        "duracion_s": 8.707,
+        "fraccion_sin_manos": 0.4289772727272727,
+        "fraccion_sin_hombros_plausibles": 0.21306818181818182,
+        "cortes": [
+          {
+            "inicio_s": 1.845,
+            "fin_s": 5.448,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.26893518962153934,
+            "escala_max": 0.5625370242339001
+          },
+          {
+            "inicio_s": 5.472,
+            "fin_s": 6.773,
+            "cuadros_clip": 42,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.11363636363636363,
+            "escala_min": 0.5633469975808677,
+            "escala_max": 0.6631261066782362
+          },
+          {
+            "inicio_s": 7.574,
+            "fin_s": 7.935,
+            "cuadros_clip": 16,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.42857142857142855,
+            "escala_min": 0.5801190412774032,
+            "escala_max": 0.583466257106814
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 5,
+      "esperadas": [
+        "BUENOS-DIAS"
+      ],
+      "anterior": {
+        "cuadros": 305,
+        "duracion_s": 7.726,
+        "fraccion_sin_manos": 0.4786885245901639,
+        "fraccion_sin_hombros_plausibles": 0.2819672131147541,
+        "cortes": [
+          {
+            "inicio_s": 0.776,
+            "fin_s": 0.903,
+            "cuadros_clip": 9,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.6666666666666666,
+            "escala_min": 0.20975987584226058,
+            "escala_max": 0.23519184291580258
+          },
+          {
+            "inicio_s": 1.166,
+            "fin_s": 1.261,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.2451396478383589,
+            "escala_max": 0.2451396478383589
+          },
+          {
+            "inicio_s": 1.844,
+            "fin_s": 5.731,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.2623071777653886,
+            "escala_max": 0.6969768595750732
+          },
+          {
+            "inicio_s": 5.755,
+            "fin_s": 6.054,
+            "cuadros_clip": 7,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5,
+            "escala_min": 0.6618282398390601,
+            "escala_max": 0.6976685963948728
+          },
+          {
+            "inicio_s": 6.759,
+            "fin_s": 6.961,
+            "cuadros_clip": 11,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5,
+            "escala_min": 0.5461980563024655,
+            "escala_max": 0.655158266568614
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 305,
+        "duracion_s": 7.726,
+        "fraccion_sin_manos": 0.4786885245901639,
+        "fraccion_sin_hombros_plausibles": 0.2819672131147541,
+        "cortes": [
+          {
+            "inicio_s": 0.776,
+            "fin_s": 0.926,
+            "cuadros_clip": 9,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7142857142857143,
+            "escala_min": 0.20975987584226058,
+            "escala_max": 0.23519184291580258
+          },
+          {
+            "inicio_s": 1.166,
+            "fin_s": 1.286,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8333333333333334,
+            "escala_min": 0.2451396478383589,
+            "escala_max": 0.2451396478383589
+          },
+          {
+            "inicio_s": 1.844,
+            "fin_s": 5.731,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.2623071777653886,
+            "escala_max": 0.6969768595750732
+          },
+          {
+            "inicio_s": 5.755,
+            "fin_s": 6.086,
+            "cuadros_clip": 7,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5555555555555556,
+            "escala_min": 0.6618282398390601,
+            "escala_max": 0.6976685963948728
+          },
+          {
+            "inicio_s": 6.759,
+            "fin_s": 6.985,
+            "cuadros_clip": 11,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5555555555555556,
+            "escala_min": 0.5461980563024655,
+            "escala_max": 0.655158266568614
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 6,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "cuadros": 159,
+        "duracion_s": 4.572,
+        "fraccion_sin_manos": 0.5911949685534591,
+        "fraccion_sin_hombros_plausibles": 0.4779874213836478,
+        "cortes": [
+          {
+            "inicio_s": 1.772,
+            "fin_s": 3.087,
+            "cuadros_clip": 44,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.0975609756097561,
+            "escala_min": 0.12375072812250798,
+            "escala_max": 0.29135042711116255
+          },
+          {
+            "inicio_s": 3.324,
+            "fin_s": 3.466,
+            "cuadros_clip": 9,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.6666666666666666,
+            "escala_min": 0.28254910803832045,
+            "escala_max": 0.2837342624816571
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 159,
+        "duracion_s": 4.572,
+        "fraccion_sin_manos": 0.5911949685534591,
+        "fraccion_sin_hombros_plausibles": 0.4779874213836478,
+        "cortes": [
+          {
+            "inicio_s": 1.623,
+            "fin_s": 3.112,
+            "cuadros_clip": 45,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.11627906976744186,
+            "escala_min": 0.12354241169909372,
+            "escala_max": 0.29135042711116255
+          },
+          {
+            "inicio_s": 3.324,
+            "fin_s": 3.49,
+            "cuadros_clip": 9,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7142857142857143,
+            "escala_min": 0.28254910803832045,
+            "escala_max": 0.2837342624816571
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 7,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "cuadros": 172,
+        "duracion_s": 4.745,
+        "fraccion_sin_manos": 0.4186046511627907,
+        "fraccion_sin_hombros_plausibles": 0.36046511627906974,
+        "cortes": [
+          {
+            "inicio_s": 0.4,
+            "fin_s": 0.65,
+            "cuadros_clip": 13,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.4,
+            "escala_min": 0.14378567258600386,
+            "escala_max": 0.260561728304356
+          },
+          {
+            "inicio_s": 0.674,
+            "fin_s": 0.769,
+            "cuadros_clip": 4,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.15537238065745754,
+            "escala_max": 0.15537238065745754
+          },
+          {
+            "inicio_s": 0.794,
+            "fin_s": 2.585,
+            "cuadros_clip": 61,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.11290322580645161,
+            "escala_min": 0.19452242210485549,
+            "escala_max": 0.3652371310239375
+          },
+          {
+            "inicio_s": 2.829,
+            "fin_s": 2.994,
+            "cuadros_clip": 10,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7142857142857143,
+            "escala_min": 0.32297182752020337,
+            "escala_max": 0.3306112835034206
+          }
+        ],
+        "pendiente_al_terminar": true
+      },
+      "actual": {
+        "cuadros": 172,
+        "duracion_s": 4.745,
+        "fraccion_sin_manos": 0.4186046511627907,
+        "fraccion_sin_hombros_plausibles": 0.36046511627906974,
+        "cortes": [
+          {
+            "inicio_s": 0.4,
+            "fin_s": 2.616,
+            "cuadros_clip": 80,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.20512820512820512,
+            "escala_min": 0.14378567258600386,
+            "escala_max": 0.3652371310239375
+          },
+          {
+            "inicio_s": 2.829,
+            "fin_s": 3.018,
+            "cuadros_clip": 10,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.75,
+            "escala_min": 0.32297182752020337,
+            "escala_max": 0.33428131092511226
+          }
+        ],
+        "pendiente_al_terminar": true
+      }
+    },
+    {
+      "intento": 8,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "cuadros": 164,
+        "duracion_s": 4.803,
+        "fraccion_sin_manos": 0.4817073170731707,
+        "fraccion_sin_hombros_plausibles": 0.2926829268292683,
+        "cortes": [
+          {
+            "inicio_s": 1.217,
+            "fin_s": 3.6,
+            "cuadros_clip": 76,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.0547945205479452,
+            "escala_min": 0.24489153473054373,
+            "escala_max": 0.3880544566786351
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 164,
+        "duracion_s": 4.803,
+        "fraccion_sin_manos": 0.4817073170731707,
+        "fraccion_sin_hombros_plausibles": 0.2926829268292683,
+        "cortes": [
+          {
+            "inicio_s": 1.217,
+            "fin_s": 3.624,
+            "cuadros_clip": 76,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.06756756756756757,
+            "escala_min": 0.24489153473054373,
+            "escala_max": 0.3880544566786351
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 9,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "cuadros": 222,
+        "duracion_s": 5.343,
+        "fraccion_sin_manos": 0.536036036036036,
+        "fraccion_sin_hombros_plausibles": 0.13513513513513514,
+        "cortes": [
+          {
+            "inicio_s": 0.615,
+            "fin_s": 3.782,
+            "cuadros_clip": 114,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.07207207207207207,
+            "escala_min": 0.27215454413198353,
+            "escala_max": 0.4943922248970473
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 222,
+        "duracion_s": 5.343,
+        "fraccion_sin_manos": 0.536036036036036,
+        "fraccion_sin_hombros_plausibles": 0.13513513513513514,
+        "cortes": [
+          {
+            "inicio_s": 0.615,
+            "fin_s": 3.813,
+            "cuadros_clip": 114,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.08035714285714286,
+            "escala_min": 0.27215454413198353,
+            "escala_max": 0.4943922248970473
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 10,
+      "esperadas": [
+        "GORDO"
+      ],
+      "anterior": {
+        "cuadros": 329,
+        "duracion_s": 8.614,
+        "fraccion_sin_manos": 0.44680851063829785,
+        "fraccion_sin_hombros_plausibles": 0.5258358662613982,
+        "cortes": [
+          {
+            "inicio_s": 1.385,
+            "fin_s": 3.271,
+            "cuadros_clip": 69,
+            "motivo": "reposo",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.15151515151515152,
+            "escala_min": 0.052210051959349364,
+            "escala_max": 0.24353928765664826
+          },
+          {
+            "inicio_s": 3.747,
+            "fin_s": 7.07,
+            "cuadros_clip": 122,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.03361344537815126,
+            "escala_min": 0.08526772105786345,
+            "escala_max": 0.4477586677176127
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 329,
+        "duracion_s": 8.614,
+        "fraccion_sin_manos": 0.44680851063829785,
+        "fraccion_sin_hombros_plausibles": 0.5258358662613982,
+        "cortes": [
+          {
+            "inicio_s": 1.385,
+            "fin_s": 2.822,
+            "cuadros_clip": 51,
+            "motivo": "reposo",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.061224489795918366,
+            "escala_min": 0.052210051959349364,
+            "escala_max": 0.24353928765664826
+          },
+          {
+            "inicio_s": 2.871,
+            "fin_s": 3.296,
+            "cuadros_clip": 16,
+            "motivo": "reposo",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.47058823529411764,
+            "escala_min": 0.05706474098418959,
+            "escala_max": 0.06866832465399021
+          },
+          {
+            "inicio_s": 3.747,
+            "fin_s": 7.094,
+            "cuadros_clip": 122,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.041666666666666664,
+            "escala_min": 0.08526772105786345,
+            "escala_max": 0.4478071635235172
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 11,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 358,
+        "duracion_s": 8.897,
+        "fraccion_sin_manos": 0.723463687150838,
+        "fraccion_sin_hombros_plausibles": 0.6089385474860335,
+        "cortes": [
+          {
+            "inicio_s": 5.163,
+            "fin_s": 7.963,
+            "cuadros_clip": 105,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.0392156862745098,
+            "escala_min": 0.5145613575406481,
+            "escala_max": 0.6389931292115296
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 358,
+        "duracion_s": 8.897,
+        "fraccion_sin_manos": 0.723463687150838,
+        "fraccion_sin_hombros_plausibles": 0.6089385474860335,
+        "cortes": [
+          {
+            "inicio_s": 5.163,
+            "fin_s": 7.987,
+            "cuadros_clip": 105,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.04854368932038835,
+            "escala_min": 0.5145613575406481,
+            "escala_max": 0.6389931292115296
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 12,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 213,
+        "duracion_s": 5.477,
+        "fraccion_sin_manos": 0.3615023474178404,
+        "fraccion_sin_hombros_plausibles": 0.2676056338028169,
+        "cortes": [
+          {
+            "inicio_s": 1.163,
+            "fin_s": 4.839,
+            "cuadros_clip": 142,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.02877697841726619,
+            "escala_min": 0.48037402823396214,
+            "escala_max": 0.7375285767864236
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 213,
+        "duracion_s": 5.477,
+        "fraccion_sin_manos": 0.3615023474178404,
+        "fraccion_sin_hombros_plausibles": 0.2676056338028169,
+        "cortes": [
+          {
+            "inicio_s": 1.163,
+            "fin_s": 4.863,
+            "cuadros_clip": 142,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.03571428571428571,
+            "escala_min": 0.48037402823396214,
+            "escala_max": 0.7375285767864236
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 13,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 180,
+        "duracion_s": 4.572,
+        "fraccion_sin_manos": 0.3333333333333333,
+        "fraccion_sin_hombros_plausibles": 0.12222222222222222,
+        "cortes": [
+          {
+            "inicio_s": 0.489,
+            "fin_s": 0.711,
+            "cuadros_clip": 13,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7,
+            "escala_min": 0.2667933544799722,
+            "escala_max": 0.30639585103621636
+          },
+          {
+            "inicio_s": 0.82,
+            "fin_s": 3.904,
+            "cuadros_clip": 120,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.03389830508474576,
+            "escala_min": 0.2865946027580943,
+            "escala_max": 0.6274399891656227
+          },
+          {
+            "inicio_s": 4.327,
+            "fin_s": 4.427,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.5734616107088549,
+            "escala_max": 0.5734616107088549
+          }
+        ],
+        "pendiente_al_terminar": true
+      },
+      "actual": {
+        "cuadros": 180,
+        "duracion_s": 4.572,
+        "fraccion_sin_manos": 0.3333333333333333,
+        "fraccion_sin_hombros_plausibles": 0.12222222222222222,
+        "cortes": [
+          {
+            "inicio_s": 0.489,
+            "fin_s": 0.742,
+            "cuadros_clip": 13,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7272727272727273,
+            "escala_min": 0.2667933544799722,
+            "escala_max": 0.30639585103621636
+          },
+          {
+            "inicio_s": 0.82,
+            "fin_s": 3.928,
+            "cuadros_clip": 119,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.04201680672268908,
+            "escala_min": 0.2865946027580943,
+            "escala_max": 0.6274399891656227
+          },
+          {
+            "inicio_s": 4.327,
+            "fin_s": 4.452,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8333333333333334,
+            "escala_min": 0.5734616107088549,
+            "escala_max": 0.5734616107088549
+          }
+        ],
+        "pendiente_al_terminar": true
+      }
+    },
+    {
+      "intento": 14,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 199,
+        "duracion_s": 4.925,
+        "fraccion_sin_manos": 0.37185929648241206,
+        "fraccion_sin_hombros_plausibles": 0.12562814070351758,
+        "cortes": [
+          {
+            "inicio_s": 0.551,
+            "fin_s": 0.698,
+            "cuadros_clip": 10,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7142857142857143,
+            "escala_min": 0.26380609475713096,
+            "escala_max": 0.2778577815934304
+          },
+          {
+            "inicio_s": 0.853,
+            "fin_s": 4.046,
+            "cuadros_clip": 130,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.03937007874015748,
+            "escala_min": 0.26380609475713096,
+            "escala_max": 0.5705917734724627
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 199,
+        "duracion_s": 4.925,
+        "fraccion_sin_manos": 0.37185929648241206,
+        "fraccion_sin_hombros_plausibles": 0.12562814070351758,
+        "cortes": [
+          {
+            "inicio_s": 0.551,
+            "fin_s": 0.729,
+            "cuadros_clip": 10,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.75,
+            "escala_min": 0.26380609475713096,
+            "escala_max": 0.2778577815934304
+          },
+          {
+            "inicio_s": 0.853,
+            "fin_s": 4.07,
+            "cuadros_clip": 129,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.046875,
+            "escala_min": 0.26380609475713096,
+            "escala_max": 0.5705917734724627
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 15,
+      "esperadas": [
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 122,
+        "duracion_s": 4.183,
+        "fraccion_sin_manos": 0.4180327868852459,
+        "fraccion_sin_hombros_plausibles": 0.36885245901639346,
+        "cortes": [
+          {
+            "inicio_s": 0.065,
+            "fin_s": 0.216,
+            "cuadros_clip": 9,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5714285714285714,
+            "escala_min": 0.2516580763957734,
+            "escala_max": 0.27849682576319174
+          },
+          {
+            "inicio_s": 0.294,
+            "fin_s": 0.406,
+            "cuadros_clip": 7,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.6666666666666666,
+            "escala_min": 0.2516580763957734,
+            "escala_max": 0.25481795490496517
+          },
+          {
+            "inicio_s": 0.423,
+            "fin_s": 3.425,
+            "cuadros_clip": 69,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.05714285714285714,
+            "escala_min": 0.16384079794889503,
+            "escala_max": 0.4857026647259816
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 122,
+        "duracion_s": 4.183,
+        "fraccion_sin_manos": 0.4180327868852459,
+        "fraccion_sin_hombros_plausibles": 0.36885245901639346,
+        "cortes": [
+          {
+            "inicio_s": 0.065,
+            "fin_s": 0.239,
+            "cuadros_clip": 9,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.625,
+            "escala_min": 0.2516580763957734,
+            "escala_max": 0.27849682576319174
+          },
+          {
+            "inicio_s": 0.294,
+            "fin_s": 3.45,
+            "cuadros_clip": 76,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.11688311688311688,
+            "escala_min": 0.16384079794889503,
+            "escala_max": 0.4857026647259816
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 16,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 379,
+        "duracion_s": 10.475,
+        "fraccion_sin_manos": 0.5778364116094987,
+        "fraccion_sin_hombros_plausibles": 0.23482849604221637,
+        "cortes": [
+          {
+            "inicio_s": 1.672,
+            "fin_s": 1.982,
+            "cuadros_clip": 17,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5,
+            "escala_min": 0.2843656280191714,
+            "escala_max": 0.28546313743982854
+          },
+          {
+            "inicio_s": 2.486,
+            "fin_s": 2.868,
+            "cuadros_clip": 20,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5882352941176471,
+            "escala_min": 0.2746332211179284,
+            "escala_max": 0.2808669633115281
+          },
+          {
+            "inicio_s": 2.892,
+            "fin_s": 3.343,
+            "cuadros_clip": 18,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.631578947368421,
+            "escala_min": 0.26271766228547444,
+            "escala_max": 0.27298933955179483
+          },
+          {
+            "inicio_s": 3.367,
+            "fin_s": 6.981,
+            "cuadros_clip": 96,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.061855670103092786,
+            "escala_min": 0.26184484335643177,
+            "escala_max": 0.6303886775258312
+          },
+          {
+            "inicio_s": 7.993,
+            "fin_s": 9.693,
+            "cuadros_clip": 55,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.07692307692307693,
+            "escala_min": 0.5209408318111328,
+            "escala_max": 0.6779689270587234
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 379,
+        "duracion_s": 10.475,
+        "fraccion_sin_manos": 0.5778364116094987,
+        "fraccion_sin_hombros_plausibles": 0.23482849604221637,
+        "cortes": [
+          {
+            "inicio_s": 1.672,
+            "fin_s": 2.006,
+            "cuadros_clip": 17,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.5333333333333333,
+            "escala_min": 0.2843656280191714,
+            "escala_max": 0.28546313743982854
+          },
+          {
+            "inicio_s": 2.486,
+            "fin_s": 7.006,
+            "cuadros_clip": 136,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.21641791044776118,
+            "escala_min": 0.26184484335643177,
+            "escala_max": 0.6312006010779574
+          },
+          {
+            "inicio_s": 7.993,
+            "fin_s": 9.717,
+            "cuadros_clip": 55,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.09433962264150944,
+            "escala_min": 0.5209408318111328,
+            "escala_max": 0.6779689270587234
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 17,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 258,
+        "duracion_s": 8.038,
+        "fraccion_sin_manos": 0.5038759689922481,
+        "fraccion_sin_hombros_plausibles": 0.26356589147286824,
+        "cortes": [
+          {
+            "inicio_s": 1.462,
+            "fin_s": 4.678,
+            "cuadros_clip": 76,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.0547945205479452,
+            "escala_min": 0.3864339682546532,
+            "escala_max": 0.5555104952435878
+          },
+          {
+            "inicio_s": 4.805,
+            "fin_s": 5.018,
+            "cuadros_clip": 12,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7777777777777778,
+            "escala_min": 0.5525926264792091,
+            "escala_max": 0.5540515608613984
+          },
+          {
+            "inicio_s": 5.303,
+            "fin_s": 7.28,
+            "cuadros_clip": 65,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.12903225806451613,
+            "escala_min": 0.49482148762045913,
+            "escala_max": 0.6356422625763413
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 258,
+        "duracion_s": 8.038,
+        "fraccion_sin_manos": 0.5038759689922481,
+        "fraccion_sin_hombros_plausibles": 0.26356589147286824,
+        "cortes": [
+          {
+            "inicio_s": 1.462,
+            "fin_s": 4.702,
+            "cuadros_clip": 76,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.06756756756756757,
+            "escala_min": 0.3864339682546532,
+            "escala_max": 0.5555104952435878
+          },
+          {
+            "inicio_s": 4.805,
+            "fin_s": 5.042,
+            "cuadros_clip": 11,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.5525926264792091,
+            "escala_max": 0.5540515608613984
+          },
+          {
+            "inicio_s": 5.303,
+            "fin_s": 7.304,
+            "cuadros_clip": 65,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.14285714285714285,
+            "escala_min": 0.49482148762045913,
+            "escala_max": 0.6356422625763413
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 18,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 300,
+        "duracion_s": 9.339,
+        "fraccion_sin_manos": 0.4533333333333333,
+        "fraccion_sin_hombros_plausibles": 0.14,
+        "cortes": [
+          {
+            "inicio_s": 0.744,
+            "fin_s": 0.887,
+            "cuadros_clip": 10,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7142857142857143,
+            "escala_min": 0.2807272774047692,
+            "escala_max": 0.28109240964380133
+          },
+          {
+            "inicio_s": 1.268,
+            "fin_s": 5.557,
+            "cuadros_clip": 97,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.11702127659574468,
+            "escala_min": 0.25273109979249564,
+            "escala_max": 0.5439454784454483
+          },
+          {
+            "inicio_s": 6.452,
+            "fin_s": 8.552,
+            "cuadros_clip": 86,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.04819277108433735,
+            "escala_min": 0.4716853417516422,
+            "escala_max": 0.6322640708137981
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 300,
+        "duracion_s": 9.339,
+        "fraccion_sin_manos": 0.4533333333333333,
+        "fraccion_sin_hombros_plausibles": 0.14,
+        "cortes": [
+          {
+            "inicio_s": 0.744,
+            "fin_s": 0.911,
+            "cuadros_clip": 10,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.75,
+            "escala_min": 0.2807272774047692,
+            "escala_max": 0.28109240964380133
+          },
+          {
+            "inicio_s": 1.268,
+            "fin_s": 5.581,
+            "cuadros_clip": 97,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.12631578947368421,
+            "escala_min": 0.25273109979249564,
+            "escala_max": 0.5439454784454483
+          },
+          {
+            "inicio_s": 6.452,
+            "fin_s": 8.576,
+            "cuadros_clip": 86,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.05952380952380952,
+            "escala_min": 0.4716853417516422,
+            "escala_max": 0.6322640708137981
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    },
+    {
+      "intento": 19,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 274,
+        "duracion_s": 7.958,
+        "fraccion_sin_manos": 0.4854014598540146,
+        "fraccion_sin_hombros_plausibles": 0.22992700729927007,
+        "cortes": [
+          {
+            "inicio_s": 1.337,
+            "fin_s": 4.531,
+            "cuadros_clip": 84,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.04938271604938271,
+            "escala_min": 0.38537726936950495,
+            "escala_max": 0.5385573275228986
+          },
+          {
+            "inicio_s": 5.419,
+            "fin_s": 7.179,
+            "cuadros_clip": 67,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.0625,
+            "escala_min": 0.5492730251294071,
+            "escala_max": 0.6226239315885371
+          }
+        ],
+        "pendiente_al_terminar": true
+      },
+      "actual": {
+        "cuadros": 274,
+        "duracion_s": 7.958,
+        "fraccion_sin_manos": 0.4854014598540146,
+        "fraccion_sin_hombros_plausibles": 0.22992700729927007,
+        "cortes": [
+          {
+            "inicio_s": 1.337,
+            "fin_s": 4.555,
+            "cuadros_clip": 84,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.06097560975609756,
+            "escala_min": 0.38537726936950495,
+            "escala_max": 0.5385573275228986
+          },
+          {
+            "inicio_s": 5.419,
+            "fin_s": 7.21,
+            "cuadros_clip": 67,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.07692307692307693,
+            "escala_min": 0.5492730251294071,
+            "escala_max": 0.6226239315885371
+          }
+        ],
+        "pendiente_al_terminar": true
+      }
+    },
+    {
+      "intento": 20,
+      "esperadas": [
+        "BUENOS-DIAS",
+        "ALTO"
+      ],
+      "anterior": {
+        "cuadros": 322,
+        "duracion_s": 9.136,
+        "fraccion_sin_manos": 0.3105590062111801,
+        "fraccion_sin_hombros_plausibles": 0.12422360248447205,
+        "cortes": [
+          {
+            "inicio_s": 0.994,
+            "fin_s": 5.452,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.3093916794446172,
+            "escala_max": 0.6352270007258994
+          },
+          {
+            "inicio_s": 5.476,
+            "fin_s": 6.037,
+            "cuadros_clip": 18,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.21052631578947367,
+            "escala_min": 0.4930811955994413,
+            "escala_max": 0.6357985184421818
+          },
+          {
+            "inicio_s": 6.325,
+            "fin_s": 6.427,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.4927953915281743,
+            "escala_max": 0.4927953915281743
+          },
+          {
+            "inicio_s": 6.499,
+            "fin_s": 6.673,
+            "cuadros_clip": 9,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.75,
+            "escala_min": 0.4910953803733285,
+            "escala_max": 0.4925095874569072
+          },
+          {
+            "inicio_s": 6.697,
+            "fin_s": 6.8,
+            "cuadros_clip": 4,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.4896811732897498,
+            "escala_max": 0.4896811732897498
+          },
+          {
+            "inicio_s": 6.878,
+            "fin_s": 8.524,
+            "cuadros_clip": 60,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.06779661016949153,
+            "escala_min": 0.4910953803733285,
+            "escala_max": 0.5358567847582054
+          },
+          {
+            "inicio_s": 8.864,
+            "fin_s": 8.964,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8,
+            "escala_min": 0.5328987382341622,
+            "escala_max": 0.5343777614961838
+          }
+        ],
+        "pendiente_al_terminar": false
+      },
+      "actual": {
+        "cuadros": 322,
+        "duracion_s": 9.136,
+        "fraccion_sin_manos": 0.3105590062111801,
+        "fraccion_sin_hombros_plausibles": 0.12422360248447205,
+        "cortes": [
+          {
+            "inicio_s": 0.994,
+            "fin_s": 5.452,
+            "cuadros_clip": 150,
+            "motivo": "maximo_cuadros",
+            "cierre_sin_manos": false,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0,
+            "escala_min": 0.3093916794446172,
+            "escala_max": 0.6352270007258994
+          },
+          {
+            "inicio_s": 5.476,
+            "fin_s": 6.061,
+            "cuadros_clip": 18,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.25,
+            "escala_min": 0.4930811955994413,
+            "escala_max": 0.6357985184421818
+          },
+          {
+            "inicio_s": 6.325,
+            "fin_s": 6.451,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8333333333333334,
+            "escala_min": 0.4927953915281743,
+            "escala_max": 0.4927953915281743
+          },
+          {
+            "inicio_s": 6.499,
+            "fin_s": 6.824,
+            "cuadros_clip": 13,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.7857142857142857,
+            "escala_min": 0.4896811732897498,
+            "escala_max": 0.4925095874569072
+          },
+          {
+            "inicio_s": 6.878,
+            "fin_s": 8.548,
+            "cuadros_clip": 59,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.08333333333333333,
+            "escala_min": 0.4910953803733285,
+            "escala_max": 0.5358567847582054
+          },
+          {
+            "inicio_s": 8.864,
+            "fin_s": 8.987,
+            "cuadros_clip": 8,
+            "motivo": "reposo",
+            "cierre_sin_manos": true,
+            "cierre_todas_abajo_con_manos": false,
+            "fraccion_sin_manos": 0.8333333333333334,
+            "escala_min": 0.5328987382341622,
+            "escala_max": 0.5343777614961838
+          }
+        ],
+        "pendiente_al_terminar": false
+      }
+    }
+  ]
+}

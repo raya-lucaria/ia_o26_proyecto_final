@@ -1,0 +1,232 @@
+{
+  "que_es": "Top-1 de la simulación en vivo si la página eligiera solo entre las glosas de la lista de web/grabar.js, frente a elegir entre todas.",
+  "vocabulario": [
+    "BUENOS-DIAS",
+    "BUENAS-TARDES",
+    "BUENAS-NOCHES",
+    "GRACIAS",
+    "POR-FAVOR",
+    "NOS-VEMOS",
+    "ADIOS",
+    "YO",
+    "COMER",
+    "DORMIR",
+    "MAMA",
+    "PAPA",
+    "HERMANO",
+    "ABUELO",
+    "SORDO",
+    "BONITO",
+    "ALTO",
+    "GORDO",
+    "DELGADO",
+    "ENERO",
+    "FEBRERO",
+    "MARZO",
+    "ABRIL",
+    "MAYO",
+    "JUNIO",
+    "JULIO",
+    "AGOSTO",
+    "SEPTIEMBRE",
+    "OCTUBRE",
+    "NOVIEMBRE",
+    "DICIEMBRE",
+    "LUNES",
+    "MARTES",
+    "MIERCOLES",
+    "JUEVES",
+    "VIERNES",
+    "SABADO",
+    "DOMINGO"
+  ],
+  "fuera_del_modelo": [
+    "COMO-PREGUNTA"
+  ],
+  "por_persona": {
+    "uaemex-07": {
+      "senas_en_el_vocabulario": 37,
+      "python": {
+        "todas": 0.15,
+        "vocabulario": 0.3783783783783784
+      },
+      "cuadros_actual": {
+        "todas": 0.05,
+        "vocabulario": 0.1891891891891892
+      },
+      "camara_x2_actual": {
+        "todas": 0.04583333333333333,
+        "vocabulario": 0.16216216216216217
+      }
+    },
+    "uaemex-08": {
+      "senas_en_el_vocabulario": 37,
+      "python": {
+        "todas": 0.4262295081967213,
+        "vocabulario": 0.6216216216216216
+      },
+      "cuadros_actual": {
+        "todas": 0.2827868852459016,
+        "vocabulario": 0.4864864864864865
+      },
+      "camara_x2_actual": {
+        "todas": 0.19262295081967212,
+        "vocabulario": 0.3783783783783784
+      }
+    },
+    "uaemex-09": {
+      "senas_en_el_vocabulario": 38,
+      "python": {
+        "todas": 0.3522267206477733,
+        "vocabulario": 0.5526315789473685
+      },
+      "cuadros_actual": {
+        "todas": 0.30364372469635625,
+        "vocabulario": 0.5
+      },
+      "camara_x2_actual": {
+        "todas": 0.23481781376518218,
+        "vocabulario": 0.42105263157894735
+      }
+    }
+  },
+  "media": {
+    "camara_x2_actual": {
+      "todas": 0.1577580326393959,
+      "vocabulario": 0.3205310573731626
+    },
+    "cuadros_actual": {
+      "todas": 0.21214353664741928,
+      "vocabulario": 0.3918918918918919
+    },
+    "python": {
+      "todas": 0.3094854096148315,
+      "vocabulario": 0.5175438596491229
+    },
+    "senas_en_el_vocabulario": 37.333333333333336
+  },
+  "protocolo": "Pliegues de «simulacion_vivo modelo» y corridas cuadros_actual, camara_x2_actual (uaemex-07 a 09, que ya se usaron para confirmar P9 y para la simulación: número exploratorio). Las listas se fijaron antes de medir y no se eligió nada con estos datos. Cada persona aporta ~37 señas del vocabulario: el intervalo es ancho.",
+  "lista_anterior": {
+    "de": "resultados/simulacion_vivo_vocabulario.json",
+    "vocabulario": [
+      "BUENOS-DIAS",
+      "BUENAS-TARDES",
+      "BUENAS-NOCHES",
+      "GRACIAS",
+      "POR-FAVOR",
+      "NOS-VEMOS",
+      "ADIOS",
+      "YO",
+      "TU",
+      "EL",
+      "ELLA",
+      "NOSOTROS",
+      "USTEDES",
+      "ELLOS",
+      "COMER",
+      "DORMIR",
+      "AYUDAR",
+      "BUSCAR",
+      "JUGAR",
+      "ESCUCHAR",
+      "OLVIDAR",
+      "HACER",
+      "LIMPIAR",
+      "CERRAR",
+      "ESCRIBIR",
+      "LEER",
+      "AMAR",
+      "FAMILIA",
+      "MAMA",
+      "PAPA",
+      "HERMANO",
+      "HERMANA",
+      "ESCUELA",
+      "CASA",
+      "BAÑO",
+      "COMIDA",
+      "DOCTOR",
+      "MAESTRO",
+      "HOSPITAL",
+      "DIA",
+      "SEMANA",
+      "SORDO",
+      "LENGUA-DE-SEÑAS"
+    ],
+    "fuera_del_modelo": [
+      "ABRIR",
+      "APRENDER",
+      "ESTAR",
+      "DAR",
+      "AGUA",
+      "AYER",
+      "BIEN"
+    ],
+    "por_persona": {
+      "uaemex-07": {
+        "senas_en_el_vocabulario": 40,
+        "python": {
+          "todas": 0.15,
+          "vocabulario": 0.275
+        },
+        "cuadros_actual": {
+          "todas": 0.05,
+          "vocabulario": 0.175
+        },
+        "camara_x2_actual": {
+          "todas": 0.04583333333333333,
+          "vocabulario": 0.075
+        }
+      },
+      "uaemex-08": {
+        "senas_en_el_vocabulario": 42,
+        "python": {
+          "todas": 0.4262295081967213,
+          "vocabulario": 0.6428571428571429
+        },
+        "cuadros_actual": {
+          "todas": 0.2827868852459016,
+          "vocabulario": 0.4523809523809524
+        },
+        "camara_x2_actual": {
+          "todas": 0.19262295081967212,
+          "vocabulario": 0.38095238095238093
+        }
+      },
+      "uaemex-09": {
+        "senas_en_el_vocabulario": 43,
+        "python": {
+          "todas": 0.3522267206477733,
+          "vocabulario": 0.6744186046511628
+        },
+        "cuadros_actual": {
+          "todas": 0.30364372469635625,
+          "vocabulario": 0.5813953488372093
+        },
+        "camara_x2_actual": {
+          "todas": 0.23481781376518218,
+          "vocabulario": 0.3953488372093023
+        }
+      }
+    },
+    "media": {
+      "camara_x2_actual": {
+        "todas": 0.1577580326393959,
+        "vocabulario": 0.28376707272056106
+      },
+      "cuadros_actual": {
+        "todas": 0.21214353664741928,
+        "vocabulario": 0.4029254337393873
+      },
+      "python": {
+        "todas": 0.3094854096148315,
+        "vocabulario": 0.5307585825027686
+      },
+      "senas_en_el_vocabulario": 41.666666666666664
+    }
+  },
+  "entorno": {
+    "python": "3.13.9",
+    "numpy": "2.5.5"
+  }
+}
