@@ -6,6 +6,9 @@ aprendizaje por refuerzo (PPO con ML-Agents, redes con LSTM y la red Jaguar) y u
 con un algoritmo genético.
 
 - Código, entrenamientos, resultados y documentación: <https://github.com/ozycepeda/GangFight>
+- **Descargar el juego para Windows (recomendado):**
+  <https://github.com/Samirsigno/GangFight/releases/download/entrega-final/GangFight-Windows.zip>.
+  Descomprime el zip y abre `GangFight.exe`; no hace falta instalar nada. Es la versión más fluida.
 - Versión para jugar en el navegador: <https://israsanchezfal.github.io/gangfight-web/>
 
 ## Cómo correrlo
@@ -21,8 +24,8 @@ La imagen sirve la versión WebGL del juego, fijada a un commit de
 [gangfight-web](https://github.com/israSanchezFal/gangfight-web): el juego corre en tu navegador,
 con tu tarjeta gráfica. Hace falta un navegador con WebGL 2 (Chrome, Edge o Firefox recientes).
 
-Para la versión de escritorio (Windows), con juego en red y todos los bots, sigue el README del
-[repositorio del juego](https://github.com/ozycepeda/GangFight).
+La versión web es más lenta que la de escritorio. Para jugar fluido, con juego en red y todos los
+bots, [descarga el juego para Windows](https://github.com/Samirsigno/GangFight/releases/download/entrega-final/GangFight-Windows.zip).
 
 ## Datos y modelos
 
