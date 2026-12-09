@@ -18,9 +18,9 @@ namespace GangFight.Genetic
         /// Versión de fitness y calendario. 1: s41 y s42. 2: caídas (s43). 3: rondas de 3 y 4 luchadores (s44).
         /// 4: juego con escenarios del equipo, arenas con rivales fijos y rivales elegidos (s45).
         /// 5: bonos por lanzar, noquear y combos (s46). 6: bonos bajos, castigo por ser noqueado y fitness de toda la
-        /// vida para los élites.
+        /// vida para los élites (s47). 7: castigo doble por ser noqueado (s48).
         /// </summary>
-        public const int RulesVersion = 6;
+        public const int RulesVersion = 7;
         /// <summary>Cuatro roles rivales elegidos (Schedule.Cycle); null usa el ciclo original de chase, edge, random y passive.</summary>
         public string[] Rivals;
         /// <summary>El último rival aparece en pocas rondas (Schedule.Cycle).</summary>

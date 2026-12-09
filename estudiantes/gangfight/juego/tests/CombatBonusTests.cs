@@ -84,8 +84,8 @@ internal static partial class GeneticTests
         t.Ko(1, 2, 30);       // noqueo ajeno, no
         Check(r.KnockedOut == 2, "Knockouts suffered by the bot are counted");
         var once = new RoundResult { Outcome = Outcome.Win, Seconds = 30, KnockedOut = 1 };
-        Check(Near(Fitness.Round(once, "chase", 30), 1 - .1), "Being knocked out once costs 0.1");
+        Check(Near(Fitness.Round(once, "chase", 30), 1 - .2), "Being knocked out once costs 0.2");
         var often = new RoundResult { Outcome = Outcome.Loss, Seconds = 30, KnockedOut = 9 };
-        Check(Near(Fitness.Round(often, "chase", 30), -1 - .3), "The knockout penalty is capped at 0.3");
+        Check(Near(Fitness.Round(often, "chase", 30), -1 - .6), "The knockout penalty is capped at 0.6");
     }
 }

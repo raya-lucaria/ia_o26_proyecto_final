@@ -38,8 +38,8 @@ namespace GangFight.Genetic
         /// </summary>
         public const double PerRivalThrow = .03, MaxRivalThrowBonus = .09, PerKnockout = .04, MaxKnockoutBonus = .12;
         public const double KoEjection = .1, KoThrowEjection = .2, MaxComboBonus = .25;
-        /// <summary>Cada noqueo recibido cuesta, para que no se exponga por buscar el combo.</summary>
-        public const double PerKnockedOut = -.1, MaxKnockedOutPenalty = -.3;
+        /// <summary>Cada noqueo recibido cuesta, para que no se exponga por buscar el combo (v7; en v6 era -.1 y tope -.3).</summary>
+        public const double PerKnockedOut = -.2, MaxKnockedOutPenalty = -.6;
         public const int DescriptorLength = 8 + Genome.ManeuverSlots;
 
         public static double Round(RoundResult r, string opponent, float timeLimit)
