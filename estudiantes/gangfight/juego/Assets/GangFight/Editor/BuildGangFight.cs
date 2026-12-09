@@ -21,6 +21,8 @@ namespace GangFight.Editor
 
         [MenuItem("GangFight/Compilar/Linux para entrenamiento")]
         public static void Linux() => Build(BuildTarget.StandaloneLinux64, "builds/Linux/GangFight.x86_64", true);
+        [MenuItem("GangFight/Compilar/Linux jugable")]
+        public static void LinuxPlay() => Build(BuildTarget.StandaloneLinux64, "builds/Linux-play/GangFight.x86_64", false);
         [MenuItem("GangFight/Compilar/macOS")]
         public static void Mac() => Build(BuildTarget.StandaloneOSX, "builds/macOS/GangFight.app", false);
         [MenuItem("GangFight/Compilar/macOS para entrenamiento")]

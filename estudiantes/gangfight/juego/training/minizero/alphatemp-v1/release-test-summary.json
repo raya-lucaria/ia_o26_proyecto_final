@@ -1,0 +1,29 @@
+{
+  "selection_split": "validation",
+  "selected_game": 32,
+  "test_used_for_selection": false,
+  "cases_per_model": 48,
+  "seed_base": 18001000,
+  "models": {
+    "parent": {
+      "wins": 9,
+      "draws": 15,
+      "losses": 24,
+      "self_falls": 0,
+      "points": 0.34375
+    },
+    "AlphaTemp": {
+      "wins": 9,
+      "draws": 21,
+      "losses": 18,
+      "self_falls": 0,
+      "points": 0.40625
+    }
+  },
+  "paired_delta": 0.0625,
+  "seed_cluster_bootstrap_95": [
+    -0.07291666666666667,
+    0.19791666666666666
+  ],
+  "limitations": "Six seed clusters, 48 cases per model; descriptive final test, not proof of general superiority or causal benefit of temperature adaptation."
+}

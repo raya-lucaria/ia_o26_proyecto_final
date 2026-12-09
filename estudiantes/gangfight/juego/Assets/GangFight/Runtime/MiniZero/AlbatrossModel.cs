@@ -66,13 +66,14 @@ namespace GangFight.MiniZero
     public sealed class TemperatureEstimator
     {
         private readonly Func<float[],float,float[]> predict;
+        private readonly int featureCount;
         private readonly Queue<(float[] state, int action)> history = new();
         public int Observations => history.Count;
         public float LikelihoodSpan { get; private set; }
-        public TemperatureEstimator(Func<float[],float,float[]> predict) { this.predict = predict; }
+        public TemperatureEstimator(Func<float[],float,float[]> predict,int featureCount=24) { this.predict = predict;this.featureCount=featureCount; }
         public void ObserveCompleted(float[] stateBeforeAction, int action)
         {
-            if (stateBeforeAction.Length != 24 || action < 0 || action >= 16) throw new ArgumentException("Invalid revealed action.");
+            if (stateBeforeAction.Length != featureCount || action < 0 || action >= 16) throw new ArgumentException("Invalid revealed action.");
             history.Enqueue(((float[])stateBeforeAction.Clone(), action));
             if (history.Count > 32) history.Dequeue();
         }

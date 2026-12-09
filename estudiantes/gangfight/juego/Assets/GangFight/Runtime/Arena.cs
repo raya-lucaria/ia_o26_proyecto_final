@@ -270,7 +270,7 @@ namespace GangFight
                 jaguar = jaguar ? jaguar : JaguarBrain.Attach(this, options.Seed);
                 return;
             }
-            if (role == "minizero-edge-policy")
+            if (role == "alphatemp" || role == "minizero-edge-policy")
             {
                 miniZeroEdge ??= new MiniZero.MiniZeroBot(MiniZero.MiniZeroBot.ResourceEdge);
                 return;
@@ -395,7 +395,7 @@ namespace GangFight
         {
             if (humans == null)
                 return;
-            if ((role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy" || role == "minizero-edge-policy") && fighters.Length != 2)
+            if ((role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy" || role == "alphatemp" || role == "minizero-edge-policy") && fighters.Length != 2)
                 throw new InvalidOperationException("MiniZero solo admite duelos 1v1.");
             LoadModel(role);
             InterruptOpenAgents();
@@ -726,6 +726,7 @@ namespace GangFight
                 stage.FollowHost(stage.Clock + dt, dt);
             if (Finished && !options.Session)
                 return;
+            miniZeroEdge?.ObserveApplied(this);
             Recovery?.ApplyImpulse();
             foreach (Fighter fighter in fighters)
             {
@@ -879,7 +880,7 @@ namespace GangFight
             string role = roles[slot];
             if (brains[slot] != null && role.StartsWith("brawler", StringComparison.Ordinal))
                 return brains[slot].Think();
-            if (role == "minizero-edge-policy")
+            if (role == "alphatemp" || role == "minizero-edge-policy")
                 return miniZeroEdge.Read(this, slot, 0);
             if (role == "minizero-v3-policy")
                 return miniZeroV3.Read(this, slot, 0);
