@@ -1,0 +1,5 @@
+estado = "entrega"   # "propuesta" en el primer PR; "entrega" en el segundo
+titulo = "DOOM BIN BASH: un FPS de terminal cuyos enemigos, jefe y director aprenden"
+tema = "Búsqueda (A*), juegos adversariales (MCTS y expectimax), Markov (filtro de partículas), aprendizaje por refuerzo (Q-learning y bandidos) y una red neuronal pequeña, aplicados a enemigos, jefe, director de dificultad y un bot jugador en un FPS raycast, medidos en un simulador"
+equipo = ["josemalfavaun", "ricardolimonada03-source"]   # logins de GitHub; si vas solo, uno
+demo = "https://doom-bash-ia-mu.vercel.app/?ia=astar,bandido"   # URL de la demo; vacío en la propuesta
