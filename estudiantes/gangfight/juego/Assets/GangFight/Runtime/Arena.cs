@@ -433,7 +433,7 @@ namespace GangFight
         {
             if (humans == null)
                 return;
-            if ((role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy" || role == "alphatemp" || role == "minizero-edge-policy") && fighters.Length != 2)
+            if ((role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy") && fighters.Length != 2)
                 throw new InvalidOperationException("MiniZero solo admite duelos 1v1.");
             LoadModel(role);
             InterruptOpenAgents();

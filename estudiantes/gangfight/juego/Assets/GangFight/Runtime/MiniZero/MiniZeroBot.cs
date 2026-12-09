@@ -19,10 +19,11 @@ namespace GangFight.MiniZero
         private readonly PolicyValueNetwork network;
         private readonly bool finishingControls;
         private readonly PolicyValueNetwork proxy;
-        private readonly AlphaTempRuntime[] adaptive=new AlphaTempRuntime[2];
+        private readonly AlphaTempRuntime[] adaptive=new AlphaTempRuntime[4];
         private readonly string modelHash;
         private System.Random random;
-        private readonly int[] action = new int[2], start = { -1000, -1000 };
+        private readonly int[] action = new int[4], start = { -1000, -1000, -1000, -1000 };
+        private readonly int[] targets = { -1, -1, -1, -1 };
         internal static bool Available => Resources.Load<TextAsset>(Resource) != null;
         internal MiniZeroBot(string resource = Resource)
         {
@@ -35,27 +36,50 @@ namespace GangFight.MiniZero
             modelHash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(asset.text))).Replace("-", "").ToLowerInvariant();
             if (network.TrainingGames == 0) throw new InvalidOperationException("MiniZero requiere pesos entrenados, no una red aleatoria.");
         }
-        internal void Reset(int seed) { start[0] = start[1] = -1000; adaptive[0]=adaptive[1]=null; random = new System.Random(seed); }
+        internal void Reset(int seed) { for(int i=0;i<start.Length;i++){start[i]=-1000;adaptive[i]=null;targets[i]=-1;} random = new System.Random(seed); }
         internal FighterCommand Read(Arena arena, int slot, int simulations)
         {
-            if (arena.Count != 2) throw new InvalidOperationException("MiniZero v1 solo admite duelos 1v1.");
+            if (!finishingControls && arena.Count != 2) throw new InvalidOperationException("MiniZero v1 solo admite duelos 1v1.");
             if (finishingControls && simulations != 0) throw new InvalidOperationException("AlphaTemp usa su política sin búsqueda planar.");
-            var state = CaptureState(arena);
+            int target = finishingControls ? targets[slot] : 1-slot;
+            if(finishingControls && (arena.Tick-start[slot]>=10 || target<0 || arena.Get(target).Eliminated))
+            {
+                int next=SelectTarget(arena,slot);
+                if(next<0)return default;
+                if(next!=target){adaptive[slot]=null;start[slot]=-1000;}
+                targets[slot]=target=next;
+            }
+            var state = finishingControls ? CapturePair(arena,slot,target) : CaptureState(arena);
             if (arena.Tick - start[slot] >= 10)
             {
                 var watch = Stopwatch.StartNew();
                 var search = finishingControls || simulations < 0 ? null : new SimultaneousSearch(network).Run(state, simulations);
                 float[] temperaturePolicy=null;
-                if(finishingControls){adaptive[slot]??=new AlphaTempRuntime(proxy);float tau=adaptive[slot].Begin(arena,slot);network.Evaluate(AlphaAdaptive.Condition(AlphaObservations.Capture(arena,slot,347),tau),out temperaturePolicy);}
+                if(finishingControls){adaptive[slot]??=new AlphaTempRuntime(proxy);float tau=adaptive[slot].Begin(arena,slot,target);network.Evaluate(AlphaAdaptive.Condition(AlphaObservations.Capture(arena,slot,347,target),tau),out temperaturePolicy);}
                 action[slot] = simulations < 0 ? random.Next(DuelState.ActionCount) : SimultaneousSearch.ArgMax(temperaturePolicy??search.Policy[slot]);
                 watch.Stop(); start[slot] = arena.Tick;
                 arena.RecordMiniZero(slot, action[slot], simulations, search?.ExpandedNodes ?? 0, watch.Elapsed.TotalMilliseconds, modelHash);
             }
             int phase = (arena.Tick - start[slot]) / Arena.DecisionPeriod;
-            return finishingControls ? FinishingControl.Command(action[slot], state.Unit(slot), state.Unit(1 - slot), phase)
+            return finishingControls ? FinishingControl.Command(action[slot], state.Unit(0), state.Unit(1), phase)
                 : DuelState.Command(action[slot], state.Unit(slot), state.Unit(1 - slot), phase);
         }
-        internal void ObserveApplied(Arena arena){for(int slot=0;slot<2;slot++)adaptive[slot]?.ObserveApplied(arena,slot);}
+        internal void ObserveApplied(Arena arena){for(int slot=0;slot<arena.Count;slot++)adaptive[slot]?.ObserveApplied(arena,slot);}
+        internal static int SelectTarget(Arena arena,int slot)
+        {
+            int target=-1; float distance=float.PositiveInfinity;
+            for(int i=0;i<arena.Count;i++)
+            {
+                if(i==slot||arena.Get(i).Eliminated)continue;
+                float next=(arena.Get(i).Position-arena.Get(slot).Position).sqrMagnitude;
+                if(next<distance){distance=next;target=i;}
+            }
+            return target;
+        }
+        internal static DuelState CapturePair(Arena arena,int own,int rival) => new DuelState {
+            A=Capture(arena,own),B=Capture(arena,rival),HalfSize=arena.HalfSize,
+            Step=arena.ElapsedTicks/10,Limit=(int)Math.Ceiling(arena.TimeoutSeconds/DuelState.Seconds)
+        };
         internal static DuelState CaptureState(Arena arena) => new DuelState {
             A = Capture(arena, 0), B = Capture(arena, 1), HalfSize = arena.HalfSize,
             Step = arena.ElapsedTicks / 10, Limit = (int)Math.Ceiling(arena.TimeoutSeconds / DuelState.Seconds)

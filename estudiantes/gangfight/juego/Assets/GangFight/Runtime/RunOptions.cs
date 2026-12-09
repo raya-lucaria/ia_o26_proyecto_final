@@ -207,7 +207,7 @@ namespace GangFight
                 throw new ArgumentException("--gf-seed-genomes y --gf-rivals solo existen en --gf-mode evolve.");
             if (options.Roles.Any(role => role == "genetic") && !options.Evolve)
                 throw new ArgumentException("El rol genetic sin nombre solo existe en --gf-mode evolve; usa genetic:Nombre.");
-            bool zero = options.Roles.Concat(options.OpponentPool).Any(IsMiniZero);
+            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => IsMiniZero(role) && role != "alphatemp" && role != "minizero-edge-policy");
             if (zero && options.Fighters != 2)
                 throw new ArgumentException("MiniZero v1 requiere un duelo de dos luchadores.");
             if (zero && options.Evaluate && options.FanStrength != 0)
