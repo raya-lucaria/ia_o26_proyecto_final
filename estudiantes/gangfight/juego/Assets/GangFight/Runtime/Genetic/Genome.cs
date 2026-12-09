@@ -45,6 +45,11 @@ namespace GangFight.Genetic
         [JsonProperty("version")] private int fileVersion = Version;
         public float[] Base;
         public Maneuver[] Maneuvers;
+        /// <summary>
+        /// Al cargar a un rival con las dos manos, cede el control a la rutina de cargar y lanzar de la CPU difícil
+        /// (BrawlerBot). Los genomas viejos no la traen y juegan como siempre.
+        /// </summary>
+        public bool CpuToss;
 
         private static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
         {
@@ -59,6 +64,7 @@ namespace GangFight.Genetic
         {
             Base = (float[])Base.Clone(),
             Maneuvers = Maneuvers.Select(maneuver => maneuver.Clone()).ToArray(),
+            CpuToss = CpuToss,
         };
 
         public static Genome Seed(bool edge) => new Genome
@@ -68,6 +74,14 @@ namespace GangFight.Genetic
         };
 
         public string ToJson() => JsonConvert.SerializeObject(this, Formatting.None, Settings);
+
+        /// <summary>Huella del genoma completo: dos genomas con la misma huella juegan exactamente igual.</summary>
+        public string Fingerprint()
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            byte[] hash = sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(ToJson()));
+            return System.BitConverter.ToString(hash, 0, 12).Replace("-", "");
+        }
 
         internal static JsonSerializerSettings JsonSettings => Settings;
 

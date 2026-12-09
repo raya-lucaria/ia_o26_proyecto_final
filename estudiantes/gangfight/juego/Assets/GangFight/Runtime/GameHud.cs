@@ -1274,9 +1274,9 @@ namespace GangFight
                     scale = Mathf.LerpUnclamped(1.3f, 1, EaseOutBack(Mathf.Clamp01(t * 5)));
                     break;
                 }
-                case MatchDirector.Phase.Fight when director.Timer < .9f:
+                case MatchDirector.Phase.Fight when director.Timer < MatchDirector.FightBanner:
                 {
-                    float t = director.Timer / .9f;
+                    float t = director.Timer / MatchDirector.FightBanner;
                     scale = Mathf.LerpUnclamped(1.5f, 1, EaseOutBack(Mathf.Clamp01(t * 3)));
                     alpha = 1 - Mathf.Pow(t, 3);
                     text = "¡PELEA!";
