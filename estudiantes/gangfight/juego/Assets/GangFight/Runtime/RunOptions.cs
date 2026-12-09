@@ -160,7 +160,7 @@ namespace GangFight
 
             options.ZeroSimulations = Integer(args, "--gf-zero-simulations", 32, 1, 512);
             options.Fighters = options.Roles.Length;
-            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy" || role == "alphatemp" || role == "minizero-edge-policy");
+            bool zero = options.Roles.Concat(options.OpponentPool).Any(role => role == "minizero" || role == "minizero-policy" || role == "minizero-random" || role == "minizero-v2-policy" || role == "minizero-v3-policy");
             if (zero && options.Fighters != 2)
                 throw new ArgumentException("MiniZero v1 requiere un duelo de dos luchadores.");
             if (zero && options.Evaluate && options.FanStrength != 0)

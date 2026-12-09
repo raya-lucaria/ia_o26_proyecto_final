@@ -1,6 +1,6 @@
 # AlphaTemp
 
-AlphaTemp reemplaza al Alpha anterior como única opción de nuestra familia en el selector. Los modelos de los compañeros, CPU y genéticos se conservan. Se ejecuta localmente, sin Python ni entrenamiento al jugar, en duelos 1 contra 1 sobre Plataforma.
+AlphaTemp reemplaza al Alpha anterior como única opción de nuestra familia en el selector. Los modelos de los compañeros, CPU y genéticos se conservan. Se ejecuta localmente, sin Python ni entrenamiento al jugar. Los pesos se entrenaron en duelos 1 contra 1 sobre Plataforma. La adaptación local de compatibilidad permite seleccionarlo en los demás escenarios y en partidas de dos a cuatro luchadores.
 
 ## Red y temperatura
 
@@ -38,3 +38,14 @@ La selección exige no empeorar puntos ni caídas frente al padre en CPU y proxy
 - El rol CLI es `alphatemp`. `minizero-edge-policy` queda como alias de compatibilidad hacia el mismo AlphaTemp, no como otro modelo. Los modelos históricos se conservan como evidencia fuera del selector.
 
 La comprobación final de publicación usa el checkpoint 32 ya congelado frente a los mismos cuatro tipos de rival, con 48 semillas/asientos reservados por modelo desde 18001000. El test informa resultados; no cambia la elección ni ajusta pesos. Resultado final: el padre obtuvo **9 victorias, 15 empates y 24 derrotas** (0.3438 puntos/ronda); AlphaTemp obtuvo **9 victorias, 21 empates y 18 derrotas** (0.4063). Ambos registraron cero caídas sin crédito. La diferencia descriptiva fue +0.0625 puntos/ronda; no aumentaron las victorias y no se demuestra superioridad general. El intervalo bootstrap del cambio, agrupando por las seis semillas, fue aproximadamente [−0.0729, +0.1979] puntos/ronda e incluye cero. No se cambió el checkpoint al conocer test. Ver [resultados completos](../training/minizero/alphatemp-v1/release-test-summary.json).
+
+
+## Compatibilidad local con escenarios y grupos
+
+La política conserva sus pesos y sus 348 entradas. Cada AlphaTemp elige el rival vivo más cercano al comenzar un bloque de decisión; mantiene ese objetivo durante la macro y lo cambia antes si fue eliminado. El estado de dos unidades se construye con el luchador propio y ese rival, independientemente de sus asientos. La temperatura se reinicia al cambiar de objetivo para no mezclar evidencia de distintos jugadores. Cada asiento tiene su propio historial, acción y estimador, incluso si hay varios AlphaTemp en la partida. Sin rivales vivos devuelve un comando vacío.
+
+Se retiraron los bloqueos del selector para otros escenarios y más de dos participantes. Los MiniZero históricos conservan su restricción 1v1. Los CPU, genéticos y demás modelos de los compañeros no se modificaron.
+
+Esta es una adaptación de inferencia, sin reentrenamiento. No añade percepción completa de obstáculos ni de todos los rivales simultáneamente. Los mapas con alturas, huecos o peligros nuevos quedan fuera de la distribución original de entrenamiento. Las métricas de validation y test publicadas arriba corresponden exclusivamente al experimento original de Plataforma; no demuestran desempeño en estos escenarios.
+
+Validación de esta adaptación: compilación C# completa del runtime con Roslyn y las referencias de Unity disponibles (sin importar el proyecto ni ejecutar generadores de Unity); prueba del parser con cuatro participantes y varios AlphaTemp; rechazo del uso multijugador de MiniZero histórico; contratos de pesos y auditoría de evidencia. La comprobación visual de partidas en Unity queda pendiente cuando haya espacio disponible para importar y ejecutar el proyecto.

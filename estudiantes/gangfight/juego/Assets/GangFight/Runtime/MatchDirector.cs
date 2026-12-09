@@ -65,7 +65,7 @@ namespace GangFight
             _ => "Red densa"
         };
 
-        // The team's MiniZero rivals: small networks trained for a 1v1 duel on the square training platform.
+        // AlphaTemp uses a selected opponent when playing outside its training duel.
         private const string SessionMiniZeroRole = "alphatemp";
         internal static readonly (string Role, string Name)[] MiniZeroRivals =
         {
@@ -92,9 +92,6 @@ namespace GangFight
             Players < 2 ? "FALTAN LUCHADORES"
             : MissingPads > 0 ? MissingPads == 1 ? "CONECTA UN MANDO" : $"CONECTA {MissingPads} MANDOS"
             : Seats.Any(seat => seat.Kind == SeatKind.Remote) && !HostConnected ? "FALTA LA OTRA COMPU"
-            : !Seats.Any(seat => seat.Kind == SeatKind.Cpu && MiniZeroName(seat.Role) != null) ? null
-            : Players != 2 ? "SOLO 1 CONTRA 1"
-            : StageId != "plataforma" ? "SOLO EN PLATAFORMA"
             : null;
 
         private GangFightGame game;

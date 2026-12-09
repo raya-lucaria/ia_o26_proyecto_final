@@ -6,13 +6,15 @@ namespace GangFight.MiniZero
     public static class AlphaObservations
     {
         public const int Count=347;
-        public static float[] Capture(Arena arena,int slot,int count)
+        public static float[] Capture(Arena arena,int slot,int count,int target=-1)
         {
-            var basic=MiniZeroBot.CaptureState(arena).Features(slot);
+            if(target<0)target=MiniZeroBot.SelectTarget(arena,slot);
+            if(target<0)throw new ArgumentException("Alpha needs a living opponent");
+            var basic=MiniZeroBot.CapturePair(arena,slot,target).Features(0);
             if(count==24)return basic;
-            if(count!=Count||arena.Count!=2)throw new ArgumentException("Alpha observation contract mismatch");
+            if(count!=Count)throw new ArgumentException("Alpha observation contract mismatch");
             var values=new List<float>(Count);values.AddRange(basic);
-            var own=arena.Get(slot);var rival=arena.Get(1-slot);
+            var own=arena.Get(slot);var rival=arena.Get(target);
             Quaternion view=Quaternion.Inverse(Quaternion.LookRotation(own.Facing,Vector3.up));
             foreach(var f in new[]{own,rival})
             {
